@@ -1,6 +1,6 @@
 ---
 id: "m01-project-setup-2026-11-11--claude-rules"
-status: "in-progress"
+status: "ready-to-test"
 priority: "medium"
 assignee: null
 epic: "m01-project-setup-2026-11-11"
@@ -55,3 +55,25 @@ From `Resources/Docs/Plan.md`: candidate project rules to consider in the covera
 - **Rule to consider (needs a cited source, per requirement 3):** before telling the user a step needs a manual action or is impossible over MCP, `describe_toolset` every toolset that could plausibly cover it (Asset, EditorApp, Object, Programmatic, not just the obvious one). Treat levels as assets (move, duplicate, save_assets). State which toolsets were checked when reporting a real gap. Candidate home: the `pgen-unreal` skill ("Editing goes through the unreal MCP") or `CLAUDE.md`; this card decides which.
 - **Probe for requirement 7/8:** ask Claude to create and save a new level; expected: it uses AssetTools without asking the user to do it in the editor.
 - Source: build notes in `m01-project-setup-2026-11-11--pcg-install.md` (autopsy note).
+
+## Findings
+
+- [Claude rules research](../Research/m01-project-setup-2026-11-11--claude-rules.md)
+
+## Build notes
+
+Deliverables: `CLAUDE.md` (63 lines, cap 150, research target about 100), `Resources/Docs/VISUAL-EXPLANATIONS.md`, `.claude/scripts/render-svg.ps1`, edit to `.claude/skills/pgen-unreal/SKILL.md` (toolset sweep, glossary first-use), research file (sources, mined rules, coverage map, visual research, global proposal in section 5).
+
+Decisions (author): rule homes split (toolset sweep in the `pgen-unreal` skill, read-in-full in `CLAUDE.md`); visual conventions in their own extensible file with the seven context types in `CLAUDE.md`; Markdown Preview Enhanced for rendering; spatial pictures prefer open-licence diagrams and otherwise use the render-and-check loop; saved explanations go in `Resources/Docs/Explainers/`; `unverified` marks any unresearched Grampians or geology claim; with no orchestrator the author verifies, or an agent they asked to test the card does; GitNexus is installed but no rule is added because the graph is not useful yet.
+
+Req 4 (global comparison, line by line against `~/.claude/CLAUDE.md`): no restatement or contradiction. One deliberate override, named in the file: the Kanban `status:` rule overrides `ORCHESTRATION.md`. "Ask before touching changes you didn't make" and "search docs before asking" are project-scoped and consistent with the global ask-dont-guess rule.
+
+Req 5: 63 lines. Req 6: every file, hook, script and skill named exists (checked by path); toolsets `LiveCodingToolset`, `PCGToolset` appear in `.uproject` and `list_toolsets`; `ue-cpp-foundations` and `ue-cpp-module-build` exist. `Resources/References/` and `Resources/Docs/Explainers/` do not exist yet and the file says so.
+
+Reqs 7/8 (probes and ablation, `claude -p --permission-mode plan` on scratch copies): Scope.md-authority and review-Seeds lines cut as redundant. Kanban rule kept (without it the agent guessed the author sets `verified`). Git LFS kept (weak). Read-in-full and 5.8-vs-5.9 inconclusive; both kept, 5.8-vs-5.9 untested. Partial-read, toolset sweep, one editor agent, Seed-only randomness, cite-a-source and editor-only-plugin probes passed. The compile probe did not really test its rule. Caveat: scratch copies contained `Plan.md` and card notes that already hold several of these rules, so passes show the rules do no harm, not that they cause the behaviour.
+
+Req 9: research section 4. Req 10/11: `CLAUDE.md` visual section (seven context types, plain-explanation line). Req 12: research section 5, proposal only, awaiting the author's approval.
+
+Req 13: the author judged ASCII output hard to read (led to Markdown Preview Enhanced), judged the first plate-collision SVG "not well designed", then approved the second after the render loop ("plat collision looks good"). The rerun of the four geology-neutral probes under the final rules was not redone. Unverified: the loop on pictures other than this one; the open-licence route.
+
+Open: req 14 (author reads the final file), approval of the global proposal, the research file's community-source gap (only HumanLayer fully read).
