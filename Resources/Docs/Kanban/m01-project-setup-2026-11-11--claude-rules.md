@@ -1,6 +1,6 @@
 ---
 id: "m01-project-setup-2026-11-11--claude-rules"
-status: "ready-to-test"
+status: "verified"
 priority: "medium"
 assignee: null
 epic: "m01-project-setup-2026-11-11"
@@ -77,3 +77,5 @@ Req 9: research section 4. Req 10/11: `CLAUDE.md` visual section (seven context 
 Req 13: the author judged ASCII output hard to read (led to Markdown Preview Enhanced), judged the first plate-collision SVG "not well designed", then approved the second after the render loop ("plat collision looks good"). The rerun of the four geology-neutral probes under the final rules was not redone. Unverified: the loop on pictures other than this one; the open-licence route.
 
 Open: req 14 (author reads the final file), approval of the global proposal, the research file's community-source gap (only HumanLayer fully read).
+
+Verification (2026-11-12): author read the final `CLAUDE.md` and said "im happy with it" (req 14); approved the global proposal, which was then appended to `~/.claude/CLAUDE.md` (req 12); approved the plate-collision picture (req 13). Reqs 1-11 checked as recorded above. Caveats unchanged: community-source gap, 5.8-vs-5.9 and compile rules weakly probed.
