@@ -9,10 +9,10 @@ Research for card `m02-research-phase-2026-11-11--evc-species-tiers`. Method fro
 - One rule sorts every row: it follows the benchmark's own plant-form label (tree, medium shrub, grass-tree, and so on). No heights in metres, because the benchmark gives none.
 - Heathy woodland (48) has only 2 big plants (two stringybark gums), 7 medium and 21 small. The video suggests about 3 big; this EVC simply has fewer.
 - Rock plant communities (28, 192, 193), heaths (6, 8, 184, 710) and riparian shrubland (19) list **no** big plant. For them the big layer is rock, handled in the rock section below.
-- The 4 x 4 km window is not chosen yet, so I did not trim the list. About 30 plains and wetland EVCs are left as gaps.
-- Biggest problem: the benchmark is **not open licence** (non-commercial use only). Names and plant forms are facts, but the author must say whether that is acceptable. See open questions.
+- The 4 x 4 km window was not chosen when this was written (now chosen: A, Mount William ridge, 2026-11-17), so I did not trim the list. About 30 plains and wetland EVCs are left as gaps.
+- Biggest problem: the benchmark is **not open licence** (non-commercial use only). Names and plant forms are facts, and the author accepted it on 2026-11-17 (personal research project, nothing ships).
 - Where a species sits (elevation, slope) is **not stated** at species level in anything I could read. Only each EVC's soil and landform is stated.
-- So what for the Patch: M06 gets a ready species list per EVC; the author still needs to choose a window, settle the licence and fix size cut-offs.
+- So what for the Patch: M06 gets a ready species list per EVC; the author has since chosen window A and accepted the licence; size cut-offs are still to fix.
 
 ## The idea in one picture
 
@@ -61,7 +61,7 @@ The benchmark tags each species with a plant-form label (a "life form" code). My
 | Plains, wetland and floodplain EVCs (about 30, for example 55, 647) | not covered | Gap: the topography doc says they matter for flat land around the ranges, not a ridge Patch. Add once a window is chosen |
 | EVCs in the benchmark but not in the topography table (for example 191 Riparian Scrub, 45 Shrubby Foothill Forest, 278 Herb-rich Heathy Forest) | not covered | Gap: no link to the Patch yet |
 
-The 4 x 4 km window is not chosen: the topography doc lists three candidates (A, B, C) and no card or `Plan.md` text picks one (searched). When it is chosen, drop the EVCs outside it.
+At writing the window was not chosen. The author chose A (Mount William ridge) on 2026-11-17; drop the EVCs outside it (not yet done).
 
 ### 3. Sources and licences
 
@@ -771,15 +771,15 @@ VicFlora's Grampians page lists plant groups by community, not by EVC number, an
 - **Picking species:** M06 chooses about 3 big and 3 to 5 medium meshes per EVC from these rows. The benchmark gives a cover percentage per plant form (in the source PDF, not copied here); it could set how many to pick. Flagged for the author.
 - **What the `Plan.md` rule table still needs** (the author approves any edit):
   1. an elevation band and slope range per EVC (not stated in [B]; would come from intersecting the EVC map with the Vicmap height map);
-  2. which window, so the list can be trimmed;
-  3. a decision on the [B] licence;
+  2. trim the list to window A (chosen 2026-11-17);
+  3. [B] licence: non-commercial-only accepted by the author 2026-11-17;
   4. size cut-offs in metres for the three layers and for rock;
   5. a credits line for any open source used.
 
 ### 9. Open questions (placeholders, nothing guessed)
 
-- Licence: is it acceptable to use the names and plant forms from [B] (non-commercial only) as research facts, with no table or text shipped? If not, is there an open source of species lists per EVC? I found no benchmark tables on DataVic (`unverified`).
-- Which 4 x 4 km window? Needed to trim the EVC list and to cover the plains EVCs if the window includes them.
+- Licence (accepted by the author 2026-11-17, personal research project, nothing ships; original question kept): is it acceptable to use the names and plant forms from [B] (non-commercial only) as research facts, with no table or text shipped? If not, is there an open source of species lists per EVC? I found no benchmark tables on DataVic (`unverified`).
+- Which 4 x 4 km window? Answered 2026-11-17: A (Mount William ridge). Was needed to trim the EVC list and to cover the plains EVCs if the window includes them.
 - Should Oyster Bay Pine (medium by label in EVCs 28 and 193) count as big instead?
 - Where does each species sit by elevation and slope? Not stated in any source read. Needs the EVC map and height map.
 - Should *E. aromaphloia*, *E. goniocalyx* and *E. willisii* (VicFlora) be added to the big layer of EVC 48? Needs a source tying them to that EVC.

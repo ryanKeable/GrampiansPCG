@@ -1,6 +1,6 @@
 ---
 id: "m02-research-phase-2026-11-11"
-status: "in-progress"
+status: "verified"
 priority: "medium"
 assignee: "ryanKeable"
 epic: null
@@ -42,6 +42,7 @@ All child cards (`m02-research-phase-2026-11-11--*`) are `verified`, so M03 can 
 | 9 | [Grampians rock materials and surface looks](m02-research-phase-2026-11-11--rock-materials-surface.md) | research | none (added 2026-11-13, feeds M03 material look) |
 | 10 | [Grampians reference images](m02-research-phase-2026-11-11--reference-images.md) | research | none (added 2026-11-13, landscape/biome/rock photos and video frames) |
 | 11 | [EVC species tiers](m02-research-phase-2026-11-11--evc-species-tiers.md) | research | none (added 2026-11-17, big/medium/small species per EVC; method from the Aziel Arts video) |
+| 12 | [Reference gaps](m02-research-phase-2026-11-11--reference-gaps.md) | research | none (excluded from closing M02 by its own card) |
 
 Cards 1 to 6 run in parallel (wave 1). Card 7 runs after them (wave 2). Card 8 needs a grill with the author first.
 
@@ -60,14 +61,12 @@ Same board conventions as [M01](m01-project-setup-2026-11-11.md): one card per s
 
 - **M03 approach: simulate the forces (tectonics, tilting, erosion), then calibrate against the DEM.** Reasons given: the simulation is reusable content for other environmental artists; reproducing the real Grampians from the DEM proves the process; once the simulation is shown to be correct, changing its inputs gives new, usable landscapes that differ from the DEM.
 - Install list agreed in the [install card](m02-research-phase-2026-11-11--install-dependencies.md) Build notes (Python venv, Landlab, QGIS). Biome Core stays on until the M04 spike.
-- Window: provisionally A (Mount William ridge), not final. The 10 m DEM should check the cliffs first.
+- Window: A (Mount William ridge), chosen by the author on 2026-11-17 after measuring the 10 m DEM (see `Resources/Docs/Plan.md`).
 - Licences: engine plugins count as free; MIT and MPL 2.0 code acceptable ("nothing ships, personal research project").
 
 ## Not yet specified
 
-- Which 4×4 km window of the Grampians the Patch models. Card 2 proposes candidates; the author picks.
-- Whether the M03 simulation runs offline or at launch (card 4 gives the trade-off).
-- Open licence questions listed in `Resources/Docs/Plan.md` (OSM, GA 5 m DEM). Card 3 answers them.
+- Open licence questions listed in `Resources/Docs/Plan.md` (OSM). Card 3 answers them. GA 5 m DEM is settled: no Grampians coverage (Plan.md).
 
 ## Out of scope
 

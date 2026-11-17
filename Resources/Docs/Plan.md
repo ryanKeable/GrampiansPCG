@@ -37,7 +37,7 @@ Simplified: the real graphs will have more nodes. The offline step is not built 
 
 - The 4×4 km heightfield comes from an **offline simulation** of the forces that formed the Grampians, per the geology research. Its parameters are **calibrated against DEM statistics** to give the Grampians setting. A landscape is a **recipe**: a Seed (random starting detail only) plus dial values (erosion amount, tectonic force and direction, rock hardness and others). Dials are set by the author and stored with the Seed. The shipped app loads baked terrain. Generating at launch from a typed Seed is Nice tier.
 - Target (Nice tier, Scope.md): the same recipe re-bakes to the same terrain, so every random node in the terrain graph takes its value from the Seed only. Scatter may use a different random source so it can vary between runs.
-- **Unverified:** that PCG's seed handling is deterministic across runs and machines. Testing it is a Nice-tier follow-up, deferred to M02 pending research; it does not block Stage 1.
+- **Unverified:** that PCG's seed handling is deterministic across runs and machines. Testing it is a Nice-tier follow-up, deferred to M04; it does not block Stage 1.
 - **Known gap (pcg-install, 2026-11-12):** a Mesh Terrain actor starts empty (`megaMeshComponent` is None), and no existing MCP tool creates terrain in it. A Project MeshTerrain toolset and skill is ticketed (`backlog-meshterrain-toolset-2026-11-12`). The exact node chain that turns PCG output into terrain is undecided.
 - Scope.md (2026-11-12) demotes deterministic Seeds to Nice. This plan keeps them as the target but Stage 1 is no longer gated on them.
 
@@ -49,7 +49,7 @@ Data is reduced once, offline, to numbers (slope ranges, ridge spacing, species 
 |--------|------------------------|-------|
 | Vicmap Elevation 10 m DEM (DataVic) | CC BY 4.0 | Terrain rules: height range, slope distribution, ridge spacing |
 | Victorian EVC vegetation layer (DataVic) | CC BY 4.0 (older pages say CC BY 3.0 AU) | Scatter rules: species mix per elevation/slope band |
-| OpenStreetMap | ODbL, share-alike | Candidate only (water or tracks); user chose to check the licence later |
+| OpenStreetMap | ODbL, share-alike | Research says avoid (see data-sources doc); share-alike licence |
 
 Attribution for CC BY sources must ship in the app. Some LiDAR tiles on ELVIS are non-commercial, so each tile is checked before use.
 
@@ -101,7 +101,7 @@ Already specified in `Resources/ProjectBrief.md`; not restated here.
 ## Open questions
 
 - Do baked Mesh Terrain sections cook and load in a packaged Shipping build, with Nanite and Lumen?
-- Is PCG seed handling deterministic across runs and machines? (Nice tier; deferred to M02)
+- Is PCG seed handling deterministic across runs and machines? (Nice tier; deferred to M04)
 - **How does a simulated heightfield become Mesh Terrain in the editor?** Open (M02 engine research, 2026-11-17). The engine can create only a flat terrain; PCG Write only moves points of terrain that already exists; nothing is exposed to Blueprint, Python or MCP. The heightmap importer (`FHeightmapImporter::Import`, editor module) is the likely route and is untested. Four candidate routes are listed in the engine research doc, all `unverified`. Decided by the author to defer to M03/M04.
 - Do Nanite and Lumen work on Mesh Terrain? Epic does not state it.
 - Can OpenStreetMap data be used in a shipped app under ODbL?

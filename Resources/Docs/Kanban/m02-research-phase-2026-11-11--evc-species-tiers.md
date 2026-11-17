@@ -20,7 +20,7 @@ Output: `Resources/Docs/Research/m02-research-phase-2026-11-11--evc-species-tier
 
 ## Scope
 
-- **Which EVCs:** start with the two largest in the topography doc (sandy heath, heathy woodland), then the rest of its EVC table. If the 4 x 4 km window is chosen by then, limit to that window's EVCs and say so. If not, cover the topography doc's main EVCs and mark the rest as gaps.
+- **Which EVCs:** start with the two largest in the topography doc (sandy heath, heathy woodland), then the rest of its EVC table. The 4 x 4 km window is now chosen (A, Mount William ridge, author, 2026-11-17), so limit to that window's EVCs and say so. If not, cover the topography doc's main EVCs and mark the rest as gaps.
 - **Layers:** big (trees, large shrubs, large rocks; about 3 types), medium (shrubs, ferns, grass trees; 3 to 5 types), small (ground cover, litter, small rocks). Counts are targets from the video, not rules; record what the EVC actually has.
 - **Per species row:** common name, scientific name, layer, which EVC(s) it appears in, where it sits (elevation band, slope, soil or wetness if the sources say), and the source.
 - **Also classify rock** for the cliff and scree layers, using the rock kinds from the geology card's table.
@@ -48,7 +48,7 @@ Output: `Resources/Docs/Research/m02-research-phase-2026-11-11--evc-species-tier
 
 ## Build notes
 
-Doc: `Resources/Docs/Research/m02-research-phase-2026-11-11--evc-species-tiers.md`. Species came from the 2004 DSE Greater Grampians EVC benchmark PDF (Wayback copy, text extracted with pdftotext), parsed by a script into one table per EVC; layer is set by one rule on the benchmark's life-form label. The 4 x 4 km window is not chosen (searched cards, Plan.md and the topography doc), so all 19 EVCs of the topography table were covered.
+Doc: `Resources/Docs/Research/m02-research-phase-2026-11-11--evc-species-tiers.md`. Species came from the 2004 DSE Greater Grampians EVC benchmark PDF (Wayback copy, text extracted with pdftotext), parsed by a script into one table per EVC; layer is set by one rule on the benchmark's life-form label. At the time the 4 x 4 km window was not chosen (searched cards, Plan.md and the topography doc), so all 19 EVCs of the topography table were covered.
 
 | Req | Result | Evidence |
 |---|---|---|
@@ -64,4 +64,4 @@ Doc: `Resources/Docs/Research/m02-research-phase-2026-11-11--evc-species-tiers.m
 
 Unverified: benchmark height definitions, meaning of its r/R/v marks, elevation bands per EVC, whether the Wayback copy equals the current DEECA file. I did not view the doc rendered in a Markdown preview.
 
-For the author: the benchmark licence decision and the window choice are the two open calls.
+Resolved 2026-11-17: the author chose window A (Mount William ridge) and accepted the benchmark's non-commercial-only licence (personal research project, nothing ships).

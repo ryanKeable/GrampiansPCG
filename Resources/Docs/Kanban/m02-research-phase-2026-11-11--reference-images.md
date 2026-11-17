@@ -1,6 +1,6 @@
 ---
 id: "m02-research-phase-2026-11-11--reference-images"
-status: "ready-to-test"
+status: "verified"
 priority: "medium"
 assignee: null
 epic: "m02-research-phase-2026-11-11"

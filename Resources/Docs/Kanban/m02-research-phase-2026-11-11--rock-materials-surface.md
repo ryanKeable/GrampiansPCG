@@ -60,4 +60,4 @@ Sources read: VRO archived pages (CC BY 4.0 AU), Wimmera Land Resource Assessmen
 
 Unverified: that the existing photo captions match the rocks (I could not view the images; a hook blocks large images); GSV Report 107 contents; the Kalymna Falls Sandstone's subgroup; all dry/wet colours.
 
-Needs the author: whether the one-email source for the stain/lichen colour story is enough, and which 4x4 km Patch (decides whether granite, basalt and andesite matter).
+Needs the author: whether the one-email source for the stain/lichen colour story is enough, (Window A, Mount William ridge, was chosen by the author on 2026-11-17; check whether granite, basalt and andesite matter there.)
