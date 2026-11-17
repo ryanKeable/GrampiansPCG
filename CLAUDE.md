@@ -35,6 +35,7 @@ Use a visual when the thing you are explaining has any of these:
 - End each task with the check you ran and its output. Mark anything you didn't verify as `unverified`.
 - Epic's MCP docs describe UE 5.9. This project is on 5.8, so verify behaviour against the installed 5.8 engine or label it `unverified`.
 - Plan with `mattpocock-skills:grilling`. Research with `mattpocock-skills:research` and save the result in `Resources/Docs/Research/`.
+- Write every doc for the author, not another agent. Research docs, Journal entries and the Autopsy start with a plain-language summary of about 10 lines (what we found, what it means for the Patch; a picture where the visual rules apply). Detail goes below it, kept tight. Applies to new docs; existing ones are left as they are. Put this in every research, journal and autopsy brief.
 
 ## Editing Unreal
 
@@ -48,7 +49,8 @@ Use a visual when the thing you are explaining has any of these:
 ## Generation rules
 
 - Terrain randomness comes only from the Seed. Scatter may use its own random source. Don't claim the same Seed gives the same terrain on every machine; that is still `unverified`.
-- Editor-only plugins (for example `PCGPythonInterop`) are for authoring. Launch-time generation must work in a Shipping build.
+- Terrain generation code is editor-only and lives in an editor module; the Shipping build must load the baked terrain. Editor-only plugins (for example `PCGPythonInterop`) are for authoring. Anything that generates at launch is Nice tier and must work in Shipping.
+- A landscape is a recipe: a Seed (random starting detail) plus author-set dials (erosion amount, tectonic force and direction, rock hardness and others). Dials are not random.
 - Every generation rule cites a free or open-source data source and its licence. Reject a rule number with no citation. CC BY attribution ships inside the app.
 - Git LFS covers binary assets. Don't merge or rebase branches that change the same `.uasset`.
 

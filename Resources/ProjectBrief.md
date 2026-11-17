@@ -42,7 +42,7 @@ AI USAGE TENANTS:
 
 
 DEFINITION OF DONE:
-A 10 square kilometer AAA real time rendered diorama explorable as a fly over running at 60fps built as a windows app   
+A 4x4 km (16 square kilometer) AAA real time rendered diorama explorable as a fly over running at 60fps built as a windows app   
 
 DEPENDENCIES:
 
@@ -83,5 +83,32 @@ MILESTONES:
 
 03 - Terrain modelling
 - classify terrain modelling as a set of rules based on research (tectonic shifts, geological make up, ancient volcanic/river activity, erosion)
-- use those rules to generate simulation data
-- use rules and simulation data to build PCG tools and generate terrain
+- build an offline simulation of those forces and calibrate it against the Vicmap DEM (Python prototype first)
+- port the calibrated simulation to C++ and PCG graphs that generate terrain offline in the editor; a landscape is a recipe (a Seed plus author-set dials such as erosion amount and tectonic force)
+
+
+(Added during M01 planning, proposed, not original brief; see Resources/Docs/Plan.md. M03, M04 and M08 above were revised on 2026-11-17 to match the offline-simulation decision.)
+
+04 - Seeded runtime terrain
+- Prove baked terrain cooks and loads in a Shipping build and bake the 4x4 km Patch from a recipe (Seed plus dials) with a visible bounded edge.
+
+05 - Real-data rules and review Seeds
+- Apply cited Grampians data rules (DEM, EVC) to the terrain and name the three review Seeds.
+
+06 - Vegetation scatter
+- PCG scatter of Nanite vegetation and rock following elevation and slope rules.
+
+07 - Sky and lighting
+- Sky and Lumen lighting with Nanite and Lumen enabled (metrics gate).
+
+08 - Free-flight camera and HUD
+- Free-flight camera and minimal HUD (pick a baked recipe, quit) that loads the Patch.
+
+09 - Performance and Windows packaging
+- Benchmark flight, tune to 60 fps average / 45 fps 1% lows at 1440p, ship the Windows build with data attribution.
+
+10 - Water (Should tier)
+- Add water to the Patch; does not block done.
+
+11 - Fauna/FX, audio, walk mode (Nice tier)
+- Optional polish; does not block done.
