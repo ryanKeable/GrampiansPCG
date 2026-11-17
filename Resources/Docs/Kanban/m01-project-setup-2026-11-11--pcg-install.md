@@ -1,6 +1,6 @@
 ---
 id: "m01-project-setup-2026-11-11--pcg-install"
-status: "ready-to-test"
+status: "verified"
 priority: "medium"
 assignee: null
 epic: "m01-project-setup-2026-11-11"
@@ -23,11 +23,12 @@ Get core PCG and any other relevant or critical PCG plugins enabled in the proje
 2. **Plugins enabled.** Check: every required plugin is `"Enabled": true` in `PGenAusLandscape.uproject` and shows enabled in Editor > Edit > Plugins. Expected: all match; no required plugin missing or disabled.
 3. **Loads clean.** Check: open the project in the editor and read the output log and Message Log. Expected: no plugin load, missing-module or compile errors attributable to a required plugin.
 4. **Separate sample graph per plugin.** Check: `/Content/Samples/PCGSmokeTest` holds one minimal level + PCG graph per required plugin, each exercising that plugin's own feature; open each and generate. Expected: each graph generates its output (points, spawned meshes, etc.) with no errors or warnings from the graph. Evidence (screenshot of the graph and result) is saved for each so M02+ can reference it.
+   **Amended 2026-11-12 (author):** the graphs that cannot be built yet (BiomeCore, BiomeSample, PythonInterop, working Mesh Terrain output, screenshots for the rest) moved to the backlog: [PCG sample graphs the toolset cannot build yet](backlog-pcg-sample-unbuildable-2026-11-12.md) and [MeshTerrain toolset](backlog-meshterrain-toolset-2026-11-12.md). Deferred to M02 pending research. This requirement now passes on the graphs that were built.
 5. **Reachable via Unreal MCP.** Check: through the Unreal MCP, Claude lists the PCG toolset and lists or reads one sample graph for each required plugin. Expected: calls succeed and return the real graph, matching what the editor shows.
 6. **Samples committed.** Check: `git status` after the build. Expected: `/Content/Samples/PCGSmokeTest` and the `.uproject` change are committed (by the orchestrator), nothing else stray.
 
-7. **Stage 0 runtime spike.** Check: package a Shipping build that creates Mesh Terrain at launch from a PCG graph. Expected: terrain appears at launch, or the card records that it cannot (then Plan.md falls back to Option A and is revised).
-8. **Seed determinism.** Check: generate the same Seed twice and compare heights. Expected: identical, or the result is recorded as an open question in Plan.md.
+7. **Stage 0 runtime spike. Deferred to M02 pending research (author, 2026-11-12); moved to the backlog, not required to close this card.** Check: package a Shipping build that creates Mesh Terrain at launch from a PCG graph. Expected: terrain appears at launch, or the card records that it cannot (then Plan.md falls back to Option A and is revised).
+8. **Seed determinism. Deferred to M02 pending research; demoted to Nice tier in Scope.md (author, 2026-11-12), not required to close this card.** Check: generate the same Seed twice and compare heights. Expected: identical, or the result is recorded as an open question in Plan.md.
 
 ## Re-check against Plan.md
 
@@ -110,3 +111,23 @@ Deferred (not needed by Plan.md yet): PCGFastGeoInterop (adds FastGeoStreaming; 
 - Mesh Terrain creation needs a new toolset and skill: [Project MeshTerrain toolset and skill](backlog-meshterrain-toolset-2026-11-12.md).
 - Add the toolset-check and "verify the source object" rules to `pgen-unreal` (decided on the claude-rules card).
 - A hypothesis for this card, stated up front, would have been: "can Claude build and verify PCG graphs over MCP alone?" Answer: yes for points, filters, attributes and GeometryScript samples; no for creating Mesh Terrain, BiomeCore and Python nodes.
+
+## Review (2026-11-12, independent reviewer, files only, no editor)
+
+| Req | Result | Evidence |
+|---|---|---|
+| 1 plugin list | pass | Build notes lines 42-58: 12-plugin table with reason per plugin, includes `PCG`; deferred plugins named with why; "agreed with user" stated (agreement itself not independently checkable). |
+| 2 enabled | partial, `unverified` | `PGenAusLandscape.uproject`: all 12 required plugins present with `"Enabled": true`. Editor > Plugins UI check not done (builder says so, line 84); needs the live editor. |
+| 3 loads clean | pass (log only) | `Saved/Logs/PGenAusLandscape.log`: `Mounting Engine plugin` lines for PCG, MeshPartition, MeshTerrainMode, PCGBiomeCore, PCGMeshPartitionInterop, etc. `grep -i error` gives 36 lines: profiler DLLs not found (`WinPixGpuCapturer`, `VtuneApi`, `aqProf`), `LogModelContextProtocol: Error: Call to unknown method "server/discover"`, and `PCGToolset` property-skip notes. None is a load, missing-module or compile error from a required plugin. Message Log not read (editor only). |
+| 4 sample per plugin | **fail** | `Content/Samples/PCGSmokeTest` holds `L_Smoke` + 9 graphs. There is no graph for PCGBiomeCore, PCGBiomeSample or PCGPythonInterop. The 2 MeshTerrain graphs do not generate output (builder's own notes, lines 76 and 86: `megaMeshComponent = None`, warning "No Valid Input Data Found"). That leaves MeshPartition, PCGMeshPartitionInterop, PCGPrimitives_MeshPartitionInterop and MeshTerrainMode unproven. Screenshots exist for 2 graphs only (`Resources/Docs/Evidence/pcg-smoke/geometryscript.jpg`, `geometryscript-simplify.jpg`); the requirement asks for one per sample. |
+| 5 MCP | `unverified` | Needs `mcp__unreal__*`, which this reviewer may not call. The builder claims all 9 graphs were read (line 87). This cannot cover plugins that have no graph (see Req 4). |
+| 6 committed | pass | `git ls-files` lists all 10 PCGSmokeTest files and the `.uproject`; `git show --stat aeed93a` includes both. `git status`: nothing uncommitted under `Content/Samples` or `.uproject`. `Content/PCG/` is untracked, left that way on purpose (line 78). |
+| 7 Shipping spike | **fail** | Not run. Deferred to a follow-up card (line 78). The expected result is "terrain appears, or the card records that it cannot", and a deferral is neither. |
+| 8 Seed determinism | **fail** (gap) | The test was not run. Plan.md "Open questions" does list "Is PCG seed handling deterministic...". That matches the fallback wording, but the check itself (generate twice, compare) was never done. Flagged as a wording gap; not ruled a pass. |
+
+**Verdict: failed.** Reqs 4 and 7 fail on file evidence alone, and Req 8 was not run. Reqs 2 (UI part) and 5 need the live editor and stay `unverified`. To pass: (a) amend the card so Reqs 4/7/8 match the user's decisions (many small use-case samples; Stage 0 moved to a follow-up card, which Plan.md says must exist before Stage 1), with the author's sign-off, or (b) build the missing samples and run the spike.
+
+## Author sign-off (2026-11-12)
+
+Closed by the author with the M01 milestone, ruling over the independent Review above. Status set to `verified` by author decision, not because every requirement passed. Items the Review marked failed or unverified are accepted as open and are recorded in that Review; those that need work are on the backlog or deferred to M02.
+Requirements 4, 7 and 8 were amended and deferred to M02 pending research (see the amendment notes above and the two backlog cards).

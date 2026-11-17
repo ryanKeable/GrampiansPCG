@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Magma dome (creative layer, not seen in the Grampians)",
+  "description": "Optional magma domes. A creative layer, default off. The real Grampians domes are squeeze folds, not magma bulges. Dome shape source D1 is unverified (snippets only).",
+  "type": "object",
+  "properties": {
+    "count": {
+      "description": "How many magma domes to add to the Patch. 0 means off.",
+      "x-group": "magma-doming",
+      "x-units": "whole number",
+      "default": { "mode": "pinned", "value": 0 },
+      "x-layer": "creative",
+      "x-seen-in-grampians": false,
+      "x-source": ["D1"],
+      "x-read-by": [1, 2],
+      "x-drives": ["dome uplift bump", "granite footprint mask"],
+      "x-modes": ["pinned", "range", "unset"],
+      "x-unset": "default-off",
+      "allOf": [
+        { "$ref": "common.defs.schema.json#/$defs/setting" },
+        { "properties": {
+            "value": { "type": "integer", "minimum": 0 },
+            "min": { "type": "integer", "minimum": 0 },
+            "max": { "type": "integer", "minimum": 0 } } }
+      ],
+      "unevaluatedProperties": false
+    },
+    "position": {
+      "description": "Where a dome sits on the Patch, in metres from the Patch corner. If unset the Seed places it.",
+      "x-group": "magma-doming",
+      "x-units": "metres, x = north, y = east (Patch is 4000 x 4000 m)",
+      "default": { "mode": "unset" },
+      "x-layer": "creative",
+      "x-seen-in-grampians": false,
+      "x-source": ["D1"],
+      "x-read-by": [1],
+      "x-drives": ["dome uplift bump"],
+      "x-modes": ["pinned", "unset"],
+      "x-unset": "seed-places",
+      "type": "object",
+      "required": ["mode"],
+      "properties": {
+        "mode": { "enum": ["pinned", "unset"] },
+        "value": {
+          "type": "object",
+          "required": ["x", "y"],
+          "properties": {
+            "x": { "type": "number", "minimum": 0, "maximum": 4000 },
+            "y": { "type": "number", "minimum": 0, "maximum": 4000 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "if": { "properties": { "mode": { "const": "pinned" } } },
+      "then": { "required": ["value"] },
+      "else": { "properties": { "value": false } },
+      "additionalProperties": false
+    },
+    "radius": {
+      "description": "Footprint radius of a dome. Only meaningful when count is above 0.",
+      "x-group": "magma-doming",
+      "x-units": "metres",
+      "x-unmeasured": true,
+      "x-default-note": "No researched value; the laccolith shape source gives only a wide-and-low placeholder.",
+      "x-layer": "creative",
+      "x-seen-in-grampians": false,
+      "x-source": ["D1"],
+      "x-read-by": [1, 2],
+      "x-drives": ["dome uplift bump", "dip change ring"],
+      "x-modes": ["pinned", "range", "unset"],
+      "x-unset": "blocked-until-range",
+      "allOf": [
+        { "$ref": "common.defs.schema.json#/$defs/setting" },
+        { "properties": {
+            "value": { "exclusiveMinimum": 0 },
+            "min": { "exclusiveMinimum": 0 },
+            "max": { "exclusiveMinimum": 0 } } }
+      ],
+      "unevaluatedProperties": false
+    },
+    "height": {
+      "description": "How high the dome bump rises above the surrounding ground. Only meaningful when count is above 0.",
+      "x-group": "magma-doming",
+      "x-units": "metres",
+      "x-unmeasured": true,
+      "x-default-note": "No researched value; the height-to-width ratio is a placeholder until a primary source is read.",
+      "x-layer": "creative",
+      "x-seen-in-grampians": false,
+      "x-source": ["D1"],
+      "x-read-by": [1],
+      "x-drives": ["dome uplift bump", "dip change ring"],
+      "x-modes": ["pinned", "range", "unset"],
+      "x-unset": "blocked-until-range",
+      "allOf": [
+        { "$ref": "common.defs.schema.json#/$defs/setting" },
+        { "properties": {
+            "value": { "exclusiveMinimum": 0 },
+            "min": { "exclusiveMinimum": 0 },
+            "max": { "exclusiveMinimum": 0 } } }
+      ],
+      "unevaluatedProperties": false
+    }
+  },
+  "if": {
+    "required": ["count"],
+    "properties": { "count": { "required": ["mode", "value"], "properties": { "mode": { "const": "pinned" }, "value": { "const": 0 } } } }
+  },
+  "then": { "properties": { "position": false, "radius": false, "height": false } },
+  "additionalProperties": false
+}

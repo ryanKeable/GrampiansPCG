@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Terrain parameters (registry)",
+  "description": "Index of parameter groups. Add one line per group here. An instance has one key per group.",
+  "type": "object",
+  "properties": {
+    "squeeze": { "$ref": "squeeze.schema.json" },
+    "dome": { "$ref": "dome.schema.json" }
+  },
+  "additionalProperties": false
+}

@@ -18,7 +18,7 @@ Raised from [Install Unreal PCG frameworks](m01-project-setup-2026-11-11--pcg-in
 ## Why a new toolset
 
 - `AMeshPartition` spawns with `MegaMeshComponent = None`, so there is no terrain to read or write.
-- Terrain sections come from `MeshPartitionRectangleGenerator::Generate` (MeshPartitionEditor module, plain C++, no `UFUNCTION`). No existing MCP toolset, Python, instant graph or PCG node calls it.
+- Terrain sections come from `FMegaMeshRectangleGenerator::Generate` (file `MeshPartitionRectangleGenerator.cpp`) (MeshPartitionEditor module, plain C++, no `UFUNCTION`). No existing MCP toolset, Python, instant graph or PCG node calls it.
 
 ## Scope
 

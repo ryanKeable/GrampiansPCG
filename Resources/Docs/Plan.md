@@ -102,12 +102,13 @@ Already specified in `Resources/ProjectBrief.md`; not restated here.
 
 - Do baked Mesh Terrain sections cook and load in a packaged Shipping build, with Nanite and Lumen?
 - Is PCG seed handling deterministic across runs and machines? (Nice tier; deferred to M02)
+- **How does a simulated heightfield become Mesh Terrain in the editor?** Open (M02 engine research, 2026-11-17). The engine can create only a flat terrain; PCG Write only moves points of terrain that already exists; nothing is exposed to Blueprint, Python or MCP. The heightmap importer (`FHeightmapImporter::Import`, editor module) is the likely route and is untested. Four candidate routes are listed in the engine research doc, all `unverified`. Decided by the author to defer to M03/M04.
 - Do Nanite and Lumen work on Mesh Terrain? Epic does not state it.
 - Can OpenStreetMap data be used in a shipped app under ODbL?
-- Geoscience Australia 5 m DEM: licence and Grampians coverage.
+- Geoscience Australia 5 m DEM: licence CC BY 4.0; **no Grampians coverage** (NoData at every tested point, 2026-11-17), so it cannot cross-check Vicmap 10 m.
 - Calibration method: which DEM statistics tune the simulation, which are held back for the check, and the pass tolerance.
 - Which dials are exposed, and their ranges. Combinations may give similar terrain (`unverified` here), so ranges need testing.
 - Is vegetation scatter baked too, or generated at launch?
 - How many recipes ship beyond Seeds 42, 1337 and 2026, and how the HUD presents them.
 - Module name and layout for the editor-only terrain code.
-- Which window (A, B or C) of the Grampians, and the Vicmap DEM order (provisional: A).
+- Window: **A (Mount William ridge)**, chosen by the author 2026-11-17 from 10 m Vicmap measurements (4.0% of cells over 45°, median slope 41%). Vicmap DEM downloaded; Grampians clip at `Tools/data/grampians_clip_dem10m.tif`.

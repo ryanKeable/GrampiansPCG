@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 910" font-family="sans-serif" font-size="15">
+  <defs>
+    <marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0261f"/></marker>
+    <marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1c4fa0"/></marker>
+    <marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d7a34"/></marker>
+    <marker id="mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
+    <clipPath id="blk"><rect x="40" y="110" width="660" height="270"/></clipPath>
+  </defs>
+  <rect width="1000" height="910" fill="#fff"/>
+  <!-- PANEL A: the real Grampians forces -->
+  <text x="40" y="30" font-size="18" font-weight="bold">A. Forces in side view: squeeze, slide, tilt, granite, uplift (simplified)</text>
+  <text x="40" y="68" font-weight="bold">WEST</text>
+  <text x="700" y="68" font-weight="bold" text-anchor="end">EAST</text>
+  <!-- tilted layers, dip down to the west -->
+  <g clip-path="url(#blk)" stroke="#333">
+    <polygon points="40,420 700,288 700,328 40,460" fill="#c7745a"/>
+    <polygon points="40,380 700,248 700,288 40,420" fill="#e8d28a"/>
+    <polygon points="40,340 700,208 700,248 40,380" fill="#c7745a"/>
+    <polygon points="40,300 700,168 700,208 40,340" fill="#e8d28a"/>
+    <polygon points="40,260 700,128 700,168 40,300" fill="#c7745a"/>
+    <polygon points="40,220 700,88 700,128 40,260" fill="#e8d28a"/>
+    <polygon points="40,180 700,48 700,88 40,220" fill="#c7745a"/>
+    <!-- granite -->
+    <path d="M390,380 C390,300 430,250 470,250 C520,250 550,300 550,380 Z" fill="#c78fb0" stroke="#333"/>
+  </g>
+  <rect x="40" y="110" width="660" height="270" fill="none" stroke="#333" stroke-width="2"/>
+  <!-- slab slide west -->
+  <line x1="330" y1="92" x2="220" y2="92" stroke="#1c4fa0" stroke-width="4" marker-end="url(#mb)"/>
+  <text x="345" y="98">Slabs slide west</text>
+  <!-- granite push up -->
+  <line x1="470" y1="350" x2="470" y2="285" stroke="#222" stroke-width="4" marker-end="url(#mk)"/>
+  <line x1="545" y1="350" x2="545" y2="412" stroke="#333" stroke-width="1.5"/>
+  <text x="400" y="432">Small granite body pushes up</text>
+  <!-- tilt -->
+  <circle cx="120" cy="352" r="3" fill="#333"/>
+  <line x1="120" y1="352" x2="120" y2="412" stroke="#333" stroke-width="1.5"/>
+  <text x="40" y="432">Tilt: layers dip down west</text>
+  <!-- squeeze -->
+  <text x="720" y="150">Squeeze from the east</text>
+  <text x="720" y="172">(default; bearing is</text>
+  <text x="720" y="192">author-set, see plan view)</text>
+  <line x1="980" y1="225" x2="715" y2="225" stroke="#c0261f" stroke-width="5" marker-end="url(#mr)"/>
+  <!-- uplift -->
+  <line x1="735" y1="360" x2="735" y2="280" stroke="#1d7a34" stroke-width="5" marker-end="url(#mg)"/>
+  <text x="760" y="325">Land lifts up, later</text>
+
+  <line x1="40" y1="462" x2="980" y2="462" stroke="#999" stroke-width="1.5"/>
+
+  <!-- PANEL B: optional dome -->
+  <text x="40" y="496" font-size="18" font-weight="bold">B. Optional magma dome: a creative layer (invented shape)</text>
+  <rect x="40" y="530" width="660" height="220" fill="#e8d28a"/>
+  <g stroke="#333">
+    <path d="M40,555 L190,555 C250,555 290,535 370,535 C450,535 490,555 550,555 L700,555 L700,750 L40,750 Z" fill="#c7745a"/>
+    <path d="M40,585 L190,585 C250,585 290,561 370,561 C450,561 490,585 550,585 L700,585 L700,750 L40,750 Z" fill="#e8d28a"/>
+    <path d="M40,620 L190,620 C250,620 290,592 370,592 C450,592 490,620 550,620 L700,620 L700,750 L40,750 Z" fill="#c7745a"/>
+    <path d="M40,655 L190,655 C250,655 290,623 370,623 C450,623 490,655 550,655 L700,655 L700,750 L40,750 Z" fill="#e8d28a"/>
+    <path d="M40,690 L190,690 C250,690 290,654 370,654 C450,654 490,690 550,690 L700,690 L700,750 L40,750 Z" fill="#c7745a"/>
+    <rect x="40" y="690" width="660" height="60" fill="#e8d28a"/>
+  </g>
+  <path d="M190,690 C250,690 290,654 370,654 C450,654 490,690 550,690 Z" fill="#b7d7e8" stroke="#6a3d9a" stroke-width="3" stroke-dasharray="9 5"/>
+  <rect x="40" y="530" width="660" height="220" fill="none" stroke="#333" stroke-width="2"/>
+  <!-- labels -->
+  <line x1="736" y1="606" x2="505" y2="606" stroke="#333" stroke-width="1.5"/>
+  <text x="746" y="600">Overlying layers bend</text>
+  <text x="746" y="622">away from the centre</text>
+  <line x1="736" y1="716" x2="490" y2="682" stroke="#333" stroke-width="1.5"/>
+  <text x="746" y="704">Optional dome: area and</text>
+  <text x="746" y="726">height author-set,</text>
+  <text x="746" y="748">default off, not seen</text>
+  <text x="746" y="770">in the Grampians</text>
+
+  <!-- legend -->
+  <rect x="40" y="800" width="20" height="20" fill="#e8d28a" stroke="#333"/>
+  <text x="70" y="816">Hard sandstone</text>
+  <rect x="230" y="800" width="20" height="20" fill="#c7745a" stroke="#333"/>
+  <text x="260" y="816">Soft mudstone</text>
+  <rect x="410" y="800" width="20" height="20" fill="#c78fb0" stroke="#333"/>
+  <text x="440" y="816">Granite (real, small)</text>
+  <rect x="640" y="800" width="20" height="20" fill="#b7d7e8" stroke="#6a3d9a" stroke-width="2" stroke-dasharray="4 3"/>
+  <text x="670" y="816">Optional dome (dashed)</text>
+  <text x="40" y="860">Invented for clarity: angles, sizes, dome shape (the dome's width-to-height ratio is a placeholder)</text>
+  <text x="40" y="884">Arrows: red squeeze, blue slide, green lift, black granite push</text>
+</svg>

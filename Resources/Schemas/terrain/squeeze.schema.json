@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Thrust squeeze",
+  "description": "Settings for the sideways squeeze that built the Grampians ranges. Facts: Resources/Docs/Research/m03-terrain-modelling-2026-11-11--forces-to-fields.md, section Parameters.",
+  "type": "object",
+  "properties": {
+    "bearing": {
+      "description": "Compass direction the squeeze came from, in degrees clockwise from north. Ridges run at right angles to it and slabs tilt down toward the side they moved to.",
+      "x-group": "thrust-squeeze",
+      "x-units": "degrees clockwise from north (equals Unreal yaw with north = +X)",
+      "x-unmeasured": true,
+      "x-default-note": "Researched default is a range between east-west and north-west to south-east (sources conflict). Numeric ends and which NW-SE end are unmeasured.",
+      "x-source": ["G", "T"],
+      "x-read-by": [1, 5],
+      "x-drives": ["squeeze azimuth", "slab slip direction", "strike", "dip direction"],
+      "x-modes": ["pinned", "range", "unset"],
+      "x-unset": "blocked-until-range",
+      "allOf": [
+        { "$ref": "common.defs.schema.json#/$defs/setting" },
+        { "properties": {
+            "value": { "minimum": 0, "exclusiveMaximum": 360 },
+            "min": { "minimum": 0, "exclusiveMaximum": 360 },
+            "max": { "minimum": 0, "exclusiveMaximum": 360 } } }
+      ],
+      "unevaluatedProperties": false
+    },
+    "intensity": {
+      "description": "How hard the squeeze was, on a relative 0 to 1 scale. A stronger squeeze is meant to give steeper dip and closer ridges (unverified as a rule).",
+      "x-group": "thrust-squeeze",
+      "x-units": "relative, 0 to 1",
+      "x-unmeasured": true,
+      "x-default-note": "No researched value. Dip 'under 45 degrees' is only a cap hint.",
+      "x-source": ["T", "S4"],
+      "x-read-by": [1, 2],
+      "x-drives": ["dip angle", "ridge spacing"],
+      "x-modes": ["pinned", "range", "unset"],
+      "x-unset": "blocked-until-range",
+      "allOf": [
+        { "$ref": "common.defs.schema.json#/$defs/setting" },
+        { "properties": {
+            "value": { "minimum": 0, "maximum": 1 },
+            "min": { "minimum": 0, "maximum": 1 },
+            "max": { "minimum": 0, "maximum": 1 } } }
+      ],
+      "unevaluatedProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shared setting shapes",
+  "description": "Reusable shapes. 'setting' is the pinned / value-plus-range / unset mode for one number.",
+  "$defs": {
+    "setting": {
+      "type": "object",
+      "required": ["mode"],
+      "properties": {
+        "mode": { "enum": ["pinned", "range", "unset"] },
+        "value": { "type": "number" },
+        "min": { "type": "number" },
+        "max": { "type": "number" }
+      },
+      "allOf": [
+        { "if": { "properties": { "mode": { "const": "pinned" } } },
+          "then": { "required": ["value"], "properties": { "min": false, "max": false } } },
+        { "if": { "properties": { "mode": { "const": "range" } } },
+          "then": { "required": ["value", "min", "max"] } },
+        { "if": { "properties": { "mode": { "const": "unset" } } },
+          "then": { "properties": { "value": false, "min": false, "max": false } } }
+      ]
+    }
+  }
+}

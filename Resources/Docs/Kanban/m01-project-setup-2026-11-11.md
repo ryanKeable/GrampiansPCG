@@ -1,13 +1,13 @@
 ---
 id: "m01-project-setup-2026-11-11"
-status: "in-progress"
+status: "verified"
 priority: "high"
 assignee: null
 epic: null
 dueDate: null
 created: "2026-11-11T00:00:00.000Z"
 modified: "2026-11-11T06:00:00.000Z"
-completedAt: null
+completedAt: "2026-11-12T00:00:00.000Z"
 labels: ["m01", "wayfinder:map"]
 order: "a0"
 ---
@@ -41,8 +41,12 @@ All child cards (`m01-project-setup-2026-11-11--*`) are `verified`, and M02+ exi
 
 ## Not yet specified
 
-- Per-milestone development autopsy, including a review of the opus reviewer's context usage. Shape it once *Develop journalistic review process* is settled; it likely feeds the journal.
+- ~~Per-milestone development autopsy, including a review of the opus reviewer's context usage.~~ Covered by [Develop journalistic review process](m01-project-setup-2026-11-11--journalistic-review.md); spec in `Resources/Docs/Journal/PROCESS.md`.
 
 ## Out of scope
 
 - Building the environment itself (M02+ work).
+
+## Closed (2026-11-12)
+
+All ten child cards are `verified` (six by author sign-off over failed or unfinished reviews) and M02 to M11 exist on the board. Journal: `Resources/Docs/Journal/m01-project-setup.md` (public), evidence and fact-check in `m01-project-setup-evidence.md`. Autopsy wording not yet approved by the author.
