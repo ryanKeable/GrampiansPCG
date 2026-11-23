@@ -59,6 +59,8 @@ class Recipe:
     cliff_share_len_m: float = 1300.0  # [C3] drift bump spacing: C3's east-face slope repeats every 1 to 1.3 km (Explainers/m03-relief6-review-map.md)
     crest_drift_m: float = 23.0      # [C3] slow crest-height drift (std), waves over 1 km; it goes into the cliff, apron top and floor stay (round 4, 2026-11-20)
     crest_drift_len_m: float = 1500.0  # [C3] C3's slow crest rise and fall, about 1.5 km
+    crest_heights: tuple = ()        # (m north of the Patch centre, crest height m) pinned along the range; empty = crest_m and crest_fall plus the Seed's drift
+                                     # (default). Set, it replaces both and the drift is off (the pins carry the rise and fall). Revise fix 5a, 2026-11-23
     bay_m: float = 45.0              # [C3, partly unverified] cliff bays: the cliff top is cut back west by this much per noise std past bay_cut; C3 has 2 bays deeper than 40 m (46, 67 m)
     bay_cut: float = 0.5             # [PH] noise dip (in std) where a bay starts
     bay_len_m: float = 600.0         # [C3, partly unverified] C3's two deep bays sit 620 m apart (round 5, 2026-11-20)
@@ -76,6 +78,11 @@ class Recipe:
     joint_low_m: float = 30.0        # [C3] weak zones start this much lower at the crest (C3's median crest saddle depth, round 4, 2026-11-20), so erosion finds them
     joint_west_m: float = 1200.0     # [C3] zones fade out this far west of the crest (spurs fade into the plain 1 to 1.2 km west)
     joint_east_m: float = 500.0      # [C3] and this far east (C3 crest bumps no longer felt 600 m east)
+    west_lobe_m: float = 0.0         # [C3, rough] west-side lobes: the dip slope's profile is shifted east or west by this much per noise std, so its contours
+                                     # wander into spurs and re-entrants (C3's west contours wander 123-186 m sd after a straight trend). 0 = off (the old prism). Fix 5b
+    west_lobe_len_m: float = 700.0   # [C3, rough] lobe spacing along the crest (C3's spurs and re-entrants 300-800 m across)
+    west_lobe_stretch: float = 3.0   # [PH] lobes run this many times longer down the slope than across it
+    west_lobe_ramp_m: float = 400.0  # [PH] the shift grows from 0 at the crest to full this far west, so the crest stays put
     spur_offset_m: float = 550.0     # [C3] second spur line at about 800 E, about 550 m west of the crest (north band)
     spur_m: float = 40.0             # [PH] spur height (one thicker bed)
     spur_w_m: float = 120.0          # [PH]
@@ -95,8 +102,13 @@ class Recipe:
     hill_stretch: float = 1.0        # north-south length over east-west width (1 = round, the old hill)
     hill_relief_share: float = 0.0   # upland valleys cut into the hill by this share (0 = smooth dome, the old hill)
     hill_bearing_deg: float = 0.0    # bearing of the hill's long axis, clockwise from north (0 = north-south)
+    hill_tail: float = 1.0           # [C3, rough] the long axis behind the top (against the bearing) is this share of its half-length, the axis ahead 2 - this:
+                                     # over 1, the top sits towards the bearing end with a long gentle tail behind (C3's east hill: top at its NE end). 1 = symmetric (old). Fix 6
     debris_detail_share: float = 0.2  # [PH] detail on the apron and floor, as a share of the bedrock detail: loose debris buries the roughness (survey: "smooth planar skirt")
     dip_shape: float = 2.0           # [PH] west face: 1 = straight; 2 = steepest just under the crest (concave up, so the crest stands out)
+    dip_shape_trend_per_km: float = 0.0  # [C3, rough] dip_shape changes this much per km north (C3's dip slope is concave in the south, straight to convex,
+                                         # a broad top, in the north). 0 = the same shape everywhere (old). Fix 5c, 2026-11-23
+    plain_drop_m: float = 0.0        # [C3, rough] the plain west of the dip slope sits this far below floor_m at the Patch centre (0 = old). Fix 5c
     crest_m: float = 650.0           # [C3] crest height at the Patch centre (m)
     crest_fall_m_per_km: float = 120.0  # [C3] crests fall to the south (ridges log: about 850 m north, 500 m south, which is 90; 120 after the first run, see Build notes)
     floor_m: float = 340.0           # [C3] valley floor height at the Patch centre (m)
@@ -296,12 +308,16 @@ def zones(r, v):
     Not uniform along the ridge (author 2026-11-20): the cliff share drifts, and the crest-height drift goes into the cliff, so the apron top and floor stay put."""
     v = np.asarray(v, float)
     crest = r.crest_m + r.crest_fall_m_per_km * v / 1000
+    if r.crest_heights:
+        kv, kh = np.array(sorted(r.crest_heights), float).T
+        vv = np.arange(-4000.0, 4000.0 + CELL, CELL)                             # smoothed over 200 m (sd): a kink at a pin ran down the dip slope as a straight ridge
+        crest = np.interp(v, vv, ndimage.gaussian_filter1d(np.interp(vv, kv, kh), 200.0 / CELL, mode="nearest"))
     floor = r.floor_m + r.floor_fall_m_per_km * v / 1000
     relief = soft_floor(crest - floor, r.min_relief_m, r.relief_ease_m)          # the ridge carries on at its low end (plan form 1)
     share = (r.cliff_share_lo + r.cliff_share_hi) / 2 + (r.cliff_share_hi - r.cliff_share_lo) / 2 * _drift(r, 9, v, r.cliff_share_len_m) / 1.645   # lo/hi = p5/p95
     share = np.clip(share + r.cliff_share_trend_per_km * v / 1000, 0.15, 0.8)
     apron_top = floor + (1 - share) * relief
-    cliff = np.maximum(share * relief + r.crest_drift_m * _drift(r, 10, v, r.crest_drift_len_m), 1.0)
+    cliff = np.maximum(share * relief + (0.0 if r.crest_heights else r.crest_drift_m) * _drift(r, 10, v, r.crest_drift_len_m), 1.0)
     crest = apron_top + cliff
     # The cap never thins below cap_min_share of the relief (plan form 3: the two drifts took the cliff to 1 m at 2.6 km N). The crest stays; the
     # apron top drops to meet the thicker cliff (profile reads it as crest - cliff), and the toe below stays put
@@ -313,7 +329,8 @@ def zones(r, v):
     wc = cliff / np.tan(np.radians(r.cliff_deg))
     toe = relief * (sm / np.tan(np.radians(r.cliff_deg)) + (1 - sm) / np.tan(np.radians(r.apron_deg)))
     wa = np.maximum(toe - wc, CELL) + bay
-    return {"cl": crest_line(r, v), "crest": crest, "floor": floor, "plain": r.floor_m - r.plain_fall_north_m_per_km * v / 1000,
+    return {"cl": crest_line(r, v), "crest": crest, "floor": floor, "plain": r.floor_m - r.plain_drop_m - r.plain_fall_north_m_per_km * v / 1000,
+            "dip_shape": np.maximum(r.dip_shape + r.dip_shape_trend_per_km * v / 1000, 1.0),   # under 1 the slope is endless at the toe (a wall, review 5c)
             "cliff": cliff, "wc": wc, "wa": wa, "bay": bay, "top": np.zeros_like(cliff)}
 
 
@@ -321,7 +338,7 @@ def profile(r, u, Z):
     """Height across the ridge, u = m east of the crest edge, Z = zones() as column arrays. West to east: plain, dip slope, broad top, cliff,
     apron (to the floor), then a gentle rise. A bay starts the cliff bay m west, cutting into the dip slope (the lower of the two wins)."""
     c, f = Z["crest"], Z["floor"]
-    west = Z["plain"] + (c - Z["plain"]) * np.clip(1 + (u + Z["top"]) / r.dip_w_m, 0, 1) ** r.dip_shape
+    west = Z["plain"] + (c - Z["plain"]) * np.clip(1 + (u + Z["top"]) / r.dip_w_m, 0, 1) ** (Z["dip_shape"] if r.dip_shape_trend_per_km else r.dip_shape)   # scalar power when off: bit-identical to the old field
     s = u + Z["bay"]                                                              # m east of the cliff top
     cliff = c - Z["cliff"] * s / Z["wc"]
     apron = c - Z["cliff"] - np.maximum(c - Z["cliff"] - f, 0) * (s - Z["wc"]) / Z["wa"]   # max 0: south of about v = -2.8 km the crest is below the floor; without it the apron climbed east to 5 km (fixed 2026-11-20)
@@ -334,7 +351,7 @@ def _trend(r, n):
     Picture only: the returned field does not use it. n rows, as column arrays like _col."""
     share = (r.cliff_share_lo + r.cliff_share_hi) / 2
     rel = r.crest_m - r.floor_m
-    Z = {"cl": r.crest_x_m, "crest": r.crest_m, "floor": r.floor_m, "plain": r.floor_m, "cliff": share * rel, "bay": 0.0, "top": 0.0,
+    Z = {"cl": r.crest_x_m, "crest": r.crest_m, "floor": r.floor_m, "plain": r.floor_m, "dip_shape": r.dip_shape, "cliff": share * rel, "bay": 0.0, "top": 0.0,
          "wc": share * rel / np.tan(np.radians(r.cliff_deg)), "wa": (1 - share) * rel / np.tan(np.radians(r.apron_deg))}
     return {k: np.full((n, 1), val) for k, val in Z.items()}
 
@@ -363,8 +380,10 @@ def hill_place(r):
 
 def hill_dist(r, dx, dy):
     """Distance from the hill centre in hill radii units: the long axis (bearing hill_bearing_deg) is hill_stretch times the short one."""
+    assert 0 < r.hill_tail < 2, "hill_tail must be in (0, 2): the axis ahead is 2 - hill_tail"
     b = np.radians(r.hill_bearing_deg)
-    return np.hypot(dx * np.cos(b) - dy * np.sin(b), (dx * np.sin(b) + dy * np.cos(b)) / r.hill_stretch)
+    al = dx * np.sin(b) + dy * np.cos(b)                                          # along the long axis, + towards the bearing
+    return np.hypot(dx * np.cos(b) - dy * np.sin(b), al / (r.hill_stretch * np.where(al < 0, r.hill_tail, 2.0 - r.hill_tail)))
 
 
 def upland_mask(r, x, y):
@@ -418,6 +437,16 @@ def zone_detail(r, x, y, Z, z):
     return z - r.tor_share * Z["cliff"] * (1 - blocks(rng, x, y, r.tor_spacing_m)) * on_top   # joints weather down; block tops keep the crest height
 
 
+def west_lobes(r, u, vz):
+    """Shift (m) of the dip slope's profile per cell, west of the crest only: low-frequency noise stretched down the slope, from its own stream (seed, 16),
+    0 at the crest and full west_lobe_ramp_m west of it. Fix 5b (revise, 2026-11-23); west_lobe_m = 0 returns 0 (the old field)."""
+    if r.west_lobe_m == 0:
+        return 0.0
+    grads = noise._gradients(np.random.default_rng((r.seed, 16)))
+    n = noise.perlin(vz / r.west_lobe_len_m, u / (r.west_lobe_len_m * r.west_lobe_stretch), grads) / PERLIN_STD
+    return r.west_lobe_m * n * np.clip(-u / r.west_lobe_ramp_m, 0, 1)
+
+
 def base(r, rng, stages=None):
     """Step 1, option A. Returns (z, x, y) on the padded grid. stages (dict): filled with the steps for pictures: 'ramp' (straight ridge, level crest, from the trend dials only),
     'bend' (plus bend and Seed wander), 'fall' (plus crest fall south), 'round' (smoothed), 'zones' (weak zones, spur, tors,
@@ -428,7 +457,7 @@ def base(r, rng, stages=None):
     Z = _col(zones(r, v))
     u, vz = frame(r, x, y, Z["cl"][:, 0])
     Zf = along(Z, v, vz)
-    z = profile(r, u, Zf)
+    z = profile(r, u + west_lobes(r, u, vz), Zf)
     if stages is not None:
         Z0 = _col(zones(r, v), len(v))
         stages["ramp"] = profile(r, x - r.crest_x_m, _trend(r, len(v)))

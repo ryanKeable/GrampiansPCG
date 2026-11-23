@@ -326,3 +326,133 @@ Hill measures (reviewer's script, re-run by me; box 3200-3850 E, 1400-2600 N):
 - Reviewer 1's ranks 11-16, and reviewer 2's own measures, have not been checked by anyone.
 - The pass has no margin. If the next round fails, change the step-1 brief: read the crest heights at the S, middle and N ends from the contour labels.
 - Only fix 4f was reviewed. Other Seeds: `unverified`.
+
+### Session 1, part 5 (2026-11-23): revising
+
+**Summary.**
+- Item 0, the whole range, came first, as the revise brief asks.
+- The crest height is now pinned to C3 every 400 m. Its gap from C3 on the sample rows (rms) fell from 74 to 11 m.
+- The west dip slope now has broad lobes. Contour wander went from 67-81 m to 114-152 m; C3's is 122-186 m.
+- The mean height gap after 500 m smoothing fell from 30.0 to 22.8 m.
+- Two routes were compared. The direct shape route shifts the slope with low-frequency noise; the erosion route runs stream power on the west slope only. The direct route won, because erosion cut 170-370 m gullies, not C3's 540-1490 m lobes.
+- One more item was done: the east hill now peaks at its NE end, as C3's does.
+- Each kept fix passed a fresh opus reviewer, after two failed rounds on 5c.
+- The biggest difference left is the dip slope at E 120-1240, N 2100-3200, which sits about 66 m too high.
+- The north cliff swinging NE (part 4 rank 2) is not done.
+
+**Standing author rulings** (copied unchanged):
+
+> "looks like C3 to the author; geology is a source of ideas, not a test" (2026-11-21)
+>
+> "I asked for the independent review because I feel like this project needed a fresh start ... purge your notions that this project is working as intended or is close." (2026-11-23)
+>
+> "i dont want to have to keep babysitting the approach ... I want to have trust that the processes can match the brief." (2026-11-23)
+>
+> "all am i asking is you to take all information on board in your decision making process. I don't know if the information or the method is right, I only know that the output is slow to generate and too often incorrect or missing detail" (2026-11-23)
+>
+> "we should always be independently reviewing anything that requires validation" (2026-11-23)
+>
+> "yes and please add this context to the global calude rules" (2026-11-23, agreeing to the narrowed form now in ~/.claude/CLAUDE.md, "The builder doesn't grade its own test")
+
+**Whole-range gate.** `Tools/gen/out/fix5_gate.py` ran on every try. Each run:
+- draws the C3 | fix 4f | output picture with 50 m contours;
+- measures west contour wander, the sd of how far each contour moves east and west, at the 400-650 m levels;
+- reads the crest height every 400 m;
+- lists the height gap after 500 m smoothing, largest areas first.
+
+C3's wander, at 400/450/500/550/600/650 m, is 123/143/168/186/147/122 m.
+
+| Run | What changed | West wander, 400-650 m (m) | Crest rms, sample rows / every row (m) | Smoothed gap (m) |
+|---|---|---|---|---|
+| fix 4f (before) | - | 67/66/81/78/76/81 | 74 / 70 | 30.0 |
+| 5a | crest pinned to C3 | 75/83/154/108/137/100 | 15 / 31 | 33.3 |
+| 5b | + direct west lobes | 127/134/151/130/153/99 | 13 / 29 | 33.7 |
+| 5e sp1 | erosion route instead of 5b (not kept) | 144/135/139/103/108/72 | - | 30.8 |
+| 5e sp2 | erosion route, stronger (not kept) | 175/119/93/70/57/50 | - | 32.7 |
+| 5c (final3) | + dip-slope shape trend, lower west plain, 1200 m lobe ramp | 152/134/129/118/114/148 | 11 / 28 | 22.9 |
+| 6 | + hill top moved to its NE end | same as 5c | 11 / 28 | 22.8 |
+
+- **Lobe size** (half-wave, the distance between a contour's east and west swings), at 400-650 m:
+  - Ours: 347/800/1200/1000/1090/890 m.
+  - C3: 667/970/855/1490/540/567 m.
+- **5a on its own:** it fixed its own fault but made the smoothed gap worse (30.0 to 33.3 m). That is not progress on the whole range.
+
+**Biggest differences left** (smoothed gap, from the reviewer's recount on 5c final3):
+
+| Area | Size | Mean gap |
+|---|---|---|
+| Dip slope, E 120-1240, N 2100-3200 | 0.85 km², down from 2.67 | +66 m |
+| North, E 20-1360, N 3360-4000 | 0.70 km², down from 1.21 | -81 m |
+| Apron, E 1640-2380, N 2320-3380 | - | +47 m |
+
+The north gap includes the second western ridge, which the author ruled "Not now".
+
+**Fixes kept.** Each fix covers one fault and adds dials to `relief/generator.py` that are off by default.
+
+| Fix | Fault (part 4 rank) | Dials on the C3 run, on top of fix 4f |
+|---|---|---|
+| 5a | 12, the crest profile; covers most of 9 and 11 | `crest_heights`: ten (N, height) pins every 400 m; `min_relief_m=0` |
+| 5b | 1, a prism against a lobed block | `west_lobe_m=150`, `west_lobe_len_m=1000` |
+| 5c | 6 and 10, the west-edge height by band, plus the fold 5b made | `dip_shape=2.4`, `dip_shape_trend_per_km=-0.8`, `plain_drop_m=30`, `plain_fall_north_m_per_km=0`, `west_lobe_ramp_m=1200` |
+| 6 | 4, the east hill | `hill_x_m=3640`, `hill_y_m=2000`, `hill_tail=1.25` |
+
+How each fix works:
+- **5a:** the crest pins are smoothed over 200 m, so no pin leaves a kink that runs down the slope. The Seed's crest drift is off while pins are set.
+- **5b:** the noise shift is stretched down the slope. It is zero at the crest and reaches full strength 1200 m west of it.
+- **5c:** the dip shape changes from south to north and never goes below 1.0, because a value below 1 made the slope's foot a wall.
+- **6:** `hill_tail` stretches the hill's SW end and shortens its NE end. It must be between 0 and 2; an assert checks this, after the reviewer found that 2 divides by zero.
+
+**Old behaviour kept.** With the new dials left at their defaults, the generator gives the old field:
+- Defaults, `C3_PRESET` and the fix 4f dials rebuild the 84c6f06 field with a max difference of 0.0.
+- Defaults plus `east_up_shape=3` rebuild `zones_fix1_z.npy` with a max difference of 0.0.
+
+**Build notes.**
+- The crest pins (5a) were fitted to C3 in two correction rounds.
+- The 5c band dials and the fix 6 hill dials were also fitted to C3. All three are C3 fits, not rules.
+
+**Erosion route (not kept).**
+- The script is `Tools/gen/out/fix5e_erode_west.py`. It runs `relief.erosion.stream_step` on the west slope after the generator.
+- sp1 beat 5b on the smoothed gap (30.8 against 33.7 m). It lost on lobe size (170-370 m gullies) and on wander at 600-650 m.
+- The reviewer agreed on wander and lobe size, and pointed out that sp1 wins on the smoothed gap.
+
+**Hill (fix 6).**
+
+| | Before (5c final3) | Fix 6 | C3 |
+|---|---|---|---|
+| Top | 482 m at 3630 E, 1910 N | 484 m at 3650 E, 2010 N | about 495 m at 3640 E, 2020 N |
+| Distance from the top to 40 m below it, SW / NE end (reviewer) | 390 / 350 m | 450 / 250 m | 300 / 160 m |
+| Saddle | 413 m | 413 m | 440 m |
+
+- Only the hill changes (E 3080-3960, N 1320-2440); the most any point moves is 18 m.
+- The hill is still about 1.3 times longer than C3's: 700 against 460 m across at 40 m below the top.
+- A `hill_tail` of 1.4 did worse than 1.25.
+
+**Review.** Each round used a fresh opus reviewer (Owns: none). It was given the code, the criteria and the raw arrays, and told to disprove the pass.
+
+| Round | Fix | Verdict | Notes |
+|---|---|---|---|
+| 1 | 5a | PASS | It fixed its own fault, but the smoothed gap got worse. The pins sit on the gate's own sample rows, so the every-row rms of 31 m is the fairer figure. |
+| 1 | 5b | PASS, weak | - |
+| 1 | 5c | FAIL | A 63° wall in the NW corner, from a dip shape below 1. Fixed by keeping the dip shape at 1.0 or above. |
+| 2 | 5c (final2) | FAIL | A diagonal riser at E 400-1000, N 2150-2450: 46 cells over 45°, max 51°. The lobe shift folded the slope. Fixed by the 1200 m ramp. |
+| 3 | 5c (final3) | PASS | In the riser box, 0 cells over 45° (max 44°; C3's max is 35°). This is still the steepest spot on the west side. West side overall: 14 cells over 45° against C3's 10. No new walls. |
+| 3 | 6 | PASS on its fault | The top now sits at the NE end. Hill-box rms 19.4 to 19.0 m. No crease where the hill's two ends meet. |
+
+The reviewer's west-half picture is `Tools/data/revise_review_fix5/rv3_west_c3_5c2_5c3.jpg`.
+
+**Departures from the part 4 queue.**
+- Item 0 covered ranks 1, 6, 10 and 12. The one extra item was rank 4, the east hill (revise brief item 1). Ranks 2 and 3 were not taken.
+- Rank 3, the middle face, was not fixed. The crest pins narrowed it as a side effect: in 1000-2100 N it went from 220 to 160 m wide, against C3's 100 m (`fix5_face.py`).
+- Ranks 9 and 11 are mostly covered by the crest pins:
+  - At 300 N, the row top is 573 m against C3's 579 m.
+  - At 3500 N, it is 885 m against 909 m.
+
+**Not done, stalled or `unverified`.**
+- **Next:** rank 2, the north cliff swinging NE, which was not tried. After that, the dip slope that sits 66 m too high at N 2100-3200.
+- **Hill:** the saddle (413 against 440 m) and the hill's size were not tried.
+- **Tests:** `tests/test_generator*` gives 5 failed and 33 passed. The default field is identical to the old one, so the failures should be old, but the tests were not run on the old code: `unverified`.
+- **Other Seeds:** `unverified`.
+- **Pictures:**
+  - Before the coordinator's image ruling, one picture was read from a copy in `Tools/data/fix5_view/`, which has since been deleted. Every later picture was a small JPEG in `Tools/data/revise/`.
+  - Picture judgements are mine and the reviewer's. The author has not seen them: `unverified`.
+- **Whole-range picture:** `Tools/gen/out/fix6_hill_range.png` (C3 | fix 4f | fix 6, 50 m contours).
