@@ -19,7 +19,7 @@ from gen import common as cm
 
 SIZE = 4000.0
 TILE = 1000
-MAX_W, MAX_KB = 1000, 60
+MAX_W, MAX_BYTES = 1000, 58000  # the image hook blocks files over 60,000 bytes; keep a margin
 
 
 def panel(ax, z, box, step, label_step, title):
@@ -45,11 +45,11 @@ def panel(ax, z, box, step, label_step, title):
 
 
 def save_jpeg(fig, path):
-    """Largest JPEG quality that keeps the file under MAX_KB; figures are sized to at most MAX_W px."""
+    """Largest JPEG quality that keeps the file under MAX_BYTES; figures are sized to at most MAX_W px."""
     for q in range(90, 20, -5):
         buf = io.BytesIO()
         fig.savefig(buf, format="jpg", dpi=100, pil_kwargs={"quality": q, "optimize": True})
-        if buf.tell() < MAX_KB * 1024:
+        if buf.tell() < MAX_BYTES:
             break
     plt.close(fig)
     path.write_bytes(buf.getvalue())
@@ -96,7 +96,7 @@ def main(tag):
     faults = json.loads((out / f"{tag}_faults.json").read_text())["faults"]
     (d / f"{tag}_hints.txt").write_text(hints(faults, tag), encoding="utf-8")
     for name, nbytes, q in made:
-        assert nbytes < MAX_KB * 1024, name
+        assert nbytes < MAX_BYTES, name
         print(f"{name:26s} {nbytes / 1024:5.1f} KB  quality {q}")
     print(d)
 
