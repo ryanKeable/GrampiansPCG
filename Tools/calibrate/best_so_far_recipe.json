@@ -1,0 +1,105 @@
+{
+  "seed": 42,
+  "dials": {
+    "squeeze": {
+      "bearing": {
+        "mode": "range",
+        "value": 90,
+        "min": 80,
+        "max": 100
+      },
+      "intensity": {
+        "mode": "pinned",
+        "value": 0.3
+      },
+      "layerThickness": {
+        "mode": "pinned",
+        "value": 900
+      }
+    },
+    "dome": {
+      "count": {
+        "mode": "pinned",
+        "value": 0
+      }
+    },
+    "folding": {
+      "foldAmplitude": {
+        "mode": "pinned",
+        "value": 0
+      },
+      "foldWavelength": {
+        "mode": "pinned",
+        "value": 2000
+      }
+    },
+    "granite": {
+      "graniteShare": {
+        "mode": "pinned",
+        "value": 0.1
+      }
+    },
+    "startsurface": {
+      "noiseAmplitude": {
+        "mode": "pinned",
+        "value": 120
+      },
+      "ringWidth": {
+        "mode": "pinned",
+        "value": 500
+      }
+    },
+    "erosion": {
+      "rainfall": {
+        "mode": "pinned",
+        "value": 860
+      },
+      "kCap": {
+        "mode": "pinned",
+        "value": 3e-07
+      },
+      "kBase": {
+        "mode": "pinned",
+        "value": 3e-05
+      },
+      "diffusivity": {
+        "mode": "pinned",
+        "value": 0.005
+      }
+    },
+    "uplift": {
+      "upliftRate": {
+        "mode": "pinned",
+        "value": 3e-05
+      },
+      "alongRidgeNoise": {
+        "mode": "pinned",
+        "value": 0
+      }
+    },
+    "finish": {
+      "criticalSlope": {
+        "mode": "pinned",
+        "value": 0.6
+      },
+      "outwashGradientCap": {
+        "mode": "pinned",
+        "value": 0.05
+      },
+      "screeAmount": {
+        "mode": "pinned",
+        "value": 0
+      }
+    },
+    "run": {
+      "loopCount": {
+        "mode": "pinned",
+        "value": 20
+      },
+      "timeStep": {
+        "mode": "pinned",
+        "value": 500000
+      }
+    }
+  }
+}

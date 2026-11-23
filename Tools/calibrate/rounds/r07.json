@@ -1,0 +1,72 @@
+[
+ {
+  "name": "a",
+  "set": {
+   "timeStep": 500000,
+   "upliftRate": 0.00003,
+   "kBase": 0.00003,
+   "kCap": 3e-7,
+   "layerThickness": 900,
+   "intensity": 0.3,
+   "noiseAmplitude": 80
+  }
+ },
+ {
+  "name": "b",
+  "set": {
+   "timeStep": 500000,
+   "upliftRate": 0.00003,
+   "kBase": 0.00003,
+   "kCap": 3e-7,
+   "layerThickness": 900,
+   "intensity": 0.4,
+   "noiseAmplitude": 80
+  }
+ },
+ {
+  "name": "c",
+  "set": {
+   "timeStep": 500000,
+   "upliftRate": 0.00003,
+   "kBase": 0.00003,
+   "kCap": 3e-7,
+   "layerThickness": 900,
+   "intensity": 0.4
+  }
+ },
+ {
+  "name": "d",
+  "set": {
+   "timeStep": 500000,
+   "upliftRate": 0.00003,
+   "kBase": 0.00003,
+   "kCap": 3e-7,
+   "layerThickness": 900,
+   "intensity": 0.5
+  }
+ },
+ {
+  "name": "e",
+  "set": {
+   "timeStep": 500000,
+   "upliftRate": 0.00003,
+   "kBase": 0.00002,
+   "kCap": 2e-7,
+   "layerThickness": 900,
+   "intensity": 0.3,
+   "noiseAmplitude": 80
+  }
+ },
+ {
+  "name": "f",
+  "set": {
+   "timeStep": 500000,
+   "upliftRate": 0.000025,
+   "kBase": 0.00003,
+   "kCap": 3e-7,
+   "layerThickness": 900,
+   "intensity": 0.3,
+   "noiseAmplitude": 80
+  }
+ }
+]

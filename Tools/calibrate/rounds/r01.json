@@ -1,0 +1,47 @@
+[
+ {
+  "name": "a",
+  "set": {
+   "timeStep": 500000
+  }
+ },
+ {
+  "name": "b",
+  "set": {
+   "timeStep": 1000000
+  }
+ },
+ {
+  "name": "c",
+  "set": {
+   "timeStep": 500000,
+   "upliftRate": 0.0001
+  }
+ },
+ {
+  "name": "d",
+  "set": {
+   "timeStep": 500000,
+   "upliftRate": 0.0001,
+   "kBase": 1e-7,
+   "kCap": 3e-9
+  }
+ },
+ {
+  "name": "e",
+  "set": {
+   "timeStep": 500000,
+   "upliftRate": 0.00005,
+   "kBase": 1e-7,
+   "kCap": 3e-9
+  }
+ },
+ {
+  "name": "f",
+  "set": {
+   "timeStep": 500000,
+   "upliftRate": 0.0001,
+   "noiseAmplitude": 150
+  }
+ }
+]
