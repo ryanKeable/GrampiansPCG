@@ -133,12 +133,12 @@ The independent review (2026-11-23) checked the project's working rules against 
 Start a new Claude Code session on the desktop app with the project folder added, then paste in this doc or point Claude at it.
 
 - [ ] Freeze Tools/relief and Tools/calibrate as reference only; build the new generator beside them, not on them
-- [ ] Write `Resources/Docs/geology-spec.md` from the research
+- [ ] Make the edits in Working rules and definition of done, and quote all 4 standing rulings in the M03 card; write `Resources/Docs/geology-spec.md` from the research
 - [ ] Write the reference-stats script and freeze `reference_stats.json` from the DEM
 - [ ] Write the scoring function and a hillshade/contact-sheet renderer
 - [ ] Script the proven import route (Texture Patch modifier, Coverage 402 000 cm) so any heightmap goes into Mesh Terrain in one call (stage 7, in parallel)
 - [ ] Build stage 1 (layered block) and run it under a fixed stage 4; confirm together they give the cuesta shape, and that the cause check puts more crest cells on hard rock than the Patch's share (a hardness field has no shape until erosion runs)
-- [ ] Add stages 2 to 5, using Landlab for erosion, on a near-flat start
+- [ ] Add stages 2 to 5, using Landlab for erosion, on a near-flat start; pass the 4b floor test before any search, then add 4c
 - [ ] Add the Optuna or CMA-ES search and the CLAUDE.md autonomy rules
 - [ ] Run a first unattended batch and review the top 20
 
