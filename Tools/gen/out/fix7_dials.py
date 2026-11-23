@@ -11,3 +11,6 @@ F8E = dict(F8B, plain_keep=1e9)   # round 2 (failed review): plain kept everywhe
 F9B = dict(cliff_deg_pins=((-1300, 38), (-1050, 32), (100, 32), (400, 38)))   # fix 9 round 2: a gentler cliff in the band instead of a smaller one
 F8H = dict(F8B, plain_keep=1400.0, dip_crest_ease=((-700, 0), (-300, 450)))   # fix 8 round 3: plain kept south of 3400 N; crest ease north of 1300-1700 N
 F10J = dict(joint_stretch=1.0, joint_cut=0.6)   # fix 10: softer, wavier joints (no straight E-W creases)
+F11 = dict(tor_share=0.0)                                   # fix 11: tors off (crest beads)
+F12 = dict(east_up_shape=2.5, east_up_pins=((-1000, 150), (-400, 200), (1000, 200), (1400, 150)))  # fix 12 (fault 5): east rise sooner at 1600-3000 N, saddle hill-upland 413 -> 437 m (C3 440)
+F13 = dict(lip_round_m=20.0)                               # fix 13: round the cliff top 20 m (crest spikes, sharp lip)

@@ -40,6 +40,8 @@ class Recipe:
     crest_bearing_deg: float = 7.8   # [C3] crest-line bearing (deg east of north), straight; C3's line fit over 0.2 to 3.2 km N. Dial within the step-2 gate's band, about 5.7 to 10.0 (author 2026-11-20, relief part 10; replaced bend_south/north_deg, read over the whole 4 km)
     dip_w_m: float = 1500.0          # [PH] west dip slope width, broad top to plain (base_options sketch A)
     east_up_m: float = 150.0         # [PH] beyond the floor the ground rises this far, reached east_up_len_m east of the apron toe
+    east_up_pins: tuple = ()         # [C3, rough] (m north of the Patch centre, m) pins replacing east_up_m (linear, smoothed over 200 m, held past the ends): C3's
+                                     # ground east of the floor stands 15-30 m higher at 1600-3000 N (saddle hill-upland 440 m) but not in the south. Empty = off. Fix 12
     east_up_len_m: float = 2000.0    # [PH]
     east_up_shape: float = 1.0       # [C3, rough] shape of that rise: 1 = straight ramp (before 2026-11-23); 3 = flat floor first, then the rise (C3's rows
                                      # rise 16-39 % of the way 1.2 km east of the valley low: exponent 2-3.5). Fault-finder fix 1, 2026-11-23
@@ -155,6 +157,8 @@ class Recipe:
     fall_vary_len_m: float = 3000.0  # [PH] how far along the crest a fall line's bearing, phase and swing heights change. 500 (C3's spur spacing, row 13) made 11 % of cells' fall lines
                                      # cross (1500: 2 %; 3000: 0), so the shortest length tested with no crossing. C3's wider bearing spread comes from valleys merging, which a bend cannot do
     round_m: float = 40.0            # [PH] smoothing so crests are round, not a knife edge
+    lip_round_m: float = 0.0         # [C3, rough] the cliff band's top and foot this many m are rounded too: kept sharp, its first cell stood above the rounded crest
+                                     # (single-cell spikes, a lip twice C3's 10 m drop over 40 m; fix 11 review). 0 = the old field. Fix 13
     # Step 2, detail
     detail_m: float = 60.0           # [PH] ridged-noise relief: peak-to-valley height of the detail at its largest octave (m)
     detail_len_m: float = 600.0      # [PH] wavelength of the largest detail octave (m)
@@ -366,7 +370,8 @@ def zones(r, v):
     wa = np.maximum(toe - wc, CELL) + bay
     return {"cl": crest_line(r, v), "crest": crest, "floor": floor, "plain": r.floor_m - r.plain_drop_m - r.plain_fall_north_m_per_km * v / 1000,
             "dip_shape": np.maximum(_pins(r.dip_shape_pins, v, 200.0) if r.dip_shape_pins else r.dip_shape + r.dip_shape_trend_per_km * v / 1000, 1.0),   # under 1 the slope is endless at the toe (a wall, review 5c)
-            "cliff": cliff, "wc": wc, "wa": wa, "bay": bay, "push": push, "top": np.zeros_like(cliff), "ease": _pins(r.dip_crest_ease, v, 100.0) if r.dip_crest_ease else np.zeros_like(cliff)}
+            "cliff": cliff, "wc": wc, "wa": wa, "bay": bay, "push": push, "top": np.zeros_like(cliff), "ease": _pins(r.dip_crest_ease, v, 100.0) if r.dip_crest_ease else np.zeros_like(cliff),
+            "eup": _pins(r.east_up_pins, v, 200.0) if r.east_up_pins else np.full_like(cliff, r.east_up_m)}
 
 
 def profile(r, u, Z):
@@ -385,7 +390,7 @@ def profile(r, u, Z):
         s = np.maximum(s, 0)
     cliff = c - Z["cliff"] * s / Z["wc"]
     apron = c - Z["cliff"] - np.maximum(c - Z["cliff"] - f, 0) * (s - Z["wc"]) / Z["wa"]   # max 0: south of about v = -2.8 km the crest is below the floor; without it the apron climbed east to 5 km (fixed 2026-11-20)
-    east = np.maximum(np.maximum(np.where(s < Z["wc"], cliff, apron), f), f + r.east_up_m * np.clip((s - Z["wc"] - Z["wa"]) / r.east_up_len_m, 0, 1) ** r.east_up_shape)
+    east = np.maximum(np.maximum(np.where(s < Z["wc"], cliff, apron), f), f + Z["eup"] * np.clip((s - Z["wc"] - Z["wa"]) / r.east_up_len_m, 0, 1) ** r.east_up_shape)
     return np.where(u < -Z["top"], np.minimum(west, east), np.where(u < 0, np.minimum(Z["crest"], east), east))
 
 
@@ -394,7 +399,7 @@ def _trend(r, n):
     Picture only: the returned field does not use it. n rows, as column arrays like _col."""
     share = (r.cliff_share_lo + r.cliff_share_hi) / 2
     rel = r.crest_m - r.floor_m
-    Z = {"cl": r.crest_x_m, "crest": r.crest_m, "floor": r.floor_m, "plain": r.floor_m, "dip_shape": r.dip_shape, "cliff": share * rel, "bay": 0.0, "push": 0.0, "top": 0.0, "ease": 0.0,
+    Z = {"cl": r.crest_x_m, "crest": r.crest_m, "floor": r.floor_m, "plain": r.floor_m, "dip_shape": r.dip_shape, "cliff": share * rel, "bay": 0.0, "push": 0.0, "top": 0.0, "ease": 0.0, "eup": r.east_up_m,
          "wc": share * rel / np.tan(np.radians(r.cliff_deg)), "wa": (1 - share) * rel / np.tan(np.radians(r.apron_deg))}
     return {k: np.full((n, 1), val) for k, val in Z.items()}
 
@@ -513,7 +518,7 @@ def base(r, rng, stages=None):
         stages["fall"] = z
     zr = ndimage.gaussian_filter(z, r.round_m / CELL, mode="nearest")
     s = u + Zf["bay"] - Zf["push"]
-    z = np.where((s >= 0) & (s <= Zf["wc"]), z, zr)        # the cliff band keeps its edge: hard cap breaks clean, it does not round (C3 keeps a 30 deg cliff even where it is 50 m high)
+    z = np.where((s >= r.lip_round_m) & (s <= Zf["wc"] - r.lip_round_m), z, zr)        # the cliff band keeps its edge: hard cap breaks clean, it does not round (C3 keeps a 30 deg cliff even where it is 50 m high)
     if stages is not None:
         stages["round"] = z
     z = zone_detail(r, x, y, Z, z, Zf["push"] if r.cliff_push else None)
