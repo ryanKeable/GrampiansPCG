@@ -41,6 +41,8 @@ class Recipe:
     dip_w_m: float = 1500.0          # [PH] west dip slope width, broad top to plain (base_options sketch A)
     east_up_m: float = 150.0         # [PH] beyond the floor the ground rises this far, reached east_up_len_m east of the apron toe
     east_up_len_m: float = 2000.0    # [PH]
+    east_up_shape: float = 1.0       # [C3, rough] shape of that rise: 1 = straight ramp (before 2026-11-23); 3 = flat floor first, then the rise (C3's rows
+                                     # rise 16-39 % of the way 1.2 km east of the valley low: exponent 2-3.5). Fault-finder fix 1, 2026-11-23
     # East face (gaps 5, 7, 17 of the C3 trace): a cliff in the hard cap, then the rubble apron. C3 bands measured 2026-11-20 (Explainers/m03-relief4-gap-plan.md).
     # The face's width follows from the crest's height above the floor at these angles; it replaces the fixed scarp_w_m (700 m).
     cliff_deg: float = 38.0          # [PH] cap face as drawn. C3's band reads 32 deg drop over width (an average over the band); drawn at 32, detail noise
@@ -52,6 +54,8 @@ class Recipe:
     relief_ease_m: float = 80.0      # [PH] the ease runs over relief min_relief_m +- this; above it the relief is exactly the straight fall
     cliff_share_lo: float = 0.27     # [C3] cliff drop as a share of the crest's height above the floor: 5 bands 0.27 to 0.61 (median 0.40);
     cliff_share_hi: float = 0.61     # [C3] the share drifts along the ridge (author 2026-11-20, not uniform); lo/hi are its 5th/95th percentiles
+    cliff_share_trend_per_km: float = 0.0   # [C3, rough] the share rises this much per km north (C3's cliff is 2.9x stronger north than south;
+                                            # 0.08 gives about 0.56 at 1.5 km N and 0.32 at 1.5 km S). Fault-finder fix 2, 2026-11-23
     cliff_share_len_m: float = 1300.0  # [C3] drift bump spacing: C3's east-face slope repeats every 1 to 1.3 km (Explainers/m03-relief6-review-map.md)
     crest_drift_m: float = 23.0      # [C3] slow crest-height drift (std), waves over 1 km; it goes into the cliff, apron top and floor stay (round 4, 2026-11-20)
     crest_drift_len_m: float = 1500.0  # [C3] C3's slow crest rise and fall, about 1.5 km
@@ -290,6 +294,7 @@ def zones(r, v):
     floor = r.floor_m + r.floor_fall_m_per_km * v / 1000
     relief = soft_floor(crest - floor, r.min_relief_m, r.relief_ease_m)          # the ridge carries on at its low end (plan form 1)
     share = (r.cliff_share_lo + r.cliff_share_hi) / 2 + (r.cliff_share_hi - r.cliff_share_lo) / 2 * _drift(r, 9, v, r.cliff_share_len_m) / 1.645   # lo/hi = p5/p95
+    share = np.clip(share + r.cliff_share_trend_per_km * v / 1000, 0.15, 0.8)
     apron_top = floor + (1 - share) * relief
     cliff = np.maximum(share * relief + r.crest_drift_m * _drift(r, 10, v, r.crest_drift_len_m), 1.0)
     crest = apron_top + cliff
@@ -315,7 +320,7 @@ def profile(r, u, Z):
     s = u + Z["bay"]                                                              # m east of the cliff top
     cliff = c - Z["cliff"] * s / Z["wc"]
     apron = c - Z["cliff"] - np.maximum(c - Z["cliff"] - f, 0) * (s - Z["wc"]) / Z["wa"]   # max 0: south of about v = -2.8 km the crest is below the floor; without it the apron climbed east to 5 km (fixed 2026-11-20)
-    east = np.maximum(np.maximum(np.where(s < Z["wc"], cliff, apron), f), f + r.east_up_m * np.clip((s - Z["wc"] - Z["wa"]) / r.east_up_len_m, 0, 1))
+    east = np.maximum(np.maximum(np.where(s < Z["wc"], cliff, apron), f), f + r.east_up_m * np.clip((s - Z["wc"] - Z["wa"]) / r.east_up_len_m, 0, 1) ** r.east_up_shape)
     return np.where(u < -Z["top"], np.minimum(west, east), np.where(u < 0, np.minimum(c, east), east))
 
 

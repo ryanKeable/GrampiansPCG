@@ -1,0 +1,1100 @@
+{
+ "self_check_faults": 0,
+ "faults": [
+  {
+   "measure": "mid",
+   "zone": "lowland",
+   "sign": 1,
+   "what": "lowland: too lumpy (knobs and hollows 80-300 m)",
+   "size": 9.384988143872127,
+   "tiles": 8,
+   "box_m": [
+    2380,
+    3380,
+    520,
+    2560
+   ],
+   "c3": 2.5419170831670814,
+   "out": 4.2990310273990815,
+   "unit": "m",
+   "later": false,
+   "also": [
+    "too much relief (relief (p90-p10))",
+    "too spurred (hollow share (concave))"
+   ]
+  },
+  {
+   "measure": "crest_offset",
+   "sign": 1,
+   "what": "crest off C3's line, east",
+   "size": 5.590909090909091,
+   "tiles": 0,
+   "box_m": [
+    1030,
+    1630,
+    0,
+    440
+   ],
+   "c3": 0.0,
+   "out": 339.09090909090907,
+   "unit": "m",
+   "later": false
+  },
+  {
+   "measure": "slope",
+   "zone": "face",
+   "sign": -1,
+   "what": "face: too gentle (median slope)",
+   "size": 4.219528241012098,
+   "tiles": 4,
+   "box_m": [
+    1520,
+    1820,
+    520,
+    1560
+   ],
+   "c3": 32.269199601155556,
+   "out": 16.023971610538112,
+   "unit": "deg",
+   "later": false,
+   "also": [
+    "too flat (relief (p90-p10))",
+    "cliff missing (cliff share > 30 deg)",
+    "too smooth (fine roughness 20-80 m)",
+    "too plain (knobs and hollows 80-300 m)",
+    "too plain (knobs and hollows 80-300 m)",
+    "too hollow (hollow share (concave))"
+   ]
+  },
+  {
+   "measure": "rough",
+   "zone": "apron",
+   "sign": -1,
+   "what": "apron: too smooth (fine roughness 20-80 m)",
+   "size": 3.343047972409167,
+   "tiles": 1,
+   "box_m": [
+    1780,
+    2380,
+    520,
+    780
+   ],
+   "c3": 4.715143385477179,
+   "out": 0.3490092458151669,
+   "unit": "m",
+   "later": false,
+   "also": [
+    "cliff missing (cliff share > 30 deg)",
+    "too plain (knobs and hollows 80-300 m)"
+   ]
+  },
+  {
+   "measure": "mid",
+   "zone": "far east",
+   "sign": -1,
+   "what": "far east: too plain (knobs and hollows 80-300 m)",
+   "size": 3.24242521362142,
+   "tiles": 4,
+   "box_m": [
+    3160,
+    3660,
+    2560,
+    3520
+   ],
+   "c3": 13.324692459092024,
+   "out": 2.401148095255638,
+   "unit": "m",
+   "later": false,
+   "also": [
+    "too smooth (fine roughness 20-80 m)",
+    "too flat (relief (p90-p10))",
+    "cliff missing (cliff share > 30 deg)",
+    "too gentle (median slope)",
+    "too spurred (hollow share (concave))"
+   ]
+  },
+  {
+   "measure": "crest_prominence",
+   "sign": -1,
+   "what": "ridge fades (crest stands low)",
+   "size": 2.763585255237996,
+   "tiles": 0,
+   "box_m": [
+    690,
+    1290,
+    3640,
+    4000
+   ],
+   "c3": 210.65591133965387,
+   "out": 114.29738581585428,
+   "unit": "m",
+   "later": false
+  },
+  {
+   "measure": "mid",
+   "zone": "dip slope",
+   "sign": -1,
+   "what": "dip slope: too plain (knobs and hollows 80-300 m)",
+   "size": 2.6612746805078595,
+   "tiles": 4,
+   "box_m": [
+    60,
+    1460,
+    0,
+    1040
+   ],
+   "c3": 21.883374661523103,
+   "out": 11.471860237769434,
+   "unit": "m",
+   "later": false,
+   "also": [
+    "cliff missing (cliff share > 30 deg)",
+    "too gentle (median slope)",
+    "too hollow (hollow share (concave))",
+    "too low (ground height)",
+    "too smooth (fine roughness 20-80 m)"
+   ]
+  },
+  {
+   "measure": "mid",
+   "zone": "lowland",
+   "sign": -1,
+   "what": "lowland: too plain (knobs and hollows 80-300 m)",
+   "size": 2.543815415317047,
+   "tiles": 2,
+   "box_m": [
+    2060,
+    3060,
+    3520,
+    4000
+   ],
+   "c3": 2.5684989216486915,
+   "out": 0.7397521960671266,
+   "unit": "m",
+   "later": false,
+   "also": [
+    "too smooth (fine roughness 20-80 m)"
+   ]
+  },
+  {
+   "measure": "hollow",
+   "zone": "face",
+   "sign": -1,
+   "what": "face: too spurred (hollow share (concave))",
+   "size": 2.43551763531649,
+   "tiles": 2,
+   "box_m": [
+    1260,
+    1560,
+    3040,
+    3520
+   ],
+   "c3": 98.88888888888889,
+   "out": 73.05555555555556,
+   "unit": "%",
+   "later": false
+  },
+  {
+   "measure": "hollow",
+   "zone": "lowland",
+   "sign": -1,
+   "what": "lowland: too spurred (hollow share (concave))",
+   "size": 2.328542622659151,
+   "tiles": 1,
+   "box_m": [
+    2140,
+    3140,
+    2560,
+    2800
+   ],
+   "c3": 69.5,
+   "out": 10.0,
+   "unit": "%",
+   "later": false
+  },
+  {
+   "measure": "hollow",
+   "zone": "lowland",
+   "sign": -1,
+   "what": "lowland: too spurred (hollow share (concave))",
+   "size": 2.3114858792055815,
+   "tiles": 2,
+   "box_m": [
+    2100,
+    3100,
+    3280,
+    3760
+   ],
+   "c3": 73.5,
+   "out": 33.5,
+   "unit": "%",
+   "later": false
+  },
+  {
+   "measure": "mid",
+   "zone": "cliff top",
+   "sign": -1,
+   "what": "cliff top: too plain (knobs and hollows 80-300 m)",
+   "size": 2.302408430861315,
+   "tiles": 2,
+   "box_m": [
+    1000,
+    1200,
+    3280,
+    3760
+   ],
+   "c3": 17.0296837147331,
+   "out": 8.028306112671856,
+   "unit": "m",
+   "later": false,
+   "also": [
+    "too spurred (hollow share (concave))",
+    "too flat (relief (p90-p10))"
+   ]
+  },
+  {
+   "measure": "crest_prominence",
+   "sign": -1,
+   "what": "ridge fades (crest stands low)",
+   "size": 2.1134903608843487,
+   "tiles": 0,
+   "box_m": [
+    1040,
+    1640,
+    1220,
+    1440
+   ],
+   "c3": 237.5168158791282,
+   "out": 136.16777979069332,
+   "unit": "m",
+   "later": false
+  },
+  {
+   "measure": "hollow",
+   "zone": "face",
+   "sign": -1,
+   "what": "face: too spurred (hollow share (concave))",
+   "size": 2.1048502006923098,
+   "tiles": 2,
+   "box_m": [
+    1480,
+    1780,
+    1560,
+    2080
+   ],
+   "c3": 82.82051282051282,
+   "out": 58.717948717948715,
+   "unit": "%",
+   "later": false
+  },
+  {
+   "measure": "rough",
+   "zone": "cliff top",
+   "sign": 1,
+   "what": "cliff top: too rough (fine roughness 20-80 m)",
+   "size": 2.0530686637016498,
+   "tiles": 2,
+   "box_m": [
+    1140,
+    1340,
+    1820,
+    2320
+   ],
+   "c3": 5.535487119943353,
+   "out": 10.63722057879835,
+   "unit": "m",
+   "later": false,
+   "also": [
+    "too plain (knobs and hollows 80-300 m)",
+    "too spurred (hollow share (concave))"
+   ]
+  },
+  {
+   "measure": "steep",
+   "zone": "face",
+   "sign": 1,
+   "what": "face: too much cliff (cliff share > 30 deg)",
+   "size": 1.9526552832660682,
+   "tiles": 3,
+   "box_m": [
+    1300,
+    1600,
+    1820,
+    2560
+   ],
+   "c3": 14.273504273504273,
+   "out": 60.22792022792024,
+   "unit": "%",
+   "later": false,
+   "also": [
+    "too lumpy (knobs and hollows 80-300 m)",
+    "too steep (median slope)",
+    "too much relief (relief (p90-p10))"
+   ]
+  },
+  {
+   "measure": "mid",
+   "zone": "apron",
+   "sign": 1,
+   "what": "apron: too lumpy (knobs and hollows 80-300 m)",
+   "size": 1.90690776101186,
+   "tiles": 1,
+   "box_m": [
+    2360,
+    2960,
+    0,
+    260
+   ],
+   "c3": 5.930396707697955,
+   "out": 10.315063373712812,
+   "unit": "m",
+   "later": false
+  },
+  {
+   "measure": "slope",
+   "zone": "far east",
+   "sign": -1,
+   "what": "far east: too gentle (median slope)",
+   "size": 1.890429719057684,
+   "tiles": 2,
+   "box_m": [
+    3060,
+    3560,
+    3520,
+    4000
+   ],
+   "c3": 18.083402877601124,
+   "out": 4.842252554663382,
+   "unit": "deg",
+   "later": false,
+   "also": [
+    "too plain (knobs and hollows 80-300 m)",
+    "too smooth (fine roughness 20-80 m)"
+   ]
+  },
+  {
+   "measure": "crest_prominence",
+   "sign": -1,
+   "what": "ridge fades (crest stands low)",
+   "size": 1.8688985529619981,
+   "tiles": 0,
+   "box_m": [
+    1050,
+    1650,
+    640,
+    740
+   ],
+   "c3": 315.09307556152345,
+   "out": 178.20322026532364,
+   "unit": "m",
+   "later": false
+  },
+  {
+   "measure": "steep",
+   "zone": "cliff top",
+   "sign": 1,
+   "what": "cliff top: too much cliff (cliff share > 30 deg)",
+   "size": 1.842776187687168,
+   "tiles": 3,
+   "box_m": [
+    1070,
+    1270,
+    2080,
+    2800
+   ],
+   "c3": 50.555555555555564,
+   "out": 76.66666666666667,
+   "unit": "%",
+   "later": false,
+   "also": [
+    "too steep (median slope)",
+    "too rough (fine roughness 20-80 m)"
+   ]
+  },
+  {
+   "measure": "mid",
+   "zone": "cliff top",
+   "sign": -1,
+   "what": "cliff top: too plain (knobs and hollows 80-300 m)",
+   "size": 1.7979035406074932,
+   "tiles": 1,
+   "box_m": [
+    1860,
+    2060,
+    0,
+    260
+   ],
+   "c3": 23.74174504190543,
+   "out": 12.3160901611743,
+   "unit": "m",
+   "later": false
+  },
+  {
+   "measure": "relief",
+   "zone": "cliff top",
+   "sign": -1,
+   "what": "cliff top: too flat (relief (p90-p10))",
+   "size": 1.6052638172927525,
+   "tiles": 2,
+   "box_m": [
+    1580,
+    1780,
+    0,
+    520
+   ],
+   "c3": 119.54737777709971,
+   "out": 75.35569356773732,
+   "unit": "m",
+   "later": false
+  },
+  {
+   "measure": "steep",
+   "zone": "cliff top",
+   "sign": -1,
+   "what": "cliff top: cliff missing (cliff share > 30 deg)",
+   "size": 1.5458380932205062,
+   "tiles": 2,
+   "box_m": [
+    960,
+    1160,
+    3520,
+    4000
+   ],
+   "c3": 42.91666666666667,
+   "out": 14.583333333333332,
+   "unit": "%",
+   "later": false,
+   "also": [
+    "too gentle (median slope)",
+    "too hollow (hollow share (concave))"
+   ]
+  },
+  {
+   "measure": "crest_prominence",
+   "sign": -1,
+   "what": "ridge fades (crest stands low)",
+   "size": 1.4995419895685158,
+   "tiles": 0,
+   "box_m": [
+    1020,
+    1620,
+    1460,
+    1580
+   ],
+   "c3": 226.12516021728516,
+   "out": 136.1709612604336,
+   "unit": "m",
+   "later": false
+  },
+  {
+   "measure": "rough",
+   "zone": "lowland",
+   "sign": -1,
+   "what": "lowland: too smooth (fine roughness 20-80 m)",
+   "size": 1.4763889565157782,
+   "tiles": 2,
+   "box_m": [
+    2490,
+    3490,
+    260,
+    780
+   ],
+   "c3": 1.0270348137866085,
+   "out": 0.6033204006832833,
+   "unit": "m",
+   "later": false,
+   "also": [
+    "too steep (median slope)"
+   ]
+  },
+  {
+   "measure": "mid",
+   "zone": "apron",
+   "sign": 1,
+   "what": "apron: too lumpy (knobs and hollows 80-300 m)",
+   "size": 1.3962086507509586,
+   "tiles": 1,
+   "box_m": [
+    1600,
+    2200,
+    2080,
+    2320
+   ],
+   "c3": 2.3694868155078948,
+   "out": 6.044837424595357,
+   "unit": "m",
+   "later": false
+  },
+  {
+   "measure": "hollow",
+   "zone": "dip slope",
+   "sign": -1,
+   "what": "dip slope: too spurred (hollow share (concave))",
+   "size": 1.3951375935799386,
+   "tiles": 1,
+   "box_m": [
+    0,
+    1240,
+    1820,
+    2080
+   ],
+   "c3": 78.5175879396985,
+   "out": 47.3551637279597,
+   "unit": "%",
+   "later": false
+  },
+  {
+   "measure": "hollow",
+   "zone": "dip slope",
+   "sign": -1,
+   "what": "dip slope: too spurred (hollow share (concave))",
+   "size": 1.395036087410611,
+   "tiles": 2,
+   "box_m": [
+    0,
+    1090,
+    2800,
+    3280
+   ],
+   "c3": 78.16837898741176,
+   "out": 55.2246260479576,
+   "unit": "%",
+   "later": false
+  },
+  {
+   "measure": "hollow",
+   "zone": "face",
+   "sign": -1,
+   "what": "face: too spurred (hollow share (concave))",
+   "size": 1.3504340229086895,
+   "tiles": 1,
+   "box_m": [
+    1180,
+    1480,
+    3760,
+    4000
+   ],
+   "c3": 91.11111111111111,
+   "out": 63.888888888888886,
+   "unit": "%",
+   "later": false
+  },
+  {
+   "measure": "mid",
+   "zone": "far east",
+   "sign": -1,
+   "what": "far east: too plain (knobs and hollows 80-300 m)",
+   "size": 1.2627723680527068,
+   "tiles": 2,
+   "box_m": [
+    3240,
+    3740,
+    1820,
+    2320
+   ],
+   "c3": 12.330341480931814,
+   "out": 2.3568664834238016,
+   "unit": "m",
+   "later": false,
+   "also": [
+    "too smooth (fine roughness 20-80 m)",
+    "too gentle (median slope)"
+   ]
+  },
+  {
+   "measure": "facing",
+   "zone": "cliff top",
+   "sign": -1,
+   "what": "cliff top: turned anticlockwise (facing direction)",
+   "size": 1.123702817043292,
+   "tiles": 1,
+   "box_m": [
+    1280,
+    1480,
+    1560,
+    1820
+   ],
+   "c3": 153.1793917192715,
+   "out": 46.362764952323374,
+   "unit": "deg",
+   "later": false,
+   "also": [
+    "cliff missing (cliff share > 30 deg)"
+   ]
+  },
+  {
+   "measure": "hollow",
+   "zone": "far east",
+   "sign": 1,
+   "what": "far east: too hollow (hollow share (concave))",
+   "size": 1.091095278759811,
+   "tiles": 1,
+   "box_m": [
+    3960,
+    4000,
+    0,
+    260
+   ],
+   "c3": 1.0869565217391304,
+   "out": 48.96142433234421,
+   "unit": "%",
+   "later": false
+  },
+  {
+   "measure": "hollow",
+   "zone": "dip slope",
+   "sign": -1,
+   "what": "dip slope: too spurred (hollow share (concave))",
+   "size": 1.064971251863287,
+   "tiles": 1,
+   "box_m": [
+    0,
+    980,
+    3760,
+    4000
+   ],
+   "c3": 80.78902229845626,
+   "out": 53.516295025728986,
+   "unit": "%",
+   "later": false
+  },
+  {
+   "measure": "rough",
+   "zone": "cliff top",
+   "sign": -1,
+   "what": "cliff top: too smooth (fine roughness 20-80 m)",
+   "size": 0.9084989495276461,
+   "tiles": 1,
+   "box_m": [
+    1440,
+    1640,
+    780,
+    1040
+   ],
+   "c3": 11.4073320717582,
+   "out": 6.570116942761783,
+   "unit": "m",
+   "later": false,
+   "also": [
+    "too flat (relief (p90-p10))",
+    "too plain (knobs and hollows 80-300 m)"
+   ]
+  },
+  {
+   "measure": "hollow",
+   "zone": "far east",
+   "sign": -1,
+   "what": "far east: too spurred (hollow share (concave))",
+   "size": 0.8862813418128814,
+   "tiles": 1,
+   "box_m": [
+    3380,
+    3880,
+    1300,
+    1560
+   ],
+   "c3": 75.18610421836229,
+   "out": 31.5,
+   "unit": "%",
+   "later": false
+  },
+  {
+   "measure": "relief",
+   "zone": "lowland",
+   "sign": 1,
+   "what": "lowland: too much relief (relief (p90-p10))",
+   "size": 0.8702097441057961,
+   "tiles": 1,
+   "box_m": [
+    2960,
+    3960,
+    0,
+    260
+   ],
+   "c3": 25.283646392822277,
+   "out": 58.15267813649592,
+   "unit": "m",
+   "later": false
+  },
+  {
+   "measure": "rough",
+   "zone": "dip slope",
+   "sign": 1,
+   "what": "dip slope: too rough (fine roughness 20-80 m)",
+   "size": 0.7933677412388218,
+   "tiles": 1,
+   "box_m": [
+    0,
+    1040,
+    2560,
+    2800
+   ],
+   "c3": 1.5974604333626898,
+   "out": 3.6927146894139224,
+   "unit": "m",
+   "later": false
+  },
+  {
+   "measure": "hollow",
+   "zone": "face",
+   "sign": -1,
+   "what": "face: too spurred (hollow share (concave))",
+   "size": 0.7584984917913258,
+   "tiles": 1,
+   "box_m": [
+    1760,
+    2060,
+    260,
+    520
+   ],
+   "c3": 80.0,
+   "out": 58.97435897435898,
+   "unit": "%",
+   "later": false
+  },
+  {
+   "measure": "relief",
+   "zone": "face",
+   "sign": 1,
+   "what": "face: too much relief (relief (p90-p10))",
+   "size": 0.6969455160570643,
+   "tiles": 1,
+   "box_m": [
+    2060,
+    2360,
+    0,
+    260
+   ],
+   "c3": 123.94622497558589,
+   "out": 186.4044039283915,
+   "unit": "m",
+   "later": false,
+   "also": [
+    "too much cliff (cliff share > 30 deg)"
+   ]
+  },
+  {
+   "measure": "mid",
+   "zone": "apron",
+   "sign": -1,
+   "what": "apron: too plain (knobs and hollows 80-300 m)",
+   "size": 0.6351288046009607,
+   "tiles": 1,
+   "box_m": [
+    1840,
+    2440,
+    1040,
+    1300
+   ],
+   "c3": 3.363890783853936,
+   "out": 0.7456130081266734,
+   "unit": "m",
+   "later": false
+  },
+  {
+   "measure": "flat",
+   "zone": "dip slope",
+   "sign": 1,
+   "what": "dip slope: too much flat (flat share < 3 deg)",
+   "size": 0.6127094690086816,
+   "tiles": 2,
+   "box_m": [
+    0,
+    1090,
+    2560,
+    3040
+   ],
+   "c3": 0.0,
+   "out": 7.7817736725217035,
+   "unit": "%",
+   "later": false
+  },
+  {
+   "measure": "relief",
+   "zone": "apron",
+   "sign": 1,
+   "what": "apron: too much relief (relief (p90-p10))",
+   "size": 0.5726202214423681,
+   "tiles": 2,
+   "box_m": [
+    1780,
+    2380,
+    1560,
+    2080
+   ],
+   "c3": 62.935016250610346,
+   "out": 111.79047185701353,
+   "unit": "m",
+   "later": false
+  },
+  {
+   "measure": "hollow",
+   "zone": "cliff top",
+   "sign": 1,
+   "what": "cliff top: too hollow (hollow share (concave))",
+   "size": 0.5408173834391636,
+   "tiles": 1,
+   "box_m": [
+    1280,
+    1480,
+    1300,
+    1560
+   ],
+   "c3": 0.0,
+   "out": 23.846153846153847,
+   "unit": "%",
+   "later": false
+  },
+  {
+   "measure": "hollow",
+   "zone": "face",
+   "sign": 1,
+   "what": "face: too hollow (hollow share (concave))",
+   "size": 0.5013127093058511,
+   "tiles": 1,
+   "box_m": [
+    1240,
+    1540,
+    2560,
+    2800
+   ],
+   "c3": 77.77777777777779,
+   "out": 96.11111111111111,
+   "unit": "%",
+   "later": false
+  },
+  {
+   "measure": "hollow",
+   "zone": "lowland",
+   "sign": 1,
+   "what": "lowland: too hollow (hollow share (concave))",
+   "size": 0.47411577338199984,
+   "tiles": 1,
+   "box_m": [
+    2160,
+    3160,
+    3040,
+    3280
+   ],
+   "c3": 36.333333333333336,
+   "out": 65.0,
+   "unit": "%",
+   "later": false
+  },
+  {
+   "measure": "flat",
+   "zone": "lowland",
+   "sign": -1,
+   "what": "lowland: flat missing (flat share < 3 deg) [erosion stage]",
+   "size": 22.452521373888413,
+   "tiles": 10,
+   "box_m": [
+    2180,
+    3180,
+    1300,
+    3760
+   ],
+   "c3": 63.321794871794864,
+   "out": 6.012820512820513,
+   "unit": "%",
+   "later": true
+  },
+  {
+   "measure": "hollow",
+   "zone": "apron",
+   "sign": -1,
+   "what": "apron: too spurred (hollow share (concave)) [erosion stage]",
+   "size": 8.744478590890733,
+   "tiles": 2,
+   "box_m": [
+    1890,
+    2490,
+    260,
+    780
+   ],
+   "c3": 77.3076923076923,
+   "out": 15.64102564102564,
+   "unit": "%",
+   "later": true
+  },
+  {
+   "measure": "flat",
+   "zone": "lowland",
+   "sign": -1,
+   "what": "lowland: flat missing (flat share < 3 deg) [erosion stage]",
+   "size": 5.903066106742578,
+   "tiles": 4,
+   "box_m": [
+    2560,
+    3560,
+    0,
+    1040
+   ],
+   "c3": 52.03846153846154,
+   "out": 7.346153846153847,
+   "unit": "%",
+   "later": true
+  },
+  {
+   "measure": "flat",
+   "zone": "far east",
+   "sign": -1,
+   "what": "far east: flat missing (flat share < 3 deg) [erosion stage]",
+   "size": 3.3531165100024407,
+   "tiles": 3,
+   "box_m": [
+    3660,
+    4000,
+    0,
+    780
+   ],
+   "c3": 87.80834099593012,
+   "out": 9.984112669136234,
+   "unit": "%",
+   "later": true
+  },
+  {
+   "measure": "flat",
+   "zone": "apron",
+   "sign": -1,
+   "what": "apron: flat missing (flat share < 3 deg) [erosion stage]",
+   "size": 3.242217355936877,
+   "tiles": 5,
+   "box_m": [
+    1560,
+    2160,
+    2800,
+    4000
+   ],
+   "c3": 69.11111111111111,
+   "out": 9.38888888888889,
+   "unit": "%",
+   "later": true,
+   "also": [
+    "too spurred (hollow share (concave)) [erosion stage]"
+   ]
+  },
+  {
+   "measure": "hollow",
+   "zone": "apron",
+   "sign": -1,
+   "what": "apron: too spurred (hollow share (concave)) [erosion stage]",
+   "size": 2.794271925621823,
+   "tiles": 1,
+   "box_m": [
+    1740,
+    2340,
+    1820,
+    2080
+   ],
+   "c3": 63.589743589743584,
+   "out": 19.230769230769234,
+   "unit": "%",
+   "later": true
+  },
+  {
+   "measure": "hollow",
+   "zone": "apron",
+   "sign": 1,
+   "what": "apron: too hollow (hollow share (concave)) [erosion stage]",
+   "size": 1.6955390903372818,
+   "tiles": 1,
+   "box_m": [
+    2360,
+    2960,
+    0,
+    260
+   ],
+   "c3": 64.35897435897436,
+   "out": 96.66666666666667,
+   "unit": "%",
+   "later": true
+  },
+  {
+   "measure": "hollow",
+   "zone": "apron",
+   "sign": -1,
+   "what": "apron: too spurred (hollow share (concave)) [erosion stage]",
+   "size": 1.6721617959695254,
+   "tiles": 1,
+   "box_m": [
+    1840,
+    2440,
+    1040,
+    1300
+   ],
+   "c3": 56.41025641025641,
+   "out": 24.358974358974358,
+   "unit": "%",
+   "later": true
+  },
+  {
+   "measure": "hollow",
+   "zone": "apron",
+   "sign": 1,
+   "what": "apron: too hollow (hollow share (concave)) [erosion stage]",
+   "size": 0.34550034059936086,
+   "tiles": 1,
+   "box_m": [
+    1540,
+    2140,
+    2320,
+    2560
+   ],
+   "c3": 82.5,
+   "out": 100.0,
+   "unit": "%",
+   "later": true
+  }
+ ],
+ "rose": [
+  {
+   "faces": "N",
+   "c3_pct": 4.4,
+   "out_pct": 1.6,
+   "diff": -2.9
+  },
+  {
+   "faces": "NE",
+   "c3_pct": 5.6,
+   "out_pct": 2.6,
+   "diff": -3.0
+  },
+  {
+   "faces": "E",
+   "c3_pct": 16.2,
+   "out_pct": 21.1,
+   "diff": 5.0
+  },
+  {
+   "faces": "SE",
+   "c3_pct": 16.9,
+   "out_pct": 18.8,
+   "diff": 1.9
+  },
+  {
+   "faces": "S",
+   "c3_pct": 4.3,
+   "out_pct": 1.9,
+   "diff": -2.5
+  },
+  {
+   "faces": "SW",
+   "c3_pct": 17.0,
+   "out_pct": 8.8,
+   "diff": -8.2
+  },
+  {
+   "faces": "W",
+   "c3_pct": 25.1,
+   "out_pct": 34.9,
+   "diff": 9.8
+  },
+  {
+   "faces": "NW",
+   "c3_pct": 10.5,
+   "out_pct": 10.3,
+   "diff": -0.2
+  }
+ ]
+}

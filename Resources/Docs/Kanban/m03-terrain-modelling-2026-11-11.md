@@ -138,3 +138,78 @@ Same board conventions as [M02](m02-research-phase-2026-11-11.md): a `Blocked by
 - The relief-settle stop rule needs a different test, because relief overshoots and falls.
 - Same Seed giving the same terrain on another machine: `unverified`.
 - The image guard hook change (giving subagents their own image count) was refused by the auto-mode classifier. Left for the author.
+
+### Session 1, part 2 (2026-11-23): back to relief step 5, fault finder, fixes one at a time
+
+**Summary.** The author saw stage 1+4 and ruled: "Return to the best pre-today output and fix its faults one at a time". They added: "you need to find a way to analyze the features and apsect of our output against c3 to find the rest". So the base is now relief step 5 (`Tools/relief/generator.py`, C3 preset, Seed 42). Under the brief that file was frozen; the author's route change unfreezes it. New dials default to the old behaviour. A fault finder (`Tools/gen/faults.py`) names faults against C3 without the author. After three rounds of independent review it places most faults right but is not yet fit to replace author naming: 6 of its top 10 are real. Fix 1 (a flat valley floor) shows in the picture, and the reviewer agrees. The cliff fix moved the numbers, but after two tries there is little visible change, so it is stalled.
+
+**Fault finder** (`python -m gen.faults <tag> key=val ...` from `Tools/`, about 10 s; writes `<tag>_faults.png/.json` and, when dials are given, `<tag>_before_after.png`):
+- Tiles: 8 x 8 tiles of 500 m. Each tile gets height, relief (p90-p10), median slope, steep share (> 30 deg), flat share (< 3 deg), slope-weighted facing, fine roughness (20-80 m) and hollow share.
+- A tile is flagged when it differs from C3's tile by more than 1.5x the spread of C3's own tiles. Facing uses 45 deg and is skipped where C3 is gentle. Touching flagged tiles merge into one fault, ranked by size.
+- Crest faults: the crest line is more than 150 m off C3's, or its prominence is under 65 % of C3's, for at least 5 rows. The 0.65 was set knowing the author had named the southern fade (disclosed in the code).
+- Aspect: a slope-weighted rose in 8 directions.
+- Checks: C3 against itself gives 0 faults (run each time).
+- My recall claim was that it finds the faults the author named before today. The reviewer showed that the author reviewed a different field (22 Nov, crest swing 713 m; today's step 5 swings 369 m against C3's 353 m). So "crest kinks east" is gone from today's field, and recall against the author's review is `unverified`.
+- New finds: the crest is 340 m east of C3's at the north edge; the dip slope faces W where C3's faces SW (W 35 % against 25 %, SW 9 % against 17 %).
+- **Version 2, zones (after the review below).** The 500 m tiles are replaced by zones laid out from each field's own crest: dip slope, crest ±100 m, face 100-400 m, apron 400-1000 m, lowland 1000-2000 m, far east. Each zone is cut into 16 bands of 250 m along the ridge. A new measure covers 80-300 m knobs and hollows. The limit is 1.5x C3's spread inside the zone, with a floor of 5 % points, 20 m, 3 deg, and 5 m for roughness (builder's choice: without it, a 0.4 % against 5.9 % flat share on the dip slope ranked first). The tiles remain as `find_tiles`. A row-by-row cliff-gap check found nothing and was removed.
+- **Version 3 (after review 2; the time-box ends here this session).**
+  - Zones are placed from each row's cliff top (`cliff_top`: the steepest east-facing cell from 200 m west to 1.2 km east of the crest, walked west while over 20 deg, then a 180 m running median). Before, they were placed from the highest point, which on C3's north end is a broad top 600 m west of the cliff.
+  - Relief and roughness are floored at 20 % of C3's median in the zone.
+  - Faults in one zone that overlap by more than half merge into one, listed as "also".
+  - Flat in the apron, lowland and far east, and hollow in the apron, are marked [erosion stage] and ranked last.
+- Version 3 on fix 1, top 10:
+  1. crest 339 m east at the north edge;
+  2. north face at 2.4-3.5 km N too gentle (16 against 32 deg), also too flat, cliff missing, too smooth;
+  3. north apron too smooth;
+  4. southern ridge fade (114 against 211 m);
+  5. north-west dip slope too plain (11 against 22 m);
+  6. north-east lowland too smooth;
+  7. south face too spurred;
+  8. south lowland too plain;
+  9. south cliff top too plain;
+  10. ridge fade at 1.2-1.4 km N.
+  - Further down: cliff top too rough (the jagged crest, 10.6 against 5.5 m) and far east too lumpy (the dome, 13.8 against 1.7 m).
+  - Picture: `Tools/gen/out/zones_fix1_faults.png`.
+
+**Fixes** (Seed 42; before = step 5 with the C3 preset):
+
+| Fix | Dials | Fault: C3 / before / after | Picture |
+|---|---|---|---|
+| 1 floor | `east_up_shape=3` (new; 1 = old straight ramp) | Flat floor share 0.211 / 0.045 / 0.252 (brief 12-28 %); both "flat missing" faults (sizes 8.5, 4.3) gone | Blue floor band now shows east of the ridge |
+| 2 cliff | + `cliff_share_trend_per_km=0.08` (new; 0 = old) | Cliff N/S 2.9 / 1.31 / 1.71; "cliff missing" 54.5 / 16.9 / 20.3 %; new "too much cliff" 32 / - / 69 % at the north edge | Little visible change |
+| 2b cliff | + `cap_min_share=0.35` | Cliff N/S 2.9 / 1.31 / 1.83; gap now 3000-3500 m N, 63.2 / - / 26.8 % | Little visible change; stalled |
+
+- Kept: fix 1. Fixes 2/2b are logged and not adopted, because the picture is the pass. The dials stay in the generator at their no-change defaults.
+- Remaining faults after fix 1: the zone list above. Also the reviewers' stripes, staircase, straight apron edge and the dome on the east edge.
+- Pictures: `Tools/gen/out/zones_fix1_faults.png`, `fix1_floor_before_after.png`, `fix2b_cliff_before_after.png`.
+
+**Independent reviews** (opus, fresh context, told to disprove):
+- **Tile finder, version 1. Mine: pass. Reviewer: not yet. Disagreement, so FAIL.** The reviewer's findings:
+  - Recall was measured against a different field (above).
+  - Several names were wrong. The crest offset at the north edge is two different landforms: C3 has a broad top with its cliff swung NE. A cliff gap was called "ridge fades". "Too spurred" on a planar apron.
+  - Two faults were missed. The broad hollows: no measure covered 80-300 m. The east upland: diluted by tile limits that the ridge's spread sets.
+  - Seen by neither the author nor the finder: straight E-W stripes across the south apron, a pixel staircase along the cliff top, and a ruler-straight outer edge of the apron.
+  - Its one change, zones from the crest, became version 2.
+- **Zone finder, version 2. Reviewer: FAIL on 4 of 5.**
+  - Faults were counted more than once.
+  - C3's crest tracer sits on the broad top, which made fake "face" faults.
+  - The 5 m roughness floor hid the jagged crest.
+  - The broad hollows, the remnant hill and the south-apron stripes were missed.
+  - These led to version 3.
+- **Zone finder, version 3. Reviewer: not yet fit to replace author naming. Builder: agree, FAIL.**
+  - Passes: `cliff_top` (it follows C3's cliff as it swings NE) and the self-check.
+  - Top 10: 6 real and well placed (#2, #4, #5, #9, #10, and the jagged crest at #13).
+  - #1 is still a tracer artefact: `crest_faults` uses the highest point, and by the cliff top the output is about 500 m west of C3, not east.
+  - #6 and #8 are sub-metre texture, because the 20 % floor is 0.2 m on low ground.
+  - #3 (apron gullies) belongs to the erosion stage.
+  - The SE upland and the remnant hill fell out of the top 15.
+  - **Next change (named by the reviewer, not done):** point `crest_faults` at `cliff_top`; floor roughness at max(20 % of median, 2 m); add rough and mid in the apron and lowland to LATER.
+- **Fix pictures. Mine: fix 1 pass, fix 2/2b not shown. Reviewer: the same.**
+  - Fix 1: the broad floor band matches C3's in place and width. New faults are small (0.45, 0.60). In the middle rows the floor runs about 0.5 km further east than C3's, where C3's eastern hills start, and those hills were missing before too.
+  - Fix 2b: the north cliff got longer. But the south keeps its solid, wide slab, so the north/south contrast is not visibly better. "Too much cliff" at the north edge grew from 0.71 to 1.71. The reviewer could not reproduce my N/S ratios (theirs: 1.9 to 2.25 against C3's 3.2), so mine are `unverified`.
+  - Also seen: a perfectly round, smooth dome on the east edge about 0.5 km from the north. It is there before and after, and looks like an artefact.
+
+**Not done or `unverified`:**
+- Score test and stage 1+4 results above still stand. Steps 6-7 of the brief are not started, because the route changed.
+- Next methods for the cliff (third route, not a third dial try): drive the cliff share from the crest's own prominence, or carve the face with a slope-limited (threshold) pass.
+- Other Seeds: `unverified` (Seed 42 only).
