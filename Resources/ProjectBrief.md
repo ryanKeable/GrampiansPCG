@@ -30,19 +30,19 @@ OVERALL GOALS:
 
 AI USAGE TENANTS:
 - this project will leverage AI to assist in the planning and researching of the project as well as in orchestrating the development of the project's code and assets.
-- At all times, the AI will confer with me over ambiguoity and assumptions for tasks and processess
+- The AI asks only about forks I would see in the picture; it decides and logs the rest (revised 2026-11-23, independent review: 152 questions asked before, 66 % answered with the AI's own pick)
 - All AI developed work will be generated in a way as to be easily readable/parsable and editable by myself or explained in simple terms if knowledge gaps exist
 - AI will independently fact check and review work it's created on the assumption that it may be incorrect or have drifted from the intended purpose
-- All planning done via an AI agent will adhere to the Matt-Pocock skills templates for wayfinding and grilling
-- All AI planning will be done with higher tier models such as Opus or Fable with high reasoning while development, research and execution tasks will be executed by lesser models as required
+- All planning done via an AI agent will adhere to the Matt-Pocock skills templates for wayfinding; grill at milestone start or when the route changes (revised 2026-11-23)
+- All AI planning will be done with higher tier models such as Opus or Fable with high reasoning while development, research and execution tasks will be executed by lesser models as required. The planning model judges shape (2026-11-23: a smaller agent once dropped the face-width row)
 - CI planning will be important to reduce bottlenecks created by simultaneous agents requesting to work in the editor or with assets/scripts at the same time
 - GITNexus will be used to maintain a memory map of the project that orchestrators and planning sessions can refer to for exsiting functionality and utilities that can be used or will be impacted by development
-- All tasks that produce work will be segemneted and broken down so that they are single purpose in design and intent 
-- Critical thinking should be applied to all problems or hurdles as there are often more than one solution to a given task. However no solutions should break the rules  
+- One session per sub-goal (revised 2026-11-23: single-purpose tasks led to 16 handoffs and 15-16 compactions)
+- Critical thinking should be applied to all problems or hurdles as there are often more than one solution to a given task. However no solutions should break the rules. Common route first: start from what is usually done for the problem (added 2026-11-23)
 
 
 DEFINITION OF DONE:
-A 4x4 km (16 square kilometer) AAA real time rendered diorama explorable as a fly over running at 60fps built as a windows app   
+A 4x4 km (16 square kilometer) AAA real time rendered diorama explorable as a fly over running at 60fps built as a windows app. "AAA ... 60 fps" is made checkable in `Resources/Docs/Scope.md`: Nanite and Lumen, 60 fps average and 45 fps 1 % lows at 1440p, and author sign-off on the Review shots. Terrain is done when each of the 12 C3 forms in `Resources/Schemas/landforms/relief/c3-features.md` shows in the side-by-side, and then the author signs off (2026-11-23)
 
 DEPENDENCIES:
 

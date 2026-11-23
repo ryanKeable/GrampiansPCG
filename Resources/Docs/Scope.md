@@ -5,12 +5,12 @@ What "done" means for the project's deliverable: a seeded, procedurally generate
 ## Area
 
 - The Patch is a **4×4 km square (16 km²)** with a visible bounded diorama edge and no content beyond it.
-- **Flag:** `Resources/ProjectBrief.md` and the plan-milestones card still say "10 km²". That figure is stale and needs a separate edit; this doc is the authority for area.
+- This doc is the authority for area.
 
 ## Generator
 
 - The Patch is **seeded and procedural**. Its rules derive from real Grampians data.
-- **Decided (2026-11-17):** terrain is generated offline in the editor from a recipe (Seed plus author-set dials) and baked into the app. The app loads baked terrain at launch. Generating a new Patch at launch is Nice tier. Its output is checked against landform ranges measured from the Vicmap DEM (the landform schema), with one DEM window held out for a final check.
+- **Decided (2026-11-17):** terrain is generated offline in the editor from a recipe (Seed plus author-set dials) and baked into the app. The app loads baked terrain at launch. Generating a new Patch at launch is Nice tier. Its output is scored by the calibration loop in `Resources/Docs/Handoff/m03-fresh-start-brief.md`: a distance against frozen C3 reference statistics, scaled by how far real windows C2-C6 spread from C3, with the author signing off the picture (2026-11-23).
 - **Decided (2026-11-12):** deterministic Seeds are demoted to **Nice**. The target is still "the same recipe gives the same terrain" when re-baked, but it does not block "done". Vegetation scatter may vary between runs (whether it is baked or generated at launch is open).
 
 ## Tiers
