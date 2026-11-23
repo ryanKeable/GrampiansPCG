@@ -275,3 +275,54 @@ Hill measures (reviewer's script, re-run by me; box 3200-3850 E, 1400-2600 N):
 - Score test and stage 1+4 results above still stand. Steps 6-7 of the brief are not started, because the route changed.
 - Next methods for the cliff (third route, not a third dial try): drive the cliff share from the crest's own prominence, or carve the face with a slope-limited (threshold) pass.
 - Other Seeds: `unverified` (Seed 42 only).
+
+### Session 1, part 4 (2026-11-23): vision reviewer
+
+**Summary.**
+- A vision reviewer now names faults against C3, in place of the stalled numeric finder. It passed its first round, with no margin.
+- How it works: `gen.vision` draws paired C3 | output crops (the whole Patch with 50 m contours, then 16 tiles of 1 km with 20 m contours). Reviewer 1 names faults from them; reviewer 2 tries to disprove the list against the height arrays.
+- Result: 9 of the top 10 real (needs 8); 5 of 7 known faults found (needs 5); the whole-range fault found (required).
+- Biggest fault: our range is an extruded prism, a narrow straight ridge with a flat west plane. C3's is a broad block with its west side cut into spurs and re-entrants.
+- Missed: our sharp north-end peak, and our low, weak southern crest. Reviewer 1 read the south end backwards.
+- The corrected ranked list is the revising queue (`vision-reviewer-result.md` in the session notes, and below).
+
+![](../../../Tools/gen/out/vision_fix4f_hill/00_whole_patch.jpg)
+
+**Method.**
+- `python -m gen.vision <tag>` writes JPEGs of at most 1000 px and under 58,000 bytes, so the image hook's 60,000-byte limit never blocks one. The first export used 61,440 bytes and 6 tiles were blocked; that is fixed in 5ee2eae.
+- It also writes the numeric finder's top 15, labelled as hints with false positives.
+- Reviewer 1 (fresh opus, Owns: none) answered "biggest difference in the range's shape" from the whole-Patch pair first, then went through the tiles.
+- Reviewer 2 (fresh opus, Owns: none) worked from the arrays only and held the hidden recall set.
+- Reports: `Tools/gen/out/vision_fix4f_hill/reviewer1_result.md` and `reviewer2_result.md`.
+
+**Verdicts.**
+- Reviewer 1: named 16 faults and marked 15 hints (10 real, 5 misnamed).
+- Reviewer 2: **PASS**, 9/10, 5/7, fault 8 found.
+- The two disagree on facts in ranks 5-9; the array numbers are taken there:
+  - rank 5: the SE scarp faces south;
+  - rank 6: the creases run N-S;
+  - rank 7: there is no staircase;
+  - rank 8: the creases stop at 1500 E;
+  - rank 9: misnamed. C3's south crest is the higher and steeper (580 against 505-518 m).
+
+**Ranked faults for fix 4f** (m E, m N of the south edge):
+
+| # | Fault | Numbers (C3 against ours) |
+|---|---|---|
+| 1 | Whole range: prism against a lobed block | West contour wander sd 121-191 against 41-92 m |
+| 2 | North cliff straight; C3's swings NE with bays | Cliff top at the N edge 1990 E against crest 1460 E |
+| 3 | Middle face (1000-2100 N) too high and too wide | Crest 639 against 745 m; face 119-133 against 248-293 m |
+| 4 | East hill a centred ellipse | Top 498 m at the NE end against 482 m centred; saddle 444 against 411 m |
+| 5 | SE upland a plain ramp | Top 590 against 521 m; C3 has two ridges and a south-facing scarp |
+| 6 | West edge too high, noise blotches | +76 / +64 / +22 m in the 0-1 / 1-2 / 2-3 km N bands |
+| 7 | Crest edge straight, speckled | Cliff-top sd 57 against 32 m (2000-3000 N) |
+| 8 | E-W creases on the face and cliff foot | At about 280, 800 and 1290 N, 1170-1500 E |
+| 9 | South crest too low, no knob-saddle-knob | 580 against 505-518 m |
+| 10 | NW dip slope too low, no gullies | 93 m lower on average |
+| 11 | North-end peak too sharp (missed by reviewer 1) | 871-900 m peak against a broad 700-762 m top |
+| 12 | Crest profile (partly found) | C3 peaks at 3450 N and rises again at the S edge; ours peaks at the N edge |
+
+**Not done or `unverified`:**
+- Reviewer 1's ranks 11-16, and reviewer 2's own measures, have not been checked by anyone.
+- The pass has no margin. If the next round fails, change the step-1 brief: read the crest heights at the S, middle and N ends from the contour labels.
+- Only fix 4f was reviewed. Other Seeds: `unverified`.
