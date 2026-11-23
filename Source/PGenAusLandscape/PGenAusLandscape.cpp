@@ -3,4 +3,4 @@
 #include "PGenAusLandscape.h"
 #include "Modules/ModuleManager.h"
 
-IMPLEMENT_PRIMARY_GAME_MODULE( FDefaultGameModuleImpl, PGenAusLandscape, "PGenAusLandscape" );
+IMPLEMENT_PRIMARY_GAME_MODULE(FDefaultGameModuleImpl, PGenAusLandscape, "PGenAusLandscape");
