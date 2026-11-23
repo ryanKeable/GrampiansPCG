@@ -1,0 +1,15 @@
+{
+  "name": "pgen-local",
+  "owner": { "name": "PGenAusLandscape" },
+  "plugins": [
+    {
+      "name": "unreal-engine-skills-for-claude-code",
+      "description": "Epic's Unreal Engine skills and SessionStart hook (MIT)",
+      "source": {
+        "source": "github",
+        "repo": "EpicGames/unreal-engine-skills-for-claude-code-plugin",
+        "sha": "0e27bde2b55c5d3f6948532f4296aaa3654d8f4b"
+      }
+    }
+  ]
+}

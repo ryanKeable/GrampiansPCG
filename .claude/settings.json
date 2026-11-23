@@ -1,0 +1,35 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/asset-guard.cjs\""
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__unreal__call_tool",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/asset-snapshot.cjs\""
+          }
+        ]
+      }
+    ]
+  },
+  "extraKnownMarketplaces": {
+    "pgen-local": {
+      "source": {
+        "source": "directory",
+        "path": "D:\\Unreal\\Projects\\PGenAusLandscape\\.claude\\local-marketplace"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "unreal-engine-skills-for-claude-code@pgen-local": true
+  }
+}

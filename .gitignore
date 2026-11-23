@@ -85,3 +85,12 @@ Resources/.claude/
 *.slnx
 
 Tools/.venv/
+Tools/data/*
+!Tools/data/window_a_stats.json
+!Tools/data/tuning.json
+!Tools/data/check.json
+!Tools/data/windows_*.json
+
+# Python caches
+__pycache__/
+*.pyc
