@@ -1,0 +1,19 @@
+Hints for fix4f_hill: the numeric fault finder's top 15 (gen.faults, version 4).
+These are HINTS ONLY. In past reviews about 4 of every 10 were false or misnamed. Judge each against the pictures.
+Place: north/middle/south and west/centre/east thirds, then the box in m N of the south edge and m E.
+
+ 1. crest off C3's line, west: output -322.0, C3 0.0 m; north centre, 3600-4000 m N, 1280-1880 m E
+ 2. face: too gentle (median slope): output 16.0, C3 32.3 deg; north centre, 2440-3480 m N, 1520-1820 m E  (also: too flat (relief (p90-p10)); cliff missing (cliff share > 30 deg); too smooth (fine roughness 20-80 m); too plain (knobs and hollows 80-300 m); too hollow (hollow share (concave)))
+ 3. dip slope: too plain (knobs and hollows 80-300 m): output 11.5, C3 21.9 m; north west, 2960-4000 m N, 60-1460 m E  (also: cliff missing (cliff share > 30 deg); too gentle (median slope); too hollow (hollow share (concave)))
+ 4. crest off C3's line, west: output -188.6, C3 0.0 m; north centre, 3080-3220 m N, 1160-1760 m E
+ 5. face: not hollowed enough (hollow share (concave)): output 73.1, C3 98.9 %; south centre, 480-960 m N, 1260-1560 m E
+ 6. ridge fades (crest stands low): output 192.4, C3 335.2 m; north centre, 3160-3360 m N, 1120-1720 m E
+ 7. cliff top: too plain (knobs and hollows 80-300 m): output 8.0, C3 17.0 m; south west, 240-720 m N, 1000-1200 m E  (also: not hollowed enough (hollow share (concave)); too flat (relief (p90-p10)))
+ 8. face: not hollowed enough (hollow share (concave)): output 58.7, C3 82.8 %; middle centre, 1920-2440 m N, 1480-1780 m E
+ 9. cliff top: too rough (fine roughness 20-80 m): output 10.6, C3 5.5 m; middle west, 1680-2180 m N, 1140-1340 m E  (also: too plain (knobs and hollows 80-300 m); not hollowed enough (hollow share (concave)))
+10. face: too much cliff (cliff share > 30 deg): output 60.2, C3 14.3 %; middle centre, 1440-2180 m N, 1300-1600 m E  (also: too lumpy (knobs and hollows 80-300 m); too steep (median slope); too much relief (relief (p90-p10)))
+11. far east: cliff missing (cliff share > 30 deg): output 0.0, C3 15.6 %; south east, 720-960 m N, 3160-3660 m E  (also: too plain (knobs and hollows 80-300 m))
+12. cliff top: too much cliff (cliff share > 30 deg): output 76.7, C3 50.6 %; middle west, 1200-1920 m N, 1070-1270 m E  (also: too steep (median slope); too rough (fine roughness 20-80 m))
+13. cliff top: too plain (knobs and hollows 80-300 m): output 12.3, C3 23.7 m; north centre, 3740-4000 m N, 1860-2060 m E
+14. ridge fades (crest stands low): output 128.1, C3 217.9 m; south west, 180-340 m N, 750-1350 m E
+15. ridge fades (crest stands low): output 136.0, C3 216.8 m; middle centre, 2500-2660 m N, 1080-1680 m E
