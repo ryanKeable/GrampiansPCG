@@ -10,7 +10,7 @@ What "done" means for the project's deliverable: a seeded, procedurally generate
 ## Generator
 
 - The Patch is **seeded and procedural**. Its rules derive from real Grampians data.
-- **Decided (2026-11-17):** terrain is generated offline in the editor from a recipe (Seed plus author-set dials) and baked into the app. The app loads baked terrain at launch. Generating a new Patch at launch is Nice tier. The simulation behind it is calibrated against the Vicmap DEM.
+- **Decided (2026-11-17):** terrain is generated offline in the editor from a recipe (Seed plus author-set dials) and baked into the app. The app loads baked terrain at launch. Generating a new Patch at launch is Nice tier. Its output is checked against landform ranges measured from the Vicmap DEM (the landform schema), with one DEM window held out for a final check.
 - **Decided (2026-11-12):** deterministic Seeds are demoted to **Nice**. The target is still "the same recipe gives the same terrain" when re-baked, but it does not block "done". Vegetation scatter may vary between runs (whether it is baked or generated at launch is open).
 
 ## Tiers
@@ -31,7 +31,7 @@ Only Must items block "done".
 
 ## Review seeds
 
-Three fixed Seeds are used for every review: **42, 1337 and 2026.** The same three are used for every review. Terrain is baked per recipe, so the Review shots are repeatable.
+Three fixed Seeds are used for every review: **42, 1337 and 2026.** The same three are used for every review. Terrain is baked per recipe, so the Review shots are repeatable. Shape work uses Seed 42 only; all three Seeds are used from the final build on (author, 2026-11-19).
 
 ## "AAA" acceptance
 
@@ -42,9 +42,9 @@ Two parts:
 
 ## Real-data rule
 
-- Every generation rule cites a free or open-source data source.
+- Generation rules draw on free or open-source data; sources are a guide, and a dial may be fitted to the reference. Data used is free or open-source with its licence recorded.
 - The user compares the Review shots against photos in `Resources/References`.
-- The DEM is the calibration target for the terrain simulation; every dial range cites the calibration report.
+- The DEM supplies the landform schema's ranges (tuning windows) and a held-out check window.
 
 ## Out of scope
 

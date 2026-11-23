@@ -82,12 +82,11 @@ MILESTONES:
 - install any other relevant dependencies
 
 03 - Terrain modelling
-- classify terrain modelling as a set of rules based on research (tectonic shifts, geological make up, ancient volcanic/river activity, erosion)
-- build an offline simulation of those forces and calibrate it against the Vicmap DEM (Python prototype first)
-- port the calibrated simulation to C++ and PCG graphs that generate terrain offline in the editor; a landscape is a recipe (a Seed plus author-set dials such as erosion amount and tectonic force)
+- 03a: a Seed 42 relief prototyped in Python that the author signs off as looking like the reference window C3; the research is a source of ideas, not a test
+- 03b: C++ and PCG tools that generate that relief as Mesh Terrain in the editor from a recipe (a Seed plus author-set dials)
 
 
-(Added during M01 planning, proposed, not original brief; see Resources/Docs/Plan.md. M03, M04 and M08 above were revised on 2026-11-17 to match the offline-simulation decision.)
+(Added during M01 planning, proposed, not original brief; see Resources/Docs/Plan.md. M03, M04 and M08 above were revised on 2026-11-17 to match the offline-simulation decision; M03 revised again on 2026-11-19 (reshape grill: three-stage model, landform schema); split into 03a and 03b on 2026-11-21 (M03 autopsy).)
 
 04 - Seeded runtime terrain
 - Prove baked terrain cooks and loads in a Shipping build and bake the 4x4 km Patch from a recipe (Seed plus dials) with a visible bounded edge.

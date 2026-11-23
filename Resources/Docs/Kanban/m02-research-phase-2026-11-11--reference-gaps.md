@@ -1,15 +1,15 @@
 ---
 id: "m02-research-phase-2026-11-11--reference-gaps"
-status: "ready-to-test"
+status: "verified"
 priority: "medium"
 assignee: null
 epic: "m02-research-phase-2026-11-11"
 dueDate: null
 created: "2026-11-17T00:00:00.000Z"
-modified: "2026-11-17T02:40:20.058Z"
+modified: "2026-11-17T22:48:56.836Z"
 completedAt: null
 labels: ["m02", "wayfinder:research", "needs-grill"]
-order: "a1"
+order: "Zz"
 ---
 # Reference gaps: fauna and rock features
 

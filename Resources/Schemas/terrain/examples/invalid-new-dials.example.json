@@ -1,0 +1,22 @@
+{
+  "granite": {
+    "graniteShare": {
+      "mode": "pinned",
+      "value": 1.5
+    }
+  },
+  "erosion": {
+    "rainfall": {
+      "mode": "pinned",
+      "value": 0
+    }
+  },
+  "run": {
+    "loopCount": {
+      "mode": "range",
+      "value": 200,
+      "min": 100,
+      "max": 300
+    }
+  }
+}

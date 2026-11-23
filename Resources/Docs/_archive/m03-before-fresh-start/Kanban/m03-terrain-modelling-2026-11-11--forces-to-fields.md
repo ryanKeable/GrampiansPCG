@@ -1,6 +1,6 @@
 ---
 id: "m03-terrain-modelling-2026-11-11--forces-to-fields"
-status: "ready-to-test"
+status: "verified"
 priority: "medium"
 assignee: null
 epic: "m03-terrain-modelling-2026-11-11"

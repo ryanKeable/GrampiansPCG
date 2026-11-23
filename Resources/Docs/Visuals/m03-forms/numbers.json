@@ -1,0 +1,36 @@
+{
+ "C3": {
+  "crest_swing_m (x at 3200 N minus x at 200 N)": 353.33333333333326,
+  "crest_fall_m_per_km": 101.5672580090016,
+  "crest_wobble_std_m (height minus straight fall)": 37.857506840610725,
+  "face_width_north_m": 1736.4179104477612,
+  "face_width_south_m": 642.1212121212121,
+  "cliff_cells_north_over_south": 2.901075268817204,
+  "apron_width_north_m": 1157.313432835821,
+  "apron_width_south_m": 511.5151515151515,
+  "floor_share": 0.210925,
+  "floor_width_north_m": 776.4179104477612,
+  "floor_width_south_m": 1026.6666666666667,
+  "trunk_angle_to_strike_deg": 33.82838429510318,
+  "tributary_bend_deg": 8.861456670245104,
+  "trunk_cells": 231,
+  "east_third_relief_p90_p10_m": 103.12236099243165
+ },
+ "Seed 42 step 5": {
+  "crest_swing_m (x at 3200 N minus x at 200 N)": 713.3333333333331,
+  "crest_fall_m_per_km": 114.702323607796,
+  "crest_wobble_std_m (height minus straight fall)": 46.73205811897956,
+  "face_width_north_m": 1628.6567164179105,
+  "face_width_south_m": 645.4545454545455,
+  "cliff_cells_north_over_south": 1.1803797468354431,
+  "apron_width_north_m": 1362.089552238806,
+  "apron_width_south_m": 586.3636363636364,
+  "floor_share": 0.050075,
+  "floor_width_north_m": 180.2985074626866,
+  "floor_width_south_m": 286.3636363636364,
+  "trunk_angle_to_strike_deg": 39.306422569857546,
+  "tributary_bend_deg": 0.4125382044232708,
+  "trunk_cells": 191,
+  "east_third_relief_p90_p10_m": 87.42006828834093
+ }
+}

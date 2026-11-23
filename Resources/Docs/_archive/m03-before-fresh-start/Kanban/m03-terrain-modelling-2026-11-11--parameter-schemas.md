@@ -1,14 +1,15 @@
 ---
 id: "m03-terrain-modelling-2026-11-11--parameter-schemas"
-status: "ready-to-test"
+status: "verified"
 priority: "medium"
 assignee: null
 epic: "m03-terrain-modelling-2026-11-11"
 dueDate: null
 created: "2026-11-13T00:00:00.000Z"
-modified: "2026-11-13T12:00:00.000Z"
+modified: "2026-11-17T22:48:58.698Z"
+completedAt: null
 labels: ["m03", "wayfinder:research"]
-order: "a1"
+order: "Zy"
 ---
 # JSON schemas for terrain parameters
 

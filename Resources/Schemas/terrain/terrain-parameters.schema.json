@@ -4,8 +4,33 @@
   "description": "Index of parameter groups. Add one line per group here. An instance has one key per group.",
   "type": "object",
   "properties": {
-    "squeeze": { "$ref": "squeeze.schema.json" },
-    "dome": { "$ref": "dome.schema.json" }
+    "squeeze": {
+      "$ref": "squeeze.schema.json"
+    },
+    "dome": {
+      "$ref": "dome.schema.json"
+    },
+    "folding": {
+      "$ref": "folding.schema.json"
+    },
+    "granite": {
+      "$ref": "granite.schema.json"
+    },
+    "startsurface": {
+      "$ref": "startsurface.schema.json"
+    },
+    "erosion": {
+      "$ref": "erosion.schema.json"
+    },
+    "uplift": {
+      "$ref": "uplift.schema.json"
+    },
+    "finish": {
+      "$ref": "finish.schema.json"
+    },
+    "run": {
+      "$ref": "run.schema.json"
+    }
   },
   "additionalProperties": false
 }

@@ -17,4 +17,6 @@ Blocked by: [M04](m04-seeded-terrain-2026-11-11.md)
 
 Apply cited Grampians data rules (DEM, EVC) to the terrain and name the three review Seeds. Source: Plan.md Stage 2; Scope.md real-data rule.
 
+Research rule (autopsy fixes, 2026-11-21): each research question names the visible feature it explains ("why is the east face steep?", "why do the dip-slope valleys line up?"). Research that only explains history is a source of ideas, not rules to simulate.
+
 Proposed, not from the brief. Added during M01 planning; goal only, to be mapped when the milestone starts.

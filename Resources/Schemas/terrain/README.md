@@ -1,4 +1,4 @@
-# Terrain parameter dictionary (pilot)
+# Terrain parameter dictionary
 
 Agent contract only. The editor data asset stays the runtime source; nothing here is loaded by the game. Research and verdict: `Resources/Docs/Research/m03-terrain-modelling-2026-11-11--parameter-schemas.md`. Facts (defaults, ranges, source IDs, pipeline steps): `Resources/Docs/Research/m03-terrain-modelling-2026-11-11--forces-to-fields.md`, section Parameters.
 
@@ -11,10 +11,20 @@ Draft: JSON Schema 2020-12.
 | `terrain-parameters.schema.json` | Registry. One `$ref` line per group. An instance has one key per group. |
 | `parameter.meta.schema.json` | Meta-schema. Checks a group file gives every parameter the required annotations. |
 | `common.defs.schema.json` | Shared `setting` shape: mode plus value, min, max. |
-| `squeeze.schema.json` | Group: bearing, intensity. |
-| `dome.schema.json` | Group: count, position, radius, height. Creative layer. |
-| `examples/valid.example.json` | Passes. |
+| `squeeze.schema.json` | S1: bearing, intensity, layerThickness. |
+| `folding.schema.json` | S2: foldAmplitude, foldWavelength. Default off. |
+| `granite.schema.json` | S3: graniteShare. Default 0. |
+| `dome.schema.json` | S3: count, position, radius, height. Creative layer. |
+| `startsurface.schema.json` | S4: noiseAmplitude, ringWidth. |
+| `erosion.schema.json` | L1 to L3: rainfall, kCap, kBase, diffusivity. |
+| `uplift.schema.json` | L4: upliftRate, alongRidgeNoise. |
+| `finish.schema.json` | F1: criticalSlope, outwashGradientCap, screeAmount. |
+| `run.schema.json` | Loop settings: loopCount, timeStep. Pinned only. |
+| `examples/valid.example.json` | Passes. One entry per group. |
 | `examples/invalid.example.json` | Rejected on purpose: bearing 450, range intensity with no max, dome radius while count is 0. |
+| `examples/invalid-new-dials.example.json` | Rejected on purpose: graniteShare 1.5, rainfall 0, loopCount as a range. |
+
+Rule IDs (S1 to F1) are the steps in `Resources/Docs/Research/m03-terrain-modelling-2026-11-11--terrain-rules.md`. Pinned simulation settings that are not dials: exponents m = 0.5 and n = 1, step order.
 
 ## How to read a parameter
 
@@ -27,8 +37,9 @@ One parameter = one entry under `properties` in a group file. Annotation keys (a
 | `x-units` | Units. |
 | `default` | Researched default, when one exists. |
 | `x-unmeasured: true` | No researched default. Never fill a number in. Instead of `default`. Note in `x-default-note`. |
-| `x-source` | Source IDs from the forces-to-fields Sources table. |
-| `x-read-by` | Pipeline step numbers (1-7, Candidate M03 pipeline in `m02-...-terrain-generation-techniques.md`). |
+| `x-source` | Source IDs from the forces-to-fields Sources table, or a Research doc name (`terrain-rules`, `sandstone-erodibility-k`) or short name (`Ward2019`, `Roering1999`) where no ID exists. |
+| `x-read-by` | Rule IDs from terrain-rules (S1-S4 setup, L1-L4 loop, F1 finish). Replaces the pilot's pipeline step numbers 1-7. |
+| `x-unverified: true` | A default is given but is a placeholder not backed by a read primary source. Used with `x-default-note`. |
 | `x-drives` | Fields (field table) the parameter changes. |
 | `x-modes` | Modes the parameter accepts. |
 | `x-unset` | What "unset" does: `researched-range` (Seed picks inside a researched range), `blocked-until-range` (no range yet, cannot run unset until M05 or the author gives one), `default-off`, `seed-places`. |
@@ -75,10 +86,11 @@ The real node schema has no `default` key and no mode, so our schemas stay the p
 Install outside the repo, for example `python -m venv <dir>; <dir>/Scripts/pip install check-jsonschema`. Run from this folder:
 
 ```
-check-jsonschema --check-metaschema common.defs.schema.json parameter.meta.schema.json squeeze.schema.json dome.schema.json terrain-parameters.schema.json
-check-jsonschema --schemafile parameter.meta.schema.json squeeze.schema.json dome.schema.json
+check-jsonschema --check-metaschema common.defs.schema.json parameter.meta.schema.json squeeze.schema.json folding.schema.json granite.schema.json dome.schema.json startsurface.schema.json erosion.schema.json uplift.schema.json finish.schema.json run.schema.json terrain-parameters.schema.json
+check-jsonschema --schemafile parameter.meta.schema.json squeeze.schema.json folding.schema.json granite.schema.json dome.schema.json startsurface.schema.json erosion.schema.json uplift.schema.json finish.schema.json run.schema.json
 check-jsonschema --schemafile terrain-parameters.schema.json examples/valid.example.json
 check-jsonschema --schemafile terrain-parameters.schema.json examples/invalid.example.json
+check-jsonschema --schemafile terrain-parameters.schema.json examples/invalid-new-dials.example.json
 ```
 
-The first three print `ok -- validation done`. The last must fail (exit 1).
+The first three print `ok -- validation done`. The last two must fail (exit 1).

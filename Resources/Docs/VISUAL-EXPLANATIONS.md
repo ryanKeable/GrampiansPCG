@@ -37,6 +37,15 @@ The author reads pictures in VS Code with the Markdown Preview Enhanced extensio
 
 Saved explanations go in `Resources/Docs/Explainers/`, one doc per concept, with its SVGs in `Resources/Docs/Visuals/`.
 
+## Mermaid layout
+
+The preview shrinks a wide diagram to fit the pane and cuts off a tall one, so keep diagrams small and close to square.
+
+- Node labels are a short title, about 5 words. Edge labels are about 4 words. Put the detail (methods, citations, numbers) in a numbered table under the diagram, numbered to match the nodes.
+- A chain of more than 4 steps wraps into rows: `flowchart TB` with one `subgraph` per row set to `direction LR`. Link the subgraphs to each other, not the nodes inside them; Mermaid drops a subgraph's `direction` when its nodes link outside it.
+- Avoid a loop arrow back to an earlier row; it reorders the rows. End on a node that says where to go back to (for example "rerun from step 2").
+- Example: the pipeline diagram in `Research/m03-terrain-modelling-2026-11-11--procgen-relief-methods.md`.
+
 ## Spatial pictures
 
 Claude is weak at spatial layout (Epic says LLMs struggle with spatial operations, TALK 3:11 in the skills-hooks research). So spatial pictures follow two rules.

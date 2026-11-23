@@ -6,7 +6,7 @@ assignee: null
 epic: null
 dueDate: null
 created: "2026-11-12T00:00:00.000Z"
-modified: "2026-11-12T00:00:00.000Z"
+modified: "2026-11-19T00:00:00.000Z"
 completedAt: null
 labels: ["backlog", "wayfinder:task"]
 order: "c2"
@@ -34,3 +34,14 @@ Raised from [Install Unreal PCG frameworks](m01-project-setup-2026-11-11--pcg-in
 ## Cheaper stopgap
 
 Create the terrain once by hand in Mesh Terrain mode. Does not remove the need for the toolset (M03 will want it repeatable).
+
+## Reshaped (author, 2026-11-19)
+
+Card 11 (`m03-terrain-modelling-2026-11-11--heightfield-to-meshterrain`, verified) found an MCP-only route: duplicate `L_MeshTerrain_Basic`, add a Texture Patch modifier, set its properties (recipe in card 11 Build notes). Creating terrain without C++ is met for authoring. The scope above is replaced by four open points:
+
+1. An agent Skill that holds the card 11 recipe.
+2. Terrain size that does not rely on scaling the sample's 500 m mesh-provider tiles.
+3. Base-mesh vertex spacing fine enough for a 20 m heightfield (adaptive tessellation untried).
+4. Compiling to runtime sections that a Shipping build loads (M04).
+
+The `FHeightmapImporter` C++ toolset stays a fallback if point 3 fails.

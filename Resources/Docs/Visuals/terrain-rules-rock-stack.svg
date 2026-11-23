@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="Arial, sans-serif" font-size="14">
+  <rect width="900" height="520" fill="#ffffff"/>
+  <text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold">Rock stack the simulation builds (west-east cross-section)</text>
+  <text x="40" y="56" fill="#444">West (left)</text>
+  <text x="860" y="56" text-anchor="end" fill="#444">East (right): squeeze comes from here</text>
+
+  <!-- tilted bands, lower on the west -->
+  <polygon points="40,330 860,100 860,170 40,400" fill="#c9a66b"/>
+  <polygon points="40,400 860,170 860,240 40,470" fill="#a65e4a"/>
+  <polygon points="40,470 860,240 860,310 40,540" fill="#c9a66b"/>
+  <rect x="0" y="440" width="900" height="80" fill="#ffffff"/>
+
+  <!-- ground surface -->
+  <polyline points="40,290 140,290 200,240 260,225 330,262 420,250 470,185 520,165 590,205 680,200 740,150 800,135 860,138" fill="none" stroke="#2e6b2e" stroke-width="4"/>
+
+  <!-- granite body -->
+  <ellipse cx="170" cy="415" rx="110" ry="24" fill="#d9a0a0" stroke="#8a4a4a" stroke-width="2"/>
+
+  <!-- legend -->
+  <rect x="40" y="455" width="18" height="18" fill="#c9a66b"/>
+  <text x="66" y="469">hard sandstone: wears slowly, stands up as a ridge</text>
+  <rect x="470" y="455" width="18" height="18" fill="#a65e4a"/>
+  <text x="496" y="469">soft mudstone: wears fast, becomes a valley</text>
+  <rect x="40" y="480" width="18" height="18" fill="#d9a0a0" stroke="#8a4a4a"/>
+  <text x="66" y="494">granite body: soft, one per Patch (low ground)</text>
+  <line x1="470" y1="489" x2="488" y2="489" stroke="#2e6b2e" stroke-width="4"/>
+  <text x="496" y="494">ground surface cuts through the tilted stack</text>
+  <text x="40" y="514" fill="#444" font-size="12">Simplified: layer count, tilt and thickness are invented. Folding, scree and the buffer ring are not drawn.</text>
+</svg>

@@ -1,0 +1,393 @@
+{
+ "cell_m": 20.0,
+ "geomorphon_reference": {
+  "10": [
+   0.00148,
+   0.0038,
+   0.03537,
+   0.00204,
+   0.14639,
+   0.63623,
+   0.01312,
+   0.11102,
+   0.04694,
+   0.00361
+  ],
+  "15": [
+   0.0001,
+   0.00419,
+   0.03758,
+   0.00031,
+   0.14176,
+   0.61381,
+   0.00986,
+   0.12533,
+   0.06055,
+   0.00651
+  ]
+ },
+ "geomorphon_names": [
+  "flat",
+  "peak",
+  "ridge",
+  "shoulder",
+  "spur",
+  "slope",
+  "hollow",
+  "footslope",
+  "valley",
+  "pit"
+ ],
+ "rows": {
+  "band_40_100_vs_200_1000_log10": {
+   "group": "detail by feature size",
+   "unit": "log10 power ratio, 40-100 m over 200-1000 m",
+   "lo": -5.1655,
+   "hi": -4.4736,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "band_50_200_vs_200_1000_log10": {
+   "group": "detail by feature size",
+   "unit": "log10 power ratio, 50-200 m over 200-1000 m",
+   "lo": -3.5708,
+   "hi": -3.0439,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "crest_notches_per_km": {
+   "group": "crest notches and knobs (E5)",
+   "unit": "dips of at least 10 m per km of traced crest",
+   "lo": 0.7937,
+   "hi": 1.1905,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "crest_knobs_per_km": {
+   "group": "crest notches and knobs (E5)",
+   "unit": "bumps of at least 10 m per km of traced crest",
+   "lo": 1.4286,
+   "hi": 2.6087,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "crest_notch_depth_m": {
+   "group": "crest notches and knobs (E5)",
+   "unit": "m, median notch depth",
+   "lo": 18.3897,
+   "hi": 46.9787,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "channel_straight_share": {
+   "group": "branching or comb channels",
+   "unit": "share of channel steps that carry on in the same grid direction",
+   "lo": 0.573,
+   "hi": 0.6282,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "channel_junctions_per_km": {
+   "group": "branching or comb channels",
+   "unit": "confluences per km of channel",
+   "lo": 2.7953,
+   "hi": 3.2156,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "channel_order2plus_share": {
+   "group": "branching or comb channels",
+   "unit": "share of channel cells of Strahler order 2 or more",
+   "lo": 0.3776,
+   "hi": 0.4565,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "steep_share_percent": {
+   "group": "cliff band",
+   "unit": "% of cells at 30 degrees or steeper",
+   "lo": 7.1905,
+   "hi": 16.0427,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "lowland_slope_p90_deg": {
+   "group": "lowland cut",
+   "unit": "deg, p90 Horn slope of cells below the 40th height percentile",
+   "lo": 9.2572,
+   "hi": 13.8986,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "geomorphon_distance_r10": {
+   "group": "geomorphon histogram",
+   "unit": "distance 0 to 1 to C3's 10-class histogram, search radius 10 cells",
+   "lo": 0.0,
+   "hi": 0.0708,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "geomorphon_distance_r15": {
+   "group": "geomorphon histogram",
+   "unit": "distance 0 to 1 to C3's 10-class histogram, search radius 15 cells",
+   "lo": 0.0,
+   "hi": 0.0874,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "anisotropy_100m": {
+   "group": "direction",
+   "unit": "height change across strike over along strike, 100 m apart (1 = no direction)",
+   "lo": 2.4566,
+   "hi": 3.7621,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "anisotropy_500m": {
+   "group": "direction",
+   "unit": "the same, 500 m apart",
+   "lo": 2.7571,
+   "hi": 14.4742,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "profile_repeat_2000m": {
+   "group": "direction",
+   "unit": "median correlation of E-W sections 2 km apart (1 = copies)",
+   "lo": 0.1821,
+   "hi": 0.7899,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "profile_repeat_3000m": {
+   "group": "direction",
+   "unit": "the same, 3 km apart; whole 4 km window",
+   "lo": -0.072,
+   "hi": 0.2653,
+   "how": "p10 to p90 of C3's E-W section pairs 3000 m apart, whole window"
+  },
+  "flat_floor_share": {
+   "group": "valley floor",
+   "unit": "share of cells flatter than 3 degrees",
+   "lo": 0.1228,
+   "hi": 0.2769,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "flat_width_middle_m": {
+   "group": "valley floor",
+   "unit": "m of flat ground per E-W row, middle third (north to south)",
+   "lo": 209.3878,
+   "hi": 926.1224,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "flat_width_south_m": {
+   "group": "valley floor",
+   "unit": "m of flat ground per E-W row, south third",
+   "lo": 884.898,
+   "hi": 1117.551,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "slope_east_deg": {
+   "group": "zones west to east",
+   "unit": "deg, median slope of the east third (the floor in C3)",
+   "lo": 2.5629,
+   "hi": 9.1416,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "trunk_angle_deg": {
+   "group": "drainage at the floor",
+   "unit": "deg between the trunk river (over 1 km2) and strike, 0 = along",
+   "lo": 18.7635,
+   "hi": 32.7437,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "tributary_bend_deg": {
+   "group": "drainage at the floor",
+   "unit": "deg, channel angle to strike over 500 m from the trunk minus within 200 m (+ = bends toward strike)",
+   "lo": 9.2516,
+   "hi": 15.3107,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "crest_fall_m_per_km": {
+   "group": "crest along strike",
+   "unit": "m per km the traced main crest falls to the south",
+   "lo": 80.3147,
+   "hi": 134.8433,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "crest_bend_deg": {
+   "group": "crest along strike",
+   "unit": "deg, bearing of the crest's north half minus its south half",
+   "lo": -24.0687,
+   "hi": 5.9177,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "face_zone_slope_deg": {
+   "group": "face zone",
+   "unit": "deg, median slope from crest to foot over bands of rows",
+   "lo": 14.5842,
+   "hi": 16.6877,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "cliff_drop_ns_ratio": {
+   "group": "face zone",
+   "unit": "height dropped on cliff-steep (over 30 deg) cells, north third over south third",
+   "lo": 2.609,
+   "hi": 4.2646,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "floor_widening_m": {
+   "group": "valley floor",
+   "unit": "m, flat floor width of the south third minus the north third",
+   "lo": 107.9184,
+   "hi": 881.298,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "trunk_sinuosity": {
+   "group": "drainage at the floor",
+   "unit": "length of the trunk river over its straight-line distance",
+   "lo": 1.3881,
+   "hi": 1.4429,
+   "how": "min to max of 4 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "east_relief_m": {
+   "group": "zones west to east",
+   "unit": "m, p90 minus p10 of heights in the east third",
+   "lo": 55.0803,
+   "hi": 137.4625,
+   "how": "min to max of 5 sub-windows of C3 (geomorphon: leave-one-out, distance of each sub-window to the histogram of C3 cells outside it)"
+  },
+  "E1 strike_deg": {
+   "group": "existing checker, E1",
+   "unit": "deg from north, -90 to 90",
+   "lo": -1.1776,
+   "hi": 12.8129,
+   "how": "from Resources/Schemas/landforms/c3-ranges.schema.json"
+  },
+  "E1 against_dip_median_slope_deg": {
+   "group": "existing checker, E1",
+   "unit": "deg, median Horn slope of cells facing against the dip (east in C3)",
+   "lo": 11.9689,
+   "hi": 13.6592,
+   "how": "from Resources/Schemas/landforms/c3-ranges.schema.json"
+  },
+  "E1 against_dip_area_percent": {
+   "group": "existing checker, E1",
+   "unit": "% of window cells facing against the dip",
+   "lo": 30.1087,
+   "hi": 41.061,
+   "how": "from Resources/Schemas/landforms/c3-ranges.schema.json"
+  },
+  "E1 with_dip_median_slope_deg": {
+   "group": "existing checker, E1",
+   "unit": "deg, median Horn slope of cells facing with the dip (west in C3)",
+   "lo": 3.7278,
+   "hi": 15.6591,
+   "how": "from Resources/Schemas/landforms/c3-ranges.schema.json"
+  },
+  "E1 with_dip_area_percent": {
+   "group": "existing checker, E1",
+   "unit": "% of window cells facing with the dip",
+   "lo": 36.5732,
+   "hi": 49.2695,
+   "how": "from Resources/Schemas/landforms/c3-ranges.schema.json"
+  },
+  "E1 asymmetry": {
+   "group": "existing checker, E1",
+   "unit": "against-dip median slope / with-dip median slope",
+   "lo": 0.7941,
+   "hi": 3.2107,
+   "how": "from Resources/Schemas/landforms/c3-ranges.schema.json"
+  },
+  "E1 crest_height_min_m": {
+   "group": "existing checker, E1",
+   "unit": "m",
+   "lo": 431.4009,
+   "hi": 535.0508,
+   "how": "from Resources/Schemas/landforms/c3-ranges.schema.json"
+  },
+  "E1 crest_height_median_m": {
+   "group": "existing checker, E1",
+   "unit": "m",
+   "lo": 598.5612,
+   "hi": 691.1464,
+   "how": "from Resources/Schemas/landforms/c3-ranges.schema.json"
+  },
+  "E1 crest_height_max_m": {
+   "group": "existing checker, E1",
+   "unit": "m",
+   "lo": 747.3337,
+   "hi": 912.5254,
+   "how": "from Resources/Schemas/landforms/c3-ranges.schema.json"
+  },
+  "E2 band_spacing_m": {
+   "group": "existing checker, E2",
+   "unit": "m",
+   "lo": 1897.3666,
+   "hi": 2000.0,
+   "how": "from Resources/Schemas/landforms/c3-ranges.schema.json"
+  },
+  "E2 local_relief_m": {
+   "group": "existing checker, E2",
+   "unit": "m",
+   "lo": 263.452,
+   "hi": 417.87,
+   "how": "from Resources/Schemas/landforms/c3-ranges.schema.json"
+  },
+  "E2 valley_floor_slope_deg": {
+   "group": "existing checker, E2",
+   "unit": "deg",
+   "lo": 2.8072,
+   "hi": 8.0118,
+   "how": "from Resources/Schemas/landforms/c3-ranges.schema.json"
+  },
+  "E2 hypsometric_integral": {
+   "group": "existing checker, E2",
+   "unit": "0 to 1",
+   "lo": 0.1987,
+   "hi": 0.2832,
+   "how": "from Resources/Schemas/landforms/c3-ranges.schema.json"
+  },
+  "E3 hogback_share_percent": {
+   "group": "existing checker, E3",
+   "unit": "% of cells",
+   "lo": 0.205,
+   "hi": 1.488,
+   "how": "from Resources/Schemas/landforms/c3-ranges.schema.json"
+  },
+  "E3 block_tilt_contrast_deg": {
+   "group": "existing checker, E3",
+   "unit": "deg, p90 minus p10",
+   "lo": 4.5182,
+   "hi": 12.4121,
+   "how": "from Resources/Schemas/landforms/c3-ranges.schema.json"
+  },
+  "E3 crest_sharpness_m": {
+   "group": "existing checker, E3",
+   "unit": "m",
+   "lo": 98.0,
+   "hi": 134.0,
+   "how": "from Resources/Schemas/landforms/c3-ranges.schema.json"
+  },
+  "E8 drainage_density_km_per_km2": {
+   "group": "existing checker, E8",
+   "unit": "km/km2",
+   "lo": 1.8506,
+   "hi": 2.3544,
+   "how": "from Resources/Schemas/landforms/c3-ranges.schema.json"
+  },
+  "E8 stream_bearing_vs_strike_deg": {
+   "group": "existing checker, E8",
+   "unit": "deg, 0 to 90",
+   "lo": 47.7968,
+   "hi": 88.8056,
+   "how": "from Resources/Schemas/landforms/c3-ranges.schema.json"
+  },
+  "E8 headwater_above_median_share": {
+   "group": "existing checker, E8",
+   "unit": "0 to 1",
+   "lo": 0.2222,
+   "hi": 0.3571,
+   "how": "from Resources/Schemas/landforms/c3-ranges.schema.json"
+  },
+  "E9 top_slope_deg": {
+   "group": "existing checker, E9",
+   "unit": "deg",
+   "lo": null,
+   "hi": null,
+   "how": "from Resources/Schemas/landforms/c3-ranges.schema.json (C3 has no value)"
+  },
+  "E9 high_ground_share_percent": {
+   "group": "existing checker, E9",
+   "unit": "% of cells",
+   "lo": 0.0,
+   "hi": 0.0,
+   "how": "from Resources/Schemas/landforms/c3-ranges.schema.json"
+  }
+ }
+}

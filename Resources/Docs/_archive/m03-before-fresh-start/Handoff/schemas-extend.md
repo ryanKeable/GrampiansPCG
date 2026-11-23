@@ -1,0 +1,6 @@
+Project: D:\Unreal\Projects\PGenAusLandscape (UE 5.8 Grampians case study). Read CLAUDE.md first, plus ~/.claude/ORCHESTRATION.md. Follow the ask-dont-guess rule: if the brief has a gap, ask the author, do not guess. Another session is working in parallel on disjoint files; do not touch the other's files. Do not commit unless asked. Do not set a card to verified.
+
+# Task: card schemas-extend
+
+Do the card Resources/Docs/Kanban/m03-terrain-modelling-2026-11-11--schemas-extend.md in full: read it, the finished Resources/Docs/Research/m03-terrain-modelling-2026-11-11--terrain-rules.md (the 'Handed on' dial list and rule table), and the pilot in Resources/Schemas/terrain/ (README, meta-schema, squeeze and dome). Also read the parameter-schemas card and sibling cards. Add the new dials, validate with check-jsonschema as the pilot README says, add an invalid example, update README. Defaults/ranges stay placeholders flagged unmeasured/unverified with the source IDs from terrain-rules; calibration-run sets real ones later. One thing to know: the calibration grill (calibration-method card, Build notes) decided the squeeze bearing dial is set from window A's ridge bearing (63 deg) as an input; do not invent other defaults.
+Owns: Resources/Schemas/terrain/**. When done write Build notes, set the card to ready-to-test, never verified.

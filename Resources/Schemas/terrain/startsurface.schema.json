@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Start surface and ring",
+  "description": "A flat start surface with tiny per-cell roughness, and the ring of extra land around the Patch that feeds water in. Roughness follows published practice; the ring is own design, no source, a placeholder.",
+  "type": "object",
+  "properties": {
+    "noiseAmplitude": {
+      "description": "Tallest random bump on the flat start surface. Every cell gets a random height from 0 up to this, so the surface is almost flat and the Seed only decides where the first streams run. Fixed, not tuned.",
+      "x-group": "start-surface",
+      "x-units": "metres",
+      "default": {
+        "mode": "pinned",
+        "value": 1
+      },
+      "x-default-note": "Borrowed practice (Gasparini 2024, Morris and Roberts 2025 use 0 to 1 m), unverified for this cell size.",
+      "x-unverified": true,
+      "x-source": [
+        "m03-terrain-modelling-2026-11-11--start-surface"
+      ],
+      "x-read-by": [
+        "S4"
+      ],
+      "x-drives": [
+        "start heights"
+      ],
+      "x-unset": "default-off",
+      "x-modes": [
+        "pinned"
+      ],
+      "allOf": [
+        {
+          "$ref": "common.defs.schema.json#/$defs/setting"
+        },
+        {
+          "properties": {
+            "value": {
+              "minimum": 0
+            },
+            "mode": {
+              "const": "pinned"
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "ringWidth": {
+      "description": "Width of the extra land ring added round the 4x4 km Patch, cropped off at the end.",
+      "x-group": "start-surface",
+      "x-units": "metres",
+      "x-unmeasured": true,
+      "x-default-note": "Own design, no source. Placeholder.",
+      "x-source": [
+        "terrain-rules"
+      ],
+      "x-read-by": [
+        "S4",
+        "F1"
+      ],
+      "x-drives": [
+        "water inflow",
+        "crop edge"
+      ],
+      "x-unset": "blocked-until-range",
+      "x-modes": [
+        "pinned",
+        "range",
+        "unset"
+      ],
+      "allOf": [
+        {
+          "$ref": "common.defs.schema.json#/$defs/setting"
+        },
+        {
+          "properties": {
+            "value": {
+              "minimum": 0
+            },
+            "min": {
+              "minimum": 0
+            },
+            "max": {
+              "minimum": 0
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  },
+  "additionalProperties": false
+}
