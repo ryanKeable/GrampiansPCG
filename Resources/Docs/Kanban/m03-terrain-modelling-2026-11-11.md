@@ -209,6 +209,68 @@ Same board conventions as [M02](m02-research-phase-2026-11-11.md): a `Blocked by
   - Fix 2b: the north cliff got longer. But the south keeps its solid, wide slab, so the north/south contrast is not visibly better. "Too much cliff" at the north edge grew from 0.71 to 1.71. The reviewer could not reproduce my N/S ratios (theirs: 1.9 to 2.25 against C3's 3.2), so mine are `unverified`.
   - Also seen: a perfectly round, smooth dome on the east edge about 0.5 km from the north. It is there before and after, and looks like an artefact.
 
+### Session 1, part 3 (2026-11-23): finder version 4 (stalled), north hook (stalled), east hill
+
+**Summary.** The author: "If the evaluation tool needs fixing to address false positive faults then address that / Continue guiding and correcting yourself as required". Finder version 4 made the reviewer's three named changes. A fresh reviewer still found 6 real faults in the top 10, the same as version 3. Two rounds with no gain, so the finder is **stalled**. A different method is recommended below. Fix 3 tried to bend the north crest east, the finder's #1. It got worse at every size and was reverted. Fix 4 (kept as 4f) pins the remnant hill to C3's east hill and turns it onto C3's SW-NE line. The fault total fell from 61.7 to 57.4. Two review rounds: in the second, the reviewer passed its place, size, nothing else changed and defaults. It still reads as a smooth, symmetric ellipse, slightly apart from the upland (next change below).
+
+**Finder version 4** (uncommitted before this part, now committed):
+- `crest_faults` uses `cliff_top`.
+- Rough and mid get an absolute floor of 2 m, plus 20 % of C3's median.
+- Rough, mid and hollow in the apron and lowland are LATER (erosion stage).
+- **Review (opus, fresh): disproved. Builder: agree, FAIL.**
+  - The shift and noise checks pass (0-1 faults).
+  - 6 of the top 10 are clean.
+  - False: "crest off line west 189 m". The tracker jumps between C3's crags.
+  - False: "cliff top too plain". It is a sharp rim.
+  - Misnamed: "too lumpy" is one smooth dome.
+  - #1 misses the main sight: a sharp 865 m peak where C3 has a broad plateau at 730-760 m, topped with crags.
+  - Missed: C3's N-S east hill (1.2-2.6 km N, 3.0-3.8 km E, about 65 m over the floor; ranked #23).
+  - Missed: curved groove lines across the whole dip slope, and E-W streaks off the south cliff foot.
+  - Missed: the SE hills are too low (166 against 226 m).
+  - Crest faults never merge, and one place is split across zones.
+- **Stalled** (versions 3 and 4 both score 6 of 10). Recommended next method: a fresh vision reviewer names faults from side-by-side hillshade crops (C3 | output, 1 km tiles), with the numeric finder as a hint. The reviewer's other option: rank by visible absolute difference (area x height difference on 500 m smoothed height), not z-score, and merge by place across zones.
+
+**Fixes, continued** (Seed 42; before = fix 1, non-LATER fault total 61.7):
+
+| Fix | Dials | Non-LATER fault total | Picture |
+|---|---|---|---|
+| 3a north hook | crest bends east north of 2.8 km | 76.9 | The whole ridge moved east |
+| 3b | hook only at the north end | 65.6 | A 46 deg wall: the profile runs across the straight bearing, so a slanted hook squeezes the run |
+| 3c | + wider profile in the hook | 81.6 | The cliff spills into the apron |
+| hook sweep | 150 / 250 / 350 m | 64.3 / 69.7 / 75.1 | Worse at every size; stalled |
+| **4 east hill** | `hill_x_m=3600 hill_y_m=2000 hill_r_m=300 hill_stretch=1.7` (new; -1/-1/1 = old Seed-drawn round hill) | **57.4** | The hill stands in C3's place; smooth egg shape |
+| 4b | + `hill_relief_share=0.6` (new; 0 = old), `hill_r_m=350`, x 3650 | 62.4 | Grooved, but still apart from the upland; not adopted |
+| 4d | x 3700, `hill_r_m=550 hill_stretch=1.2 hill_h_m=145` | 58.1 | Size and peak near C3's, trench filled, but a big round dome; not adopted |
+| **4f** | `hill_x_m=3600 hill_y_m=1900 hill_r_m=380 hill_stretch=2.2 hill_bearing_deg=35 hill_h_m=140` (`hill_bearing_deg` new; 0 = old) | **57.4** | Long axis on C3's SW-NE spur line; still a smooth ellipse |
+
+Hill measures (reviewer's script, re-run by me; box 3200-3850 E, 1400-2600 N):
+
+| | Peak | Area > 420 m | Area > 440 m | Lowest point east of hill (3700-3950 E) |
+|---|---|---|---|---|
+| C3 | 498 m | 0.35 km2 | 0.17 km2 | 440 m |
+| fix 4 | 464 | 0.13 | 0.06 | 392 |
+| fix 4d | 490 | 0.30 | 0.21 | 445 |
+| fix 4f | 482 | 0.29 | 0.20 | 409 |
+
+- Picture: `Tools/gen/out/fix4_hill_crops.png` (C3 | fix 4 | 4d | 4f, east hill, 20 m contours). It showed what the numbers missed: 4d matched the heights but is round, while C3's hill is a SW-NE spur.
+
+- Fix 3 is reverted. No hook code was kept. Likely cause: C3's north face is concave (70 % hollow). Its cliff swings NE because a hollow is cut back, not because the line bends. Next method: carve a hollow or bay into the north face. `unverified`.
+- Fix 4 pins C3's own feature in the dials, as `swing_tips` already does. Like fix 1, it is passed as dial values on the C3 run, and `C3_PRESET` is not changed yet. Other Seeds still draw the hill. C3's hill is a N-S ridge, about 475 m at 3600 E, 2000 N, running about 1.5-2.5 km N, and it joins the SE upland across a saddle near 1.6 km N.
+- Pictures: `Tools/gen/out/fix3b_hook_before_after.png` (the 46 deg wall), `fix4_hill_before_after.png`, `fix4b_hill_before_after.png`. The before panel in these is step 5, not fix 1.
+- **Fix 4 review, round 1 (opus, fresh). Reviewer: FAIL. Builder: agree.**
+  - Passes: the hill is in C3's place, and nothing else changed (903 cells, all at the hill or the old hill's spot). Default dials reproduce `zones_fix1_z.npy` exactly.
+  - Fails: about a third of C3's area, 34 m too low (464 against 498 m), and a 50-70 m trench on its east where C3's hill joins the SE upland. Too regular: 18 against 13 deg median slope.
+  - This led to 4c-4f.
+- **Fix 4f review, round 2 (same reviewer). Reviewer: PASS on place, size, nothing else changed and defaults; 3 visible faults remain. Builder: agree; kept as a partial fix.**
+  - My numbers were checked within one cell. Height error against C3 in the hill box: 18.4 m (fix 4: 30.5, 4d: 24.0).
+  - Defaults with the new code still reproduce `zones_fix1_z.npy` exactly. The rotation maths was checked.
+  - Still wrong, worst first:
+    1. A symmetric ellipse topped in the middle. C3's hill is topped at its NE end and has a long gentle SW tail. Also missing: C3's small knob at about 3450 E, 2400 N.
+    2. A 31 m dip on the east side (409 against 440 m) still parts it from the SE upland.
+    3. Too smooth: perfect concentric contours, no gullies.
+  - Next change (not done): a lopsided profile (top towards the NE end, a long SW tail) and a saddle joining it to the upland. Gullies belong to the erosion stage.
+  - Kept dials for the C3 run: `east_up_shape=3 hill_x_m=3600 hill_y_m=1900 hill_r_m=380 hill_stretch=2.2 hill_bearing_deg=35 hill_h_m=140`.
+
 **Not done or `unverified`:**
 - Score test and stage 1+4 results above still stand. Steps 6-7 of the brief are not started, because the route changed.
 - Next methods for the cliff (third route, not a third dial try): drive the cliff share from the crest's own prominence, or carve the face with a slope-limited (threshold) pass.

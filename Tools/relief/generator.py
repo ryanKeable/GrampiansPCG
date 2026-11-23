@@ -90,6 +90,11 @@ class Recipe:
     up_ramp_m: float = 300.0         # [PH] width of the upland's edge slope
     hill_h_m: float = 120.0          # [C3] isolated hill: 498 m top on a 380 m base
     hill_r_m: float = 340.0          # [C3] footprint radius (0.36 km2 more than 40 m above its base)
+    hill_x_m: float = -1.0           # pinned hill centre, m east (-1 = drawn from the Seed)
+    hill_y_m: float = -1.0           # pinned hill centre, m north of the south edge (-1 = Seed)
+    hill_stretch: float = 1.0        # north-south length over east-west width (1 = round, the old hill)
+    hill_relief_share: float = 0.0   # upland valleys cut into the hill by this share (0 = smooth dome, the old hill)
+    hill_bearing_deg: float = 0.0    # bearing of the hill's long axis, clockwise from north (0 = north-south)
     debris_detail_share: float = 0.2  # [PH] detail on the apron and floor, as a share of the bedrock detail: loose debris buries the roughness (survey: "smooth planar skirt")
     dip_shape: float = 2.0           # [PH] west face: 1 = straight; 2 = steepest just under the crest (concave up, so the crest stands out)
     crest_m: float = 650.0           # [C3] crest height at the Patch centre (m)
@@ -352,13 +357,20 @@ def hill_place(r):
     rng = _zone_rng(r)
     rng.uniform(); noise.smooth1d(rng, np.zeros(1), 1.0)
     v, off = rng.uniform(-1500.0, 1500.0), rng.uniform(300.0, 900.0)
-    return float(upland_edge(r, v)) - off, v + 2000.0
+    hx, hy = float(upland_edge(r, v)) - off, v + 2000.0
+    return (r.hill_x_m if r.hill_x_m >= 0 else hx), (r.hill_y_m if r.hill_y_m >= 0 else hy)
+
+
+def hill_dist(r, dx, dy):
+    """Distance from the hill centre in hill radii units: the long axis (bearing hill_bearing_deg) is hill_stretch times the short one."""
+    b = np.radians(r.hill_bearing_deg)
+    return np.hypot(dx * np.cos(b) - dy * np.sin(b), (dx * np.sin(b) + dy * np.cos(b)) / r.hill_stretch)
 
 
 def upland_mask(r, x, y):
     """True on the east upland block and the remnant hill: older hard rock (hardness 1)."""
     hx, hy = hill_place(r)
-    return (x > upland_edge(r, y[:, 0] - 2000.0)[:, None] + 0.5 * r.up_ramp_m) | (np.hypot(x - hx, y - hy) < 0.7 * r.hill_r_m)
+    return (x > upland_edge(r, y[:, 0] - 2000.0)[:, None] + 0.5 * r.up_ramp_m) | (hill_dist(r, x - hx, y - hy) < 0.7 * r.hill_r_m)
 
 
 def blocks(rng, x, y, s):
@@ -400,7 +412,7 @@ def zone_detail(r, x, y, Z, z):
     ramp = np.clip((x - upland_edge(r, y[:, 0] - 2000.0)[:, None]) / r.up_ramp_m, 0, 1)
     z = np.maximum(z, Z["floor"] + r.up_h_m * (1 + r.up_relief_share * d) * ramp)
     hx, hy = hill_place(r)
-    z = np.maximum(z, Z["floor"] + r.hill_h_m * np.clip(1 - (np.hypot(x - hx, y - hy) / r.hill_r_m) ** 2, 0, 1) ** 1.5)
+    z = np.maximum(z, Z["floor"] + r.hill_h_m * (1 + r.hill_relief_share * d) * np.clip(1 - (hill_dist(r, x - hx, y - hy) / r.hill_r_m) ** 2, 0, 1) ** 1.5)
     s = u + Z["bay"]                                                              # m east of the cliff top
     on_top = np.clip(1 + s / r.tor_spacing_m, 0, 1) * (s < 0)                     # strongest at the cliff top, gone tor_spacing_m west
     return z - r.tor_share * Z["cliff"] * (1 - blocks(rng, x, y, r.tor_spacing_m)) * on_top   # joints weather down; block tops keep the crest height

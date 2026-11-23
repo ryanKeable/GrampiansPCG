@@ -33,7 +33,7 @@ WORDS = {
     "flat": ("flat share < 3 deg", "%", "too much flat", "flat missing"),
     "facing": ("facing direction", "deg", "turned clockwise", "turned anticlockwise"),
     "rough": ("fine roughness 20-80 m", "m", "too rough", "too smooth"),
-    "hollow": ("hollow share (concave)", "%", "too hollow", "too spurred"),
+    "hollow": ("hollow share (concave)", "%", "too hollow", "not hollowed enough"),
 }
 
 
@@ -77,8 +77,9 @@ def rose(z, n=8):
 ZONES = [("dip slope", -9e9, -100), ("cliff top", -100, 100), ("face", 100, 400), ("apron", 400, 1000),
          ("lowland", 1000, 2000), ("far east", 2000, 9e9)]
 NB = 16
-FLOOR = {"%": 5.0, "m": 20.0, "deg": 3.0}      # relief, rough and mid use 20 % of C3's median in the zone instead (review 2)
-LATER = {("flat", "apron"), ("flat", "lowland"), ("flat", "far east"), ("hollow", "apron")}   # left to the erosion stage by the author
+FLOOR = {"%": 5.0, "m": 20.0, "deg": 3.0}      # relief, rough, mid: also at least 20 % of C3's median in the zone (review 2)
+LATER = {("flat", "apron"), ("flat", "lowland"), ("flat", "far east"), ("hollow", "apron"),
+         ("rough", "apron"), ("mid", "apron"), ("rough", "lowland"), ("mid", "lowland"), ("hollow", "lowland")}  # gullies, debris (review 3)   # left to the erosion stage by the author
 
 
 def cliff_top(z):
@@ -142,7 +143,9 @@ def find(z3, zo):
         else:
             d = b[k] - a[k]
             # C3's own spread inside each zone, with a floor so near-constant zones don't blow up small differences (builder's choice)
-            fl = 0.2 * np.abs(np.nanmedian(a[k], axis=1)) if k in ("relief", "rough", "mid") else FLOOR[ZW[k][1]]
+            fl = FLOOR[ZW[k][1]] * (0.1 if k in ("rough", "mid") else 1)        # absolute: 2 m for rough/mid (review 3)
+            if k in ("relief", "rough", "mid"):
+                fl = np.maximum(fl, 0.2 * np.abs(np.nanmedian(a[k], axis=1)))
             scale = np.maximum(np.nanstd(a[k], axis=1), np.maximum(fl, 1e-6))
         zs = np.nan_to_num(d / scale[:, None])
         for zi, (zname, lo, hi) in enumerate(ZONES):
@@ -223,8 +226,7 @@ def crest_faults(z3, zo, off_m=150.0, prom_frac=0.65, min_rows=5):
     """Line faults the tiles can't see: rows where the output's crest sits more than 150 m off C3's (kinks), or stands
     under 65 % as high above the ground within 500 m as C3's (the ridge fading). Runs of 5+ rows (100 m). 0.65 was set
     knowing the author-named southern fade (prominence there is 50-70 % of C3's); logged in the M03 card."""
-    from relief import forms
-    c3c, ocr = forms.marks(z3)["crest"].astype(int), forms.marks(zo)["crest"].astype(int)
+    c3c, ocr = cliff_top(z3), cliff_top(zo)          # the cliff top, not the highest point (review 3: C3's north top is a plateau)
     def prom(z, c):
         r = np.arange(N)
         lo = np.array([z[i, max(c[i] - 25, 0):c[i] + 26].min() for i in r])
