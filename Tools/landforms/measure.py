@@ -156,7 +156,7 @@ def trace_crests(z, bearing):
             while hi < len(ok) - 1 and ok[hi + 1]:
                 hi += 1
             widths.append((fine[hi] - fine[lo]) * CELL)
-        crests.append({"heights": z[r, c], "scarp_deg": face(+1), "dip_deg": face(-1),
+        crests.append({"rows": r, "cols": c, "heights": z[r, c], "scarp_deg": face(+1), "dip_deg": face(-1),
                        "sharpness_m": float(np.median(widths))})
     return crests, slope
 
@@ -191,11 +191,13 @@ def _pct(a, q):
     return float(np.percentile(a, q))
 
 
-def measure_window(z):
-    """Whole-window attributes of one square window (values, NaN where undefined)."""
+def measure_window(z, bearing=None):
+    """Whole-window attributes of one square window (values, NaN where undefined). bearing: across-ridge bearing to trace
+    along; None measures it (the strike-frame gate passes 90, landforms/gate.py). Extra keys "crests" and "crest_sharpness_m"
+    are for gate.py; measure_field reads only WHOLE."""
     st, _, slope_deg = ds.measure(z, CELL)
     wl = band_spacing(z)
-    bearing = across_bearing(z)
+    bearing = across_bearing(z) if bearing is None else bearing
     strike = (bearing - 90 + 90) % 180 - 90
     crests, slope_full = trace_crests(z, bearing)
     heights = np.concatenate([c["heights"] for c in crests]) if crests else np.array([np.nan])
@@ -223,6 +225,7 @@ def measure_window(z):
         "headwater_above_median_share": float((zf[src] > np.median(z)).mean()) if src.any() else nan,
         "top_slope_deg": float(np.median(slope_deg[mask])) if mask.any() else nan,
         "high_ground_share_percent": float(mask.mean() * 100),
+        "crests": crests, "crest_sharpness_m": float(np.median([c["sharpness_m"] for c in crests])) if crests else nan,
     }
 
 

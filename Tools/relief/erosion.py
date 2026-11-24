@@ -29,7 +29,7 @@ from scipy.sparse.linalg import spsolve_triangular
 
 TOOLS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS))
-from . import generator as gen  # noqa: E402
+from . import legacy_generator as gen  # noqa: E402
 
 CELL = gen.CELL
 DIRS = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]

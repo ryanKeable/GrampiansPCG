@@ -1,0 +1,137 @@
+{
+ "note": "Two-part gate, frozen by landforms/gate.py freeze() (Phase 1, ARCHITECTURE.md \u00a74). Part A bands: C2-C6 sub-window min-max widened 25 % each side; Part B bands: C3 sub-window min-max. Held-out failures were not used.",
+ "A": {
+  "gentle_median_slope_deg": [
+   0.0,
+   28.777355014570034,
+   5
+  ],
+  "band_spacing_m": [
+   471.285862357264,
+   2305.7428275285474,
+   5
+  ],
+  "local_relief_m": [
+   64.36999999999999,
+   575.456,
+   5
+  ],
+  "valley_floor_slope_deg": [
+   0.0,
+   32.25871927981705,
+   5
+  ],
+  "hogback_share_percent": [
+   0.0,
+   4.49,
+   5
+  ],
+  "block_tilt_contrast_deg": [
+   0.0,
+   16.15433295984225,
+   1
+  ],
+  "drainage_density_km_per_km2": [
+   0.706025,
+   2.628875,
+   5
+  ],
+  "stream_bearing_vs_strike_deg": [
+   0.0,
+   84.83331228978449,
+   5
+  ],
+  "headwater_above_median_share": [
+   0.0,
+   0.8571428571428571,
+   5
+  ],
+  "fine_relief_20m": [
+   0.04907499984173107,
+   0.10951789595993462,
+   5
+  ],
+  "fine_relief_40m": [
+   0.13958075356590263,
+   0.28279477081599746,
+   5
+  ],
+  "fine_relief_80m": [
+   0.39283081073715426,
+   0.5824652432032756,
+   5
+  ]
+ },
+ "B": {
+  "strike_deg": [
+   -1.1775944345423142,
+   12.81290238219519,
+   5
+  ],
+  "main_crest_height_min_m": [
+   461.00917965705605,
+   566.5472867900263,
+   3
+  ],
+  "main_crest_height_median_m": [
+   593.0739040583084,
+   696.7520442300275,
+   3
+  ],
+  "main_crest_height_max_m": [
+   704.9603184749856,
+   912.6019130688381,
+   3
+  ],
+  "floor_elevation_p5_m": [
+   323.5897758483887,
+   341.56418685913087,
+   5
+  ],
+  "plunge_south_m_per_km": [
+   102.27890419769682,
+   164.92482703314332,
+   3
+  ],
+  "hypsometric_integral": [
+   0.1987,
+   0.2832,
+   5
+  ],
+  "against_dip_median_slope_deg": [
+   11.968893107564767,
+   13.659230837777061,
+   5
+  ],
+  "against_dip_area_percent": [
+   30.108655953250548,
+   41.060993425858285,
+   5
+  ],
+  "with_dip_median_slope_deg": [
+   3.7277837284893396,
+   15.659052902432459,
+   5
+  ],
+  "with_dip_area_percent": [
+   36.573228634039445,
+   49.269539810080346,
+   5
+  ],
+  "asymmetry": [
+   0.7940521585360591,
+   3.210726259705813,
+   5
+  ],
+  "crest_sharpness_m": [
+   105.0,
+   112.5,
+   5
+  ],
+  "cliff_band_width_m": [
+   80.0,
+   120.0,
+   3
+  ]
+ }
+}

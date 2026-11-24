@@ -5,6 +5,7 @@ A seeded, procedurally generated Grampians landscape (the Patch, 4x4 km) in Unre
 ## How the global working method applies here
 
 - M03 terrain follows `Resources/Docs/Handoff/m03-fresh-start-brief.md` (2026-11-23). Anything in `Resources/Docs/_archive/` is history, not instructions.
+- The Grampians generator (`Tools/relief/`) follows `Tools/relief/ARCHITECTURE.md`: layer contracts, guardrails, and two gates (freeze the measures first, then one landform per run with author sign-off). Read it before touching `macro.py`, `quilt.py` or `generator.py`. For the generator it replaces the "unattended" line below.
 - Terrain runs unattended as the brief's calibration loop sets out: stages are not gated on author sign-off; the author reviews the top-20 contact sheet after a batch. Seed 42 only until it works.
 - The author's standing rulings sit at the top of the active card; copy them into every handoff.
 - Terrain methods start from what games and terrain tools usually do (`Resources/Docs/Explainers/m03-terrain-approaches.md`).

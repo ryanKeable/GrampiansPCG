@@ -9,31 +9,14 @@ import matplotlib.pyplot as plt
 import numpy as np
 from scipy import ndimage as ndi
 
-from . import generator as g
+from . import legacy_generator as g
 from . import schema as sc
 from . import steps as s
 from .c3_features import flow
 from ridges.pictures import hillshade
 
 OUT = g.TOOLS.parent / "Resources" / "Docs" / "Visuals" / "m03-forms"
-C, N = s.C, s.N
-Y = (N - 1 - np.arange(N)) * C            # m north of the south edge, per row (row 0 = north)
-
-
-def marks(z):
-    """Per-row lines and cell masks the pictures draw. Floor edge = first flat (< 3 deg) cell east of the crest, on a lightly smoothed slope."""
-    sl = np.pad(sc.slope_deg(ndi.gaussian_filter(z, 1)), 1, mode="edge")   # Horn slope drops the edge cells
-    cr = s.crest(z)
-    steep = sl >= sc.STEEP_DEG
-    flat = sl < sc.FLAT_FLOOR_DEG
-    east = np.arange(N)[None, :] > cr[:, None]
-    fe = np.array([cr[i] + (np.argmax(flat[i, cr[i]:]) if flat[i, cr[i]:].any() else N - cr[i]) for i in range(N)])
-    fe = ndi.median_filter(fe, 15)                           # one-row jumps to a far flat patch are noise, as in steps.cliff_top
-    face = east & (np.arange(N)[None, :] < fe[:, None])
-    foot = np.array([np.where(steep[i] & face[i])[0].max() if (steep[i] & face[i]).any() else cr[i] for i in range(N)])
-    _, acc, _, _ = flow(z, C)
-    return {"crest": cr, "floor_edge": fe, "cliff_foot": foot, "steep": steep & face, "flat": flat,
-            "chan": acc >= sc.CHANNEL_M2, "trunk": acc >= sc.TRUNK_M2}
+from .tracers import C, N, Y, marks  # noqa: E402,F401  moved to tracers.py (X6)
 
 
 def numbers(z, m):

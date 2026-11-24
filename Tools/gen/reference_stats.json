@@ -1,15 +1,15 @@
 {
- "note": "Frozen 2026-11-23 by gen/reference_stats.py. Scoring grid 200 x 200 at 20 m (block mean of the 10 m DEM).",
+ "note": "Frozen by gen/reference_stats.py (2026-11-23; spread rebuilt 2026-11-24 as the median pairwise texture distance among C2, C4, C5, C6, Phase 1 X2). Scoring grid 200 x 200 at 20 m (block mean of the 10 m DEM).",
  "spread": {
-  "slope_hist": 0.5202912968064483,
-  "hypsometry": 0.8542375,
-  "cliff_heights": 0.4317629341555906,
-  "drainage_density": 0.2534378387183297,
-  "psd": 0.26490503397315035,
-  "geomorphons": 0.41271626297577857,
-  "valley_spacing": 0.05465066760467227,
-  "fine_relief": 0.06393211603107275,
-  "slope_area": 0.9458343651879836
+  "slope_hist": 0.5491786552392612,
+  "hypsometry": 0.6177,
+  "cliff_heights": 0.3258343072328269,
+  "drainage_density": 0.06849094445183741,
+  "psd": 0.3515271243169388,
+  "geomorphons": 0.15183391003460206,
+  "valley_spacing": 0.04255950410822313,
+  "fine_relief": 0.08313415158676288,
+  "slope_area": 0.49320442732191905
  },
  "windows": {
   "C2": {

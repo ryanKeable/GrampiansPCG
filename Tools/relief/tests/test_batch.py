@@ -3,7 +3,7 @@ import pytest
 
 from relief import batch as B
 from relief import erosion as ero
-from relief import generator as gen
+from relief import legacy_generator as gen
 
 pytestmark = pytest.mark.fast
 

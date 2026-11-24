@@ -25,7 +25,7 @@ def to20(z):
         return z.reshape(N20, 2, N20, 2).mean(axis=(1, 3))
     if z.shape == (N20, N20):
         return z
-    return ndi.zoom(z, (N20 / z.shape[0], N20 / z.shape[1]), order=1)
+    return ndi.zoom(z, (N20 / z.shape[0], N20 / z.shape[1]), order=1, mode="nearest")  # constant mode wrote 0 m into the last row and column
 
 
 def load_windows(names=WINDOWS):

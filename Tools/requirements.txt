@@ -1,0 +1,12 @@
+# Tools/.venv pins (Phase 1, 2026-11-24). Same Seed, same terrain is checked only on this machine; numpy does not promise stable streams across versions.
+# Install: python -m venv .venv && .venv/Scripts/python.exe -m pip install -r requirements.txt
+# Python 3.14.0
+check-jsonschema==0.39.0
+jsonschema==4.26.0
+landlab==2.11.0
+matplotlib==3.11.2
+numpy==2.5.5
+pillow==13.0.0
+pytest==9.2.0
+rasterio==1.5.2
+scipy==1.18.1

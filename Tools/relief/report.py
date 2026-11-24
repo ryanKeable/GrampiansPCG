@@ -14,7 +14,7 @@ TOOLS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS))
 from . import batch, schema  # noqa: E402
 from . import erosion as ero  # noqa: E402
-from . import generator as gen  # noqa: E402
+from . import legacy_generator as gen  # noqa: E402
 
 OUT = TOOLS / "data" / "relief_out" / "report"
 BASE_LABELS = {"ramp": "1 ramp", "bend": "2 bend, wander", "fall": "3 fall, wobble", "round": "4 rounded", "zones": "5 zones",

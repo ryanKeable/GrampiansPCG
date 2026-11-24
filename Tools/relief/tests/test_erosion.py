@@ -7,7 +7,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # Tools/, so "import relief" works
 from relief import erosion as e  # noqa: E402
-from relief import generator as g  # noqa: E402
+from relief import legacy_generator as g  # noqa: E402
 
 SMALL = g.Recipe(seed=42, margin_m=200.0)                 # 221 x 221: fast
 D = e.Dials(rounds=4, substeps=2, thermal_iters=5, gully_steps=20)

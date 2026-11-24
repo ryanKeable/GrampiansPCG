@@ -8,7 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from . import generator as g
+from . import legacy_generator as g
 from . import steps as s
 from ridges.pictures import hillshade
 

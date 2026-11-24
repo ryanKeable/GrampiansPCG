@@ -1,0 +1,81 @@
+C2 66
+C3 68
+C4 70
+C5 72
+C6 74
+fBm noise 85
+tilted plane 87
+D:\Unreal\Projects\PGenAusLandscape\Tools\dem_stats.py:163: RuntimeWarning: divide by zero encountered in scalar divide
+  "hypsometric_integral": r((z.mean() - z.min()) / (z.max() - z.min()), 4)},
+D:\Unreal\Projects\PGenAusLandscape\Tools\.venv\Lib\site-packages\numpy\_core\fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+D:\Unreal\Projects\PGenAusLandscape\Tools\.venv\Lib\site-packages\numpy\_core\_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+D:\Unreal\Projects\PGenAusLandscape\Tools\dem_stats.py:163: RuntimeWarning: invalid value encountered in scalar divide
+  "hypsometric_integral": r((z.mean() - z.min()) / (z.max() - z.min()), 4)},
+flat grid 95
+C3 rotated 30 97
+C3 flipped E-W 99
+Seed 42 101
+Seed 101 104
+Seed 202 107
+Seed 303 110
+LOO Part A (window value pass)
+gentle_median_slope_deg           C2:   5.652  ok C3:   2.605  ok C4:  10.115  ok C5:  22.719  ok C6:  16.616  ok 
+band_spacing_m                    C2:1600.000  ok C3:1788.854  ok C4:1600.000  ok C5:1788.854  ok C6:1142.857  ok 
+local_relief_m                    C2: 256.385  ok C3: 301.569  ok C4: 212.113  ok C5: 439.598  ok C6: 191.571  ok 
+valley_floor_slope_deg            C2:  12.690  ok C3:   2.762  ok C4:   8.194  ok C5:  23.051  ok C6:  17.382  ok 
+hogback_share_percent             C2:   0.000  ok C3:   0.427  ok C4:   0.281  ok C5:   2.770  ok C6:   0.791  ok 
+block_tilt_contrast_deg           C2:   6.194  ok C3:   3.142  ok C4:   8.929  ok C5:   7.039  ok C6:   7.022  ok 
+drainage_density_km_per_km2       C2:   1.397  ok C3:   1.940  ok C4:   1.331  ok C5:   1.480  ok C6:   1.462  ok 
+stream_bearing_vs_strike_deg      C2:  29.801  ok C3:  34.315  ok C4:  23.561  ok C5:  57.762  ok C6:   4.944  ok 
+headwater_above_median_share      C2:   0.300  ok C3:   0.222  ok C4:   0.333  ok C5:   0.300  ok C6:   0.250  ok 
+fine_relief_20m                   C2:   0.062  ok C3:   0.071  ok C4:   0.074  ok C5:   0.076  ok C6:   0.093  ok 
+fine_relief_40m                   C2:   0.174  ok C3:   0.181  ok C4:   0.206  ok C5:   0.206  ok C6:   0.246  ok 
+fine_relief_80m                   C2:   0.450  ok C3:   0.442  ok C4:   0.491  ok C5:   0.472  ok C6:   0.538  ok 
+Part B vs C3 bands; fails per field
+C2               A fails 0 []
+                 B fails 11 ['strike_deg', 'main_crest_height_median_m', 'main_crest_height_max_m', 'floor_elevation_p5_m', 'plunge_south_m_per_km', 'hypsometric_integral', 'against_dip_median_slope_deg', 'against_dip_area_percent', 'asymmetry', 'crest_sharpness_m', 'cliff_band_width_m']
+C3               A fails 0 []
+                 B fails 0 []
+C4               A fails 0 []
+                 B fails 10 ['strike_deg', 'floor_elevation_p5_m', 'plunge_south_m_per_km', 'hypsometric_integral', 'against_dip_median_slope_deg', 'with_dip_median_slope_deg', 'with_dip_area_percent', 'asymmetry', 'crest_sharpness_m', 'cliff_band_width_m']
+C5               A fails 0 []
+                 B fails 12 ['strike_deg', 'main_crest_height_min_m', 'main_crest_height_median_m', 'main_crest_height_max_m', 'floor_elevation_p5_m', 'plunge_south_m_per_km', 'hypsometric_integral', 'against_dip_median_slope_deg', 'against_dip_area_percent', 'with_dip_median_slope_deg', 'crest_sharpness_m', 'cliff_band_width_m']
+C6               A fails 0 []
+                 B fails 10 ['strike_deg', 'main_crest_height_min_m', 'main_crest_height_median_m', 'floor_elevation_p5_m', 'plunge_south_m_per_km', 'hypsometric_integral', 'against_dip_median_slope_deg', 'with_dip_median_slope_deg', 'with_dip_area_percent', 'cliff_band_width_m']
+fBm noise        A fails 6 ['gentle_median_slope_deg', 'valley_floor_slope_deg', 'hogback_share_percent', 'fine_relief_20m', 'fine_relief_40m', 'fine_relief_80m']
+                 B fails 10 ['strike_deg', 'floor_elevation_p5_m', 'plunge_south_m_per_km', 'hypsometric_integral', 'against_dip_median_slope_deg', 'against_dip_area_percent', 'with_dip_median_slope_deg', 'with_dip_area_percent', 'crest_sharpness_m', 'cliff_band_width_m']
+tilted plane     A fails 7 ['block_tilt_contrast_deg', 'drainage_density_km_per_km2', 'stream_bearing_vs_strike_deg', 'headwater_above_median_share', 'fine_relief_20m', 'fine_relief_40m', 'fine_relief_80m']
+                 B fails 13 ['main_crest_height_min_m', 'main_crest_height_median_m', 'main_crest_height_max_m', 'floor_elevation_p5_m', 'plunge_south_m_per_km', 'hypsometric_integral', 'against_dip_median_slope_deg', 'against_dip_area_percent', 'with_dip_median_slope_deg', 'with_dip_area_percent', 'asymmetry', 'crest_sharpness_m', 'cliff_band_width_m']
+flat grid        A fails 8 ['gentle_median_slope_deg', 'local_relief_m', 'valley_floor_slope_deg', 'block_tilt_contrast_deg', 'drainage_density_km_per_km2', 'fine_relief_20m', 'fine_relief_40m', 'fine_relief_80m']
+                 B fails 13 ['main_crest_height_min_m', 'main_crest_height_median_m', 'main_crest_height_max_m', 'floor_elevation_p5_m', 'plunge_south_m_per_km', 'hypsometric_integral', 'against_dip_median_slope_deg', 'against_dip_area_percent', 'with_dip_median_slope_deg', 'with_dip_area_percent', 'asymmetry', 'crest_sharpness_m', 'cliff_band_width_m']
+C3 rotated 30    A fails 0 []
+                 B fails 2 ['strike_deg', 'crest_sharpness_m']
+C3 flipped E-W   A fails 0 []
+                 B fails 5 ['strike_deg', 'against_dip_median_slope_deg', 'against_dip_area_percent', 'with_dip_area_percent', 'asymmetry']
+Seed 42          A fails 0 []
+                 B fails 5 ['strike_deg', 'hypsometric_integral', 'against_dip_median_slope_deg', 'against_dip_area_percent', 'crest_sharpness_m']
+Seed 101         A fails 0 []
+                 B fails 3 ['strike_deg', 'against_dip_median_slope_deg', 'crest_sharpness_m']
+Seed 202         A fails 0 []
+                 B fails 3 ['hypsometric_integral', 'with_dip_area_percent', 'crest_sharpness_m']
+Seed 303         A fails 0 []
+                 B fails 4 ['strike_deg', 'hypsometric_integral', 'against_dip_median_slope_deg', 'with_dip_area_percent']
+B values
+strike_deg                     band     -1.18     12.81 | C2:  -68.12 C3:    4.75 C4:  -61.57 C5:  -27.68 C6:  -60.70 fBm no:   24.37 tilted:    0.00 flat g:    0.00 C3 rot:  -25.33 C3 fli:   -4.75 Seed 4:   -2.75 Seed 1:   -3.42 Seed 2:    9.26 Seed 3:   14.78
+main_crest_height_min_m        band    461.01    566.55 | C2:  536.39 C3:  486.89 C4:  516.63 C5:  764.75 C6:  694.10 fBm no:  482.72 tilted:     nan flat g:     nan C3 rot:  487.17 C3 fli:  486.89 Seed 4:  514.47 Seed 1:  512.02 Seed 2:  523.34 Seed 3:  525.50
+main_crest_height_median_m     band    593.07    696.75 | C2:  587.16 C3:  621.41 C4:  660.31 C5:  870.62 C6:  736.48 fBm no:  614.91 tilted:     nan flat g:     nan C3 rot:  623.11 C3 fli:  621.41 Seed 4:  675.09 Seed 1:  643.20 Seed 2:  686.74 Seed 3:  663.94
+main_crest_height_max_m        band    704.96    912.60 | C2:  608.81 C3:  774.27 C4:  722.36 C5:  986.17 C6:  850.55 fBm no:  746.36 tilted:     nan flat g:     nan C3 rot:  788.30 C3 fli:  774.27 Seed 4:  808.33 Seed 1:  764.89 Seed 2:  798.87 Seed 3:  804.40
+floor_elevation_p5_m           band    323.59    341.56 | C2:  279.56 C3:  335.02 C4:  349.90 C5:  369.85 C6:  420.25 fBm no:  239.72 tilted:  402.33 flat g:  440.22 C3 rot:  330.68 C3 fli:  335.02 Seed 4:  334.58 Seed 1:  330.41 Seed 2:  332.64 Seed 3:  330.07
+plunge_south_m_per_km          band    102.28    164.92 | C2:  -25.15 C3:  112.14 C4:  -18.36 C5:  -61.42 C6:  -68.98 fBm no:   86.32 tilted:     nan flat g:     nan C3 rot:  111.07 C3 fli:  112.14 Seed 4:  121.18 Seed 1:  122.22 Seed 2:  133.31 Seed 3:  142.41
+hypsometric_integral           band      0.20      0.28 | C2:    0.47 C3:    0.22 C4:    0.42 C5:    0.43 C6:    0.54 fBm no:    0.50 tilted:    0.50 flat g:     nan C3 rot:    0.22 C3 fli:    0.22 Seed 4:    0.30 Seed 1:    0.28 Seed 2:    0.31 Seed 3:    0.31
+against_dip_median_slope_deg   band     11.97     13.66 | C2:    5.86 C3:   12.80 C4:   11.63 C5:   23.28 C6:   19.53 fBm no:   59.22 tilted:    8.68 flat g:     nan C3 rot:   13.14 C3 fli:    5.70 Seed 4:   10.81 Seed 1:   11.51 Seed 2:   12.11 Seed 3:   11.85
+against_dip_area_percent       band     30.11     41.06 | C2:   13.56 C3:   33.16 C4:   35.28 C5:   27.35 C6:   31.28 fBm no:   25.29 tilted:  100.00 flat g:    0.00 C3 rot:   34.78 C3 fli:   44.02 Seed 4:   41.38 Seed 1:   35.98 Seed 2:   38.11 Seed 3:   40.05
+with_dip_median_slope_deg      band      3.73     15.66 | C2:    9.12 C3:    5.70 C4:   16.00 C5:   22.31 C6:   20.24 fBm no:   59.34 tilted:     nan flat g:     nan C3 rot:    5.99 C3 fli:   12.80 Seed 4:    6.35 Seed 1:    9.39 Seed 2:    7.66 Seed 3:    9.15
+with_dip_area_percent          band     36.57     49.27 | C2:   43.54 C3:   44.02 C4:   31.86 C5:   40.49 C6:   30.04 fBm no:   25.33 tilted:    0.00 flat g:    0.00 C3 rot:   42.84 C3 fli:   33.16 Seed 4:   38.11 Seed 1:   37.20 Seed 2:   35.27 Seed 3:   33.70
+asymmetry                      band      0.79      3.21 | C2:    0.64 C3:    2.25 C4:    0.72 C5:    1.04 C6:    0.96 fBm no:    1.00 tilted:     nan flat g:     nan C3 rot:    2.27 C3 fli:    0.45 Seed 4:    1.70 Seed 1:    1.23 Seed 2:    1.59 Seed 3:    1.29
+crest_sharpness_m              band    105.00    112.50 | C2:  145.00 C3:  105.00 C4:  117.50 C5:  115.00 C6:  110.00 fBm no:   20.00 tilted:     nan flat g:     nan C3 rot:  115.00 C3 fli:  105.00 Seed 4:   95.00 Seed 1:   90.00 Seed 2:  120.00 Seed 3:  112.50
+cliff_band_width_m             band     80.00    120.00 | C2:    0.00 C3:  100.00 C4:   20.00 C5:  130.00 C6:   40.00 fBm no:  160.00 tilted:     nan flat g:     nan C3 rot:  120.00 C3 fli:  100.00 Seed 4:   80.00 Seed 1:  100.00 Seed 2:   80.00 Seed 3:  100.00
+stab {'C3': {3: [486.89025873541846, 621.4078985974583, 774.2744720971502], 5: [486.89025873541846, 621.4078985974583, 774.2744720971502], 8: [486.89025873541846, 627.9301470432003, 774.2744720971502]}, 'C5': {3: [764.7491936961508, 870.6181683935133, 986.1729614135345], 5: [764.7491936961508, 870.6181683935133, 986.1729614135345], 8: [764.7491936961508, 870.6181683935133, 986.1729614135345]}}
+done 146

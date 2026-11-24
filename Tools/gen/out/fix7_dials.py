@@ -14,3 +14,4 @@ F10J = dict(joint_stretch=1.0, joint_cut=0.6)   # fix 10: softer, wavier joints 
 F11 = dict(tor_share=0.0)                                   # fix 11: tors off (crest beads)
 F12 = dict(east_up_shape=2.5, east_up_pins=((-1000, 150), (-400, 200), (1000, 200), (1400, 150)))  # fix 12 (fault 5): east rise sooner at 1600-3000 N, saddle hill-upland 413 -> 437 m (C3 440)
 F13 = dict(lip_round_m=20.0)                               # fix 13: round the cliff top 20 m (crest spikes, sharp lip)
+F14 = dict(hill_shape=1.5, hill_h_m=155.0, knolls=((3700, 2400, 40.0, 150.0), (3900, 2800, 30.0, 150.0)))  # fix 14 (fault 5 rest): sharper, 15 m higher hill top; C3 knolls

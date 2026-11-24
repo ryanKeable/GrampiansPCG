@@ -15,7 +15,7 @@ from scipy import ndimage as ndi
 
 from gen import common as cm
 import dem_stats as ds                      # frozen, read-only
-from relief import forms, schema as sc, steps as st   # frozen, read-only (20 m tracers)
+from relief import schema as sc, tracers as tr   # 20 m tracers (relief/tracers.py, X6: no longer via legacy_generator)
 
 N, CELL = cm.N20, cm.CELL20
 REF = cm.GEN / "reference_stats.json"
@@ -108,9 +108,9 @@ def texture(z):
 
 # ---- form measures: numbers() copied from Tools/relief/forms.py (brief step 1), marks() imported from it -----------------------
 def numbers(z, m):
-    w = st.W
-    cr, yy = m["crest"][w], forms.Y[w]
-    h = st.crest_height(z, m["crest"])[w]
+    w = tr.W
+    cr, yy = m["crest"][w], tr.Y[w]
+    h = tr.crest_height(z, m["crest"])[w]
     fit = np.polyfit(yy, h, 1)
     third = np.array_split(np.arange(N), 3)
     face_w = (m["floor_edge"] - m["crest"]) * CELL
@@ -132,7 +132,7 @@ def numbers(z, m):
 def east_vs_west(z, crest, d=10):
     """Median fall over 200 m east of the crest tracer, over the fall 200 m west (C3: 1.19). Measured at the ridge because
     whole-window east- vs west-facing slope is symmetric in every real window (valleys face both ways): tested 2026-11-23."""
-    r = np.arange(N)[st.W]
+    r = np.arange(N)[tr.W]
     c = np.clip(crest[r], d, N - 1 - d).astype(int)
     return float(np.median(z[r, c] - z[r, c + d]) / max(np.median(z[r, c] - z[r, c - d]), 1.0))
 
@@ -141,7 +141,7 @@ def measure(z):
     """Every statistic the score uses, for one field (any 4 km square, north-up). Returns plain lists for JSON."""
     z = cm.to20(z)
     t = texture(z)
-    mk = forms.marks(z)
+    mk = tr.marks(z)
     f = numbers(z, mk)
     f["east_vs_west_slope"] = east_vs_west(z, mk["crest"])
     out = {"texture": {k: np.atleast_1d(v).astype(float).tolist() for k, v in t.items()}, "forms": f}

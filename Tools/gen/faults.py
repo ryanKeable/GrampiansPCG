@@ -285,7 +285,7 @@ def picture(z3, zo, faults, rose_rows, title, path, top=10):
 def step5(**dials):
     """C3 and relief step 5 (Seed 42, C3 preset), with any recipe dials overridden (the fixes)."""
     from dataclasses import replace
-    from relief import generator as g, steps as s
+    from relief import legacy_generator as g, steps as s
     r = replace(g.C3_PRESET, seed=42, **dials)
     st = {}
     g.generate(r, st)

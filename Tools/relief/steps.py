@@ -13,12 +13,10 @@ import numpy as np
 from scipy import ndimage as ndi
 from scipy.signal import find_peaks, hilbert
 
-from . import generator as g
+from . import legacy_generator as g
 
-C = g.CELL
-N = 200                                   # C3's rows and columns
-NORTH = np.arange(N)[::-1] * C            # m north of the Patch's south edge, per row
-W = (NORTH > 200) & (NORTH < 3200)        # the window
+from .tracers import C, N, NORTH, W, crest, crest_height, cliff_top  # noqa: E402,F401  moved to tracers.py (X6)
+assert C == g.CELL
 WAVE_SPLIT = 5                            # [PH] cells (100 m): Gaussian that splits the crest's slow wave from its bumps; my pick, not from C3
 FACE_U = (150, 300, 500, 800)             # m east of the crest where the face slope's repeat is read
 DRAWS = 400                               # draws of the step's noise that size the band (Seeds 1000 to 1399, never judged)
@@ -47,30 +45,6 @@ def stages(r):
 
 
 # ---- tracers (part 6 to 8)
-def crest(z):
-    """Crest column per row: highest point of the lightly smoothed field between 400 and 2600 m east, then median and Gaussian smoothed (m6_measure)."""
-    zs = ndi.gaussian_filter(z, 2)
-    lo, hi = int(400 / C), int(2600 / C)
-    cols = ndi.median_filter(lo + zs[:, lo:hi].argmax(1), 15)
-    return np.round(ndi.gaussian_filter1d(cols.astype(float), 5)).astype(int)
-
-
-def crest_height(z, cols):
-    """Highest cell within 3 cells of the crest column (m7_crest_height2)."""
-    return np.array([z[i, max(c - 3, 0):c + 4].max() for i, c in enumerate(cols)])
-
-
-def cliff_top(z):
-    """x (m) of the cliff top per row: the first east-facing cell steeper than 30 deg (m6_crest)."""
-    gy, gx = np.gradient(ndi.gaussian_filter(z, 1.5), C)
-    m = (np.degrees(np.arctan(np.hypot(gx, gy))) > 30) & (gx < 0)
-    m[:, :20] = False; m[:, 130:] = False
-    c = np.where(m.any(1), m.argmax(1), -1).astype(float)
-    c[c < 0] = np.nan
-    ok = np.isfinite(c)
-    return ndi.median_filter(np.interp(np.arange(len(c)), np.arange(len(c))[ok], c[ok]), 15) * C
-
-
 def line_off(a):
     """The window's values minus their straight-line fit along north."""
     a = np.asarray(a, float)[W]

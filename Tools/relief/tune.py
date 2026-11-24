@@ -17,7 +17,7 @@ import numpy as np
 TOOLS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS))
 from . import erosion as ero  # noqa: E402
-from . import generator as gen  # noqa: E402
+from . import legacy_generator as gen  # noqa: E402
 from . import schema  # noqa: E402
 
 OUT = TOOLS / "data" / "relief_out"
