@@ -606,3 +606,241 @@ Builder's verdict: built as specified, plus the two logged changes; not passed u
 **Author sign-off (2026-11-24), verbatim:** "Run 1b is signed off—the 66 m slots are gone, breach cuts stay cleanly under 6.0 m (`5.66–5.93 m`), and the valley-floor rills look clean (`image_Ao0Phs.png`). Don't spend another sub-round on the 1.8 m notch rim (log a note to widen the clamp to 2 cells during Run 5 cleanup if needed)."
 
 Run 5 cleanup note: if the notch rim reads too hard, widen the flank clamp to 2 cells (`minimum_filter(bed, 5)`).
+
+## Phase 2 Run 2: two-tier scarp (2026-11-24)
+
+**Author's message, verbatim (2026-11-24):**
+
+> "Run 1b is signed off—the 66 m slots are gone, breach cuts stay cleanly under 6.0 m (`5.66–5.93 m`), and the valley-floor rills look clean (`image_Ao0Phs.png`). Don't spend another sub-round on the 1.8 m notch rim (log a note to widen the clamp to 2 cells during Run 5 cleanup if needed).
+> Commit Run 1b now, then execute Phase 2 Run 2 (Scarp) per `ARCHITECTURE.md` §5:
+> * Single landform focus: Widen the current `34 m` wire cliff into a `170–220 m` two-tiered sandstone escarpment in `relief/macro.py` (`~90–120 m` of `> 30°` caprock cliff to match `C3`'s measured `100 m` in the frozen Part B gate, paired with `~90–110 m` of `20°–30°` rocky upper talus below the bench so the `18°–36°` slope histogram fills in toward `C3`).
+> * Do not touch lobes, west gullies, rills, breaching, or `quilt.py` in this run.
+> Run `pytest`, regenerate `SEEDS = (42, 101, 202, 303)` against the frozen gate, run the fresh opus reviewer, and pause to show me the whole-Patch contour pair vs C3 and the updated 5-panel sheet for Run 2 sign-off."
+
+Run 1b committed as `c41975e`.
+
+**Landform:** the main scarp's profile. **Visible fault:** the cliff drops at 52° straight into a long concave slope, with no talus tier. The Seeds are short of 24–36° ground.
+
+**Baseline (Run 1b exports, builder's scratch tier measure: per crest line on the gate's steep side, > 30° run as the gate counts it, then 20–30° cells in the 600 m after it; whole-field slope shares at 10 m):**
+
+| Field | Cliff tier (> 30°) | 20–30° after cliff | 18–24° | 24–30° | 30–36° | > 36° |
+|---|---|---|---|---|---|---|
+| C3 | 100 m | 100 m | 0.104 | 0.087 | 0.061 | 0.044 |
+| Seed 42 | 80 m | 160 m | 0.113 | 0.073 | 0.045 | 0.046 |
+| Seed 101 | 100 m | 220 m | 0.093 | 0.066 | 0.043 | 0.050 |
+| Seed 202 | 80 m | 220 m | 0.112 | 0.071 | 0.043 | 0.049 |
+| Seed 303 | 100 m | 180 m | 0.118 | 0.077 | 0.043 | 0.041 |
+
+The "34 m wire cliff" is round 5's figure, and round 5 was reverted. The live cliff tier already measures 80–100 m, inside C3's frozen band (80–120). So Run 2 keeps the cliff tier about 100 m wide and builds the missing talus tier. The 20–30° count after the cliff is loose: it picks up the quilt's texture on the long concave slope. The slope shares are the main check.
+
+**Design (builder's choices, logged; the author may overrule):**
+- The profile from the lip east becomes: caprock cliff → bench tread → **straight talus riser** → concave lower slope → toe.
+- Cliff: `scarp_steepness_deg` 52 → about 42 (a dial fitted to C3's 100 m cliff tier and 30–36° share). The caprock stays the top 30 % (`bench_height_share` 0.70), so the cliff gets wider and less vertical. Target: gate cliff-band row 90–120 m on every Seed.
+- Talus: new dial `talus_width_m` = 100 (author 90–110). `scarp_lower_deg` (26) now sets the talus riser's slope, kept in 20–30°. Its drop is `talus_width_m · tan(scarp_lower_deg)` (about 50 m), capped at 60 % of the height left below the bench.
+- Lower slope: concave, from the new constant `LOWER_TOP_DEG` = 18° under the talus down to `APRON_TOE_DEG` (8°) at the toe. This was 26° → 8°.
+- The toe line in `_structure` adds the talus width, so the thalweg follows the moved toe.
+- Untouched: lobes, gorges (they use the cliff width `wu` only), west gullies, rills, breaching, `quilt.py`, the gate.
+- Iteration cap: 3 tries on `scarp_steepness_deg` and `scarp_lower_deg`. Each try is measured with the scratch tier script on Seed 42 at 4 m. Then the full 4-Seed run.
+- Checks: pytest; the 4-Seed run with the frozen gate (the cliff-band row must pass on all Seeds, and against-dip slope should rise toward its band); slope shares vs C3; the whole-Patch contour pair; the 5-panel sheet; a fresh opus reviewer.
+
+**Changes the build made to the design (logged):** 52 → 42° alone left the cliff tier at 80 m. The cliff is height-limited: crest-to-toe relief is about 200 m, so a 30 % caprock drops about 60 m and cannot stay above 30° for 100 m once the 25 m lip blur acts on it. Three tries on Seed 42 (cap reached):
+
+| Try | Cliff ° / talus ° / `bench_height_share` | Gate cliff row | 24–30° | 30–36° | > 36° | Against-dip slope |
+|---|---|---|---|---|---|---|
+| Run 1b | 52 / 26 (concave) / 0.70 | 80 | 0.073 | 0.045 | 0.046 | 10.65 |
+| 1 | 42 / 26 / 0.70 | 80 | 0.074 | 0.040 | 0.045 | 10.69 |
+| 2 | 45 / 26 / 0.55 | 100 | 0.073 | 0.044 | 0.050 | 10.27 |
+| 3 (kept) | 45 / 29 / 0.60 | 100 | 0.074 | 0.045 | 0.047 | 10.38 |
+| C3 | | 100 | 0.087 | 0.061 | 0.044 | band 11.97–13.66 |
+
+### Run 2 result (2026-11-24, NOT passed: author decision needed)
+
+![profile](../Visuals/m03-phase2-run2-profile.png)
+![contours](../Visuals/m03-phase2-run2-contours.png)
+![sheet](../Visuals/m03-phase2-run2-sheet.png)
+
+| Seed | Part A | Part B (1b → 2) | Gate cliff row (1b → 2) | Talus riser, reviewer's contiguous measure (1b → 2; target 90–110) | Score total (1b → 2) |
+|---|---|---|---|---|---|
+| 42 | 12/12 | 9 → 10 (against-dip area now passes) | 80 → 100 | 50 → 60 m | 1.63 → 1.68 |
+| 101 | 12/12 | 11 → 11 | 100 → 100 | 70 → 60 m | 1.84 → 1.89 |
+| 202 | 12/12 | 10 → 10 | 80 → 100 | 60 → 50 m | 1.89 → 2.01 |
+| 303 | 12/12 | 10 → 9 (crest sharpness 115 vs ≤ 112.5) | 100 → 120 | 40 → 40 m | 1.78 → 1.66 |
+
+- pytest `relief/tests` + `landforms/tests`: 93 passed, 8 xfailed, 0 failed (8 min 20 s). Frozen sha256s match.
+- The baseline was regenerated from HEAD's `macro.py`; its totals equal the Run 1b table, so it reproduces.
+
+**Reviewer (fresh opus, 2026-11-24): FAIL.**
+1. The code is right: the profile is continuous at every join, and the real slopes equal the dials. The talus cap binds on 25–33 % of scarp cells.
+2. Cliff tier **met**: 90–120 m on every Seed.
+3. Talus tier **not met**: 40–80 m of contiguous 20–30° riser, barely changed from base. The builder's "talus" figure (any 20–30° cell within 600 m) was unsound: base scored higher on it than the new fields. Dropped.
+4. The 18–36° histogram **did not fill**: 24–30° and 30–36° stay flat, and > 36° overshoot grew on Seeds 101 and 303.
+5. **Scope breach:** the gorge depth uses `(1 − bench_height_share)` and `wu`. Gorge volume rose ×2.3–2.7 (Seed 42 max depth 91 → 121 m). Gorges are a lobe-saddle form, so "do not touch lobes" is broken in effect. The toe and thalweg also moved 20–36 m west.
+6. Seed 202 `crest_height_min` (check_field, outside the gate) went from ok to FAIL (518.6 → 670.1).
+7. **The picture confirms the builder's reading:** C3's scarp is one broad face, about 250 m of contiguous > 20° ground at 26–33°, and about 80 % of C3's lines have no bench at all. The Seeds show a cliff, then a bench, then a thin riser (120–130 m of > 20° ground). The author's two-tier spec and C3 disagree. This is a design question, not a tuning fix.
+8. Within this design, caprock 40 % (hb 0.60) is needed to reach 100 m of > 30°. At 30–35 % the cliff run is 60–80 m.
+
+Builder's verdict: not passed. The cliff tier works; the talus tier, the histogram and scope do not. Stall rule: three tries moved the 24–30° share by ≤ 0.001, so more dial tuning is the wrong method. Nothing committed. The code is left in the working tree for the author's ruling (revert in full if the route changes, per §5.6).
+
+## Visual-audit route (2026-11-24): replaces per-round picture review
+
+**Author's message, verbatim (2026-11-24):** "Run revised prompt" (the revised prompt is §4 of `Resources/Docs/Handoff/m03-visual-audit-review.md`; the author's original request, which it revises, opened: "Instead of asking me to review matplotlib plots round-by-round, build a deterministic visual-feature audit (`relief/visual_audit.py`) measured directly against `C3`, use it to solve our remaining visual irregularities autonomously in at most 3 bounded iterations, clean up the repo, and commit.")
+
+**Design:** `Resources/Docs/Handoff/m03-visual-audit-review.md` §2 (fixes), §4 (steps), §6 (check → owning form). It changes ARCHITECTURE.md §5 for this route: the author signs off one picture at the end, not one per run; the frozen audit stands in between. One form per iteration still holds.
+
+**Split:** wave 0 audit build (opus subagent, owns `Tools/relief/visual_audit.py`, `Tools/relief/tests/test_visual_audit.py`, `Resources/Schemas/landforms/visual_audit.json`) while the main session reverts `macro.py` and regenerates the `c41975e` baseline; wave 1 fresh opus reviewer of the audit; waves 2–6 one form each in `macro.py`/`generator.masks` (main session, coupled: same file, judged by the audit); wave 7 reviewer of the final pass; wave 8 archive (`generator.py`, `round3_archive.py`, tests). Run 2 exports kept as a negative control in `Tools/data/relief_out/run2_negative/`.
+
+### Form 1 design: scarp (builder's choices, logged)
+- One broad face, no bench: `bench_strength` 0, `bench_width_m` 0 (author). The upper riser becomes the face: `scarp_steepness_deg` about 30–32 and `bench_height_share` about 0.35–0.45, so the face spans about 250 m (C3: about 250 m of > 20° ground at 26–33°, 100 m of > 30°). Below it the concave slope keeps `scarp_lower_deg` (26) easing to 8°.
+- Gorge depth decoupled from caprock: new constant `GORGE_DEPTH_SHARE` = 0.30 (Run 1b's `1 − bench_height_share`), so gorge volume stays at Run 1b's while the face widens.
+- Checks owned: audit check 1 and gate `cliff_band_width_m`. Regression guards: Part A 12/12, Part B rows passed at `c41975e`, audit checks 6–7.
+- Iterations: at most 3, on `scarp_steepness_deg` and `bench_height_share` only.
+
+### Form 1 tries (gate guard only; the audit was not ready, so check 1 is still unmeasured)
+Guard: Part A 12/12, no Part B row that passed at `c41975e` fails, `cliff_band_width_m` (> 30° span, band 80–120 m) passes. Exports kept in `Tools/data/relief_out/form1_try1..3/`.
+
+| Try | Face ° / `bench_height_share` | Cliff band 42/101/202/303 (m) | Part B 42/101/202/303 | Regressions |
+|---|---|---|---|---|
+| baseline | 52 cliff + bench / 0.70 | 80/100/80/100 | 9/11/10/10 | – |
+| 1 | 31 / 0.40 | 100/140/140/160 | 11/10/12/10 | cliff band on 101, 202, 303 |
+| 2 | 29 / 0.40 | 100/140/120/140 | 10/10/11/8 | cliff band 101, 303; crest sharpness 303 |
+| 3 (live) | 30 / 0.50 | 80/135/120/120 | 11/10/12/9 | cliff band 101 (135); crest sharpness 303 |
+
+Reading: lowering the angle 31 → 29° barely moved the > 30° span. Quilt texture lifts cells over 30° along the whole face, so the face's length sets the span, not its angle. Cap reached; form 1 waits for audit check 1 before deciding.
+
+### Step 0 result (2026-11-24): audit not sound, route stopped for the author
+See the sub-card `m03-terrain-modelling-2026-11-11--grampians-generator--visual-audit.md`. 4 of 7 scarp checks can't separate a known fault from C3 (bench guard, tortuosity, ribs, bow), and only C5 among the held-out windows has a scarp. Per the route, no form is tuned against an unsound audit. Scarp try 3 is left in `macro.py` (uncommitted); on the audit it passes check 1 on all Seeds; on the gate guard it fails Seed 101's cliff band (135 m) and Seed 303's crest sharpness.
+
+**Author's rulings, verbatim (2026-11-24):** on the crest bow (C3 bows about 400 m against the 220 m rule): "Be guided by c3 - don't hard code values". On the lobe checks that can't see their fault: "Picture for lobes (Recommended)".
+
+Builder's reading (logged; the author may overrule): "don't hard code values" applies to every fixed author number in the audit (crest bow, cliff cover 4–12 %, apron 900/250 m, outlier ≥ 35 m, bench 20°). Each becomes C3's measured value with a tolerance. Checks 2 and 3 become information only; the lobes form ends in one author picture.
+
+### Form 1 (scarp) on the frozen audit (2026-11-24): stopped at the cap
+Try 3 is live in `macro.py` (face 30°, no bench, face = top 50 %). The cap of 3 is reached; under the revised prompt: no commit.
+
+| Check (owner: scarp) | 42 | 101 | 202 | 303 |
+|---|---|---|---|---|
+| 1 profile ≤ 6.86° | 2.14 ok | 2.64 ok | 2.72 ok | 1.76 ok |
+| 1b re-steepening ≤ 1.06° | 1.27 FAIL | 0.00 ok | 0.75 ok | 0.00 ok |
+| 6a cliff cover 1.74–4.23 % | 3.06 ok | 3.79 ok | 3.27 ok | 2.65 ok |
+| Guard: cliff_band 80–120 m | 80 ok | 135 FAIL | 120 ok | 120 ok |
+| Guard: no Part B regression | ok | cliff_band | ok | crest_sharpness |
+
+Later forms, not started: 5a bearing (fails 202/303), 5b bow (fails 42/101/303), 7a/7b outliers (fail 101/202/303).
+Conflict for the author: quilt's frozen texture lifts cells over 30° along the face, so the gate's cliff band (> 30° width) follows face length. A C3-shaped 26–33° face (check 1) and a cliff band of 80–120 m on every Seed pull against each other.
+
+### Author picture review of try 3 (2026-11-24)
+> "To my eye the countours in c3 are far cleaner and that their shape from the peaks, ridges and valleys in a flowing motion"
+> "Seed 101 appears to be the closest"
+
+What sets Seed 101 apart, from measures already taken (`Resources/Docs/Explainers/m03-contour-comparison-try3.md`):
+
+| Feature | 101 | 42 / 202 / 303 |
+|---|---|---|
+| Crest line | One continuous chain of summits | bends / no summits in the south / saddle |
+| Closed hollows at 20 m | 88 (fewest) | 106 / 108 / 96 |
+| Bumps on 0–4° ground | 5.5 m (lowest; C3 3.7) | 8.4 / 5.9 / 6.3 |
+| Scarp face | Smooth, broad, even band | Tighter, or broken |
+| Gate cliff_band_width_m (frozen band 80–120) | **135: fails** | 80 / 120 / 120 |
+| Audit 1b bench | 0.00 (pass) | 1.27 fail / 0.75 / 0.00 |
+
+Conflict: the Seed the author rates closest is the one the frozen gate's cliff band fails.
+> "S42 smooth looks most similar to c3" (Seed 42 with detail under ~250 m removed by a 100 m blur)
+
+Builder's reading: the macro layout is close enough; the fine detail on top (quilt, then rills and breaching) is what looks unclean. Pipeline: `macro` → `quilt` → cubic zoom to 4 m → `_rills` → `_breach` (`generator.hybrid_parts`). Smallest route: blur only the detail quilt adds, inside `generator.hybrid_parts` (quilt.py stays frozen). Blur choice picture: `Resources/Docs/Visuals/m03-contour-blur-choice.png` (40 / 60 / 100 m).
+
+### Author rulings (2026-11-24, verbatim)
+> "Keep c3 at 10m for the reference. If ours should be more noisy because of actual hydration tests then so be it."
+> "We still need to make sure our crest is breaking up into multiple peaks like c3 and that that enforces the ranges, gullies and other features of the slopes"
+
+Builder's reading:
+- No blur to copy C3's contour-made smoothness. Noise that real drainage would make stays. Undrained pits are not that, and are a later step.
+- Next form: **crest peaks drive the slopes.**
+
+## Form 2 design: crest peaks drive spurs and gullies
+Measured on the try 3 Seeds vs C3/C5 at 20 m (crest tracked with `visual_audit.crest`, profile detrended over 500 m, peaks with > 15 m prominence):
+
+| Measure | C3 | C5 | Seeds 42/101/202/303 |
+|---|---|---|---|
+| Crest peaks | 7 | 5 | 7 / 9 / 5 / 8 |
+| Peak spacing (m) | 280–920 | 300–940 | 160–1120 |
+| Crest rise and fall, std (m) | **42** | **44** | **23 / 33 / 29 / 33** |
+| West slope (200–600 m) follows the crest (r) | +0.66 | +0.65 | +0.61 / +0.60 / +0.74 / +0.43 |
+
+Cause in code: saddles come from one fixed period (`lobe_spacing_m` 650, `_lobes`), shallow (`ridge_pinch_strength` 0.35, blurred by warp and quilt). The west gullies use their own period (`west_spur_wavelength_m` 550, `_post`), so they drift out of step with the saddles. The east gorges already sit at the saddles.
+
+Changes, one form, in `macro.py` only:
+1. **Irregular peaks.** Saddle positions are drawn from the Seed (rng (seed, 7)) with spacings in C3's range (about 280–920 m), not a fixed sine. Not a coordinate pin: positions vary with the Seed.
+2. **Deeper saddles.** Fit `ridge_pinch_strength` (and the saddle shape) so the crest rise-and-fall std lands at C3's 42 m (band 31.5–52.5, ±25 %). Note it in Build notes as fitted to C3.
+3. **Slopes follow the peaks.** West gullies head at the saddles and spurs run down from the peaks, on the same along-strike coordinate. A second gully sits mid-interval where a gap is wider than about 2 × 550 m. East gorges stay at the saddles.
+
+Pass:
+- The frozen audit: no judged check that passes on try 3 fails.
+- The guard: Part A 12/12, and no Part B row that passed at c41975e fails.
+- Crest std in band on all 4 Seeds, and the west link ≥ 0.5 on all 4.
+- At most 3 iterations; stall rule applies.
+- A fresh opus reviewer checks the measures and the picture.
+- The author judges the contour strip (C3 + 4 Seeds).
+
+Out of scope: pits and drainage; the gate cliff band question (Seed 101 135 m: gate stays frozen, no author OK); bearing, bow and outliers.
+Split: one builder (opus) owns `macro.py` and its runs; then one reviewer. No parallel split: all one coupled form.
+
+### Form 2 tries (2026-11-24, opus builder, 3 iterations, no pass)
+Try 2 is live in `macro.py` (try 3 reverted; backups in the session scratchpad). Contour strips: `Resources/Docs/Visuals/m03-form2-try{1,2,3}-contours.png`.
+
+| Try | Change | Crest std 42/101/202/303 (band 31.5–52.5) | West link | New guard / audit fails vs scarp try 3 |
+|---|---|---|---|---|
+| 1 | Seed-drawn saddles 280–920 m, SADDLE_POWER 4→1, pinch 0.50, gullies on saddles | 43/53/47/48 | .69–.82 | crest heights, plunge, dip area (101), strike + cliff band (202), cliff band 180 (303); audit 1 on S42, 1b on S303 |
+| 2 | pinch 0.40, SADDLE_LIFT 0.25, FLANK_EASE_MIN 0.75 | **39/47/40/40, all in band** | .65–.81 | Part A stream_bearing S202 88.7 (limit 84.8); crest height min/median S303; dip areas S42/S101; cliff band 180 S303 (S101 now 120, fixed); audit 1 on S42 (8.47), 1b on S202/S303, 7a/7b on S42 |
+| 3 | pinch 0.37, lift 0.15, ease 0.6, talus eases, gullies bend | 36–46 | .65–.84 | Scarp on S42 smeared away; audit frames fail; reverted |
+
+Picture, try 2: every Seed shows a chain of closed summit rings with saddles, like C3 (Seed 101 rounder than C3's long rings). Spurs lining up with peaks: supported by the west link, not visible by eye at 25 m contours.
+Core conflict: deeper saddles change the scarp's height and its along-strike tilt, which moves scarp-coupled frozen rows (crest heights, dip areas, cliff band, scarp profile).
+Pre-existing: `test_macro_never_reads_a_dem_and_is_smooth` fails (0.0595 > 0.05), already 0.0608 at scarp try 3.
+Not reviewed yet by a fresh reviewer.
+
+### Reconciled plan (2026-11-24, awaiting the author)
+The author found the scarp not sheer enough and the slopes running on from the peaks. The plan is in `Resources/Docs/Handoff/m03-plan-reconcile-2026-11-24.md`: Form A (narrow spine, sheer face) comes first, then Form 2 is re-fitted as Form B, plus a discrepancy list and three forks. The new picture format is the heightmap with baked contours (`Resources/Docs/Visuals/m03-plan-heightmap-contours.png`). Nothing is built; `macro.py` holds Form 2 try 2, uncommitted.
+
+Independent review of the plan and all generator scripts (2026-11-24): both PASS WITH CONDITIONS; summary at the end of the plan doc.
+
+### 2026-11-27: baseline, tooling, west lowland
+- Author decisions D1-D3 (all yes): `Resources/Docs/Handoff/m03-finish-and-import-2026-11-25.md`, "Author decisions". Baseline committed as 8ceab94 (`FLANK_EASE_MIN = 1.0`).
+- Tooling (audit ranks 2, 1, 3, skeleton part of 4): `relief/run.py`, `relief/measures.py`, `macro.Skeleton`, provenance in `heightfield.json`. All 12 PNGs byte-identical to `data/relief_out/baseline_d1`. Reviewer: `Handoff/m03-review-2026-11-27-tooling.md`.
+- **Phase 2 run L1, one landform: the west lowland (tier 1 skeleton).** Visible fault: the west side stops on a raised floor 74-156 m above the east floor; C3 falls to the same low ground both sides (`Explainers/m03-west-base-level.md`). Change: `macro_parts` lowers the floor west of the main crest to `thal + west_base_offset_m`, eased in along the dip slope; one new dial. Measure: `measures.skeleton` west-minus-east per third, C3 -1/-18/-11 m.
+
+#### Build notes: west lowland L1 (2026-11-27)
+- Seed 42, west minus east lowest ground per third (N / M / S), C3 -1 / -18 / -11 m:
+
+  | Run | West minus east (m) | Crest height (m) | Review |
+  |---|---|---|---|
+  | Baseline `baseline_d1` | +157 / +117 / +86 | 773 / 666 / 500 | - |
+  | Try 1 `l1_west_lowland` | -7 / +7 / -6 | 776 / 672 / 497 | FAIL: `Handoff/m03-review-2026-11-27-west-lowland.md` (middle out of range; gully cap cut ~35 m pockets) |
+  | Try 3 `l1_try3` | -18 / -7 / -13 | 781 / 660 / 496 | PASS WITH CONDITIONS: `Handoff/m03-review-2026-11-27-west-lowland-try3.md` |
+
+- Try 2 (macro only, not exported): the gullies are capped by the old floor, and the drop eases in over a fixed `west_ease_m`. Deep basins went 23 → 5 (max 20 m, the same as the baseline). Changing the ease width alone did not move the middle third (+9 m at 600-1300 m). Cause: the lowest west ground sits at the Patch edge, where the main dip slope still stands 30-37 m above the base.
+- Try 3 caps the main (k = 0) dip-slope width at `west_ease_m`, so the dip slope ends where the lowland reaches its base. This also changes the dip slope with the lowland off; the reviewer is asked to judge whether that counts as a second landform.
+- Dials, fitted to C3 (Build notes rule):
+  - `west_base_offset_m = -30`: fitted to C3 -1/-18/-11.
+  - `west_ease_m = 1100`: C3 reaches its base 1.30/1.10/0.96 km west of the crest.
+- Macro-only scan, Seed 42 then held-out 101/202/303 at -30/1100:
+  - Seed 42: -22/-11/-17.
+  - 101 and 202: in range.
+  - 303: north -28, out by 8 m.
+  - -40 pushes the held-out Seeds out of range; -25 pushes Seed 42's middle out.
+- Tooling-review fixes F1-F5 applied to `generator.py` and `run.py`. Seed 42 with the lowland off (`west_base_offset_m=1e4`): the 3 PNGs are sha256-identical to `baseline_d1`, run before try 3's dip cap. F7 (NaN when no crest) is not fixed.
+- Pre-existing test failure: `test_quilt.py::test_macro_never_reads_a_dem_and_is_smooth` fails at HEAD 8ceab94 (high-pass 0.062 > 0.05). It is likely from D1 (`unverified`). Try 3 scores 0.061. Full suite: 104 passed, 1 failed (that one).
+- Not committed. Awaits the review, then the author's sign-off of the picture `data/relief_out/l1_try3/contours_vs_c3.png`.
+- Try 3 review conditions (opus, PASS WITH CONDITIONS):
+  - **The dip-width cap is a second landform, a dip-slope change.** It binds on 97 % of main dip-slope cells (median width 1416 → 1100 m). With the lowland off, it alone lowers the west side by 17 m on average and up to 67 m.
+  - The slope 200-800 m west of the crest is steeper:
+    - north 17.8° → 26.6° (C3 20.1°);
+    - middle 8.6° → 15.9° (C3 13.2°).
+  - The author must sign off this crest-side profile as well as the lowland.
+- Known faults for a later run:
+  - (a) The north foot ends in a break: 20° → 2° within 200 m at about 0.9-1.0 km west of the crest. C3 tapers out to 1.3 km.
+  - (b) Distance to the west base is 1.00 / 1.30 / 1.32 km against C3's 1.30 / 1.10 / 0.96: north too short, south too long.
+  - (c) Seed 303 north is −28 m, macro only.
+  - (d) 5b bow is about 20 m worse; it failed before and still fails.
+  - (e) A few small closed rings near x 0.9 km, y 0.5-0.7 km.
+- Gains: deep basins 35 → 9 in the export; hypsometric integral now passes; Part A 12/12.
+- **Author sign-off, 2026-11-27:** "Signed off": L1 try 3, including the steeper crest side (main dip slope capped at 1.1 km). Seen: `l1_try3/contours_vs_c3.png`, `Visuals/m03-review-l1t3-sections.png`, `Visuals/m03-l1t3-relief-compare.png` (try 3 lowers only the west side, by up to 243 m, most in the north; its west slope looks smoother than C3's, by eye only). Not committed.

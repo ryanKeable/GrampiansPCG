@@ -76,6 +76,11 @@ class GrampiansRecipe:
     ravine_width_m: float = 80.0         # round 4: mean width of the creek in the trough floor (x 0.5-1.5 along strike)
     creek_depth_m: float = 5.5           # creek channel in the trough floor (author round 4: 4-7 m, varies along strike)
     valley_rill_depth_m: float = 3.5     # post-quilt MFD rills, 0.4-1 x this deep (author: 1.5-4 m); applied in generator.hybrid
+    west_base_offset_m: float = -30.0    # west lowland (author D2 2026-11-27): west base level, metres above the thalweg at the same
+    #   latitude [fitted to C3, Seed 42 macro: lowest ground west minus east -1 / -18 / -11 m, N / M / S; the east figure includes the
+    #   trough and creek cut, so the offset sits below -10 m]
+    west_ease_m: float = 1100.0          # west lowland: width west of the main crest over which the floor reaches the west base level
+    #   [fitted to C3: base reached 1.30 / 1.10 / 0.96 km west of the crest, N / M / S]
     # Outliers and east upland
     outlier_remnant_strength: float = 0.45   # western low remnants' strength, and the height of the 1-2 east outlier cuestas
     se_ridge_relief_m: float = 65.0          # SE upland NW-trending spur relief, crest to gully (author: 50-80 m)
@@ -133,6 +138,20 @@ GULLY_WARP_M = 80.0
 SOUTH_TAPER_M = 1200.0    # the southern third (author round 4: y = 0-1200 m)
 THALWEG_EDGE_M = 400.0    # the thalweg stays at least this far inside the Patch's east edge
 PERLIN_STD = 0.305
+
+
+@dataclass(frozen=True)
+class Skeleton:
+    """Tier 1 hand-off (structure audit rank 3): where the main range is and the low ground on each side. Cropped to the Patch, row 0 =
+    south, column 0 = west, at cell_m. Per-row arrays have one value per row; the rest are per cell."""
+    cell_m: float
+    crest_line: np.ndarray    # per row: x (m) of the main crest (the k = 0 / k = -1 strata boundary)
+    crest_height: np.ndarray  # per row: pre-blur height (m) on that crest
+    saddles: np.ndarray       # per cell: metres along strike to the nearest saddle (the gorge axes)
+    base_east: np.ndarray     # per cell: thalweg height (m), the east base level
+    base_west: np.ndarray     # per cell: the west base level (m): thal + west_base_offset_m (west lowland), capped by the old plinth
+    dx: np.ndarray            # per cell: metres east of the thalweg
+    er: np.ndarray            # per cell: metres east of the main scarp toe
 
 
 def nodes(r):
@@ -275,8 +294,19 @@ def _structure(r):
     up = _smoothstep(np.clip((dx - VALLEY_HALF_M) / r.east_upland_len_m, 0, 1))
     floor = thal + apron + tv * (np.clip(-dx, 0, W) + np.maximum(dx, 0)) + r.east_upland_rise_m * up   # both sides fall to the thalweg
     hills, face = _outliers(r, er, b, relief0, W, np.percentile(er[m:-m, -m - 1], 5))
+    c = (slice(m, -m), slice(m, -m))
+    ci = np.clip(np.where((k >= 0).any(1), x.shape[1] - 1 - np.argmax((k >= 0)[:, ::-1], 1), 0), 0, x.shape[1] - 1)[m:-m]   # shortcut: the
+    #   easternmost k >= 0 cell per row; a fold island east of the crest would pull it east (none seen), upgrade to a tracked line if one does
+    rows = np.arange(m, x.shape[0] - m)
+    sk = Skeleton(cell_m=r.cell_m, crest_line=x[rows, ci], crest_height=(floor + relief * lobe)[rows, ci], saddles=sad["db"][c],
+                  base_east=thal[c], base_west=np.minimum(thal + (ta / 2 + tv) * W, thal + r.west_base_offset_m)[c], dx=dx[c], er=er[c])
     return dict(k=k, w=w, q=q, amp=amp, lobe=lobe, sad=sad, gl=gl, remnant=remnant, relief=relief, floor=floor + hills, face=face, thal=thal, dx=dx,
-                hills=hills, ga=ga, er=er, W=W, up=up, a=a, b=b, x=x, y=y)
+                hills=hills, ga=ga, er=er, W=W, up=up, a=a, b=b, x=x, y=y, skeleton=sk)
+
+
+def skeleton(r):
+    """Tier 1 of the Recipe at r.cell_m (see Skeleton)."""
+    return _structure(r)["skeleton"]
 
 
 def _outliers(r, er, b, relief0, e_t, er_edge):
@@ -314,7 +344,7 @@ def _post(r, S, base):
     k, w = S["k"], S["w"]
     a, b = S["a"], S["b"]
     ak = S["amp"][np.clip(k + 8, 0, 16)] * np.where(k == 0, S["lobe"], S["remnant"])
-    wd = np.maximum(ak * DIP_SLOPE_SHARE * r.ridge_spacing_m, 4 * r.cell_m)
+    wd = np.maximum(np.where(k == 0, np.minimum(ak * DIP_SLOPE_SHARE * r.ridge_spacing_m, r.west_ease_m), ak * DIP_SLOPE_SHARE * r.ridge_spacing_m), 4 * r.cell_m)   # west lowland try 3: the main dip slope ends within west_ease_m
     t = np.clip(w / wd, 0, 1)                                                  # 0 crest, 1 dip-slope foot
     # Form 2: gullies head at the crest saddles and spurs run down from the peaks, on the lobes' own along-strike coordinate (was their own
     # 550 m period on (seed, 15), which drifted out of step with the saddles; (seed, 15) is now unused). A gap wider than
@@ -353,19 +383,28 @@ def macro(r):
 
 
 def macro_parts(r):
-    """macro() plus, from the same _structure call and cropped alike: dx (m east of the thalweg), thal (thalweg height, m) and floor
-    (1 on the valley floor: east of the main scarp toe, west of the east upland rise, off the outlier cuestas; else 0)."""
+    """macro() plus, from the same _structure call and cropped alike: dx (m east of the thalweg), thal (thalweg height, m) and valley_floor
+    (1 on the valley floor: east of the main scarp toe, west of the east upland rise, off the outlier cuestas; else 0). Was "floor", which
+    in _structure means a height (audit rank 3)."""
     S = _structure(r)
     k, w, amp, ga = S["k"], S["w"], S["amp"], S["ga"]
     ak = amp[np.clip(k + 8, 0, 16)] * np.where(k == 0, S["lobe"], S["remnant"])
     ak1 = amp[np.clip(k + 9, 0, 16)] * np.where(k + 1 == 0, S["lobe"], S["remnant"])
     rel = S["relief"]
-    wd = np.maximum(ak * DIP_SLOPE_SHARE * r.ridge_spacing_m, 4 * r.cell_m)
+    wd = np.maximum(np.where(k == 0, np.minimum(ak * DIP_SLOPE_SHARE * r.ridge_spacing_m, r.west_ease_m), ak * DIP_SLOPE_SHARE * r.ridge_spacing_m), 4 * r.cell_m)   # west lowland try 3: the main dip slope ends within west_ease_m
     dip = ak * np.clip(1 - w / wd, 0, 1) ** r.dip_slope_power
     wu, tr, wl, drop = _scarp_widths(r, ga, ak1, rel, np.where(k + 1 == 0, S["gl"], 0.0))
     u = _scarp(r, r.ridge_spacing_m - w, wu, tr, wl, drop)
     scarp = ak1 * u
     full = S["floor"] + rel * np.maximum(dip, scarp)
+    # west lowland (tier 1, author D2 2026-11-27): west of the main crest (k >= 0) the floor falls from the plinth to the west base level,
+    # eased in over west_ease_m west of the crest with the dip slope's shape, so the drop is 0 on the crest and the east side does not move.
+    # Try 2 (L1 review): a fixed width, not the dip-slope width, which ended past the Patch edge in the middle third.
+    west = k >= 0
+    dw = np.where(west, np.maximum(S["floor"] - (S["thal"] + r.west_base_offset_m), 0), 0.0)
+    t = np.clip((w + np.maximum(k, 0) * r.ridge_spacing_m) / r.west_ease_m, 0, 1)   # metres west of the main crest / ease width
+    full = full - dw * (1 - (1 - t) ** r.dip_slope_power)
+    # gullies stay capped by height above the old floor: capping by the lowered floor cut ~35 m pockets in the SW (L1 review finding 2)
     # round 4: V-notch gorges at the lobe saddles between broad bastions, side walls GORGE_WALL_DEG. Full upper-cliff depth at the lip,
     # 0 at cliff_bay_depth_m back into the plateau and 0 at the foot of the upper riser.
     db = S["sad"]["db"]                                                       # metres along strike from the nearest saddle
@@ -382,8 +421,8 @@ def macro_parts(r):
     z = z + _post(r, S, z)
     m, n = _margin(r), nodes(r)
     c = (slice(m, m + n), slice(m, m + n))
-    floor = ((S["er"] > 0) & (S["dx"] < VALLEY_HALF_M) & (S["hills"] < 1.0)).astype(float)
-    return z[c], dict(dx=S["dx"][c], thal=S["thal"][c], floor=floor[c])
+    valley_floor = ((S["er"] > 0) & (S["dx"] < VALLEY_HALF_M) & (S["hills"] < 1.0)).astype(float)
+    return z[c], dict(dx=S["dx"][c], thal=S["thal"][c], valley_floor=valley_floor[c])
 
 
 

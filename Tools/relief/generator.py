@@ -580,6 +580,30 @@ def masks(z, cell, wet=None):
     return np.dstack([R, G, B]), np.dstack([fl, rim, np.zeros_like(fl) if wet is None else wet])
 
 
+def provenance():
+    """Every upper-case scalar or tuple constant of macro, quilt and generator, plus the git commit and a sha256 of the uncommitted diff
+    under Tools/: the recipe alone cannot tell two code variants apart (structure audit rank 2: Form 2 try 1 vs try 2)."""
+    import hashlib
+    import subprocess
+    from relief import macro, quilt
+    consts = {m.__name__.split(".")[-1]: {k: v for k, v in vars(m).items() if k.isupper() and isinstance(v, (bool, int, float, str, tuple))}
+              for m in (macro, quilt, sys.modules[__name__])}
+
+    def git(*a):
+        try:
+            return subprocess.run(["git", *a], cwd=TOOLS, capture_output=True, check=True).stdout
+        except (OSError, subprocess.CalledProcessError):
+            return None
+    head, diff = git("rev-parse", "HEAD"), git("diff", "HEAD", "--", ".")
+    new = git("ls-files", "--others", "--exclude-standard", "--", ".")     # untracked code (run.py, measures.py) counts too (review F3)
+    if diff is not None and new:
+        for f in sorted(new.decode().split()):
+            diff += f.encode() + b"\0" + (TOOLS / f).read_bytes()
+    return {"constants": consts, "git": {"commit": head.decode().strip() if head else None,
+                                         "diff_sha256": hashlib.sha256(diff).hexdigest() if diff is not None else None,
+                                         "dirty": bool(diff)}}
+
+
 def export(r, z, folder, wet=None):
     """Unreal Mesh Terrain + PCG bundle for one Seed at full cell_m resolution. Images: row 0 = south (y = 0), as the verified Texture Patch spike."""
     from PIL import Image
@@ -606,6 +630,7 @@ def export(r, z, folder, wet=None):
         },
         "masks": {"pcg_splat_rgb.png": "R slope > 40 deg (cliff rock), G 12-40 deg (scree/talus), B < 12 deg (floor/plateau), 2 deg ramps, sum 1",
                   "pcg_flow_and_rims.png": "R log MFD flow accumulation / log(cell count), G convex rim within 3 samples of a > 40 deg face, B wet valley floor: near the central thalweg and under 15 m above it (seasonal wetland flora)"},
+        **provenance(),
     }
     (folder / "heightfield.json").write_text(json.dumps(meta, indent=1) + "\n")
     return folder
@@ -682,8 +707,9 @@ def _breach_path(z, start, zb):
     return np.array(path[::-1], np.int64)
 
 
-def _pits(z, cell, min_m=BREACH_MIN_M, max_m=np.inf):
+def _pits(z, cell, min_m=None, max_m=np.inf):
     """Closed depressions (priority-flood depth > 1 cm, 8-connected) with min_m < depth <= max_m: (labels, their label ids, depth of each)."""
+    min_m = BREACH_MIN_M if min_m is None else min_m   # read at call time, so a relief.run override reaches it (tooling review F1)
     _, _, _, zf = _flood(np.ascontiguousarray(z, dtype=np.float64), cell)
     dep = zf.reshape(z.shape) - z
     lab, n = ndimage.label(dep > 1e-2, np.ones((3, 3)))
@@ -694,10 +720,12 @@ def _pits(z, cell, min_m=BREACH_MIN_M, max_m=np.inf):
     return lab, ids, mx[ids - 1]
 
 
-def _breach(z, cell, min_m=BREACH_MIN_M, max_m=BREACH_MAX_M):
+def _breach(z, cell, min_m=None, max_m=None):
     """Least-cost breaching (Lindsay 2016, simplified, with his depth cap): each closed pit with min_m < depth <= max_m gets an outlet path
     from its lowest cell to lower ground, cut to a near-flat bed at the pit bottom (skipped if that cut would exceed max_m), then widened
     and softened (3-cell max, gaussian sigma 1, flanks clamped 1 cell out) into a ~3-cell gully notch. Only lowers cells; fills nothing; pits of min_m or less, and basins deeper than max_m, are left as they are."""
+    min_m = BREACH_MIN_M if min_m is None else min_m   # read at call time (tooling review F1)
+    max_m = BREACH_MAX_M if max_m is None else max_m
     z = np.array(z, dtype=np.float64)
     nx = z.shape[1]
     for _ in range(BREACH_PASSES):
@@ -723,39 +751,40 @@ def _breach(z, cell, min_m=BREACH_MIN_M, max_m=BREACH_MAX_M):
 def hybrid_parts(r):
     """Hybrid pipeline (author 2026-11-23): relief/macro.py skeleton at the DEM's 10 m, relief/quilt.py real detail, then a cubic resample to
     r.cell_m (401 -> 1001 nodes at 4 m; zoom maps corner to corner, so the spacing is exact), valley-floor rills, then pit breaching.
-    Returns (z, parts): parts is macro_parts' dict (dx, thal, floor) zoomed linearly to z's grid, for macro.valley. Patch only, row 0 = south."""
+    Returns (z, parts): parts is macro_parts' dict (dx, thal, valley_floor) zoomed linearly to z's grid, for macro.valley. Patch only, row 0 = south."""
     from relief import macro, quilt
     z10, p10 = macro.macro_parts(replace(r, cell_m=quilt.CELL_M))
     z10 = quilt.quilt(z10, r.seed, r.strike_bearing_deg)
     f = nodes(r) / z10.shape[0]
     z = ndimage.zoom(z10, f, order=3, mode="nearest")   # output nodes(r); corners map to corners
     parts = {k: ndimage.zoom(v, f, order=1, mode="nearest") for k, v in p10.items()}
-    return _breach(_rills(z, r.cell_m, r.valley_rill_depth_m, parts["floor"]), r.cell_m), parts
+    return _breach(_rills(z, r.cell_m, r.valley_rill_depth_m, parts["valley_floor"]), r.cell_m), parts
 
 
 def hybrid(r):
     return hybrid_parts(r)[0]
 
 
-def main(seeds=SEEDS, r0=None):
+def main(seeds=SEEDS, r0=None, out=None):
     """Runs the hybrid pipeline (macro + quilt). generate() above is the round-3 erosion generator, kept for its tests and history."""
     from relief import grampians_check as gc, macro
     r0 = r0 or macro.GrampiansRecipe()
-    OUT.mkdir(parents=True, exist_ok=True)
+    out = Path(out) if out else OUT
+    out.mkdir(parents=True, exist_ok=True)
     fields = {}
     for s in seeds:
         t = time.time()
         r = replace(r0, seed=s)
         z, parts = hybrid_parts(r)
-        export(r, z, OUT / f"seed_{s}", macro.valley(r, z, parts))
+        export(r, z, out / f"seed_{s}", macro.valley(r, z, parts))
         _, ids, _ = _pits(z, r.cell_m, BREACH_MIN_M, BREACH_MAX_M)
         _, idd, dep = _pits(z, r.cell_m, BREACH_MAX_M)
         print(f"seed {s}: closed pits {BREACH_MIN_M}-{BREACH_MAX_M} m after breaching: {ids.size}; deeper basins left closed: {idd.size} "
               f"(max {dep.max() if dep.size else 0:.1f} m)", flush=True)
         fields[s] = z
         print(f"seed {s}: {z.shape[0]}x{z.shape[1]} at {r.cell_m} m, {z.min():.0f}-{z.max():.0f} m, {time.time() - t:.0f} s", flush=True)
-    gc.validate(r0, fields, OUT)
-    with open(OUT / "validation_summary.md", "a") as f:
+    gc.validate(r0, fields, out)
+    with open(out / "validation_summary.md", "a") as f:
         f.write("\n**Not held out:** the quilt's stamp library includes C3 (author 2026-11-23), so the distribution terms and score compare "
                 "partly against C3's own detail and will read closer than an independent window would.\n")
 
