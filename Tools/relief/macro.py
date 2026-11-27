@@ -7,7 +7,7 @@ Shape (taken from the round-3 relief/generator.py structure, detail stripped):
    ridge_spacing_m across strike, one cuesta per cycle. The main cycle sits on the Mount Difficult base; other hard cycles are Seed-drawn low
    remnants (CYCLE_LO..CYCLE_HI) broken along strike by outlier_remnant_strength.
 3. Per cycle: dip slope falling west (dip_slope_power) and a scarp falling east: a crisp upper cliff (scarp_steepness_deg), a bench tread
-   (bench_*), a gentler talus riser (scarp_lower_deg). The main crest follows the lobe envelope (ridge_pinch_strength, lobe_spacing_m); cliff-top
+   (bench_*), a gentler talus riser (scarp_lower_deg). The main crest follows the lobe envelope (ridge_pinch_strength, saddle_spacing_m); cliff-top
    bays cut back at the saddles (cliff_bay_depth_m). East of the toe, in real metres (distance transform, not strata metres), a concave apron
    wedges from apron_width_north_m to apron_width_south_m down to a meandering thalweg (valley_*); beyond it the floor rises to the east
    upland (east_upland_*), carrying 1-2 outlier cuestas. (author 2026-11-24)
@@ -17,7 +17,7 @@ Shape (taken from the round-3 relief/generator.py structure, detail stripped):
    Rills (valley_rill_depth_m) are cut later, on the quilted surface, in generator.hybrid. (author 2026-11-24)
 Grid: row 0 = SOUTH, column 0 = WEST; nodes 0..size/cell. Seed streams: (seed, 1) warp, (seed, 2) fold, (seed, 3) crest place and cycle
 strengths, (seed, 6) remnant breaks, (seed, 7) lobes, (seed, 8) thalweg meander, (seed, 9) east outliers,
-(seed, 10) SE spurs, (seed, 13-14) gully warps, (seed, 15) west gullies.
+(seed, 10) SE spurs, (seed, 13-14) gully warps; (seed, 15) unused since Form 2 (west gullies follow the saddles).
 """
 import sys
 from dataclasses import dataclass
@@ -48,22 +48,24 @@ class GrampiansRecipe:
     dip_deg: float = 25.0                # bed dip (kept from round 3: sets how wide each unit outcrops)
     ridge_spacing_m: float = 2300.0      # across-strike distance between cuesta crests (kept from round 3)
     # Main scarp (author 2026-11-24)
-    scarp_steepness_deg: float = 52.0    # upper cliff riser, caprock only (author 2026-11-24 round 4: 45-55 deg; was 58)
+    scarp_steepness_deg: float = 30.0    # the one broad scarp face (visual audit, 2026-11-24: C3 ~250 m of > 20 deg at 26-33 deg; was a 52 deg cliff)
     scarp_lower_deg: float = 26.0        # concave talus below the bench: this steep at the bench edge, easing to APRON_TOE_DEG at the toe (26: at 30 it shaded as a second cliff wall, reviewer round 4)
     #   (author round 4: 20-32 deg; was a straight 34 deg riser)
-    bench_strength: float = 0.8          # mid-scarp sandstone bench: 0 tread at full cliff slope, 1 a level tread
-    bench_height_share: float = 0.70     # where on the scarp (0 toe, 1 lip) the bench sits: caprock = top 30 % (author round 4: 30-35 %; was 0.65)
-    bench_width_m: float = 100.0         # tread width (author: 90-110 m)
+    bench_strength: float = 0.0          # mid-scarp bench: 0 none (visual audit 2026-11-24: ~80 % of C3's crest lines have no bench; was 0.8)
+    bench_height_share: float = 0.50     # where the face meets the concave lower slope (0 toe, 1 lip): face = top 50 % (visual audit; was 0.70)
+    bench_width_m: float = 0.0           # tread width: 0, no bench (visual audit 2026-11-24; was 100)
     cliff_bay_depth_m: float = 120.0     # round 4: how far the V-notch gorges at the lobe saddles reach back into the plateau from the lip
     #   (was the depth of broad lip-shifting bays, which left thin antler fingers and +0.012 of > 40 deg ground)
     # Macro layout and lobes
     macro_warp_m: float = 175.0
     macro_warp_len_m: float = 1800.0
-    ridge_pinch_strength: float = 0.35   # saddles lower the main crest by up to this share of its relief
-    lobe_spacing_m: float = 650.0        # along-strike distance between saddles (bastion/lobe length)
+    ridge_pinch_strength: float = 0.40   # saddles lower the main crest by up to this share of its relief (Form 2: fitted to C3's 42 m
+    #   crest rise-and-fall std; was 0.35)
+    saddle_spacing_m: tuple = (280.0, 920.0)   # Form 2: along-strike saddle gaps, each Seed-drawn in this range (C3 peak spacings 280-920 m;
+    #   was a fixed 650 m lobe_spacing_m)
     # Western dip slope (author 2026-11-24): finger spurs and V gullies running down-dip, deepening westward
     west_gully_depth_m: float = 60.0     # author: 45-70 m
-    west_spur_wavelength_m: float = 550.0   # along-strike spur spacing (author: 450-650 m)
+    west_spur_wavelength_m: float = 550.0   # Form 2: gullies head at the saddles; a gap wider than 2x this gets a second, mid-gap gully
     # Apron and central valley (author 2026-11-24)
     apron_width_north_m: float = 900.0   # scarp toe to thalweg, north edge (author: 800-1000 m)
     apron_width_south_m: float = 250.0   # south edge (author: 200-300 m)
@@ -90,7 +92,14 @@ CAP_SHARE = 0.40
 DIP_SLOPE_SHARE = 0.65
 REMNANT_LEN_M = 1200.0
 CYCLE_LO, CYCLE_HI = 0.15, 0.45
-SADDLE_POWER = 4.0
+SADDLE_POWER = 1.0        # Form 2: saddle profile cos(pi/2 x distance to saddle / half-gap)^(2x this); 1 = a full rise and fall
+#   between saddles (was sin^8 on a fixed period: narrow notches the macro blur flattened)
+SADDLE_DEPTH = (0.6, 1.0)  # Form 2: each saddle's depth, share of ridge_pinch_strength, Seed-drawn per saddle (peaks of unequal height)
+FLANK_EASE_MIN = 1.0      # Form 2: the riser's across-strike slope eases at most to this share of scarp_steepness_deg on saddle flanks;
+#   1.0 = ease off (review 2026-11-25: 0.75 cost the face 30 -> 24 deg; author D1 2026-11-27)
+SADDLE_LIFT = 0.25        # Form 2: peaks rise this share of ridge_pinch_strength (the saddle term's mean), so the crest's median height
+#   stays where it was while saddles deepen (try 1 without it: median crest -60 m, Part B crest-height rows
+#   failed; 0.4 overshot the crest minimum in a macro-only check)
 MAIN_ACROSS = (0.35, 0.50)  # author 2026-11-23: the main crest's across-strike place (share of Patch width), Seed-drawn; full dip slope inside
 MIN_RELIEF_SHARE = 0.35
 SCARP_SIGMA_M = 25.0      # the cliff band is blurred at this sigma, not MACRO_SIGMA_M, so the lip stays crisp
@@ -115,6 +124,7 @@ ER_SMOOTH_M = 150.0       # the distance transform creases (medial axis) and rin
 THALWEG_SMOOTH_M = 300.0  # the combined thalweg line is smoothed again this much
 TOE_SMOOTH_M = 1200.0      # the thalweg follows the scarp toe line smoothed this much along y, so a swinging scarp cannot bend it into a loop
 VALLEY_MEANDER2_LEN_M = 2600.0
+GORGE_DEPTH_SHARE = 0.30  # gorge depth at the lip, share of relief: decoupled from bench_height_share (Run 2 reviewer: gorges grew x2.5)
 GORGE_WALL_DEG = 32.0     # V-notch gorge side walls (author round 4: bay side walls 28-36 deg)
 TROUGH_HW_M = (80.0, 300.0)   # trough west half-width: 0.4 x local toe-to-thalweg width, within these
 TROUGH_EAST_HW_M = 250.0  # trough east half-width, +-100 m along strike
@@ -145,21 +155,32 @@ def _smoothstep(u):
 
 
 def _lobes(r, a, b):
-    """Along-strike pattern of the main cuesta: envelope (1 on bastions, 1 - ridge_pinch_strength at the deepest saddle) and the warped
-    along-strike coordinate bb (saddles at bb = L/2 mod L)."""
+    """Along-strike pattern of the main cuesta (Form 2): saddles at Seed-drawn positions along the warped along-strike coordinate bb, gaps
+    drawn in saddle_spacing_m. Returns the envelope (1 + pinch x SADDLE_LIFT on peaks, 1 - pinch x (1 - SADDLE_LIFT) at the deepest saddle) and a dict:
+    db (metres from the nearest saddle: the gorge axes), u (0..1 across the gap from its south saddle) and g (the gap's length)."""
     rng = np.random.default_rng((r.seed, 7))
-    L = r.lobe_spacing_m
-    bb = b + 0.3 * L * _smooth_field(rng, a, b, 2 * L) + rng.uniform(0, L)
-    saddle = np.sin(np.pi * bb / L) ** (2 * SADDLE_POWER) * np.clip(0.7 + 0.3 * _smooth_field(rng, a, b, 3 * L, 2.0), 0.3, 1.0)
-    return 1 - r.ridge_pinch_strength * saddle, bb                              # saddles at bb = L/2 mod L: the gorge axes
+    lo, hi = r.saddle_spacing_m
+    L = 0.5 * (lo + hi)
+    bb = b + 0.15 * L * _smooth_field(rng, a, b, 2 * L, 3.0)                 # saddle lines bend across strike, little along it (gaps kept)
+    span = float(np.abs(bb).max()) + hi
+    s = -span - rng.uniform(0, hi) + np.concatenate([[0.0], np.cumsum(rng.uniform(lo, hi, int(2 * span / lo) + 3))])
+    dep = rng.uniform(*SADDLE_DEPTH, s.size)
+    i = np.clip(np.searchsorted(s, bb), 1, s.size - 1)
+    g = s[i] - s[i - 1]
+    d0, d1 = bb - s[i - 1], s[i] - bb
+    db = np.minimum(d0, d1)
+    saddle = np.where(d0 < d1, dep[i - 1], dep[i]) * np.cos(np.pi * db / g) ** (2 * SADDLE_POWER)   # cos(pi/2 * db / (g/2))
+    return 1 + r.ridge_pinch_strength * (SADDLE_LIFT - saddle), dict(db=db, u=d0 / g, g=g)
 
 
-def _scarp_widths(r, ga, s, rel):
-    """Upper riser, tread and lower riser widths (strata metres) and the tread's drop (height share) for a scarp of strength s."""
+def _scarp_widths(r, ga, s, rel, gl=0.0):
+    """Upper riser, tread and lower riser widths (strata metres) and the tread's drop (height share) for a scarp of strength s. gl: the
+    lip's along-strike slope (tan); Form 2 eases the riser's across-strike slope so the face stays near scarp_steepness_deg overall."""
     hb = r.bench_height_share
     tu = np.tan(np.radians(r.scarp_steepness_deg))
     drop = min((1 - r.bench_strength) * tu * r.bench_width_m / max(r.crest_elevation_m - r.floor_elevation_m, 1.0), 0.5 * hb)
-    wu = np.maximum(ga * s * rel * (1 - hb) / tu, r.cell_m)
+    tq = np.sqrt(np.maximum(tu ** 2 - np.asarray(gl) ** 2, (FLANK_EASE_MIN * tu) ** 2))   # deep saddles' flanks: total slope ~ tu
+    wu = np.maximum(ga * s * rel * (1 - hb) / tq, r.cell_m)
     tr = ga * s * r.bench_width_m
     wl = np.maximum(ga * s * rel * (hb - drop) * 2 / (np.tan(np.radians(r.scarp_lower_deg)) + np.tan(np.radians(APRON_TOE_DEG))), r.cell_m)
     return wu, tr, wl, drop
@@ -207,7 +228,7 @@ def _structure(r):
     relief = relief * (1 - r.south_taper_share * (1 - _smoothstep(np.clip(y / SOUTH_TAPER_M, 0, 1))))   # high north, open south (round 4)
     fold = r.outlier_remnant_strength * relief0 * _smooth_field(np.random.default_rng((r.seed, 2)), a, b, 2.0 * r.macro_warp_len_m, 2.0)
     uplift = r.south_plunge_m_per_km * b / 1000 + fold
-    lobe, bb = _lobes(r, a, b)
+    lobe, sad = _lobes(r, a, b)
     rng = np.random.default_rng((r.seed, 3))
     a_main = (rng.uniform(*MAIN_ACROSS) - 0.5) * r.size_m
     P = r.ridge_spacing_m * np.sin(d)
@@ -226,7 +247,8 @@ def _structure(r):
     k = np.floor(q).astype(int)
     w = (q - k) * r.ridge_spacing_m                                           # distance west of cycle k's crest
     ga = np.maximum(np.hypot(*np.gradient(q * r.ridge_spacing_m, r.cell_m)), 0.2)   # strata metres per real metre (warp + fold stretch)
-    wu, tr, wl, drop = _scarp_widths(r, ga, lobe, relief)
+    gl = np.hypot(*np.gradient(relief * lobe, r.cell_m))                     # the main lip's along-strike slope (lobe varies along strike)
+    wu, tr, wl, drop = _scarp_widths(r, ga, lobe, relief, gl)
     er = ndimage.gaussian_filter(_signed_dist(-(q * r.ridge_spacing_m) - (wu + tr + wl) > 0, r.cell_m), ER_SMOOTH_M / r.cell_m,
                                  mode="nearest")                              # real metres east of the main scarp toe, creases rounded
     m = _margin(r)
@@ -253,7 +275,7 @@ def _structure(r):
     up = _smoothstep(np.clip((dx - VALLEY_HALF_M) / r.east_upland_len_m, 0, 1))
     floor = thal + apron + tv * (np.clip(-dx, 0, W) + np.maximum(dx, 0)) + r.east_upland_rise_m * up   # both sides fall to the thalweg
     hills, face = _outliers(r, er, b, relief0, W, np.percentile(er[m:-m, -m - 1], 5))
-    return dict(k=k, w=w, q=q, amp=amp, lobe=lobe, bb=bb, remnant=remnant, relief=relief, floor=floor + hills, face=face, thal=thal, dx=dx,
+    return dict(k=k, w=w, q=q, amp=amp, lobe=lobe, sad=sad, gl=gl, remnant=remnant, relief=relief, floor=floor + hills, face=face, thal=thal, dx=dx,
                 hills=hills, ga=ga, er=er, W=W, up=up, a=a, b=b, x=x, y=y)
 
 
@@ -294,12 +316,14 @@ def _post(r, S, base):
     ak = S["amp"][np.clip(k + 8, 0, 16)] * np.where(k == 0, S["lobe"], S["remnant"])
     wd = np.maximum(ak * DIP_SLOPE_SHARE * r.ridge_spacing_m, 4 * r.cell_m)
     t = np.clip(w / wd, 0, 1)                                                  # 0 crest, 1 dip-slope foot
-    rng = np.random.default_rng((r.seed, 15))          # 15, not 11: quilt.py's stamp picks use (seed, 11) (ARCHITECTURE.md)
-    L = r.west_spur_wavelength_m
-    bb = b + 0.3 * L * _smooth_field(rng, a, b, 2.5 * L, 0.5) + rng.uniform(0, L)
+    # Form 2: gullies head at the crest saddles and spurs run down from the peaks, on the lobes' own along-strike coordinate (was their own
+    # 550 m period on (seed, 15), which drifted out of step with the saddles; (seed, 15) is now unused). A gap wider than
+    # 2 x west_spur_wavelength_m gets a second gully mid-gap.
+    sad = S["sad"]
+    n = 1 + (sad["g"] > 2 * r.west_spur_wavelength_m)
     rw = np.random.default_rng((r.seed, 13))
-    bb = bb + GULLY_WARP_M * _smooth_field(rw, a, b, STEP_WARP_LEN_M)
-    v = 1 - np.abs(np.sin(np.pi * bb / L))                                     # 1 on a gully axis (V), 0 on a spur crest (round)
+    uw = sad["u"] + GULLY_WARP_M * _smooth_field(rw, a, b, STEP_WARP_LEN_M) / sad["g"]
+    v = 1 - np.abs(np.sin(np.pi * n * uw))                                     # 1 on a gully axis (V), 0 on a spur crest (round)
     gmod = np.clip(0.8 + 0.4 * _smooth_field(rw, a + 911.0, b, 1500.0, 0.3), 0.4, 1.2)   # along-strike strength (across 1500 m, along 450 m)
     above = np.maximum(base - S["floor"], 0)
     gully = np.minimum(r.west_gully_depth_m * gmod * np.clip(t / GULLY_FULL_SHARE, 0, 1) * (w < wd) * ak * v, GULLY_MAX_SHARE * above)
@@ -338,18 +362,17 @@ def macro_parts(r):
     rel = S["relief"]
     wd = np.maximum(ak * DIP_SLOPE_SHARE * r.ridge_spacing_m, 4 * r.cell_m)
     dip = ak * np.clip(1 - w / wd, 0, 1) ** r.dip_slope_power
-    wu, tr, wl, drop = _scarp_widths(r, ga, ak1, rel)
+    wu, tr, wl, drop = _scarp_widths(r, ga, ak1, rel, np.where(k + 1 == 0, S["gl"], 0.0))
     u = _scarp(r, r.ridge_spacing_m - w, wu, tr, wl, drop)
     scarp = ak1 * u
     full = S["floor"] + rel * np.maximum(dip, scarp)
     # round 4: V-notch gorges at the lobe saddles between broad bastions, side walls GORGE_WALL_DEG. Full upper-cliff depth at the lip,
     # 0 at cliff_bay_depth_m back into the plateau and 0 at the foot of the upper riser.
-    L = r.lobe_spacing_m
-    db = np.abs((S["bb"] / L) % 1 - 0.5) * L                                  # metres along strike from the nearest saddle
+    db = S["sad"]["db"]                                                       # metres along strike from the nearest saddle
     back = np.where(k == 0, np.clip(1 - w / ga / r.cliff_bay_depth_m, 0, 1), 0.0)
     front = np.where(k + 1 == 0, np.clip(1 - (r.ridge_spacing_m - w) / wu, 0, 1), 0.0)   # upper riser only: over the tread too it left a
     #   closed hollow at each gorge mouth (reviewer round 4: twin walls on Seed 202)
-    gorge = np.maximum((1 - r.bench_height_share) * rel * S["lobe"] * np.maximum(back, front) - db * np.tan(np.radians(GORGE_WALL_DEG)), 0)
+    gorge = np.maximum(GORGE_DEPTH_SHARE * rel * S["lobe"] * np.maximum(back, front) - db * np.tan(np.radians(GORGE_WALL_DEG)), 0)
     full = full - gorge
     cliff = (((u > 0) & (u < 1) & (scarp >= dip) & (ak1 > 0.5)) | (gorge > 1) | S["face"])   # the main scarp, gorges, outlier cuestas
     pad = ndimage.distance_transform_edt(~cliff) * r.cell_m
