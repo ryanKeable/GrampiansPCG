@@ -36,7 +36,7 @@ Seed + GrampiansRecipe dials
 | `grampians_check.py`, `gen/`, `landforms/` | The measures and the sheet | Exported grids, C2–C6 windows | Scores and pictures | Change during Phase 2 (frozen) |
 
 Contract rules:
-- `GrampiansRecipe` lives only in `macro.py`. Round-3 code moves to `round3_archive.py`.
+- `GrampiansRecipe` lives only in `macro.py`. Round-3 code was deleted (2026-11-28 audit fix 6; git history keeps it).
 - Each layer uses its own Seed stream number. No two layers share one. Streams in use: macro 1–3, 6–10, 13, 14; quilt 11, 12 (frozen). **macro's west gullies move from `(seed, 11)` to `(seed, 15)`** (author 2026-11-24), so `quilt.py` stays untouched. This is a Phase 1 fix because it is a correctness bug. It changes the gully pattern, so the west slope is judged again by picture.
 - The macro and quilt split at the same sigma (120 m). Changing it in one place means changing it in both.
 
@@ -71,7 +71,7 @@ Rule (approved): **macro may hold these named deterministic forms, with zero ran
 
 | Measure | Known fault | Audit task |
 |---|---|---|
-| `gen/common.py` `to20` | Writes 0 m into the last row and column on grids that are not 400 or 200 cells | Fix, or route callers (`gen/stages.py:87`, `gen/render.py:21,39`) to `to200`; flat-grid round-trip test |
+| `gen/common.py` `to20` | Writes 0 m into the last row and column on grids that are not 400 or 200 cells | Fix, or delete it: its callers (`gen/stages.py`, `gen/render.py`) were deleted 2026-11-28 (audit fix 6); check no caller is left |
 | `generator.py` `to201` | Not yet audited | Flat-grid and ramp round-trip test |
 | `strike_deg` | Band is C3's own sub-windows (±6°); C2, C4, C5, C6 fail | Band from C2–C6; add a crest-line strike |
 | `crest_height_*` | Pools spurs; on Seeds it swings 583–709 m with the threshold | Main crest only; stable within 10 m across thresholds |
@@ -115,7 +115,7 @@ Order (set by the author 2026-11-24; replaces the handoff doc's order):
    So Run 2 widens the 34 m wire cliff to the full escarpment without failing the frozen > 30° row: only the cliff tier counts in that row.
 3. Lobes: remove the horizontal ladder ribs.
 4. West dip slope: broad valleys.
-5. Cleanup: `round3_archive.py` and a single `GrampiansRecipe`. Only the dead round-3 code moves: `GrampiansRecipe` (line 46), `structure`, `lobes`, `joints`, `profile`, `hardness`, `erode`, `rock_texture`, `generate` and their helpers. `export`, `masks`, `slope_deg`, `to201`, `_flood`, `_area_mfd`, `nodes` and `_rills` stay live in `generator.py` (X4). Scratch callers (`sketches/`, `survey_scratch/`) are pointed at the archive.
+5. Cleanup (done 2026-11-28, audit fix 6: deleted, not archived): a single `GrampiansRecipe`. The dead round-3 code went: `GrampiansRecipe` (line 46), `structure`, `lobes`, `joints`, `profile`, `hardness`, `erode`, `rock_texture`, `generate` and their helpers. `export`, `masks`, `slope_deg`, `to201`, `_flood`, `_area_mfd`, `nodes` and `_rills` stay live in `generator.py` (X4). The scratch callers (`sketches/`, `survey_scratch/`) were deleted with it.
 
 ## 6. Phase 3: Unreal integration gate
 
@@ -129,6 +129,10 @@ Runs after Phase 2 cleanup (run 5), before any terrain ships (author 2026-11-24)
 | Rock and flora placement | PCG reads `pcg_splat_rgb.png` and `pcg_flow_and_rims.png`: rock on the cliff and rim masks, scree flora on talus, wetland flora on the wet valley floor |
 
 The author signs off an in-editor screenshot of each check.
+
+The export contract (row/column sides, Z encoding, registration, mask channels, north axis, patch coverage status) is `CONTRACT` in `relief/contract.py`; `export` copies it into `heightfield.json` under `contract`. Importer copy: `Tools/unreal/`.
+
+**In-editor mirror check (judged on screen).** Import the L-marker export (`contract.write_marker_export`; never in normal exports). Open the top view with east (+X) to the right and read the axis widget to note which way +Y points on screen. The L is a 400 m arm with a 200 m foot, south-west corner at heightfield (1000 m, 3500 m), world (-1000 m, +1500 m). Pass = an upright L: arm up the screen (north up), foot to the right (east). A mirror: arm down the screen (foot still right), or foot to the left. Unreal is left-handed, so with north = +Y and +X right the arm is expected to point down: that is the mirror, and what +Y does in the 5.8 top view is `unverified`. A failing check does not flip anything; whether to flip rows on export, set patch Y scale -1, or accept the mirror is the author's open decision (`contract.handedness_note`).
 
 ## 7. Sources
 

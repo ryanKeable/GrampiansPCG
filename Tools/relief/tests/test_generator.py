@@ -1,7 +1,6 @@
-"""GrampiansRecipe generator: determinism, grid size, hardness re-query, export round trip. Runs at cell_m = 20 (201 x 201) to stay fast."""
+"""generator.py live helpers: grid size, validation resample, export round trip, valley-floor rills, pit breaching. Small synthetic grids."""
 import json
 import sys
-from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -9,37 +8,17 @@ import pytest
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # Tools/, so "import relief" works
-from relief import generator as g  # noqa: E402
+from relief import generator as g, macro  # noqa: E402
 
 pytestmark = pytest.mark.fast
 
-R20 = g.GrampiansRecipe(seed=42, cell_m=20.0)
+R20 = macro.GrampiansRecipe(seed=42, cell_m=20.0)
 
 
-@pytest.fixture(scope="module")
-def field():
-    st = {}
-    return g.generate(R20, st), st
-
-
-def test_same_seed_same_field_other_seed_differs(field):
-    z, _ = field
-    assert np.array_equal(z, g.generate(R20))
-    assert not np.array_equal(z, g.generate(replace(R20, seed=101)))
-
-
-def test_cell_dial_sets_grid(field):
-    z, _ = field
-    assert g.nodes(R20) == 201 and g.crop(R20, z).shape == (201, 201)
-    assert g.nodes(g.GrampiansRecipe()) == 1001
-    assert g.to201(R20, g.crop(R20, z)).shape == (201, 201)
-
-
-def test_sediment_mass_balance(field):
-    _, st = field                          # eroded volume change equals minus what left through the grid edge
-    dv = (st["eroded"] - st["detail"]).sum() * R20.cell_m ** 2
-    assert abs(dv + st["S"]["outflow_m3"]) < 1e-6 * max(abs(dv), 1.0) + 1.0
-    assert st["S"]["sed"].min() >= 0 and st["S"]["sed"].max() > 0
+def test_cell_dial_sets_grid():
+    assert g.nodes(R20) == 201 and g.nodes(macro.GrampiansRecipe()) == 1001
+    assert g.to201(R20, np.zeros((201, 201))).shape == (201, 201)
+    assert g.to201(macro.GrampiansRecipe(), np.zeros((1001, 1001))).shape == (201, 201)
 
 
 def test_validation_resample_keeps_edges():
@@ -50,15 +29,10 @@ def test_validation_resample_keeps_edges():
         assert z.shape == (200, 200) and np.allclose(z, 400.0)
 
 
-def test_hardness_has_soft_and_hard_rock(field):
-    z, st = field
-    hd = g.hardness(R20, st["S"], z)
-    assert hd.min() > 0 and hd.max() <= 1.0 + 1e-9
-    assert (hd <= g.soft(R20) + 1e-6).mean() > 0.05 and (hd > 0.9).mean() > 0.01  # Silverband/outside-stack soft, caps hard
-
-
-def test_export_round_trip(field, tmp_path):
-    z = g.crop(R20, field[0])
+def test_export_round_trip(tmp_path):
+    x = np.arange(201)[None, :] + np.zeros((201, 1))
+    y = x.T                                          # row 0 = south
+    z = 300.0 + np.clip(x - 100, 0, 20) * 24.0 * (y >= 120) + y * 0.2   # face in the north only, gentle north tilt: catches row flips
     g.export(R20, z, tmp_path)
     meta = json.loads((tmp_path / "heightfield.json").read_text())
     h = np.asarray(Image.open(tmp_path / "heightfield_16bit.png")).astype(float) / 65535 * meta["hmax_m"]

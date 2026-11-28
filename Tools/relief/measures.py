@@ -20,12 +20,20 @@ def seed_grid(folder, seed):
 
 
 def skeleton(z20):
-    """Per latitude third: crest height, lowest ground west and east of the crest (medians over lines), and west minus east."""
-    rows, cols = crest(z20)
+    """Per latitude third: crest height, lowest ground west and east of the crest (medians over lines), and west minus east.
+    No crest, or a third with no qualifying line, gives None values (a fail), never NaN in the JSON (review F7)."""
+    blank = {"crest_height_m": None, "lowest_west_m": None, "lowest_east_m": None, "west_minus_east_m": None, "n_lines": 0}
+    found = crest(z20)
+    if found is None:
+        return {name: dict(blank) for name in THIRDS}
+    rows, cols = found
     n = z20.shape[0]
     out = {}
     for t, name in enumerate(THIRDS):
         k = (rows >= t * n // 3) & (rows < (t + 1) * n // 3) & (cols >= WEST_MIN_CELLS)
+        if not k.any():
+            out[name] = dict(blank)
+            continue
         r, c = rows[k], cols[k]
         west = float(np.median([z20[i, :j].min() for i, j in zip(r, c)]))
         east = float(np.median([z20[i, j:].min() for i, j in zip(r, c)]))

@@ -20,7 +20,7 @@ strengths, (seed, 6) remnant breaks, (seed, 7) lobes, (seed, 8) thalweg meander,
 (seed, 10) SE spurs, (seed, 13-14) gully warps; (seed, 15) unused since Form 2 (west gullies follow the saddles).
 """
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 import numpy as np
@@ -48,12 +48,18 @@ class GrampiansRecipe:
     dip_deg: float = 25.0                # bed dip (kept from round 3: sets how wide each unit outcrops)
     ridge_spacing_m: float = 2300.0      # across-strike distance between cuesta crests (kept from round 3)
     # Main scarp (author 2026-11-24)
-    scarp_steepness_deg: float = 30.0    # the one broad scarp face (visual audit, 2026-11-24: C3 ~250 m of > 20 deg at 26-33 deg; was a 52 deg cliff)
-    scarp_lower_deg: float = 26.0        # concave talus below the bench: this steep at the bench edge, easing to APRON_TOE_DEG at the toe (26: at 30 it shaded as a second cliff wall, reviewer round 4)
+    scarp_steepness_deg: float = 35.0    # the one broad scarp face (A2, author signed off a3_s35_l32_h50 2026-11-28: east drop at 300 m fitted to
+    #   C3 per third; was 30 from the visual audit 2026-11-24, C3 ~250 m of > 20 deg at 26-33 deg)
+    scarp_lower_deg: float = 32.0        # A2 2026-11-28 (was 26). Concave talus below the bench: this steep at the bench edge, easing to APRON_TOE_DEG at the toe (26: at 30 it shaded as a second cliff wall, reviewer round 4)
     #   (author round 4: 20-32 deg; was a straight 34 deg riser)
     bench_strength: float = 0.0          # mid-scarp bench: 0 none (visual audit 2026-11-24: ~80 % of C3's crest lines have no bench; was 0.8)
     bench_height_share: float = 0.50     # where the face meets the concave lower slope (0 toe, 1 lip): face = top 50 % (visual audit; was 0.70)
     bench_width_m: float = 0.0           # tread width: 0, no bench (visual audit 2026-11-24; was 100)
+    # Valley frame (author 2026-11-28, "Decouple outliers first"): a reference face whose toe places the thalweg line and the east
+    #   outliers, so face dials change the face and apron only [fitted to the signed-off L1 face, l1_try3]
+    valley_frame_scarp_deg: float = 30.0
+    valley_frame_lower_deg: float = 26.0
+    valley_frame_bench_share: float = 0.50
     cliff_bay_depth_m: float = 120.0     # round 4: how far the V-notch gorges at the lobe saddles reach back into the plateau from the lip
     #   (was the depth of broad lip-shifting bays, which left thin antler fingers and +0.012 of > 40 deg ground)
     # Macro layout and lobes
@@ -270,10 +276,14 @@ def _structure(r):
     wu, tr, wl, drop = _scarp_widths(r, ga, lobe, relief, gl)
     er = ndimage.gaussian_filter(_signed_dist(-(q * r.ridge_spacing_m) - (wu + tr + wl) > 0, r.cell_m), ER_SMOOTH_M / r.cell_m,
                                  mode="nearest")                              # real metres east of the main scarp toe, creases rounded
+    rf = replace(r, scarp_steepness_deg=r.valley_frame_scarp_deg, scarp_lower_deg=r.valley_frame_lower_deg,
+                 bench_height_share=r.valley_frame_bench_share)
+    ef = ndimage.gaussian_filter(_signed_dist(-(q * r.ridge_spacing_m) - sum(_scarp_widths(rf, ga, lobe, relief, gl)[:3]) > 0, r.cell_m),
+                                 ER_SMOOTH_M / r.cell_m, mode="nearest")      # the same, east of the valley frame's toe
     m = _margin(r)
     # round 4: the thalweg is its own line, one x per row (so it cannot loop): the toe line smoothed TOE_SMOOTH_M along y, plus the apron
     # wedge and a long two-sine meander, kept THALWEG_EDGE_M inside the east edge. shortcut: per row, not per strike line (7.8 deg off)
-    toe = np.where((er > 0) & (er < 600), x - er, np.nan)
+    toe = np.where((ef > 0) & (ef < 600), x - ef, np.nan)
     ok = ~np.isnan(toe).all(1)
     toe = np.nanmedian(toe[ok], 1)
     toe = np.interp(np.arange(x.shape[0]), np.flatnonzero(ok), toe)
@@ -293,7 +303,7 @@ def _structure(r):
     apron = ta / 2 * W * (1 - np.clip(er / W, 0, 1)) ** 2                     # concave: APRON_TOE_DEG at the toe, 0 at the thalweg
     up = _smoothstep(np.clip((dx - VALLEY_HALF_M) / r.east_upland_len_m, 0, 1))
     floor = thal + apron + tv * (np.clip(-dx, 0, W) + np.maximum(dx, 0)) + r.east_upland_rise_m * up   # both sides fall to the thalweg
-    hills, face = _outliers(r, er, b, relief0, W, np.percentile(er[m:-m, -m - 1], 5))
+    hills, face = _outliers(r, ef, b, relief0, np.maximum(ef - dx, 60.0), np.percentile(ef[m:-m, -m - 1], 5))
     c = (slice(m, -m), slice(m, -m))
     ci = np.clip(np.where((k >= 0).any(1), x.shape[1] - 1 - np.argmax((k >= 0)[:, ::-1], 1), 0), 0, x.shape[1] - 1)[m:-m]   # shortcut: the
     #   easternmost k >= 0 cell per row; a fold island east of the crest would pull it east (none seen), upgrade to a tracked line if one does

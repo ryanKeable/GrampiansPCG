@@ -16,10 +16,10 @@
  * Targets: every /Game/... (or /<Plugin>/...) path string in tool_input maps to Content/...(.uasset|.umap) (a folder
  * maps to all files under it). If none resolve to existing files, fall back to every Content/ file modified since the
  * newest existing snapshot (all of Content/ on the first snapshot). Plugin mounts are not resolved (shortcut).
- * Project root: $CLAUDE_PROJECT_DIR, else payload cwd. Keeps the newest KEEP snapshots.
+ * Project root: $CLAUDE_PROJECT_DIR, else payload cwd. Deletes snapshots older than KEEP_DAYS.
  */
 const fs = require('fs'), path = require('path');
-const KEEP = 20;
+const KEEP_DAYS = 7;   // prune by age, not count: a busy session must not prune its own pre-session snapshot
 const READ = new Set('get list describe find search query read is has discover count view'.split(' '));
 const WRITE = new Set('add remove delete set create update save spawn execute run connect disconnect apply import move rename duplicate reposition draw reset clear modify edit write replace'.split(' '));
 
@@ -78,8 +78,8 @@ function main() {
     fs.copyFileSync(f, to);
   }
   const all = path.join(root, 'Backup', 'snapshots');
-  const dirs = fs.readdirSync(all).sort();
-  for (const old of dirs.slice(0, Math.max(0, dirs.length - KEEP))) fs.rmSync(path.join(all, old), { recursive: true, force: true });
+  const cut = Date.now() - KEEP_DAYS * 864e5;
+  for (const old of fs.readdirSync(all)) if (old !== stamp && fs.statSync(path.join(all, old)).mtimeMs < cut) fs.rmSync(path.join(all, old), { recursive: true, force: true });
 }
 try { main(); } catch { /* fail open */ }
 process.exit(0);

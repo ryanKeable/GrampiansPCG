@@ -19,6 +19,11 @@ from relief import grampians_check as gc, generator, macro, measures, visual_aud
 OUT = generator.TOOLS / "data" / "relief_out"
 
 
+def f0(v, w=0):
+    """A measure for print: None (no crest, review F7) shows as 'none'."""
+    return f"{'none':>{w}}" if v is None else f"{v:{w}.0f}"
+
+
 def parse(items):
     """['dip_deg=30', 'FLANK_EASE_MIN=1.0'] -> (dials, consts). Quilt is frozen, so its constants are refused."""
     from relief import quilt
@@ -98,14 +103,14 @@ def main(argv=None):
     for s in a.seeds:
         g = measures.seed_grid(folder, s)
         sk[str(s)] = measures.skeleton(g)
-        grids.append((f"seed {s}", c3, g, " / ".join(f"{sk[str(s)][th]['west_minus_east_m']:.0f}" for th in measures.THIRDS)))
+        grids.append((f"seed {s}", c3, g, " / ".join(f0(sk[str(s)][th]['west_minus_east_m']) for th in measures.THIRDS)))
     picture(folder / "contours_vs_c3.png", a.name, grids)
     wall["measures_picture"] = round(time.time() - t, 1)
     print(f"{'third':8}{'crest C3':>10}{'crest':>8}{'W-E C3':>9}{'W-E':>8}   seeds {a.seeds}")
     for s in a.seeds:
         for th in measures.THIRDS:
-            print(f"{th:8}{sk['C3'][th]['crest_height_m']:10.0f}{sk[str(s)][th]['crest_height_m']:8.0f}"
-                  f"{sk['C3'][th]['west_minus_east_m']:9.0f}{sk[str(s)][th]['west_minus_east_m']:8.0f}   seed {s}")
+            print(f"{th:8}{f0(sk['C3'][th]['crest_height_m'], 10)}{f0(sk[str(s)][th]['crest_height_m'], 8)}"
+                  f"{f0(sk['C3'][th]['west_minus_east_m'], 9)}{f0(sk[str(s)][th]['west_minus_east_m'], 8)}   seed {s}")
     (folder / "run.json").write_text(json.dumps({
         "argv": sys.argv[1:] if argv is None else list(argv), "seeds": a.seeds, "dials": dials, "constants": consts,
         "recipe": asdict(r0), "provenance": generator.provenance(), "skeleton": sk, "wall_s": wall}, indent=1, default=str) + "\n")

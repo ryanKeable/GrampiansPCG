@@ -844,3 +844,118 @@ Independent review of the plan and all generator scripts (2026-11-24): both PASS
   - (e) A few small closed rings near x 0.9 km, y 0.5-0.7 km.
 - Gains: deep basins 35 → 9 in the export; hypsometric integral now passes; Part A 12/12.
 - **Author sign-off, 2026-11-27:** "Signed off": L1 try 3, including the steeper crest side (main dip slope capped at 1.1 km). Seen: `l1_try3/contours_vs_c3.png`, `Visuals/m03-review-l1t3-sections.png`, `Visuals/m03-l1t3-relief-compare.png` (try 3 lowers only the west side, by up to 243 m, most in the north; its west slope looks smoother than C3's, by eye only). Not committed.
+
+### 2026-11-28: A2 east face (tier 2, profile), Seed 42
+Landform: the east face. The fault was that the east drop 300 m east of the crest was short of C3 in the middle and south thirds. Runs went through `relief.run` with dials only (no code change), starting from the signed-off L1 try 3 state. The measure is the scratch `a2_measure.py`: tracked crest (`measures.crest`), median per third.
+
+| Run | Dials | East drop at 300 m, N/M/S (m) | Part A | Part B | Crest rise-and-fall (m) |
+|---|---|---|---|---|---|
+| C3 | | 164 / 159 / 136 | | | 55 |
+| 8ceab94 | | 162 / 111 / 103 | 12 | 11 | 37 |
+| l1_try3 | | 160 / 131 / 103 | 12 | 12 | 40 |
+| a2_s35 | face 35 | 169 / 119 / 103 | 12 | 11 | 40 |
+| a2_s40 | face 40 | 178 / 117 / 118 | 12 | 12 | 36 |
+| a2_s35_hb40 | face 35, riser share 0.6 | 166 / 133 / 103 | 12 | 10 | 41 |
+| **a2_s35_lo30** | **face 35, talus 30** | **159 / 154 / 116** | **12** | **11** | **39** |
+| a2_s30_lo30 | talus 30 | 141 / 126 / 101 | 12 | 12 | 41 |
+| a2_s40_lo30 | face 40, talus 30 | 181 / 162 / 116 | 12 | 10 | 40 |
+
+- Face angle alone barely moves the drop at 300 m. The face is built as an upper riser over the top half of the relief, then a concave talus from `scarp_lower_deg` down to 8°. The drop 300 m out is mostly talus.
+- The candidate is `a2_s35_lo30`. It is within 5 m of C3 in the north and middle. The south is 20 m short in every variant, and the south crest is about 40 m below C3's (482–488 m against 525 m), so that gap is probably skeleton tier, not the face (`unverified` until the reviewer checks it).
+- Review: `Handoff/m03-review-2026-11-28-a2-east-face.md`. **FAIL as a one-landform run.** The gain in the middle third is real, not a crest-pick artefact; most of the south gain is the crest pick. The run fails on two counts:
+  1. The east outlier hills grow 50–135 m, and audit 7a goes 1 → 3. `_outliers` sizes and places the hills from the scarp toe (`er`, `e_t`), so a narrower face moves them.
+  2. The frozen Part B `cliff_band_width_m` reads 140 m against a band of 80–120 m: a 35° riser over half the relief is too wide a > 30° band.
+  The south is short because the face is too low (183 m against C3's 200 m), not too gentle. The crest also drops 9–20 m in every third.
+
+Round 2, the two-tier face (the author's 2026-11-24 ruling: short cliff over 30°, then talus under 30°):
+
+| Run | Dials | East drop at 300 m, N/M/S (m) | Part B | cliff band (m) | 7a outliers | 5b bow (m) |
+|---|---|---|---|---|---|---|
+| l1_try3 | | 160 / 131 / 103 | 12 | 120 | 1 pass | −23.5 |
+| a2t_c40_h70_l26 | face 40, riser 30 %, talus 26 | 153 / 144 / 94 | 12 | 100 | 0 FAIL | −30.8 |
+| a2t_c40_h70_l28 | face 40, riser 30 %, talus 28 | 165 / 141 / 80 | 11 | 100 | 2 pass | 2.2 |
+| a2t_c40_h65_l28 | face 40, riser 35 %, talus 28 | 169 / 151 / 115 | 11 | 120 | 0 FAIL | −10.6 |
+
+**Stalled on dials (2 rounds, 9 tries).** Every face shape moves the outliers (7a: 0–3), because they hang off the scarp toe. That is a sideways link from tier 2 into the forms tier. Recommended route: anchor `_outliers` to the thalweg (skeleton) instead of the toe, as its own run, checking that at L1's face the outliers keep their count and roughly their place (7a = 1). Then redo A2 with `a2t_c40_h65_l28` as the starting dials. The author decides.
+
+### 2026-11-28: small items
+- F7 fixed: `measures.skeleton` returns None per third when there is no crest or no line, never NaN. `run.py` prints "none". Two tests were added to `relief/tests/test_measures.py` (5 passed).
+- `visual_audit.py` is tracked since 992222d, so its freeze can be checked. Closed.
+- `test_quilt::test_macro_never_reads_a_dem_and_is_smooth` still fails (0.062 > 0.05). This is the known mask artefact: the test masks only ground over 35°, and the face is now 30–35°. Logged only, because changing a frozen test needs the reviewer and the author. The proposal stands: mask at `scarp_steepness_deg − 2°`.
+
+### 2026-11-28: outlier decouple, design (author: "Decouple outliers first")
+- Measured cause (Seed 42, macro at 10 m). `_outliers` scales each hill by its room, `er_edge − 150 − W90 − OUTLIER_GAP_M`, and both terms are counted from the face toe. From L1 to face 35° / talus 30°, `er_edge` goes 1429 → 1693 m, the room 260 → 643 m and the scale 0.49 → 1.0, so the hills double (max 48 → 98 m). The thalweg also follows the toe (`xt ≈ toe + apron width`, soft-clamped near the edge): middle-third thalweg x 2715 → 2542 m. So anchoring to the thalweg alone is not enough. The link runs face → toe → thalweg → outliers.
+- Fix at the tier boundary: a **valley frame**. `_structure` computes a second toe, `er_frame`, with `_scarp_widths` on a reference face. Three new recipe dials (skeleton tier) set that face: `valley_frame_scarp_deg` 30, `valley_frame_lower_deg` 26, `valley_frame_bench_share` 0.5, i.e. today's face, fitted to the signed-off L1 (Build note). The thalweg line (`toe`) and `_outliers` (er, W, er_edge) use the frame. The drawn face, the apron and the floor still use the real `er`, so a narrower face gives a wider apron and nothing else east of the toe moves.
+- Checks:
+  1. At L1 dials, Seed 42 PNG sha256 identical to `l1_try3` (frame = face). Only the recipe JSON gains 3 keys.
+  2. At A2 dials (`s35_lo30`, `c40_h65_l28`): the thalweg x and the outlier hills are identical to L1 in the macro; 7a = 1.
+  3. Seed 42 contour pair, then an opus reviewer, then the author's picture.
+- Not changed: `quilt.py`, the frozen measures, Seed streams, the face code.
+
+### 2026-11-28: outlier decouple, build notes
+- `macro.py`: three dials `valley_frame_*` (30 / 26 / 0.5, fitted to L1). `ef` is the toe distance of the frame face (same `_scarp_widths`, same smoothing). `toe`, so the thalweg `xt`, and `_outliers` (er, W, er_edge) use `ef`. The face, apron and floor keep `er`. 12 lines.
+- Results (Seed 42):
+
+  | Run | Dials | PNG vs l1_try3 | Part B | Cliff band (m) | 7a | Drop at 300 m N/M/S (m) |
+  |---|---|---|---|---|---|---|
+  | od_l1 | defaults | sha256 identical | 12 | 120 | 1 | 160/131/103 |
+  | od_s35_lo30 | 35° / talus 30° | n/a | 12 (was 11) | 120 (was 140 FAIL) | 2 (was 3 FAIL) | 175/149/105 |
+  | od_c40_h65_l28 | 40° / 0.65 / 28° | n/a | 12 (was 11) | 100 | 1 (was 0) | 174/142/85 |
+  | C3 | | | | | | 164/159/136 |
+
+- Macro at 10 m: the outlier hills (max 47.8 m, 0.149 km² over 20 m) and the thalweg `dx` are bit-identical across the three face settings.
+- 7a = 2 at s35 still passes. The audit's thalweg is the lowest ground east of the real toe, so it shifts with the apron, while the hills don't.
+- Pictures: `relief_out/od_*/contours_vs_c3.png`. Review: `Handoff/m03-review-2026-11-28-outlier-decouple.md`.
+- Review: **PASS WITH CONDITIONS** (opus, `Handoff/m03-review-2026-11-28-outlier-decouple.md`). Hills and `dx` stay identical across a 45-case face grid. Tests: 107 passed (`relief/tests`, smoothness excluded).
+- Condition, logged: the valley frame holds for `scarp_lower_deg` ≥ 24 and `bench_height_share` ≤ 0.65. Wider faces push the real toe within 150 m of the thalweg (lower 20°, share ≥ 0.5), or east of it (share 0.75).
+  - Before going outside that range, add the guard `xt ≥ real toe + 150`.
+  - The guard re-links the thalweg to the face wherever it acts, so it is not added now.
+- 7b prominence fails in all three runs, as at L1. It passed earlier only because the hills had doubled. This is not a new regression.
+- Waiting on the author's picture sign-off. Then A2 from `od_c40_h65_l28`.
+
+### 2026-11-28: A2 redo after the outlier decouple, design
+Author's last message (verbatim): "Signed off, do A2". Outlier decouple signed off.
+- Dials: `scarp_steepness_deg`, `scarp_lower_deg`, `bench_height_share` only. Stay inside the frame's range (talus ≥ 24°, share ≤ 0.65).
+- Start: `od_c40_h65_l28` (174/142/85) and `od_s35_lo30` (175/149/105).
+- Pass (set before running; the reviewer judges against these):
+  1. East drop at 300 m within ±10 % of C3 in the north (148–180) and middle (143–175) thirds.
+  2. The south is reported, not gated: it is short because of face height (skeleton tier).
+  3. Part B ≥ 12/14, with `cliff_band_width_m` 80–120. Audit 7a passes.
+  4. No audit row fails that passes at L1, except 1b, which the reviewer judges.
+  5. The median east profile picture vs C3, per third.
+- Round 1: 6 tries in parallel. Stall rule: if no try beats both starts on the middle drop with the cliff band in range, stop and report.
+
+### 2026-11-28: A2 redo, rounds 1–2 (Seed 42)
+| Run | Face / talus / share | Drop at 300 m N/M/S (m) | Part B | Cliff band (m) | Audit fails beyond L1 |
+|---|---|---|---|---|---|
+| od_l1 | 30 / 26 / 0.50 | 160/131/103 | 12 | 120 | none |
+| **od_s35_lo30** | 35 / 30 / 0.50 | 175/149/105 | 12 | 120 | 1b |
+| od_c40_h65_l28 | 40 / 28 / 0.65 | 174/142/85 | 12 | 100 | none |
+| a3_s33_l30_h50 | 33 / 30 / 0.50 | 165/148/96 | 10 | 140 FAIL | 1b |
+| a3_s35_l28_h55 | 35 / 28 / 0.55 | 167/137/111 | 11 | 140 FAIL | 1b |
+| a3_s35_l30_h60 | 35 / 30 / 0.60 | 164/150/89 | 11 (crest sharpness) | 100 | 1b |
+| a3_s38_l30_h60 | 38 / 30 / 0.60 | 177/150/98 | 11 (crest sharpness) | 120 | none |
+| a3_s40_l30_h65 | 40 / 30 / 0.65 | 172/145/95 | 11 (crest sharpness) | 120 | none |
+| a3_s35_l32_h50 | 35 / 32 / 0.50 | 174/140/123 | 12 | 120 | none |
+| a3_s35_l31_h50 | 35 / 31 / 0.50 | 165/144/106 | 11 (crest sharpness) | 100 | 7a |
+| a3_s37_l32_h50 | 37 / 32 / 0.50 | 173/169/123 | 10 | 140 FAIL | none |
+| a3_s35_l32_h53 | 35 / 32 / 0.53 | 167/145/107 | 11 (crest sharpness) | 100 | 7a |
+| a3_s40_l32_h50 | 40 / 32 / 0.50 | 198/166/113 | 10 | 140 FAIL | none |
+| C3 | | 164/159/136 | | | |
+
+- Pick: `od_s35_lo30`, the only try that meets criteria 1 and 3. Time-box spent (2 rounds, 10 tries).
+- Finding: the face that matches C3's drops (s37 / l32) widens the cliff band to 140 m. The frozen 80–120 m band and C3's drop pull against each other at a global dial. Gate rows flip between neighbouring dials (7a, crest sharpness), so a pass here is fragile.
+- Profiles: `Visuals/m03-a2-redo-profiles.png`. North and middle track C3; the south is shallow from 200 m out (face height, skeleton tier).
+- Review: **PASS WITH CONDITIONS** (opus, `Handoff/m03-review-2026-11-28-a2-redo.md`).
+  - 1b: a real 20 m slope step at the toe (15° → 17.5°, 320–340 m from the crest). It is not a visible bench.
+  - Fragile: cliff band 120 at limit 120, and crest sharpness 105.0 at its lower edge. L1 sits at the same two edges.
+  - New artefact: the SE outlier hill (E 3.2–3.6, N 0.4–0.8 km) moved its summit about 230 m NW and split in two (+79 m over 0.06 km², 7a 1 → 2). The macro is identical, so the quilt re-picking patches is the likely cause (`unverified`). There are also two small new knobs, at the north end and at the south crest tip.
+  - Alternative for the author: `a3_s35_l32_h50`. With L1's crest held fixed it measures 173/159 (C3 middle exactly), with no 1b fail and less outlier change. With the tracked crest it measures 174/140/123, missing criterion 1 by 3 m in the middle.
+- Waiting on the author: pick a face from the two contour pairs and the profile picture.
+
+### 2026-11-28: A2 signed off
+Author's last message (verbatim): "a3_s35_l32_h50".
+- Build note: `macro.GrampiansRecipe` defaults are now `scarp_steepness_deg` 35 (was 30) and `scarp_lower_deg` 32 (was 26), fitted to C3's east drop at 300 m per third. The valley frame stays 30 / 26 / 0.5, so the thalweg and outliers are unchanged.
+- Check: the default run `relief_out/a2_final` PNG sha256 matches `a3_s35_l32_h50` (caf793…, 20236e…, f6ed93…).
+- Still open from the review: the SE outlier hill moved and split in the quilt (`unverified` cause); there are two small knobs (north end, south crest tip); both pass sit at gate edges. The south is short because of face height (skeleton tier).
+- Next landform: tier 2 west steep top. Design it in this card first.

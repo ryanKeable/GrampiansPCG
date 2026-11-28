@@ -29,3 +29,15 @@ def test_symmetric_ridge_is_zero():
 
 def test_raised_west_floor_shows():
     assert diffs(measures.skeleton(ridge(100.0))) == pytest.approx([100, 100, 100], abs=1)
+
+
+def test_flat_ground_is_none_not_nan():
+    """F7: no crest gives None per third (a fail), and the JSON stays strict (no NaN)."""
+    sk = measures.skeleton(np.zeros((200, 200)))
+    assert all(sk[t]["crest_height_m"] is None and sk[t]["n_lines"] == 0 for t in measures.THIRDS)
+    json.dumps(sk, allow_nan=False)
+
+
+def test_run_prints_none():
+    from relief.run import f0
+    assert f0(None, 6) == "  none" and f0(12.4, 4) == "  12"
