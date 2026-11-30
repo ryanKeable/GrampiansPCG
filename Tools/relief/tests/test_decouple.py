@@ -38,8 +38,8 @@ def test_east_range_moves_only_the_east(seed):
     assert d[~west].max() > 20.0, "the east range changed nothing"
 
 
-# repinned at each passed form; was a2_final caf793c8...1ded49, E1 changes the east side
-PINNED_PNG = "2b795fe1cc51435ed0c1127bf0fb6404cbcda01270ab5a2b47c6474955910437"   # data/relief_out/e1_m2_try3/seed_42/heightfield_16bit.png
+# repinned at each passed form; was e1_m2_try3 2b795fe1...910437, 2a cuts rills on the trunk only
+PINNED_PNG = "a2999914a877d71bcb2f733343b9daf311cf4f1a32c88a8aca7d3d10d87e64a4"   # data/relief_out/f2a_try1/seed_42/heightfield_16bit.png
 
 
 # shortcut: pinned to this machine's platform and numpy (requirements.txt); same Seed on other machines is unverified (CLAUDE.md)

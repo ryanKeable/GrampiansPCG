@@ -202,8 +202,40 @@ Census: pass 0, partial 5, fail 8 of 13. Seed 303 shows the same kinds and fault
   - haiku data gate, which also runs the slow test_decouple;
   - fresh opus visual reviewer, which writes `Handoff/m03-review-2026-11-30-e1-m2-try3.md` and makes a C3 | try 2 | try 3 sheet.
 
+- **Visual (`Handoff/m03-review-2026-11-30-e1-m2-try3.md`): PASS** by the 2-of-3 rule, plus 303. Try 3 is closer to C3 than try 2: heights and shading match, at some loss of crispness. Biggest gap (left open): "no Seed has C3's one bold spur … valleys about half C3's depth, and 101 has no tongue".
+- **E1 PASSED, committed `b3634e5`.**
+  - The commit includes the earlier forms' code the author approved building on (R1/T1/F1-F3/C1: macro.py, generator.py, ARCHITECTURE.md, test_ravine.py, relief_sheet.py), because E1 depends on generator.py's `east_range=False` pick.
+  - Hash pin repinned to e1_m2_try3, test renamed `test_seed42_heightfield_matches_pinned`.
+  - ARCHITECTURE §2.1 has a new SE tongue row, which needs author sign-off.
+  - Full suite: 72 passed, 6 skipped.
+  - Not committed: the card files, `score_test.json`, `GeminiReview/`.
+- **Form 2a started:** an opus builder, fresh context. It runs the baseline `base_e1` from the committed code, then candidate `f2a_try1`.
+- **2a try 1 built** (`f2a_try1`):
+  - New `_trunk` in generator.py cuts a rill only on the main flow path of the floor, within a band of 3-5 cells (`RILL_BAND_CELLS` 5). No existing constant changed and no new randomness.
+  - Channel counts on 3 transects go from 1-6 to 1/1/1 on 42, 101 and 202.
+  - The builder flagged a D3 row: 42 B `with_dip_area_percent` 36.815 → 36.286, band min 36.573. That row failed in base_1130 (35.2) and first passed in E1.
+  - **Orchestrator rulings:**
+    1. D3 is measured against base_1130, as VALIDATION says. A margin won in an earlier form and then given back is logged, not a fail. Floor relief is not to be added back just to hold this row.
+    2. Side channels get no cut at all, not a weaker one. That is accepted as approximate (only the visible fault matters), and C3's faint east-side branches are logged as not modelled.
+    3. One trunk per Patch is accepted for now. The 303 reviewer checks that a creek exists. If a Seed shows a dry north floor, that goes to the milestone summary.
+  - The data gate (haiku, checking against both base_1130 and base_e1) and the visual gate (fresh opus, 303 held out) are running.
+  - **Data gate** (`Handoff/m03-gate-2026-11-30-f2a-try1-data.md`):
+    - D1, D2, D5 and D7 pass. The new Seed 42 hash is a2999914…e64a4.
+    - D3 passes against base_1130: 0 regressions, plus 2 rows that now pass. Against base_e1 it has the one known row (ruled on in 1 above).
+    - D4 fails the same 8 cells that base_e1 fails. The extra relief at 120-240 m was already in the box before this form; the reading puts it on the apron and the cliff foot (forms 4 and 3).
+    - **Ruling 4:** a change in D4 of 0.002 m or less is noise (it is 0.01 % of the value). The form neither worsens D4 nor fixes it. The inherited D4 fails go to forms 3 and 4 and the milestone summary.
+    - **Data gate: PASS, with rulings 1 and 4.**
+    - D6 (contour pair) is left to the visual reviewer.
+  - **Visual gate** (`Handoff/m03-review-2026-11-30-f2a-try1.md`): **PASS.**
+    - Criterion 1 holds on 3 of 3 Seeds, 303 holds, and nothing outside the floor got worse at 20 m.
+    - The run only raises ground (0 to 3.5 m); it fills rills.
+    - One finding against the pass: at 4 m the fill also removed the east-rise side rills (x 3000-4000, y 2000-4000) and short apron rills. C3's faint branching rills from the east side are not modelled.
+    - Watch item (not new, it is in base_e1 too): a regular sawtooth kink in the trunk on 42 and 101.
+    - **Ruling 5:** pass. The rills were signed off in Run 1b, so the loss of side rills goes in the milestone summary as an author item, and ARCHITECTURE now says "needs author sign-off". A weak side-channel cut could be a later form if the author wants it.
+  - **2a PASSED.** Hash repinned to f2a_try1 (a2999914…). Full suite run before the commit.
+
 ## HANDOFF (2026-11-30)
-- Running agents (resume with SendMessage, do not restart): Gates on `e1_m2_try3` running (haiku data, opus visual). E1 builder ace9c8bbf1ddcfb67 is idle. On a pass, commit E1. On a fail, method 2 is used up: escalate to the author with the m2 try 2 / try 3 sheets. Gates on method 1 try 3 done (both fail).
+- Running agents (resume with SendMessage, do not restart): Form 2a try 1 has been built (`f2a_try1`). The gates are running: a haiku agent runs the data gate D1-D7, and a fresh opus agent runs the visual gate with 303 held out. Neither has been committed. E1 is done; its builder ace9c8bbf1ddcfb67 is idle and not needed. On a pass, commit E1. On a fail, method 2 is used up: escalate to the author with the m2 try 2 / try 3 sheets. Gates on method 1 try 3 done (both fail).
 - Next: gate `e1_m2_try1` (haiku data gate + fresh opus visual reviewer, 303 held out, plus the two profile checks and the diff map). Escalate to the author only if method 2 also stalls.
 - After the verdicts: pass → commit E1. Fail → method 1 is done (3 tries); revert the failed final try? Rule says revert a failed final try. Try 3 is the clearest so far, so the method 2 builder should start from it rather than from base: decide after the reviewer names the gap. Builder's untried ideas: shorter tongues kept east of x≈3600; fewer, sharper spurs.
 - Uncommitted from this session: E1 try 3 code in `macro.py` (`_east_spurs` etc.), `tests/test_east_spurs.py`, diag doc + picture. Other sessions' uncommitted work unchanged (see `m03-orchestration-handoff-2026-11-30.md`); `GeminiReview/`, `score_test.json` untouched.

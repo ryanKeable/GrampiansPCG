@@ -198,21 +198,51 @@ RILL_A0_M2 = 2e4     # (5e3 cut 17 % of cells into combed parallel rills) draina
 RILL_A1_M2 = 2e5     # area at which the rill reaches full depth (m^2)
 RILL_MAX_DEG = 9.0   # rills only on gentle valley-floor ground (author 2026-11-24, Phase 2 Run 1)
 RILL_EDGE_CELLS = 3  # rill depth ramps 0 -> full over this many cells inside the floor/9 deg mask
+RILL_BAND_CELLS = 5   # form 2a: rills kept within this many cells of the floor's trunk (full to 3 cells, gone by 5); parallel lines go
 BREACH_MIN_M = 4.0   # closed pits deeper than this get a least-cost outlet; shallower ones stay (ARCHITECTURE.md guardrail 2)
 BREACH_MAX_M = 6.0   # deeper pits are structural basins: left closed, not slotted through ridges (author 2026-11-24, Run 1b)
 BREACH_PASSES = 8    # nested pits: a breach can expose a second closed basin behind the first
 
 
+@njit(cache=True)
+def _trunk(A, zf, ok, nx, a0):
+    """Main stem (Hack) on MFD area: from the ok cell of largest area, walk upstream to the ok neighbour (higher on the filled surface)
+    of largest area while it still drains >= a0. ok = rill-allowed cells (floor, gentle). Returns a bool mask of the stem."""
+    ny = A.size // nx
+    stem = np.zeros(A.size, np.bool_)
+    c, best = -1, 0.0
+    for k in range(A.size):
+        if ok[k] and A[k] > best:
+            c, best = k, A[k]
+    while c >= 0 and A[c] >= a0 and not stem[c]:
+        stem[c] = True
+        i, j = c // nx, c % nx
+        nxt, best = -1, 0.0
+        for k in range(8):
+            a, b = i + DI[k], j + DJ[k]
+            if 0 <= a < ny and 0 <= b < nx:
+                d = a * nx + b
+                if ok[d] and zf[d] > zf[c] and A[d] > best:
+                    nxt, best = d, A[d]
+        c = nxt
+    return stem
+
+
 def _rills(z, cell, depth_m, floor):
-    """Flow rills: incision depth_m * (0.4 + 0.6 f), f a log ramp 0 -> 1 over RILL_A0_M2 .. RILL_A1_M2 of MFD drainage area (m^2), softened
-    by a 1-cell gaussian so no rill is a 1-cell crack, then kept only where floor > 0.5 (valley floor, macro_parts) and slope < RILL_MAX_DEG.
-    Returns z minus the incision."""
+    """Floor trunk rill (form 2a, 2026-11-30): one channel per floor, on the main stem of the rill-allowed ground (floor > 0.5, slope
+    < RILL_MAX_DEG). Cutting every MFD line past RILL_A0_M2 gave a comb of parallel NNE rills where the quilt's swales split a 0.3 deg floor.
+    Depth depth_m * (0.4 + 0.6 f), f a log ramp over RILL_A0_M2 .. RILL_A1_M2 of MFD area (m^2), kept within RILL_BAND_CELLS of the stem
+    and softened by a 1-cell gaussian so the rill is no 1-cell crack. Side and parallel channels fade out. Returns z minus the incision."""
     order, _, _, zf = _flood(z, cell)
-    A = _area_mfd(order, zf, cell, MFD_P).reshape(z.shape)
-    f = np.clip(np.log(np.maximum(A, 1.0) / RILL_A0_M2) / np.log(RILL_A1_M2 / RILL_A0_M2), 0.0, 1.0)
-    depth = np.where(A < RILL_A0_M2, 0.0, depth_m * (0.4 + 0.6 * f))
+    A = _area_mfd(order, zf, cell, MFD_P)
     gy, gx = np.gradient(z, cell)
     off = (np.hypot(gx, gy) >= np.tan(np.radians(RILL_MAX_DEG))) | (floor <= 0.5)
+    stem = _trunk(A, zf.ravel(), ~off.ravel(), z.shape[1], RILL_A0_M2).reshape(z.shape)
+    A = A.reshape(z.shape)
+    f = np.clip(np.log(np.maximum(A, 1.0) / RILL_A0_M2) / np.log(RILL_A1_M2 / RILL_A0_M2), 0.0, 1.0)
+    depth = np.where(A < RILL_A0_M2, 0.0, depth_m * (0.4 + 0.6 * f))
+    near = ndimage.distance_transform_edt(~stem) if stem.any() else np.full(z.shape, np.inf)
+    depth *= np.clip((RILL_BAND_CELLS - near) / 2.0, 0.0, 1.0)
     depth[off] = 0.0
     # mask again after the blur so no rill spills onto >= 9 deg ground (author 2026-11-24, Run 1b); the taper over RILL_EDGE_CELLS inside
     # the mask stops the re-mask leaving a 2-3 m lip where a rill meets the 9 deg line
