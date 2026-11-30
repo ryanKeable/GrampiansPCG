@@ -17,7 +17,7 @@ Shape (taken from the round-3 relief/generator.py structure, detail stripped):
    Rills (valley_rill_depth_m) are cut later, on the quilted surface, in generator.hybrid. (author 2026-11-24)
 Grid: row 0 = SOUTH, column 0 = WEST; nodes 0..size/cell. Seed streams: (seed, 1) warp, (seed, 2) fold, (seed, 3) crest place and cycle
 strengths, (seed, 6) remnant breaks, (seed, 7) lobes, (seed, 8) thalweg meander, (seed, 9) east outliers,
-(seed, 10) SE spurs, (seed, 13-14) gully warps; (seed, 15) unused since Form 2 (west gullies follow the saddles).
+(seed, 10) SE spurs, (seed, 13-14) gully warps, (seed, 17) E1 east range spurs; (seed, 15) unused since Form 2 (west gullies follow the saddles).
 """
 import sys
 from dataclasses import dataclass, replace
@@ -77,10 +77,23 @@ class GrampiansRecipe:
     apron_width_south_m: float = 250.0   # south edge (author: 200-300 m)
     apron_step_ripple_m: float = 6.0     # tilted bedrock steps across the southern apron (author: 5-8 m)
     valley_converge_slope_deg: float = 2.5   # both sides fall into the thalweg at least this steeply (real metres)
+    apron_reach_south_share: float = 0.55   # F2: the apron reaches the floor at this share of toe-to-thalweg width in the south (1.0 in
+    #   the north), same toe height, so steeper at the toe then a flat strip to the trunk [fitted by eye to C3's south section]
+    face_width_smooth_m: float = 600.0   # F3: face widths use the lobe smoothed this much, so tall lobes get steeper, not wider, and the
+    #   apron top runs parallel to the crest (author 2026-11-28 "42 moves in and out, especially at the top of the apron"); 0 = old
+    east_floor_slope_deg: float = 0.3    # F1: the floor east of the thalweg, before the east upland rise [fitted to C3 middle-third
+    #   section, ~1 deg; author 2026-11-28 "more to match on the apron and ravine"]; was valley_converge_slope_deg
     valley_grade_m_per_km: float = 15.0  # thalweg falls this much per km southward
-    ravine_depth_m: float = 18.0         # round 4: depth of the broad asymmetric trough on the thalweg (x 0.7-1.3 along strike)
+    ravine_depth_m: float = 3.0          # P1 (author 2026-11-28 "ravine floors are largely different"): was 18, a cut trough; C3 is a plain
+    ravine_noise_m: float = 3.0          # P1: short noisy wiggle on the creek line (~THALWEG_NOISE_LEN_M); C1: 10 -> 3 (author "looks like seismograph")
+           # round 4: depth of the broad asymmetric trough on the thalweg (x 0.7-1.3 along strike)
     ravine_width_m: float = 80.0         # round 4: mean width of the creek in the trough floor (x 0.5-1.5 along strike)
-    creek_depth_m: float = 5.5           # creek channel in the trough floor (author round 4: 4-7 m, varies along strike)
+    creek_depth_m: float = 1.2           # creek channel in the trough floor, x0.75-1.25 along strike; C1: 5.5 -> 1.2 [fitted to C3's ~1 m,
+    #   fork session's creek trace; author 2026-11-28 "The amplitude is too big"]
+    # R1 ravine (author 2026-11-28: "too straight in bearing and not squigly enough"); set by eye, 0 = the old line bit for bit
+    east_turn_deg: float = 13.0         # T1 (author 2026-11-28 "Turn the whole side"): turns every strike-parallel line clockwise
+    #   about the Patch centre [fitted to C3: crest +5 deg vs Seed 42's -8 deg]; 0 = the old macro bit for bit
+    thalweg_squiggle_m: float = 15.0     # C1 staircase: corner offsets x U(0.4, 2.4), x1.4 south, x0.7 north; 35 -> 15 (author 2026-11-28 "Try. 2")
     valley_rill_depth_m: float = 3.5     # post-quilt MFD rills, 0.4-1 x this deep (author: 1.5-4 m); applied in generator.hybrid
     west_base_offset_m: float = -30.0    # west lowland (author D2 2026-11-27): west base level, metres above the thalweg at the same
     #   latitude [fitted to C3, Seed 42 macro: lowest ground west minus east -1 / -18 / -11 m, N / M / S; the east figure includes the
@@ -92,6 +105,12 @@ class GrampiansRecipe:
     se_ridge_relief_m: float = 65.0          # SE upland NW-trending spur relief, crest to gully (author: 50-80 m)
     east_upland_rise_m: float = 95.0
     east_upland_len_m: float = 1200.0    # rise reached over this distance, starting VALLEY_HALF_M east of the thalweg
+    east_range: bool = True              # E1 (2026-11-30): the SE is the spur tips of a range east of the Patch (C3's neighbours), replacing the
+    #   east upland ramp and the SE stripes; False = the old macro bit for bit
+    east_range_edge_m: float = 1250.0    # E1: the range's foot behind the spur tips, metres east of the thalweg [fitted to C3 + ring: 40 m-up edge 700-1300 m east of the floor]
+    east_range_rise_m: float = 600.0     # E1: height the range would reach far east, with east_range_len_m [fitted: +170 m at 1 km, +380 m at 3 km]
+    east_range_len_m: float = 3000.0
+    east_range_spur_bearing_deg: tuple = (240.0, 260.0)   # E1 m2: each tongue's own true bearing [reading #13: 240-260]
     south_taper_share: float = 0.35      # relief lost at the south edge, eased in over SOUTH_TAPER_M (author round 4: high north, open south)
 
 
@@ -130,6 +149,33 @@ OUTLIER_GAP_M = 300.0     # back foot at least this far east of the thalweg
 OUTLIER_LEN_M = (1000.0, 1400.0)
 OUTLIER_H_SHARE = (0.4, 0.8)    # x outlier_remnant_strength x main relief: about 55-110 m at the defaults
 OUTLIER_DIP_DEG, OUTLIER_SCARP_DEG = 14.0, 35.0   # gentle west back, steep east face; about 3:1 long at these
+EAST_RANGE_BODY_M = 446.0       # E1 m2: the range body's mean lift in range metres, = tongue_m 700 x mean(sqrt(0.5 + 0.5 cos)) of
+#   base_1130's periodic spurs, so removing that comb keeps the body's mean height outside the SE box
+EAST_SPUR_N = (2, 2)            # E1 method 2: tongues per Seed (C3: 1-2 per km of strike). Try 2: 2, not 2-3: three in 1600 m at >= 700 m
+#   are nearly evenly spaced (a3: Seed 42 D5 0.211 at 680 m; macro sweep: (2, 2) gives D5 <= 0.015 on 42/101/202)
+EAST_SPUR_Y_M = (100.0, 1700.0) # roots along y, at least EAST_SPUR_GAP_M apart (C3's tongues sit in the SE box)
+EAST_SPUR_GAP_M = 700.0  # m2 try 2 (try 1: 500): wider flanks need room for a V between neighbours
+EAST_SPUR_ROOT_X_M = (4000.0, 4150.0)   # roots on the range side, at the Patch's east edge
+EAST_SPUR_LIFT_M = (80.0, 110.0)  # m2 try 3 (try 2: 120-150; the cut below adds the depth back): crest height above the range slope at the root, tapering to 0 at the tip (reviewer e1-try5: C3 ~130 m)
+EAST_SPUR_LEN_M = (700.0, 1100.0)  # root to tip, cut so the tip stays east of EAST_SPUR_TIP_X_M
+EAST_SPUR_FALL = 0.6             # m2 try 2: the crest holds its height, then falls to 0 over this share of the length at the tip (try 1's
+#   smoothstep(1 - t/L) ** 0.5 kept 90 m only east of x~3600, so the tongues were stubs at the Patch edge)
+EAST_SPUR_SHARP = (0.3, 0.8)    # m2 try 3: 0.3 on 0.8 x flanks (try 2 0.4 on 0.6: darker than C3, 101 over 40 deg). m2 try 2: this share of each tongue's height goes on after the blur, on flanks this x as wide (a3 0.5/0.4:
+#   D4 20 m over band on 42/101; a1-a2: whole
+#   tongues under the 120 m blur lost half their shallow side and did not read in the final hillshade; C3's crests are sharp)
+EAST_SPUR_TIP_X_M = 3200.0      # hard limit: tips end east of this (C3's tongues end by x~3300; the range foot stays clean)
+EAST_SPUR_FLANK_N_M = (500.0, 800.0)   # half-width of the gentle north flank (keeps the with-dip row)
+EAST_SPUR_FLANK_S_M = (350.0, 450.0)   # half-width of the steep south flank (m2 try 3, try 2 250-350: 101 50 deg; m2 try 2: try 1's 100-180 m and 350-500 m north
+#   lost half the shallow-side height to the 120 m blur: 73-105 m before it, 35-58 m after; the quilt kept what was left)
+EAST_SPUR_BOX_M = (3000.0, 1900.0, 100.0)   # no change west of x0 or north of y1, beyond a fade this wide (reviewer e1-try5: try 3 moved heights out to y~3900)
+EAST_SPUR_CUT_M = 65.0         # m2 try 3: ground beside and between tongues sinks this far below the range slope (tongue crests stay),
+#   so crests sit ~525 m and valleys ~120 m below them at x 3800 as in C3 (try 2: crests 612-709 m, valleys half as deep)
+EAST_SPUR_CUT_W = 1.6           # the cut's flank is this x the tongue's: wider, gentler valley walls
+EAST_SPUR_CUT_FADE_M = (3300.0, 500.0, 500.0)   # the cut grows from 0 at x0 over this many m east, and fades to 0 at the box's north
+#   fade edge over this many m south (no step at the fade; x 3400's range foot nearly unchanged)
+EAST_SPUR_ROOT_LEVEL_M = (445.0, 0.9)   # m2 try 3: in the cut's area ground above this absolute height (m) is pressed down by this
+#   share, so roots sit near C3's whatever the foot's wobble (try 2 x 3800: body 383-597 m by Seed and y)
+EAST_SPUR_WOBBLE_M = 60.0       # spur axes bend this much, on a 900 m field (over 250 m: allowed in macro)
 SE_SPUR_LEN_M = 500.0     # across-spur wavelength; spurs run NW-SE, 3x longer than wide
 ER_SMOOTH_M = 150.0       # the distance transform creases (medial axis) and rings round bastions showed as lines in the hillshade
 THALWEG_SMOOTH_M = 300.0  # the combined thalweg line is smoothed again this much
@@ -143,6 +189,8 @@ STEP_WARP_LEN_M = 150.0   # apron steps and west gullies: phase domain-warped by
 GULLY_WARP_M = 80.0
 SOUTH_TAPER_M = 1200.0    # the southern third (author round 4: y = 0-1200 m)
 THALWEG_EDGE_M = 400.0    # the thalweg stays at least this far inside the Patch's east edge
+THALWEG_NOISE_LEN_M = 90.0      # P1: wavelength of the creek's short noise
+STAIR_LEG_DEG = 20.0      # C1: creek legs run at the trend +-this (C3: ~5 and ~45 deg legs about a ~25 deg trend; author "the directlion it's zig zags in")
 PERLIN_STD = 0.305
 
 
@@ -173,6 +221,22 @@ def _smooth_field(rng, a, b, wavelength_m, stretch=1.0):
     g = noise._gradients(rng)
     n = noise.perlin(a / wavelength_m, b / (wavelength_m * stretch), g) + 0.5 * noise.perlin(2 * a / wavelength_m + 17.3, 2 * b / (wavelength_m * stretch) + 5.1, g)
     return n / (PERLIN_STD * np.hypot(1, 0.5))
+
+
+def _staircase(rng, yr, s0, amp):
+    """C1: the creek's offset from its trend line as straight legs at the trend +-STAIR_LEG_DEG with sharp corners (C3's reaches).
+    s0: the trend's slope dx/dy per row; amp: corner offset scale per row. Each leg runs until it reaches a corner drawn on the far side."""
+    th, d = np.arctan(s0), np.radians(STAIR_LEG_DEG)
+    rise, fall = np.tan(th + d) - s0, np.tan(th - d) - s0                   # offset change per metre north on each kind of leg
+    u = rng.uniform(0.4, 2.4, yr.size)
+    sgn = 1.0 if rng.uniform() < 0.5 else -1.0
+    off = np.zeros(yr.size); o, c = 0.0, sgn * amp[0] * u[0]
+    for i in range(1, yr.size):
+        o += (rise[i] if sgn > 0 else fall[i]) * (yr[i] - yr[i - 1])
+        if sgn * (o - c) >= 0:                                                # corner reached: turn, aim at the far side
+            sgn = -sgn; c = sgn * amp[i] * u[i]
+        off[i] = o
+    return off
 
 
 def _smoothstep(u):
@@ -237,6 +301,8 @@ def _structure(r):
     th = np.radians(r.strike_bearing_deg)
     a = (xw - c) * np.cos(th) - (yw - c) * np.sin(th)            # across strike, east +
     b = (xw - c) * np.sin(th) + (yw - c) * np.cos(th)            # along strike, north +
+    if r.east_turn_deg:                                          # if: 0 must stay the old macro bit for bit
+        a = a - np.tan(np.radians(r.east_turn_deg)) * b          # T1: shear, so crest, face, toe and thalweg all turn alike
     relief0 = r.crest_elevation_m - r.floor_elevation_m
     d = np.radians(r.dip_deg)
     crest = r.crest_elevation_m + r.south_plunge_m_per_km * b / 1000
@@ -273,7 +339,8 @@ def _structure(r):
     w = (q - k) * r.ridge_spacing_m                                           # distance west of cycle k's crest
     ga = np.maximum(np.hypot(*np.gradient(q * r.ridge_spacing_m, r.cell_m)), 0.2)   # strata metres per real metre (warp + fold stretch)
     gl = np.hypot(*np.gradient(relief * lobe, r.cell_m))                     # the main lip's along-strike slope (lobe varies along strike)
-    wu, tr, wl, drop = _scarp_widths(r, ga, lobe, relief, gl)
+    lobe_w = ndimage.gaussian_filter(lobe, r.face_width_smooth_m / r.cell_m, mode="nearest") if r.face_width_smooth_m > 0 else lobe   # F3
+    wu, tr, wl, drop = _scarp_widths(r, ga, lobe_w, relief, gl)
     er = ndimage.gaussian_filter(_signed_dist(-(q * r.ridge_spacing_m) - (wu + tr + wl) > 0, r.cell_m), ER_SMOOTH_M / r.cell_m,
                                  mode="nearest")                              # real metres east of the main scarp toe, creases rounded
     rf = replace(r, scarp_steepness_deg=r.valley_frame_scarp_deg, scarp_lower_deg=r.valley_frame_lower_deg,
@@ -294,15 +361,46 @@ def _structure(r):
     wr = r.apron_width_south_m + (r.apron_width_north_m - r.apron_width_south_m) * _smoothstep(np.clip(yr / r.size_m, 0, 1))
     cap = r.size_m - THALWEG_EDGE_M
     hi = cap - 1.2 * VALLEY_MEANDER_M                                         # room left for the meander's full swing
-    xt = hi - 150.0 * np.logaddexp(0, (hi - (toe + wr)) / 150.0)              # round 5: soft clamp on the base line, then the meander,
-    xt = np.maximum(xt + mea, toe + 150.0)                                    #   so the thalweg keeps bending at the edge (no straight run)
-    xt = cap + 100.0 - 100.0 * np.logaddexp(0, (cap + 100.0 - xt) / 100.0)    # where the toe itself is near the edge (Seed 303 north): soft cap
-    xt = ndimage.gaussian_filter1d(xt, THALWEG_SMOOTH_M / r.cell_m, mode="nearest")   # an average of values under the cap stays under it
-    dx = x - xt[:, None]                                                      # metres east of the thalweg (along the row)
+
+    def line(me):
+        xt = hi - 150.0 * np.logaddexp(0, (hi - (toe + wr)) / 150.0)          # round 5: soft clamp on the base line, then the meander,
+        xt = np.maximum(xt + me, toe + 150.0)                                 #   so the thalweg keeps bending at the edge (no straight run)
+        xt = cap + 100.0 - 100.0 * np.logaddexp(0, (cap + 100.0 - xt) / 100.0)   # where the toe itself is near the edge (Seed 303 north): soft cap
+        return ndimage.gaussian_filter1d(xt, THALWEG_SMOOTH_M / r.cell_m, mode="nearest")   # an average of values under the cap stays under it
+    xt = line(mea)
+    dx0 = dx = x - xt[:, None]                                                # metres east of the thalweg (along the row)
+    if r.thalweg_squiggle_m > 0:                      # if: dials 0 must stay the old macro bit for bit (the quilt is chaotic)
+        # R1 ravine: the valley's low line wiggles (short, stronger south), on stream (seed, 16); its bearing comes from T1's turn.
+        # The shift is blended in across the valley only: full on the inner half of the apron and VALLEY_HALF_M / 2 east, 0 at the valley-frame toe
+        # and at VALLEY_HALF_M east, so the ridge, the toe and the east upland keep their heights (moving the whole line shifted the Patch by
+        # ~20 m, try 1). Linear blend, shift <= 0.45 of the blend width: dx stays monotonic along the row, so the low line stays single.
+        rb = np.random.default_rng((r.seed, 16))
+        sw = 0.7 + 0.7 * _smoothstep(np.clip(1 - yr / r.size_m, 0, 1))         # x0.7 north to x1.4 south
+        sh = _staircase(rb, yr, np.gradient(xt, yr), r.thalweg_squiggle_m * sw) + r.ravine_noise_m * _smooth_field(rb, 0 * yr + 900.0, yr, THALWEG_NOISE_LEN_M)                               # after the smoothing, which would erase the wiggle
+        W0 = np.maximum(xt - toe, 60.0)[:, None]                              # the row's toe width (from ef, so face dials can't move dx)
+        lim = 0.45 * np.minimum(W0, VALLEY_HALF_M)                            # either sign crosses both fades: clip to the narrower (try 3 folded)
+        sh = np.clip(sh[:, None], -lim, lim)
+        wgt = np.where(dx0 < 0, np.clip((W0 + dx0) / (0.5 * W0), 0, 1), np.clip((VALLEY_HALF_M - dx0) / (0.5 * VALLEY_HALF_M), 0, 1))
+        dx = dx0 - sh * wgt
     W = np.maximum(er - dx, 60.0)                                             # local toe-to-thalweg width: bastions and fans narrow it
-    apron = ta / 2 * W * (1 - np.clip(er / W, 0, 1)) ** 2                     # concave: APRON_TOE_DEG at the toe, 0 at the thalweg
+    reach = (r.apron_reach_south_share + (1 - r.apron_reach_south_share) * north) * W      # F2: same toe height, reaches the floor sooner
+    tf = np.tan(np.radians(r.east_floor_slope_deg))                          # F2 try 2: the floor falls at this slope on both sides; the apron
+    apron = ((ta / 2 + tv - tf) * W) * (1 - np.clip(er / reach, 0, 1)) ** 2                     # concave: APRON_TOE_DEG at the toe, 0 at the thalweg
     up = _smoothstep(np.clip((dx - VALLEY_HALF_M) / r.east_upland_len_m, 0, 1))
-    floor = thal + apron + tv * (np.clip(-dx, 0, W) + np.maximum(dx, 0)) + r.east_upland_rise_m * up   # both sides fall to the thalweg
+    if r.east_range:                                  # if: dial off must stay the old macro bit for bit (the quilt is chaotic)
+        # E1 method 2: a smooth range rising east (de: metres east of its wobbling foot) plus 2-3 explicit WSW tongues in metres (_east_spurs).
+        # Method 1 (spur fields in range metres, tries 1-5) gave E-W bands and moved heights far outside the SE box.
+        re = np.random.default_rng((r.seed, 17))
+        de = dx - r.east_range_edge_m - 150.0 * _smooth_field(re, 0 * x + 300.0, y, 1500.0)
+        d = -150.0 * np.logaddexp(-(de + EAST_RANGE_BODY_M) / 150.0, (VALLEY_HALF_M - dx) / 150.0)   # soft min: the body stops near
+        #   VALLEY_HALF_M east of the thalweg
+        rb = r.east_range_rise_m * (1 - np.exp(-np.maximum(d, 0) / r.east_range_len_m))
+        zb = thal + apron + tf * (np.clip(-dx, 0, W) + np.maximum(dx, 0)) + rb   # m2 try 3: the floor without tongues, for the root level
+        tongues, sharp = _east_spurs(r, re, x, y, zb)                          # m2: metres, added after the cap; sharp: after the blur
+        east = rb + tongues
+    else:
+        east, tongues, sharp = r.east_upland_rise_m * up, 0 * x, 0 * x
+    floor = thal + apron + tf * (np.clip(-dx, 0, W) + np.maximum(dx, 0)) + east   # toe height unchanged: (ta/2 + tv) W   # both sides fall to the thalweg
     hills, face = _outliers(r, ef, b, relief0, np.maximum(ef - dx, 60.0), np.percentile(ef[m:-m, -m - 1], 5))
     c = (slice(m, -m), slice(m, -m))
     ci = np.clip(np.where((k >= 0).any(1), x.shape[1] - 1 - np.argmax((k >= 0)[:, ::-1], 1), 0), 0, x.shape[1] - 1)[m:-m]   # shortcut: the
@@ -310,8 +408,41 @@ def _structure(r):
     rows = np.arange(m, x.shape[0] - m)
     sk = Skeleton(cell_m=r.cell_m, crest_line=x[rows, ci], crest_height=(floor + relief * lobe)[rows, ci], saddles=sad["db"][c],
                   base_east=thal[c], base_west=np.minimum(thal + (ta / 2 + tv) * W, thal + r.west_base_offset_m)[c], dx=dx[c], er=er[c])
-    return dict(k=k, w=w, q=q, amp=amp, lobe=lobe, sad=sad, gl=gl, remnant=remnant, relief=relief, floor=floor + hills, face=face, thal=thal, dx=dx,
-                hills=hills, ga=ga, er=er, W=W, up=up, a=a, b=b, x=x, y=y, skeleton=sk)
+    return dict(k=k, w=w, q=q, amp=amp, lobe=lobe, lobe_w=lobe_w, sad=sad, gl=gl, remnant=remnant, relief=relief, floor=floor + hills, face=face, thal=thal, dx=dx,
+                hills=hills, ga=ga, er=er, W=W, up=up, a=a, b=b, x=x, y=y, tongues=tongues, sharp=sharp, skeleton=sk)
+
+
+def _east_spurs(r, rng, x, y, zb):
+    """E1 method 2: 2-3 explicit tapered tongues off the range (Seed stream 17). Each is a straight-ish axis on its own WSW bearing from a root
+    at the Patch's east edge, standing EAST_SPUR_LIFT_M above the range slope at the root and falling smoothly to 0 at the tip, with a gentle
+    north and a steep south flank. Neighbours meet by max (V valleys). Returns metres (before the blur, and the sharp share for after it), zero outside EAST_SPUR_BOX_M plus its fade."""
+    n = int(rng.integers(EAST_SPUR_N[0], EAST_SPUR_N[1] + 1))
+    lo, hi = EAST_SPUR_Y_M
+    ys = lo + np.sort(rng.uniform(0, hi - lo - EAST_SPUR_GAP_M * (n - 1), n)) + EAST_SPUR_GAP_M * np.arange(n)   # spacing >= the gap
+    xr = rng.uniform(*EAST_SPUR_ROOT_X_M, n)
+    brg = np.radians(rng.uniform(*r.east_range_spur_bearing_deg, n))
+    vx, vy = np.sin(brg), np.cos(brg)                                         # down-tongue direction (east, north): both < 0 at WSW
+    L = np.minimum(rng.uniform(*EAST_SPUR_LEN_M, n), (xr - EAST_SPUR_TIP_X_M) / -vx)   # tip east of EAST_SPUR_TIP_X_M
+    H, wn, ws = (rng.uniform(*v, n) for v in (EAST_SPUR_LIFT_M, EAST_SPUR_FLANK_N_M, EAST_SPUR_FLANK_S_M))
+    wn = np.minimum(wn, EAST_SPUR_BOX_M[1] + EAST_SPUR_BOX_M[2] / 2 - ys)       # a north flank ends inside the box, not on its fade (a2: Seed 202)
+    wob = EAST_SPUR_WOBBLE_M * _smooth_field(rng, x, y, 900.0)
+    M, Q, E = np.zeros_like(x), np.zeros_like(x), np.zeros_like(x)
+    a, k = EAST_SPUR_SHARP
+    for i in range(n):
+        t = (x - xr[i]) * vx[i] + (y - ys[i]) * vy[i]                          # metres down the axis from the root (< 0: back into the range)
+        s = (x - xr[i]) * vy[i] - (y - ys[i]) * vx[i] + wob                    # metres off the axis, north +
+        w = np.where(s > 0, wn[i], ws[i])
+        tip = H[i] * _smoothstep(np.clip((L[i] - t) / (EAST_SPUR_FALL * L[i]), 0, 1))
+        M = np.maximum(M, (1 - a) * tip * np.clip(1 - (s / w) ** 2, 0, 1) ** 2)   # squared: no slope break at the flank's edge
+        Q = np.maximum(Q, a * tip * np.clip(1 - (s / (k * w)) ** 2, 0, 1) ** 2)
+        E = np.maximum(E, tip / H[i] * np.clip(1 - (s / (EAST_SPUR_CUT_W * w)) ** 2, 0, 1) ** 2)  # 1 on a crest, 0 off the tongue: where the cut is full
+    x0, y1, f = EAST_SPUR_BOX_M
+    x0 = max(x0, EAST_SPUR_TIP_X_M)                                           # flanks near a tip reach west of it: hold the hard limit
+    box = _smoothstep(np.clip((x - x0) / f, 0, 1)) * _smoothstep(np.clip((y1 + f - y) / f, 0, 1))
+    cx, fx, fy = EAST_SPUR_CUT_FADE_M
+    lv, kb = EAST_SPUR_ROOT_LEVEL_M
+    cut = (EAST_SPUR_CUT_M * (1 - E) + kb * 30.0 * np.logaddexp(0, (zb - lv) / 30.0)) * _smoothstep(np.clip((x - cx) / fx, 0, 1)) * _smoothstep(np.clip((y1 + f - y) / fy, 0, 1))
+    return M * box - cut, Q * box
 
 
 def skeleton(r):
@@ -373,7 +504,7 @@ def _post(r, S, base):
     hw = np.where(dx < 0, np.clip(0.4 * S["W"], *TROUGH_HW_M), TROUGH_EAST_HW_M + 100.0 * np.clip(_smooth_field(rt, 0 * a, b, 900.0), -1, 1))
     trough = r.ravine_depth_m * np.clip(1 + 0.3 * _smooth_field(rt, 0 * a + 37.0, b, 1100.0), 0.7, 1.3) * (1 - np.clip(np.abs(dx) / hw, 0, 1) ** 2) ** 2
     cw = r.ravine_width_m * np.clip(1 + 0.5 * _smooth_field(rt, 0 * a + 71.0, b, 600.0), 0.5, 1.5)
-    cd = r.creek_depth_m * np.clip(1 + 0.27 * _smooth_field(rt, 0 * a + 113.0, b, 800.0), 4 / 5.5, 7 / 5.5)
+    cd = r.creek_depth_m * np.clip(1 + 0.27 * _smooth_field(rt, 0 * a + 113.0, b, 800.0), 0.75, 1.25)
     creek = cd * np.clip(1 - (2 * dx / cw) ** 2, 0, 1)
     south = _smoothstep(np.clip(-b / 1000, 0, 1))
     on_apron = np.clip(S["er"] / 40, 0, 1) * np.clip(-dx / 60, 0, 1)
@@ -383,7 +514,10 @@ def _post(r, S, base):
     se = S["up"] * _smoothstep(np.clip(-b / 1500 + 0.2, 0, 1))
     nw_a, nw_b = (S["x"] + S["y"]) / np.sqrt(2), (S["y"] - S["x"]) / np.sqrt(2)   # spurs run NW-SE
     spur = 1 - np.abs(np.clip(_smooth_field(np.random.default_rng((r.seed, 10)), nw_a, nw_b, SE_SPUR_LEN_M, 3.0), -1, 1))
-    spurs = r.se_ridge_relief_m * (spur - 0.5) * se
+    if r.east_range:
+        spurs = S["sharp"]                            # E1 m2 try 2: the tongues' sharp share, per tongue (method 1's field-wide post lift made E-W bands)
+    else:
+        spurs = r.se_ridge_relief_m * (spur - 0.5) * se
     return ndimage.gaussian_filter(steps + spurs - gully - trough - creek, POST_SIGMA_M / r.cell_m, mode="nearest")
 
 
@@ -403,7 +537,8 @@ def macro_parts(r):
     rel = S["relief"]
     wd = np.maximum(np.where(k == 0, np.minimum(ak * DIP_SLOPE_SHARE * r.ridge_spacing_m, r.west_ease_m), ak * DIP_SLOPE_SHARE * r.ridge_spacing_m), 4 * r.cell_m)   # west lowland try 3: the main dip slope ends within west_ease_m
     dip = ak * np.clip(1 - w / wd, 0, 1) ** r.dip_slope_power
-    wu, tr, wl, drop = _scarp_widths(r, ga, ak1, rel, np.where(k + 1 == 0, S["gl"], 0.0))
+    ak1w = amp[np.clip(k + 9, 0, 16)] * np.where(k + 1 == 0, S["lobe_w"], S["remnant"])   # F3: widths from the smoothed lobe
+    wu, tr, wl, drop = _scarp_widths(r, ga, ak1w, rel, np.where(k + 1 == 0, S["gl"], 0.0))
     u = _scarp(r, r.ridge_spacing_m - w, wu, tr, wl, drop)
     scarp = ak1 * u
     full = S["floor"] + rel * np.maximum(dip, scarp)

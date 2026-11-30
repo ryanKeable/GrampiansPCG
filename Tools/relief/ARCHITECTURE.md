@@ -37,7 +37,8 @@ Seed + GrampiansRecipe dials
 
 Contract rules:
 - `GrampiansRecipe` lives only in `macro.py`. Round-3 code was deleted (2026-11-28 audit fix 6; git history keeps it).
-- Each layer uses its own Seed stream number. No two layers share one. Streams in use: macro 1–3, 6–10, 13, 14; quilt 11, 12 (frozen). **macro's west gullies move from `(seed, 11)` to `(seed, 15)`** (author 2026-11-24), so `quilt.py` stays untouched. This is a Phase 1 fix because it is a correctness bug. It changes the gully pattern, so the west slope is judged again by picture.
+- Each layer uses its own Seed stream number. No two layers share one. Streams in use: macro 1–3, 6–10, 13, 14, 16 (R1 ravine); quilt 11, 12 (frozen). **macro's west gullies move from `(seed, 11)` to `(seed, 15)`** (author 2026-11-24), so `quilt.py` stays untouched. This is a Phase 1 fix because it is a correctness bug. It changes the gully pattern, so the west slope is judged again by picture.
+- **The quilt picks its detail from the macro with the old straight thalweg** (`thalweg_squiggle_m` = 0; T1's `east_turn_deg` is kept, so the quilt re-picks on the turned side), and `generator.hybrid_parts` adds that detail (`quilt(pick) - pick`) to the full macro (R1, 2026-11-28). Why: the quilt is chaotic in its input, so a valley-line change would re-pick detail across the whole Patch (W1 lesson). `quilt.py` is unchanged. Cost: one extra macro build at 10 m.
 - The macro and quilt split at the same sigma (120 m). Changing it in one place means changing it in both.
 
 ### 2.1 Named sub-250 m forms in macro (approved 2026-11-24)
@@ -48,9 +49,10 @@ Round 4 added these deterministic forms to `macro.py` at your request. They sit 
 |---|---|---|
 | Crisp scarp lip | `SCARP_SIGMA_M` 25–40 m (now 25; Phase 2 may widen the cliff zone to a 170–220 m terraced escarpment: ~90–120 m of > 30° caprock cliff plus ~90–110 m of 20°–30° rocky upper talus, see §5 Run 2) | `_scarp` |
 | Gorges at lobe saddles | `GORGE_WALL_DEG` 32° walls | `_lobes`, `_post` |
-| Thalweg trough and creek | 80 m wide, creek 4–7 m deep | `_post` |
+| Thalweg trough and creek | 80 m wide, creek 4–7 m deep; line wiggles (`thalweg_squiggle_m`, ~220 m), R1 author-asked 2026-11-28; bearing from T1 `east_turn_deg` (shear of the across-strike coordinate, all strike-parallel lines turn alike) | `_post`, line in `_structure` |
 | Apron bed steps | 45 m spacing, 6 m | `_post` |
-| West gullies, SE spurs | 550 m / 500 m spacing, cut sharp | `_post` |
+| West gullies | 550 m spacing, cut sharp | `_post` |
+| SE spur tongues (E1, 2026-11-30; replaces the 500 m spur comb, **needs author sign-off**) | 2 tapered WSW tongues per Seed (stream 17), 80-110 m, tips east of x 3200; 30 % of the height added after the blur on 0.8x flanks; 65 m valley cut, soft press above 445 m | `_east_spurs`, `_structure`, `_post` |
 
 Rule (approved): **macro may hold these named deterministic forms, with zero random noise under 250 m.** A new sub-250 m form needs author sign-off and a line in this table.
 

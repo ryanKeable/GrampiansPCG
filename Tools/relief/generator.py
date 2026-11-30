@@ -301,7 +301,15 @@ def hybrid_parts(r):
     Returns (z, parts): parts is macro_parts' dict (dx, thal, valley_floor) zoomed linearly to z's grid, for macro.valley. Patch only, row 0 = south."""
     from relief import macro, quilt
     z10, p10 = macro.macro_parts(replace(r, cell_m=quilt.CELL_M))
-    z10 = quilt.quilt(z10, r.seed, r.strike_bearing_deg)
+    # R1 (ARCHITECTURE §2): the quilt picks its detail from the macro with the old straight thalweg, and the detail goes on the new macro.
+    # The quilt is chaotic in its input, so picking from the new one would re-pick detail across the whole Patch (W1 lesson).
+    # E1 (2026-11-30, author "decouple this work"): the east range likewise stays out of the pick, so it re-picks nothing elsewhere.
+    old = replace(r, cell_m=quilt.CELL_M, thalweg_squiggle_m=0.0, east_range=False)
+    if old == replace(r, cell_m=quilt.CELL_M):
+        z10 = quilt.quilt(z10, r.seed, r.strike_bearing_deg)      # dials 0: the old pipeline exactly
+    else:
+        pick = macro.macro(old)
+        z10 = z10 + (quilt.quilt(pick, r.seed, r.strike_bearing_deg) - pick)
     f = nodes(r) / z10.shape[0]
     z = ndimage.zoom(z10, f, order=3, mode="nearest")   # output nodes(r); corners map to corners
     parts = {k: ndimage.zoom(v, f, order=1, mode="nearest") for k, v in p10.items()}

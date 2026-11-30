@@ -92,7 +92,119 @@ Census: pass 0, partial 5, fail 8 of 13. Seed 303 shows the same kinds and fault
 - Running in parallel: haiku data-gate runner (D1-D7 → `e1_try3/data_gate.md`), opus visual reviewer (→ `Handoff/m03-review-2026-11-30-e1-try3.md`), V-B on the D4 band rule.
 - D4 band rule (V-B, blind to E1 numbers): gate bug; band is now ±30 % of C3 at least, compare boxes only widen it. Applied in `form_bands.py` run() and VALIDATION §2 D4 row; test_form_bands 4 passed. **Re-run form_bands on e1_try3 before judging D4** (box 3000 0 4000 1700, bearing 350, `--compare C4:2000,0,4000,1500`).
 
-## HANDOFF (usage limit reached, 2026-11-30)
-- Running agents (resume with SendMessage, do not restart): data-gate runner (haiku) → `Tools/data/relief_out/e1_try3/data_gate.md`; E1 visual reviewer (opus) → `Handoff/m03-review-2026-11-30-e1-try3.md`.
+- **E1 try 1 verdict: FAIL.**
+  - Data gate (`e1_try3/data_gate.md`): D1, D2, D6, D7 pass. D3 fail, 2 regressions: 101 B hypsometric_integral 0.202 → 0.198; 202 B with_dip_area_percent 38.33 → 36.53. D4 re-run under ±30 % band: all Seeds pass. D5: 101 0.222 at 680 m FAIL.
+  - Visual (`Handoff/m03-review-2026-11-30-e1-try3.md`): comb gone and no new artefacts (pass); shape 13 weak on 42, bumps only on 101, near flat on 202, 303 bumps (fail). Biggest gap: "1-2 WSW spurs per Seed stand clearly above their V valleys at 20 m blur, without evenly spaced grooves".
+  - Next: method 1 try 2 to the E1 builder (resumed).
+
+### E1 method 1, try 2 = `e1_try4` (builder report, not a verdict)
+- Builder: the tip cap was clipping crests flat (new `EAST_SPUR_CAP` 2.5); spur crest runs back into the range (`EAST_SPUR_STAND_M` 800, `EAST_SPUR_CUT_M` 600); crest 0.6-1.2; split flanks N 0.85-1.3 / S 2.5-4.0; bend 2500 → 1500 m. Dials unchanged. pytest -m fast 26 passed.
+- Builder's numbers: D4 all ok; D5 101 0.152 (fail by 0.002); D3 earlier regressions fixed, new: 42 A block_tilt_contrast_deg 16.45 > 16.15 (row swings 12.9-16.5 across tuning runs). By eye: better, still soft.
+- Builder's fork: north-flank steepness trades spur visibility against the with-dip row. Its suggestion: lift the south flank only. Orchestrator decides at try 3 after the gates.
+- Gates running: haiku data gate (`e1_try4/data_gate.md`), fresh opus visual reviewer (`Handoff/m03-review-2026-11-30-e1-try4.md`).
+- **Data gate (`e1_try4/data_gate.md`): FAIL.** D1, D2, D6, D7 pass (hash identical). D3: 1 regression, 42 A block_tilt_contrast_deg 14.45 → 16.45; 2 rows fixed. D4 all ok; D5 101 0.152 FAIL.
+- **Visual: FAIL.** Looks almost the same as try 1 (no visible change: stall count 1). Profile at x 3800: C3 crest-to-valley ~130 m; 42 ~50 m; 101/202/303 none. Streaks on 42 near (3350, 650) are what is left of an old base stripe (form 2a).
+- **Gate weakness, for the milestone summary:** D4 passes hummocks, because the ±30 % band lets 101 and 202 sit 17-22 % low at 60-240 m. D4 cannot tell spurs from hummocks; the visual gate catches it. Not changed mid-form.
+- **Decision (orchestrator), try 3 = `e1_try5`:** no more flank trades. Lever = amplitude: crests 90-150 m above neighbouring valleys at x 3400 and 3800, north flank gentle, steep south flank, gaps more irregular. Builder resumed. If try 3 fails, method 1 ends: method 2 (e.g. carve valleys between fixed spur crests, or a C4-fitted spur template) or escalate.
+
+### E1 method 1, try 3 = `e1_try5` (builder report, not a verdict)
+- Builder: `_east_spurs` returns a per-spur crest lift M (70-120 m), added before the 120 m blur and after the tip cap; north flank 1.0x gap, south flank 0.3x gap; neighbours meet by max in a V; fades in over 1000 m east of the range foot; root jitter ±0.25 gap. east_range_spur_relief_m still 40. A 90-150 m lift (a1) broke D4 σ12 on all Seeds and two D3 rows, so 70-120 m.
+- Builder's numbers: crest-to-valley at x 3800: 42 78/100, 101 110/197, 202 108/205 (C3 95/127). At x 3400 spurs reach too far west (85-103 vs C3 ~29). D4: 42 σ1 1.478 > 1.442 FAIL, rest ok. D3: no new fails. pytest 26 passed. By eye: one spur per Seed with a dark south flank; 202 reads E-W.
+- D5 reads 0.000 for every Seed (builder flagged as suspect). Orchestrator check: the same `d5_peak` gives try 4 101 = 0.152 at 680 m again, so the tool works; 0.000 means no positive correlation after the first zero crossing: the jitter removed the repeat. D5 passes.
+- Gates running: haiku data gate (`e1_try5/data_gate.md`), fresh opus visual reviewer (`Handoff/m03-review-2026-11-30-e1-try5.md`).
+- **Data gate: FAIL on one cell only.** D1, D2, D5, D6, D7 pass (hash identical). D3: no regressions vs base, 1 fix (42 B with_dip_area_percent 35.20 → 37.06). D4: 42 σ1 (20 m) 1.478 > band top 1.442; every other cell ok.
+
+- **Visual: FAIL** (`Handoff/m03-review-2026-11-30-e1-try5.md`). Clear visible change, so no stall. 1: each Seed has one long E-W band (202 a straight ridge across the box, running on to x≈2800), no second spur. 2: 303 a WSW tongue, pass. 3: no artefacts, pass. 4: fail; 202's spur crosses the range foot onto the floor; 42 lost the rise at the rounded hill (3650, 2010). Heights outside the box differ by up to 89-112 m, out to x≈2000 and y≈3900. At x 3800 the valley depth now matches C3 (95-123 m vs 127 m). Biggest gap: "one long E-W band where C3 has 1-2 WSW tongues that taper and end by x≈3300".
+- **Method 1 ends** after 3 tries: amplitude now right, shape wrong. Try 3 saved as `Handoff/m03-e1-method1-try3.patch` (this is the whole macro.py diff, other forms' hunks included, plus test_east_spurs.py).
+- **Decision (orchestrator): not reverted.** Reverting brings back the base comb that every reviewer failed; method 2 replaces `_east_spurs`' shape and keeps try 3's lift-after-cap plumbing. Deviation from "revert a failed final try", logged here.
+
+### E1 method 2: a few explicit tapered tongues (design)
+- **Why:** method 1 laid a field of spurs at even-ish gaps along the whole east side, in range metres, with the crest running back parallel to the range. That gives long E-W bands, edits outside the box and too much west reach. C3 has 1-2 tongues per km of strike that taper and stop.
+- **Shape:** per Seed, 2-3 spurs, roots on the range crest side at y in 100-1700 m (spacing ≥ 500 m, from the Seed), each a straight-ish axis (wobble ≤ 60 m, no long bend) on a true bearing of 240-260°.
+- **Profile along the axis:** height above the surrounding slope ~110-140 m at the root, falling smoothly to 0 at the tip; length 500-1100 m; tips end by x ≥ 3200 (hard limit, the range foot stays clean).
+- **Cross-section:** gentle north flank, steep dark south flank (keeps the with-dip row); neighbours meet by max, so valleys between are V.
+- **Confined:** no change at y > 1900 or x < 3000 beyond a 100 m fade; the NE rise and the rounded hill stay as base.
+- **Removed:** method 1's range-metre spurs, the run-back (STAND/CUT), the bend; the spacing jitter is no longer needed (2-3 explicit roots do not repeat).
+- **Gates:** as before, plus profile checks at x 3800 (crest-to-valley 90-150 m) and x 3400 (≤ 60 m, C3 ~29 m), and a diff map showing no change outside the box + fade.
+
+### E1 method 2, try 1 = `e1_m2_try1`: FAIL (builder's own look; no reviewer spent)
+- Built as designed: 2-3 tongues, 110-140 m root, 500-1100 m, tips ≥ x 3200, south flank 100-180 m, north 350-500 m. Range-metre spurs, run-back, bend, cap 2.5 and jitter removed; smooth range body given the comb's mean lift (EAST_RANGE_BODY_M 446).
+- Data side passes: D4 all in band, D5 42/101 0.000 and 202 0.140, D3 no new fails, pytest 26 passed.
+- By eye: the macro shows 2-3 WSW tongues per Seed; the final export does not (hidden under hummock texture).
+- Outside the box: removing the comb from the range body changes the range-foot strip by 44-67 m (x 2310-3990, y ≤ 2710; 0.7-2.1 % of cells over 20 m). Try 3 reached out to y≈3900.
+- **Decision (orchestrator):** keep the smooth body and don't bring back the comb north of y 1900. The visual reviewer judges the strip under condition 4.
+- **Decision:** a fail the builder reports on itself is not a self-graded pass, so no reviewer is needed to confirm it.
+- Try 2: the tongues are probably too narrow for the 120 m blur (south 100-180 m vs try 3's ~270 m). The builder measures which step loses the height, then widens to north 500-900 m and south 250-400 m, with up to 150 m at the root.
+
+### E1 method 2, try 2 = `e1_m2_try2` (builder report, not a verdict)
+- **Builder measured where the height goes:** the 120 m macro blur takes it. The shallow side falls from 73-105 m before the blur to 35-58 m after it. The quilt is not the cause: its texture std is 4-8 m.
+- **Fix:**
+  - 40 % of each tongue's height is added after the blur (`EAST_SPUR_SHARP` 0.4-0.6, flanks 0.6x as wide), inside the same fade box.
+  - Taper: the crest holds its height, then falls over the last 60 % of the length (700-1100 m).
+  - Roots 120-150 m high.
+  - **Deviation:** exactly 2 tongues (`EAST_SPUR_N` = (2, 2)). With 3 roots at least 700 m apart, D5 on 42 reached 0.211.
+- **Builder's numbers:**
+  - D4 all in band.
+  - D5: 42 0.038, 101 and 202 0.000.
+  - D3: one new fail, 42 A block_tilt 16.91 > 16.15. This row has swung 11.8-16.9 across runs.
+  - Profile at x 3800, shallow sides: 59-129 m (C3 95).
+  - Crests stand 610-710 m against C3's ~530 m.
+  - Profile at x 3400: 42 is 65 (limit 60).
+  - pytest 26 passed.
+- **By eye (builder):** the tongues read in the final export. 202 has two clear ones; 101 and 42 each have one strong and one weak. They look sharper and darker than C3, run a little E-W, and end around x 3400-3500.
+- **Decision (orchestrator):** gate it even though D3 is a known fail. It is the first try whose tongues read, so the reviewer's gap and the 303 check steer try 3.
+- **Data gate (`e1_m2_try2/data_gate.md`): FAIL on one row.**
+  - D1, D2, D4, D5, D6 and D7 pass (hash identical).
+  - D3: one regression, 42 A block_tilt 14.45 → 16.91, and one fix, 42 B with_dip 35.20 → 36.97.
+- **block_tilt on 42 across 27 run folders:** values run 11.65-16.91. Re-runs repeat exactly, so the row is deterministic. The only two over 16.15 are the final runs of m1 try 2 (16.45) and m2 try 2 (16.91). Every tuning run falls between 11.65 and 14.51. So the row is not random noise. It reacts strongly to E1 settings in a way nobody has explained. Try 3 must keep it ≤ 16.15.
+- **Gates running:**
+  - haiku data gate, also listing the block_tilt row across every run;
+  - fresh opus reviewer, writing `Handoff/m03-review-2026-11-30-e1-m2-try2.md`.
+
+- **Visual (`Handoff/m03-review-2026-11-30-e1-m2-try2.md`): PASS, narrowly.** The 2-of-3 rule in §3 decides it.
+  - Seed 42: one WSW tongue.
+  - Seed 202: two.
+  - Seed 101: a dark scarp stub (37 cells over 40°, max 52°), not a spur.
+  - Seed 303: pass.
+  - No artefacts. The range-foot strip reads as a plain slope like C3 (pass).
+  - Biggest gap: "the tongues stand 80-200 m too high and shade darker than C3, with valleys half as deep, and 101's tongue is a dark scarp stub rather than a spur."
+- **m2 try 2 overall: FAIL** (D3 block_tilt).
+- Try 3 brief, the last for method 2:
+  - absolute crests 500-570 m;
+  - crest-to-valley 90-150 m;
+  - less dark;
+  - box slope ≤ 40°;
+  - block_tilt ≤ 16.15, with its cause found.
+- **For the milestone summary:**
+  - D4 cannot see overall height excess (it measures relief after removing the trend).
+  - Hill 11 is missing in base as well; form E2 stays on the list.
+
+### E1 method 2, try 3 = `e1_m2_try3` (builder report, not a verdict)
+- **What changed:**
+  - A valley cut of 65 m beside and between the tongues; it starts at x 3300 and fades out by y 2000.
+  - A soft root press above 445 m.
+  - Lift 80-110 m; post-blur share 0.3 on flanks 0.8x as wide; south flank 350-450 m.
+- **Numbers (builder):**
+  - Crests at x 3800 are 514-569 m on every Seed, inside the 500-570 band.
+  - Deep-side drop is 101-162 m; two values (101 and 202) sit near 160, over the 150 limit.
+  - block_tilt on 42 is 12.90. No new D3 fails.
+  - D4 and D5 pass. pytest 26 passed.
+  - The hill-11 site is closer to base on all Seeds.
+- **Slope:** 42 has 14 cells over 40°, max 45°. They come from the quilt over the old streaks (the macro slope there is 13°); base has 105 cells there. 101 has 2 cells, max 41°.
+- **Orchestrator ruling:** "≤ 40° in the box" was not a fair brief while the quilt is frozen. Slope is judged by eye against base.
+- **By eye (builder):** lighter, but the tongues read only weakly. The quilt texture dominates the box.
+- **block_tilt cause (builder, scratch bt.py):** the row comes from ~5 west-range crests near x 1300. Its value depends only on the across bearing the gate measures on the whole Patch: 12.24 at 106°, 16.81 at 107.2°, 14.31 at 110.2°. Any east-side change moves that bearing. **Gate weakness for the milestone summary:** a regional row that flips on a 1° bearing shift. Not changed mid-form.
+- **Data gate (`e1_m2_try3/data_gate.md`): D1-D7 all pass.**
+  - D3: no regressions and 3 fixes (42 strike, 42 with-dip, 202 crest sharpness).
+  - Slow test `test_seed42_heightfield_matches_a2_final` fails. It pins the whole Seed 42 heightfield hash to the A2 final, so any E1 change breaks it; it has been stale since E1 began.
+  - **Decision:** repin it in the E1 commit and name the old and new hashes in the commit message.
+- **Gates running:**
+  - haiku data gate, which also runs the slow test_decouple;
+  - fresh opus visual reviewer, which writes `Handoff/m03-review-2026-11-30-e1-m2-try3.md` and makes a C3 | try 2 | try 3 sheet.
+
+## HANDOFF (2026-11-30)
+- Running agents (resume with SendMessage, do not restart): Gates on `e1_m2_try3` running (haiku data, opus visual). E1 builder ace9c8bbf1ddcfb67 is idle. On a pass, commit E1. On a fail, method 2 is used up: escalate to the author with the m2 try 2 / try 3 sheets. Gates on method 1 try 3 done (both fail).
+- Next: gate `e1_m2_try1` (haiku data gate + fresh opus visual reviewer, 303 held out, plus the two profile checks and the diff map). Escalate to the author only if method 2 also stalls.
+- After the verdicts: pass → commit E1. Fail → method 1 is done (3 tries); revert the failed final try? Rule says revert a failed final try. Try 3 is the clearest so far, so the method 2 builder should start from it rather than from base: decide after the reviewer names the gap. Builder's untried ideas: shorter tongues kept east of x≈3600; fewer, sharper spurs.
 - Uncommitted from this session: E1 try 3 code in `macro.py` (`_east_spurs` etc.), `tests/test_east_spurs.py`, diag doc + picture. Other sessions' uncommitted work unchanged (see `m03-orchestration-handoff-2026-11-30.md`); `GeminiReview/`, `score_test.json` untouched.
-- Next step: read both E1 verdicts + re-run D4; pass → commit E1; fail → try 2 with the reviewer's biggest gap (likely more 120-240 m spur relief); then form 2a (rills, design above).
+- Next step: when the builder reports try 2 (run `e1_try4`), send it through the data gate (haiku runner, same checks as `e1_try3/data_gate.md`) and the visual gate (fresh opus reviewer, 303 held out) in parallel. Pass → commit E1 by explicit path; fail → try 3 (last for method 1), then method 2 or escalate. After E1: form 2a (rills, design above).

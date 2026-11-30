@@ -22,13 +22,30 @@ def test_face_dials_do_not_move_outliers_or_thalweg():
     assert np.array_equal(a["dx"], b["dx"])
 
 
-A2_FINAL_PNG = "caf793c80589695e29499561c4a64939836199b16375a355afd316c1171ded49"   # data/relief_out/a2_final/seed_42/heightfield_16bit.png
+@pytest.mark.fast
+@pytest.mark.parametrize("seed", [42, 101, 202])
+def test_east_range_moves_only_the_east(seed):
+    """E1: the east range changes nothing west of VALLEY_HALF_M east of the thalweg, past the macro blur (5 sigma)."""
+    on, off = (replace(R20, seed=seed, east_range=v) for v in (True, False))
+    a, b = macro._structure(on), macro._structure(off)
+    for k in ("dx", "er", "thal", "relief", "lobe", "hills"):
+        assert np.array_equal(a[k], b[k]), k
+    m = macro._margin(on)
+    west = a["dx"][m:-m, m:-m] < macro.VALLEY_HALF_M - 5 * macro.MACRO_SIGMA_M
+    d = np.abs(macro.macro(on) - macro.macro(off))
+    assert d.shape == west.shape and west.any()
+    assert d[west].max() < 1e-2, "the east range moved ground west of the valley"   # 1 cm: dx is per row, the blur is 2-D (Seed 202: 4.7 mm)
+    assert d[~west].max() > 20.0, "the east range changed nothing"
+
+
+# repinned at each passed form; was a2_final caf793c8...1ded49, E1 changes the east side
+PINNED_PNG = "2b795fe1cc51435ed0c1127bf0fb6404cbcda01270ab5a2b47c6474955910437"   # data/relief_out/e1_m2_try3/seed_42/heightfield_16bit.png
 
 
 # shortcut: pinned to this machine's platform and numpy (requirements.txt); same Seed on other machines is unverified (CLAUDE.md)
 @pytest.mark.skipif(platform.system() != "Windows" or np.__version__ != "2.5.5", reason="hash pinned on the author's machine only")
-def test_seed42_heightfield_matches_a2_final(tmp_path):
+def test_seed42_heightfield_matches_pinned(tmp_path):
     r = macro.GrampiansRecipe()
     z, _ = generator.hybrid_parts(r)
     generator.export(r, z, tmp_path)
-    assert hashlib.sha256((tmp_path / "heightfield_16bit.png").read_bytes()).hexdigest() == A2_FINAL_PNG
+    assert hashlib.sha256((tmp_path / "heightfield_16bit.png").read_bytes()).hexdigest() == PINNED_PNG
