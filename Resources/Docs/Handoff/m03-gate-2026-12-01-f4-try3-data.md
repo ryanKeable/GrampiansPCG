@@ -1,0 +1,37 @@
+# Data gate D1-D7: f4_try3 (form 4, dip_valleys=False, west_dip_deg 14.0, try 3)
+
+Summary: raw result FAIL, with two rows that no listed ruling covers. This doc makes no ruling.
+- Not covered by rulings 9, 13, 15, 16, 19, 21:
+  - D2: the pinned Seed 42 hash test fails (expected, since the pin is older; the commit plan repins it).
+  - D4 dip-slope box `0,0,1300,4000`: Seed 202 at 240 m goes from pass on base_2a to fail (21.646 vs floor 22.251). Ruling 9 asks for no new fail, so it does not cover this.
+- Covered by a quoted ruling: D1 (ruling 21, form 3 test at 202), D3 202 `with_dip_area_percent` 36.468 (ruling 21), D4 lowland box Seed 101 at 240 m (ruling 21 says ruling 16 does not apply; the visual reviewer decides), D5 dip-slope box Seed 42 (rulings 15 and 19).
+- Passes: D7 (hash matches), east of x 2400 (max 0.244 m, 0 cells over 0.5 m), width row (all three targets), `test_west_lowland.py` (11 passed).
+- D3 has no lost rows other than 202 `with_dip_area_percent`. Seed 303 numbers are not reported.
+
+## Results
+
+| # | Check | Result | Evidence |
+|---|---|---|---|
+| D1 | `python -m pytest relief/tests -m fast` | FAIL, one, covered by ruling 21 | 48 passed, 1 failed: `test_dip_valleys.py::test_each_valley_is_cut_all_along[202]` (the expected one), 53 deselected, 1 warning (RuntimeWarning in test_schema, as before). Log: `Tools/data/relief_out/f4_try3/d1.log`, exit 1 |
+| D2 | `test_decouple.py` + `test_west_lowland.py` (slow included) | FAIL, one, not covered | 15 passed, 1 failed: `test_decouple.py::test_seed42_heightfield_matches_pinned`. Test output hash `40b7fd483c1c9ae9dee364e3532f61d50634f3464aebb184d07973fbf8eb368b`; pinned `a2999914a877...d3d10d87e64a4`. The test runs the default recipe, so it does not match the f4_try3 hash. Log: `Tools/data/relief_out/f4_try3/d2.log` |
+| D2 | f4_try3_off, Seed 42, hash | PASS | `c236f78a82ef6b73689b43d8ceb714ba20154a2d840af089ffc1a5e230ef4170` (expected `c236f78a…`) |
+| D2 | `test_west_lowland.py` alone | PASS | 11 passed, exit 0. Log: `Tools/data/relief_out/f4_try3/d2_west_lowland.log` |
+| D3 | Frozen gate rows (`landforms/gate.py`, bands from `Resources/Schemas/landforms/gate.json`), Seeds 42/101/202 | FAIL on one row, covered by ruling 21 | Pass counts of 26 rows: f4_try3 23 / 21 / 20 (42/101/202); base_2a 22 / 21 / 20; base_1130 21 / 21 / 19. Part A: all rows pass on every Seed. Lost row, vs base_2a and base_1130: Seed 202 B `with_dip_area_percent` 37.710 (base_2a) or 38.335 (base_1130) to 36.468 (floor 36.57). Gained rows, vs base_2a: 42 B `with_dip_area_percent` 36.299 to 39.774; 202 B `floor_elevation_p5_m` 323.474 to 327.430. Gained rows, vs base_1130: 42 B `strike_deg` 13.174 to 1.227; 42 B `with_dip_area_percent` 35.204 to 39.774; 202 B `floor_elevation_p5_m` 323.439 to 327.430; 202 B `crest_sharpness_m` 115.000 to 112.500. Rows that fail on f4_try3 and on both bases (not new): 42 `against_dip_median_slope_deg` 11.554, `crest_sharpness_m` 93.750, `cliff_band_width_m` 140.0; 101 `strike_deg` 18.647, `floor_elevation_p5_m` 317.805, `against_dip_median_slope_deg` 11.084, `crest_sharpness_m` 100.0, `cliff_band_width_m` 200.0; 202 `strike_deg` 29.390, `main_crest_height_min_m` 582.599, `plunge_south_m_per_km` 99.719, `against_dip_median_slope_deg` 11.700, `cliff_band_width_m` 160.0. Numbers: `Tools/data/relief_out/f4_try3/numbers_f4_try3_d3_gate.json` |
+| D4 | Scale bands, dip-slope box `0,0,1300,4000`, compare C5 `0,0,2500,4000`, bearing 0 | FAIL, see note | f4_try3: Seed 42 all ok (1.629 / 6.029 / 11.746 / 23.615). Seed 101 fails at 120 m (10.374, floor 10.580) and 240 m (18.774, floor 22.251); 60 m ok (5.359). Seed 202 fails at 240 m (21.646, floor 22.251); other scales ok. base_2a: Seed 42 all ok; Seed 101 fails at 60, 120, 240 m; Seed 202 all ok. New fail vs base_2a: Seed 202 at 240 m. Output: `Tools/data/relief_out/f4_try3/numbers_f4_try3_dip_box_gate.json`, `numbers_base_2a_dip_box_gate.json` |
+| D5 | Regularity, dip-slope box `0,0,1300,4000`, bearing 0 | FAIL, covered by rulings 15 and 19 | C3 0.060 at 1980 m (limit 0.210). f4_try3: Seed 42 0.264 at 700 m (FAIL); Seed 101 0.114 at 1280 m (ok); Seed 202 0.098 at 1920 m (ok). base_2a: 0.078 at 720 m, 0.014 at 1820 m, 0.092 at 1820 m (all ok) |
+| D4 | Scale bands, lowland box `0,0,350,2300`, compare C2 `2000,0,4000,700`, `--no-d5` | FAIL, see note | f4_try3: Seed 42 fails at 60 m (1.730, top 1.621), ok at 20, 120, 240 m. Seed 101 fails all four (0.140, 0.515, 1.037, 1.884); at 240 m the floor is 3.385. Seed 202 fails all four (0.796, 3.482, 7.665, 14.662). base_2a: Seed 42 fails all four; Seed 101 fails 20, 60, 120 m and passes 240 m (4.176); Seed 202 fails all four. New fail vs base_2a: Seed 101 at 240 m. Output: `Tools/data/relief_out/f4_try3/numbers_f4_try3_lowland_box_gate.json`, `numbers_base_2a_lowland_box_gate.json` |
+| D5 | Lowland box | not run | `--no-d5` as briefed |
+| D6 | Whole-Patch contour pair vs C3 | RENDERED by the run, no verdict | `Tools/data/relief_out/f4_try3/contours_vs_c3.png` (written with the run, 2026-12-01 01:24). Not re-rendered here; the reviewer reads it |
+| D7 | Determinism, Seed 42 re-run in a new process into `Tools/data/relief_out/f4_try3_d7` | PASS | Both `heightfield_16bit.png` hashes `1565550b635b28b3b7574035fce9da3f473509609bc40047374d66c4d999fd72`. `heightfield.json` byte-identical. Exit 0. Command: `-m relief.run f4_try3_d7 dip_valleys=False --seeds 42` (the overrides from f4_try3's run.json, before `--seeds`). Stdout: `Tools/data/relief_out/f4_try3/d7.stdout.txt` |
+| Width | `relief/tests/dip_slope_width.py data/relief_out/f4_try3` | PASS, all three targets | N lowland edge (y 1800-3700): 42 0 m, 101 80 m, 202 0 m (target 200 m or less). S lowland edge (y 0-1800): 42 280 m, 101 260 m, 202 0 m (target 450 m or less). N west-edge height (x 0-300): 42 404 m, 101 335 m, 202 361 m (target 334 to 414). For comparison, base_2a: N edge 240 / 840 / 410; S edge 0 / 520 / 0; N height 326 / 317 / 322 (42/101/202). C3: N edge 0, S edge 100, N height 374 |
+| East | f4_try3 vs base_2a, east of x = 2400 m (columns from x = 2404 m), heightfield decoded as v / 65535 × 1000 | PASS | Max abs diff 0.214 m (42), 0.244 m (101), 0.229 m (202). Cells over 0.5 m: 0 of 400,400 each. Cells over 1 m: 0. Numbers: `Tools/data/relief_out/f4_try3/east_check_vs_base_2a.json` |
+
+## Notes
+
+- D3 used a runner written for this gate (the f4_solo runner was not kept in the project). It calls `landforms/gate.py` `measure` and `check` on `relief/measures.seed_grid` output, for the three runs and Seeds 42/101/202 only. The script is in the session scratchpad. Only its output (`numbers_f4_try3_d3_gate.json`) is in the project.
+- D4 and D5 use `relief/tests/form_bands.py` with the briefed boxes, bearing and compare boxes. The f4_try3 folder already held `numbers_dip_box.json` and `numbers_lowland_box.json` from the builder; this gate wrote new files with the `_gate` suffix and did not overwrite them.
+- D7 overrides: f4_try3's run.json records only `dip_valleys=False` (the recipe default for `west_dip_deg` is 14.0), so only that override is passed.
+- Ruling 21 says the 42 dip-box D5 is form 3's (rulings 15 and 19). It does not say the 202 dip-box D4 at 240 m is covered. That row is open.
+- Nothing was edited, and nothing was committed. New files: `Tools/data/relief_out/f4_try3_d7/`, the logs and JSON files in `Tools/data/relief_out/f4_try3/`, and this doc.
+
+Written by the data-gate runner, 2026-12-01.
