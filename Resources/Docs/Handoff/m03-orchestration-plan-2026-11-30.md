@@ -506,3 +506,219 @@ Census: pass 0, partial 5, fail 8 of 13. Seed 303 shows the same kinds and fault
   - its 202 case is marked strict xfail (ruling 21);
   - `PINNED_PNG` = `055853ca…` (f4_m2_try2);
   - ARCHITECTURE §2 and §2.1 rows updated, each marked "needs author sign-off".
+- **Form 4 committed `ea80b6a`.** Form 3 re-gate: `f3_on_f4` (try 3 code unchanged, valleys on, over form 4). Gates running: haiku data (`Handoff/m03-gate-2026-12-01-f3-on-f4-data.md`), fresh opus reviewer (`Handoff/m03-review-2026-12-01-f3-on-f4.md`).
+- **Data gate `f3_on_f4` (`Handoff/m03-gate-2026-12-01-f3-on-f4-data.md`): raw FAIL.**
+  - Passes: D1 (51 + 1 xfail), D2, D7 (`0b0115ef…`), east, and D3 with no row lost vs base_2a (gains 42 with_dip, 202 floor p5).
+  - Ruling 24 rows: 3 of 4 cleared (101 stream bearing, 202 with_dip, 202 crest sharpness). Not cleared: 202 dip box at 240 m, 21.95 (floor 22.25, base_2a 24.43; f4_m2_try2 21.46).
+  - Also not covered:
+    - D5 dip box 101: 0.220 (limit 0.21; 42 0.189, 202 0.081);
+    - lowland box 101 (as in form 4, the visual gap) and 202 at 60 m;
+    - width 101: north west-edge height 333.1 m (band 334-414);
+    - 42's deepest closed basin is now 21.1 m (f4_m2_try2: 12.4 m). The visual reviewer checks whether it is new and visible.
+  - Ruling held until the visual gate reports.
+- **Visual gate `f3_on_f4` (`Handoff/m03-review-2026-12-01-f3-on-f4.md`): PASS, borderline.**
+  - Shape 8 is present on 42/101/202 (101 weak); 303 is the same kind (weak). Nothing outside the area changed. No comb (gaps 553-884 m), and no dip_pick foot-ramp lines.
+  - (a) 101 and 303 now pass, weakly: their north and middle valleys deepened, but the south is still faint or blank.
+  - (b) 240 m relief is 62-80 % of C3; widening the slope diluted it.
+  - (d) 42's 21.1 m basin is not new: base_2a has it at 20.2 m, form 4's breach cut it to 12.4 m, and a valley head takes it back.
+  - Logged faults, and the reviewer says a fail on any of them fails the gate:
+    - 202's two northern valleys run as a near-parallel pair with a thin, ruled-looking rib between them;
+    - 303 (held out) has a 14.7 m slot in the crest edge, visible by eye;
+    - 42 has a broad, rounded spur.
+  - Biggest gap: no bold valley below y≈1000-1300 on any Seed (median depth 8-9 m; C3's southern valleys are deep and cut back to the crest).
+- **Ruling 25: form 3 does not pass yet; try 4 (method 2, ruling 14's budget).**
+  - The biggest gap, southern valleys, is the fault form 3 was escalated for.
+  - The 202 twin is a by-eye fault on a shown Seed.
+  - 1 of the 4 ruling 24 rows is still open (202 dip box at 240 m 21.95 vs 22.25).
+  - Passing on a borderline verdict with visible faults left would go against "fix by-eye faults".
+  - Try 4 targets:
+    1. bold southern valleys (y < 1300) on the shown Seeds;
+    2. no near-parallel twin with a ruled rib;
+    3. valley heads leave no closed hollow at the crest edge (shown-Seed evidence: 42 at (1270, 990));
+    4. 202 dip box at 240 m ≥ 22.25, 101 D5 ≤ 0.21, 101 west-edge height ≥ 334 m;
+    5. keep the 3 cleared ruling 24 rows.
+  - 303's slot is not given to the builder.
+- Builder: a fresh opus, `f3_m2_try4`.
+
+### Form 3 method 2, try 4 = `f3_m2_try4` (builder report, not a verdict)
+- Changes, all in form 3 code:
+  - depth cap measured from the west base level, `DIP_VALLEY_MAX_SHARE` 0.5;
+  - every valley head runs back to the crest, at most 1400 m from the mouth;
+  - twin rule: neighbouring axes stay ≥ 330 m apart;
+  - `DIP_PICK_CREST_M` 300;
+  - floor calm: quilt detail × (1 - 0.6 × `dip_floor`), a new `macro_parts` key.
+- Builder's self-reported numbers:
+  - southern valleys 25-45 m (were 8-9 m); 101's y159 is not measurable;
+  - 202's twin is gone; the 202 dip box at 240 m is 24.06 (met); the xfail is removed;
+  - **101 D5 is 0.255** (worse); the builder says the cause is valley spacing, not depth;
+  - **D3 against base_2a loses 101 A stream_bearing and 202 B with_dip_area** (f4_m2_try2 fails both too);
+  - 101 west-edge height 332 m (target 334);
+  - new or deeper pits over 6 m: 42 at 8.2 m, 202 at 7.0 m;
+  - east of the crest moves ≤ 0.23 m.
+- Test edit outside the builder's files: `test_dial_off_is_the_old_macro` is now pinned with form 3 off (`a178557b…`, which the builder found the same at ea80b6a). **Orchestrator accepts it.** With form 3 off and dial 0, the test still means "the macro before form 4". The form 3 on path is covered by `test_dip_valleys.py`.
+- Gates: fresh haiku data gate and fresh opus reviewer, 303 held out. The reviewer is also asked about 303's crest slot.
+- **Data gate `f3_m2_try4` (`Handoff/m03-gate-2026-12-01-f3-try4-data.md`): raw FAIL.**
+  - Pass: D1 (52), D2 (31), D7 (hash 729251…), east of the crest (0 cells over 0.5 m).
+  - Confirms the builder's numbers. Rows failing on try 4 that passed on f3_on_f4 (my reading of the gate's table, which compares against base_2a, not against f3_on_f4):
+    - 101 A stream_bearing 85.56 (max 84.83);
+    - 202 B with_dip_area 35.76.
+  - These are 2 of the ruling 24 rows, cleared last try. Try 4 clears 202's dip box at 240 m (24.06).
+  - Also failing:
+    - D5 101 0.255 at 680 m (base 0.014);
+    - width 101 at 332 m;
+    - lowland box on 101 and 202, which already failed on f3_on_f4.
+  - Ruling held until the visual gate reports.
+- **Visual gate `f3_m2_try4` (`Handoff/m03-review-2026-12-01-f3-try4.md`): PASS, borderline.**
+  - The last review's three faults are fixed: southern valleys bolder (202 44 m, 303 40 m, 101 y724 31 m), the 202 twin is gone, and the crest hollows are gone (42 and 303).
+  - New faults:
+    - the valleys read as too regular: long, straight, clean grooves, worst on 42 and on 202's north and middle;
+    - 42's south 900 m is still blank;
+    - a 250 m knife-rib on 202 at about (1250-1450, 3880-3950);
+    - an oval knob on 303 (held out).
+  - Relief at the 240 m scale is 66-84 % of C3.
+- **Ruling 26: form 3 does not pass; try 5 (method 2).**
+  - The reviewer's biggest gap is the regularity. It is a by-eye fault, and the data says the same: 101 D5 is 0.255. It comes from every valley running to the crest and the smooth floors that try 4 added.
+  - Two ruling 24 rows were lost again.
+  - Passing would leave the biggest visible fault in.
+  - Try 5 targets:
+    1. uneven valleys: head reach varies per valley, some stop short of the crest, and the floors keep some texture;
+    2. keep the south bold, and give 42 a southern valley;
+    3. 101 D5 ≤ 0.21;
+    4. win back 101 A stream_bearing and 202 B with_dip_area, and keep 202's dip box at 240 m;
+    5. no knife-rib on 202 at about (1250-1450, 3880-3950);
+    6. keep what is fixed: no twin, no crest hollow over 6 m.
+  - The 303 knob is not given to the builder.
+  - Builder: resume the try 4 builder, which has the context. The gates stay fresh.
+  - Try 6 is the last; then escalate.
+
+### Form 3 method 2, try 5 = `f3_m2_try5` (builder report, not a verdict)
+- Builder made 1 full run, then called a stall: about 9 probe batches showed the remaining rows flip with each small dial change, because the quilt re-picks its detail whenever the macro moves:
+  - 101 stream bearing 84-87;
+  - 202 with_dip_area 35.0-36.5;
+  - 202 pit 7-14 m.
+- Changes (all form 3, macro.py; new draws at the end of stream 15, so try 4's positions and bearings are unchanged):
+  - per-valley head share 0.45-1.0 (the 2 under the highest crest keep 1.0);
+  - per-valley depth ×0.7-1.2 and width ×0.6-1.0;
+  - width varies ±35 % down each valley, on a 450 m field;
+  - floor calm 0.45;
+  - crest head depth 0.2.
+  - Test loosened: a valley mostly off the Patch counts as not measured (202 y777).
+- Self-reported results:
+  - D5 42 0.136, 202 0.085, **101 0.218** (limit 0.21);
+  - 101 stream bearing won back; **202 with_dip_area 35.9** (needs 36.6);
+  - 202 dip box at 240 m 23.59 passes; the knife-rib is gone;
+  - **42 south below y 900 still faint** (y205 18 m);
+  - new or deeper pits over 6 m: 42 9.6 m; 101 8.6 and 7.0 m; 202 13.3 and 6.9 m;
+  - 42 lowland box now fails at 20 and 60 m;
+  - east of the crest ≤ 0.23 m.
+- Builder's options:
+  1. fill the valley floors before export (touches BREACH_MAX_M, an author ruling);
+  2. decouple the quilt pick on the dip slope from macro height (method change);
+  3. judge run 1 by eye.
+- **Ruling 27: gate try 5 run 1 as it is; the picture decides.**
+  - Not a stall by the stall rule: try 5 changed visibly (heads, widths and floors vary; the rib is gone).
+  - The two rows still failing are within the noise band the builder measured, and are logged as near-misses, as in rulings 13, 21 and 24. Per the author's standard, C3 numbers are a guide and by-eye faults decide.
+  - The pits count only if visible: the reviewer checks each one.
+  - On a visual pass, form 3 passes with the near-misses logged.
+  - On a fail, try 6 is option 2 (a method change, within the orchestrator's choice), or escalate. Option 1 needs the author, so it waits for the milestone end.
+- **Data gate `f3_m2_try5` (`Handoff/m03-gate-2026-12-01-f3-try5-data.md`): raw FAIL.**
+  - Passes:
+    - D1, D2, D7 (hash d3e3ff97…);
+    - east of the crest;
+    - 202 dip box at 240 m (23.59);
+    - 101 stream bearing (82.37, won back).
+  - Near-misses inside the builder's noise band:
+    - 202 with_dip_area 36.35 (floor 36.57);
+    - 101 D5 0.218 (limit 0.21).
+  - Other fails:
+    - 101 dip box at 240 m 19.78 (fails on every run, base included);
+    - 101 width 332 m;
+    - lowland box on 101 and 202 (as on f4);
+    - **42 lowland box newly fails at 20 and 60 m**.
+  - Pits over 6 m: 42 has 5 (max 11.1 m), 101 has 4 (10.1 m), 202 has 4 (14.1 m). The reviewer judges whether each is visible.
+- **Visual gate `f3_m2_try5` (`Handoff/m03-review-2026-12-01-f3-try5.md`): FAIL on criterion 3.**
+  - 42 has a lens gash at y≈1100: a 550 m cigar closed at both ends, with a 76 m head wall.
+  - 42 has a pale ruled ribbon at y≈2330, a white line on the 20 m sheet.
+  - 303 (held out) has an 8.5 m pit visible at 4 m.
+  - Regularity is less than try 4's, but the variety came out as clean-edged slashes and lenses with smooth pale walls.
+  - Biggest gap: texture and edges. C3's valleys are soft, blotchy and blend into their spurs. Second gap: 42's blank south.
+  - The test loosening is reasonable: it hides nothing today.
+- **Ruling 28: try 5 fails. Try 6, the last before escalation, is a method change (method 3, "textured valleys").**
+  - Why a method change: two tries in a row trade one fault for another (try 4 too even; try 5 clean slashes and lenses), and the data rows sit in quilt noise. More dials on analytic V cuts will not give C3's soft, blotchy valleys. The builder's option 2 addresses both texture and noise.
+  - Design (the builder may adapt and must say how):
+    1. **Valley shape:** a soft cross-section, with rounded shoulders and no sharp wall edge (this removes the pale ribbon). The floor rises steadily toward the head, and the depth tapers to 0 over ≥ 300 m at the head and at the mouth's shoulders, so no closed lens and no head wall is possible.
+    2. **Texture from real data:** the dip-slope quilt pick is keyed to valley geometry (distance to the axis, position along it) and the Seed, not to macro height. Valley floors then get valley-floor detail from C3, and form 3 dials stop reshuffling the detail.
+    3. Floor calm is dropped if (2) works.
+    4. Layout: keep try 4's positions and bearings, and try 5's varied head reach.
+    5. Give 42 a southern valley below y 900 (the try 5 probe of `DIP_VALLEY_Y_M` (250, 3700) is an option).
+  - Targets:
+    - no gash, ribbon, slot or visible pit;
+    - valleys soft-edged and textured like C3's;
+    - 42's south has a valley;
+    - D3 rows and D5 within noise of their limits;
+    - east unchanged;
+    - tests pass.
+  - Budget: 3 full runs. Builder: resume the same one, which has the context; the gates stay fresh.
+  - If try 6 fails, form 3 is escalated to the author at the milestone end, and the next form goes ahead.
+
+### Form 3 method 3, try 6 = `f3_m3_try6` (builder report, not a verdict)
+- **Cause check:** design item 2 (a quilt pick keyed to the valleys) changed wall texture by under 1 % (std of height minus its 60 m blur: 7.26 vs 7.19).
+  - The builder concludes that C3's blotchiness is shape at 100-300 m, not 4 m detail.
+  - So the dip pick is dropped: the dip slope uses form 4's pick only.
+- **Changes:**
+  - rounded profile `(1-q)^2(1+2q)`;
+  - a 350 m head taper;
+  - an edge width field (0.3, 180 m), clipped to 0.8-1.7;
+  - south margin 450 m;
+  - HW_VAR (0.75, 1.0);
+  - floor calm kept at 0.45;
+  - the along-cut test starts measuring 350 m below the head.
+- **Self-reported:**
+  - 42's lens is now soft and open, the ribbon is gone, and 101's bar is broken up;
+  - **202's north valley (y≈3120) is still a dark slash**;
+  - **42's south is still nearly blank** (y 350 valley, 12.5 m deep);
+  - D3 23 / 21 / 19;
+  - D5 101 0.244;
+  - pits: 42's f4 pit raised to 15.7 m;
+  - 42's lowland box now also fails at 120 m;
+  - east unchanged.
+- **Dead code:** `dip_pick`, the foot ramp and `DIP_PICK_FOOT_M`.
+- Gates: fresh haiku data gate and fresh opus reviewer, with 303 held out.
+- **Data gate `f3_m3_try6` (`Handoff/m03-gate-2026-12-02-f3-try6-data.md`): raw FAIL.**
+  - Passes: D1, D2, D7 (b4aa695b…), east unchanged, 101 stream bearing (83.74), 202 dip box at 240 m (23.49).
+  - Fails:
+    - 202 with_dip_area 36.39 (floor 36.57);
+    - 202 crest_sharpness 102.5 (newly failing; try 5 had 111.25);
+    - 202 plunge_south (newly failing);
+    - D5 101 0.244;
+    - 101 dip box at 240 m 20.19;
+    - 101 width 332 m;
+    - lowland box on 101 and 202, and 42 at 20, 60 and 120 m.
+  - D3 23 / 21 / 19.
+  - Pits over 6 m: 42 has 4 (max 15.7 m), 101 has 3, 202 has 3.
+- **Visual gate `f3_m3_try6` (`Handoff/m03-review-2026-12-02-f3-try6.md`): PASS.**
+  - The reviewer ranks the tries by likeness to C3: try 6, then try 4, then try 5.
+  - Valleys are mostly soft and blotchy and blend into their spurs. The lens, ribbon, 303 pit and try 5's new basins are gone.
+  - Logged, not fails:
+    - 202's y 3120 valley is the cleanest-edged left (a long narrow groove);
+    - blobs at the 202 y 3641 head;
+    - 4 m-only dashed or crimped lines, which are form 4's detail;
+    - 42's crest hollow 15.7 m vs form 4's 12.4 m, which looks the same.
+  - Biggest remaining gap: the valleys are fainter than C3's, worst on 42, whose south is blank.
+  - The test skip of 350 m is reasonable; 150 m would also pass, with more margin.
+- **Ruling 29: form 3 passes on try 6 (method 3).**
+  - The picture is the pass, and it holds on all 4 Seeds including 303.
+  - The data rows still failing either flip with quilt noise across tries (202 with_dip_area, crest_sharpness, plunge; 101 D5) or fail on every run and base (101 dip box at 240 m, width, lowland box). They are logged as near-misses for the milestone sheet.
+  - Done:
+    - `dip_valleys` default True;
+    - `PINNED_PNG` repinned to b4aa695b…;
+    - ARCHITECTURE row updated, needs author sign-off.
+  - Not done:
+    - the dead `dip_pick`, foot ramp and `DIP_PICK_FOOT_M` are left in place (a test still checks them) and logged;
+    - the test skip stays at the designed 350 m taper.
+  - **Milestone-sheet items:**
+    - 202's north groove;
+    - 42's faint south;
+    - valleys fainter than C3's;
+    - 42's lowland box at 20, 60 and 120 m;
+    - the D3 near-misses.

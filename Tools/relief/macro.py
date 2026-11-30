@@ -73,8 +73,8 @@ class GrampiansRecipe:
     west_gully_depth_m: float = 60.0     # author: 45-70 m
     west_spur_wavelength_m: float = 550.0   # Form 2: gullies head at the saddles; a gap wider than 2x this gets a second, mid-gap gully
     #   (dip_valleys False only)
-    dip_valleys: bool = False            # Form 3 (2026-11-30): 5-7 discrete seeded V valleys (_dip_valleys, stream 15) replace the periodic
-    #   gully field; False = the old macro bit for bit. Default False until form 3 passes its re-gate on top of form 4 (ruling 24)
+    dip_valleys: bool = True             # Form 3 (2026-11-30): 5-7 discrete seeded valleys (_dip_valleys, stream 15) replace the periodic
+    #   gully field; False = the old macro bit for bit. On since form 3 try 6 passed (ruling 29, 2026-12-02)
     # Apron and central valley (author 2026-11-24)
     apron_width_north_m: float = 900.0   # scarp toe to thalweg, north edge (author: 800-1000 m)
     apron_width_south_m: float = 250.0   # south edge (author: 200-300 m)
@@ -201,6 +201,9 @@ DIP_VALLEY_N = (5, 7)            # valleys in DIP_VALLEY_Y_M
 DIP_VALLEY_GAP_SPREAD_M = (250.0, 150.0)  # m2 try 3: a gap set is redrawn unless it spans at least the first and neighbouring gaps differ by at
 #   least the second (try 2's plain uniform draw gave 101 549-793 m and a held-out Seed 536-600 m: evenly spaced troughs)
 DIP_VALLEY_BRG_JITTER_DEG = 7.0  # m2 try 3: each bearing is the splay +- this, redrawn until neighbours differ by DIP_VALLEY_BRG_DIFF_DEG
+DIP_VALLEY_SEP_MIN_M = 330.0     # try 4: ... and until neighbouring axes stay this far apart (along y) over their shared slope, DIP_VALLEY_SEP_X_M
+#   of the reference line: try 3's 202 north pair (gap 521 m, 240 / 251 deg) converged to 150 m at the foot, a twin with a thin ruled rib
+DIP_VALLEY_SEP_X_M = (-900.0, 400.0)
 DIP_VALLEY_BRG_DIFF_DEG = 6.0    #   (try 2: the splay alone, 4-8 deg between neighbours: near-parallel troughs). +-7 keeps neighbours from
 #   crossing: over 1100 m they close at most ~400 m of a >= 520 m gap
 DIP_VALLEY_Y_M = (0.0, 3700.0)   # along y, at DIP_VALLEY_REF_M west of the crest (C3's dip-slope box)
@@ -212,9 +215,14 @@ DIP_VALLEY_SLOPE_M = 1100.0      # nominal dip-slope width (= west_ease_m defaul
 DIP_VALLEY_CREST_N = 2           # this many valleys (under the highest crest) always reach the crest
 DIP_VALLEY_MIN_M = 400.0         # m2 try 3: a valley whose slope span along its axis is shorter than this is not drawn (fewer valleys on a
 #   narrow slope, not bowls: try 2's 300 m valleys on 101's narrow south slope, as wide as long, read as round bowls)
-DIP_VALLEY_HEAD_SHARE = 0.55     # m2 try 3: a valley runs at least this share of its slope span up from the foot (its head at most 0.45 of
+DIP_VALLEY_HEAD_SHARE = (0.45, 1.0)   # try 5: per valley, drawn (try 4: 1.0 for all read as a ruled set of grooves to the crest; the
+#   DIP_VALLEY_CREST_N under the highest crest keep 1.0). try 4: every valley runs back to the crest (C3: the southern valleys too; try 3's 0.55 left 202's y 777 valley
+#   starting mid-slope). Lengths still follow the slope's width, so the north's stay longest. m2 try 3 (0.55): a valley runs at least this share of its slope span up from the foot (its head at most 0.45 of
 #   the way down, as try 2's head t): a short valley drawn only at the foot sat where the slope is a few m above the lowland, cut 0-5 m
-DIP_VALLEY_HEAD_M = (40.0, 80.0)  # m2 try 3: the V's half-width at the head (m), and its depth rises from 0 over this many m below the head
+DIP_VALLEY_HEAD_MAX_M = 1400.0   # try 4: ... but no more than this from the mouth (an axis running near-parallel to a NE-trending crest
+#   found the crest 2700 m up: 202 north). Tuning run 2 (run 1: 1800): 202's north heads cut the crest edge (crest_sharpness 115, a 11 m hollow)
+DIP_VALLEY_HEAD_M = (40.0, 350.0)  # m2 try 3: the V's half-width at the head (m), and its depth rises from 0 over this many m below the head
+#   (try 6, was 80: a 50 m cut over 80 m made 42's y 1054 head wall, 76 m in 100 m; over 350 m the floor climbs steadily to the head)
 DIP_VALLEY_FUNNEL = 0.7          # m2 try 3: the V's half-width grows this many m per m down from the head, up to DIP_VALLEY_HW x gap, and its
 #   depth with sqrt(width share): each valley is a V from a point at its head, opening downslope (try 2: full width at the head, a
 #   150 m depth ramp across it: a rim arc, round bowls on short valleys; heads were placed on t, not in metres from the foot)
@@ -224,17 +232,33 @@ DIP_VALLEY_HW = 0.45             # m3 a3 (a2 0.38: the (1 - q)^2 (1 + q) section
 # DIP_VALLEY_POW (try 2: 1.0, a straight V) went in m2 try 3: its kink at the V's edge and the funnel's at full width were slope breaks the
 #   quilt matched with straight creek stamps (202's beaded crease). The cross-section is now (1 - q)^2 (1 + q), q = |s| / hw: a V at the
 #   axis, no break at the edge
-DIP_VALLEY_CREST_DEPTH = 0.4     # depth share at the crest for valleys that reach it (0 would leave the crest uncut)
+DIP_VALLEY_CREST_DEPTH = 0.2     # depth share at the crest for valleys that reach it (0 would leave the crest uncut). try 5 (was 0.4):
+#   the narrower try 5 Vs left a 10 m head hollow at 101's crest (1611, 3451)
 DIP_VALLEY_FULL_SHARE = 0.25     # full depth this far down the dip slope (a3; a2 0.35; a1 used GULLY_FULL_SHARE 0.6: valleys lost under the quilt)
 DIP_VALLEY_DEPTH = (0.95, 1.05)  # m2 try 2 (was 1.0-1.165: with ak up to 1.1 and the new cap the cut reached 72 m) x west_gully_depth_m for the shortest and the longest valley: 57-63 m at 60, under 70 m with ak
 #   (a3; a2 0.85-1.15, a1 0.6-1.0; C3's main valleys are 70-110 m deep at x 800). Not the dial itself: it also sets the old gullies kept east of the crest, which must not move
-DIP_PICK_CREST_M = 80.0          # Form 3 m2 (try 3, was 250: the old pick's detail in the ramp kept the old gullies' even ribs along the crest edge): the quilt's new-pick weight rises from 0 at the main crest to 1 this far west of it (crest and east: old pick)
+DIP_VALLEY_DEPTH_VAR = (0.7, 1.2)  # try 5: per-valley depth factor, drawn (try 4: even depths read as a comb; 101 D5 0.255 at 680 m)
+DIP_VALLEY_HW_VAR = (0.75, 1.0)    # try 6 run 3 (0.6: 202 y 3120 at 0.64 read as a dark slash); try 5: per-valley half-width factor on DIP_VALLEY_HW (narrower ones read; 42's y 205 valley at 313 m
+#   half-width was a 20 m swell nobody could see)
+DIP_VALLEY_EDGE = (0.3, 180.0)     # try 6: a second, shorter width field (+- share, length m): scalloped, blotchy edges that blend into the
+#   spurs (try 5: clean-edged slashes and a ruled ribbon wall at 42 y 2330). Width only, so the floor line is untouched
+DIP_VALLEY_SOUTH_M = 450.0        # try 6: the first valley sits at least this far north, when the gap to the second allows (42's y 205
+#   valley lay on the low southern toe: south below y 900 read blank on tries 4-5)
+DIP_VALLEY_ALONG = (0.35, 450.0)   # try 5: the V's width varies +- this share down each valley on a field this long (try 4: even, clean
+#   grooves). Width only: the floor line keeps its depth (varying the depth dammed the floors: new 10-17 m basins at 4 m)
+DIP_FLOOR_CALM = 0.45            # try 6 run 2 (kept: ruling 28 drops it only if a valley-keyed pick works, and it did not): generator
+#   scales the quilt detail by 1 - this x the floor share, so its bumps do not dam the new floors (run 1: 202 7-8 m floor pits, none in the macro)
+DIP_PICK_CREST_M = 300.0         # try 4 (= WEST_PICK_CREST_M, form 4): the crest edge keeps the old pick's detail, as form 4 had it. At 80 m the
+#   new pick's detail ran up to the crest and 42's crest-edge hollow at (1270, 990) went from 12.4 m (form 4) to 20-21 m; 300 m: 7.1 m.
+#   Form 3 m2 (try 3, was 250: the old pick's detail in the ramp kept the old gullies' even ribs along the crest edge): the quilt's new-pick weight rises from 0 at the main crest to 1 this far west of it (crest and east: old pick)
 DIP_PICK_FOOT_M = 150.0          # ... and falls to 0 over this many strata metres before the dip-slope foot (west lowland: old pick)
 DIP_PICK_SMOOTH_M = 50.0         # m2 try 2: the crest x the weight ramps from is smoothed along y (sigma), after a running minimum over
 #   +-3 sigma so it stays on or west of the crest. Try 1 took it per row, snapped to whole cells: the weight stepped row to row and the two
 #   picks' difference times that step drew a ladder of 10 m cross-stripes along the ramp (review fault A)
 DIP_VALLEY_WOBBLE_M = (60.0, 1200.0)  # axes bend this much on a field this long (m2 try 3, was 25 m on 700 m: straight troughs; over 250 m: allowed in macro)
-DIP_VALLEY_MAX_SHARE = 0.75      # cap, share of the height above the lowered floor (the west lowland), so each valley runs out onto it.
+DIP_VALLEY_MAX_SHARE = 0.5       # cap, share of the height above the west base level (try 4 run 2; run 1 0.6 put 42's block tilt over band; was 0.75; try 3: above the lowered floor), so each valley
+#   runs out onto it. Where the cap holds, the floor keeps 1 - this of the ground's fall: 0.75 left the floors at a quarter of the slope, and
+#   the quilt's bumps dammed them (101: basins of 14-15 m at 4 m)
 #   m2 try 3: the cap scales the whole V (depth x min(dial x ak, cap)), not min(V, cap): clipping the V's tip left flat floors (troughs)
 #   and, where the cap met the V's edge, rim arcs. (try 2: above the LOWERED floor; try 1 capped above the unlowered floor, 0 halfway down
 #   the slope: blotches, review fault B)
@@ -587,23 +611,32 @@ def _dip_valley_axes(r, S):
         if DIP_VALLEY_N[0] <= len(ys) <= DIP_VALLEY_N[1] and np.ptp(gs) >= DIP_VALLEY_GAP_SPREAD_M[0] and (np.abs(np.diff(gs)) >= DIP_VALLEY_GAP_SPREAD_M[1]).all():
             break
     ys = np.array(ys)
+    ys[0] = max(ys[0], min(DIP_VALLEY_SOUTH_M, ys[1] - g0, 2 * ys[1] - ys[2] - DIP_VALLEY_GAP_SPREAD_M[1]))   # try 6, keeping the gap rules
     n = ys.size
     d = np.diff(ys)
     gap = np.minimum(np.r_[np.inf, d], np.r_[d, np.inf])
     b0, b1 = DIP_VALLEY_BEARING_DEG
     splay = b0 + (b1 - b0) * np.clip(ys / r.size_m, 0, 1)
-    brg = splay + rng.uniform(-DIP_VALLEY_BRG_JITTER_DEG, DIP_VALLEY_BRG_JITTER_DEG, n)
-    for i in range(1, n):
-        for _ in range(50):                           # neighbours not near-parallel
-            if abs(brg[i] - brg[i - 1]) >= DIP_VALLEY_BRG_DIFF_DEG:
-                break
-            brg[i] = splay[i] + rng.uniform(-DIP_VALLEY_BRG_JITTER_DEG, DIP_VALLEY_BRG_JITTER_DEG)
+    xr = np.interp(ys, yr, cx) - DIP_VALLEY_REF_M
+    xs = np.stack([np.maximum(np.maximum(xr[:-1], xr[1:]) + DIP_VALLEY_SEP_X_M[0], 0), np.minimum(xr[:-1], xr[1:]) + DIP_VALLEY_SEP_X_M[1]], 1)   # each pair's shared slope, on the Patch
+    for _ in range(2000):                              # try 4: the whole set is redrawn (try 3 redrew one valley at a time, which cannot
+        brg = splay + rng.uniform(-DIP_VALLEY_BRG_JITTER_DEG, DIP_VALLEY_BRG_JITTER_DEG, n)   # move its southern neighbour out of a twin)
+        ay = lambda v: ys[v, None] + (xs - xr[v, None]) / np.tan(np.radians(brg[v]))[:, None]   # axes' y at each pair's two x ends
+        sep = (ay(np.arange(1, n)) - ay(np.arange(n - 1))).min(1)
+        if (np.abs(np.diff(brg)) >= DIP_VALLEY_BRG_DIFF_DEG).all() and sep.min() >= DIP_VALLEY_SEP_MIN_M:
+            break
+    gap = np.minimum(gap, np.minimum(np.r_[np.inf, sep], np.r_[sep, np.inf]))   # the V's width follows the closest approach, not the gap at the reference line
     rank = np.argsort(-np.interp(ys, yr, ch))          # highest crest first
     L = np.empty(n)
     L[rank] = np.sort(rng.uniform(*DIP_VALLEY_LEN_M, n))[::-1]
     L[rank[:DIP_VALLEY_CREST_N]] = np.maximum(L[rank[:DIP_VALLEY_CREST_N]], DIP_VALLEY_SLOPE_M)
     wob = DIP_VALLEY_WOBBLE_M[0] * _smooth_field(rng, x, y, DIP_VALLEY_WOBBLE_M[1])
-    xr = np.interp(ys, yr, cx) - DIP_VALLEY_REF_M
+    hs = rng.uniform(*DIP_VALLEY_HEAD_SHARE, n)       # try 5: drawn after try 4's draws, so ys, brg, L and wob are unchanged
+    hs[rank[:DIP_VALLEY_CREST_N]] = 1.0
+    dm, wm = rng.uniform(*DIP_VALLEY_DEPTH_VAR, n), rng.uniform(*DIP_VALLEY_HW_VAR, n)
+    along = np.clip(1 + DIP_VALLEY_ALONG[0] * _smooth_field(rng, x, y, DIP_VALLEY_ALONG[1])
+                    + DIP_VALLEY_EDGE[0] * _smooth_field(rng, x, y, DIP_VALLEY_EDGE[1]), 0.8, 1.7)   # try 6 run 2: floor 0.8 (0.4 cut a
+    #   full-depth slot with a hooked end at 202 y 3480, where 0.5 met a narrow valley)
     # the slope span along each axis: t (0 crest, 1 foot) sampled on the straight axis; east of the crest counts as 0, west remnants as 1
     _, wd = _dip_width(r, S)
     t = np.where(k == 0, S["w"] / wd, (k > 0).astype(float))
@@ -617,9 +650,9 @@ def _dip_valley_axes(r, S):
         down, up = (dd >= 0) & (tt >= 1 - DIP_VALLEY_FOOT_SHARE / 2), (dd <= 0) & (tt <= 0)   # the mouth: half way through the foot fade
         foot[v] = dd[down].min() if down.any() else dd[-1]
         top = dd[up].max() if up.any() else dd[0]
-        head[v] = foot[v] - min(max(L[v], DIP_VALLEY_HEAD_SHARE * (foot[v] - top)), foot[v] - top)
+        head[v] = foot[v] - min(max(L[v], hs[v] * (foot[v] - top)), foot[v] - top, DIP_VALLEY_HEAD_MAX_M)
     keep = foot - head >= DIP_VALLEY_MIN_M
-    return dict(ys=ys, xr=xr, brg=brg, L=L, gap=gap, head=head, foot=foot, keep=keep, cx=cx, wob=wob)
+    return dict(ys=ys, xr=xr, brg=brg, L=L, gap=gap, head=head, foot=foot, keep=keep, cx=cx, wob=wob, dm=dm, wm=wm, along=along)
 
 
 def _dip_valleys(r, S, t):
@@ -631,17 +664,17 @@ def _dip_valleys(r, S, t):
     x, y = S["x"], S["y"]
     wob = A["wob"]
     V = np.zeros_like(x)
-    for ys, xr, b, L, g, h, kp in zip(A["ys"], A["xr"], np.radians(A["brg"]), A["L"], A["gap"], A["head"], A["keep"]):
+    for ys, xr, b, L, g, h, kp, dm, wm in zip(A["ys"], A["xr"], np.radians(A["brg"]), A["L"], A["gap"], A["head"], A["keep"], A["dm"], A["wm"]):
         if not kp:
             continue
         s = (x - xr) * np.cos(b) - (y - ys) * np.sin(b) + wob                 # metres off the axis
         u = (x - xr) * np.sin(b) + (y - ys) * np.cos(b) - h                   # metres down-valley from the head
-        hwm = DIP_VALLEY_HW * min(g, DIP_VALLEY_GAP_M[1])
+        hwm = DIP_VALLEY_HW * wm * min(g, DIP_VALLEY_GAP_M[1])
         hw = hwm * np.tanh((DIP_VALLEY_HEAD_M[0] + DIP_VALLEY_FUNNEL * np.maximum(u, 0)) / hwm)   # tanh: no break where it reaches hwm
-        dep = np.interp(L, DIP_VALLEY_LEN_M, DIP_VALLEY_DEPTH)                 # longer valleys deeper
+        dep = dm * np.interp(L, DIP_VALLEY_LEN_M, DIP_VALLEY_DEPTH)            # longer valleys deeper
         head = _smoothstep(np.clip(u / DIP_VALLEY_HEAD_M[1], 0, 1))
-        q = np.clip(np.abs(s) / hw, 0, 1)
-        V = np.maximum(V, dep * head * np.sqrt(hw / hwm) * (1 - q) ** 2 * (1 + q))
+        q = np.clip(np.abs(s) / (hw * A["along"]), 0, 1)
+        V = np.maximum(V, dep * head * np.sqrt(hw / hwm) * (1 - q) ** 2 * (1 + 2 * q))   # try 6: rounded floor and shoulders (was (1 + q): a V tip)
     c = DIP_VALLEY_CREST_DEPTH
     return V * (c + (1 - c) * np.clip(t / DIP_VALLEY_FULL_SHARE, 0, 1)) * _smoothstep(np.clip((1 - t) / DIP_VALLEY_FOOT_SHARE, 0, 1))
 
@@ -674,8 +707,11 @@ def _post(r, S, base):
         gully = np.where(k == 0, g0 * _smoothstep(np.clip((1 - w / w0) / WEST_GULLY_FADE, 0, 1)), gully)   # main dip slope only: east unmoved
     if r.dip_valleys:                                 # if: dial off must stay the old macro bit for bit (the quilt is chaotic)
         # Form 3: the main dip slope (k = 0) only; other cycles (east of the crest, west remnants) keep the old gullies, so the east is unmoved
-        low = np.maximum(base - S["lowered"], 0)   # height above the west lowland the slope runs out onto (macro_parts)
-        gully = np.where(k == 0, _dip_valleys(r, S, t) * np.minimum(r.west_gully_depth_m * ak, DIP_VALLEY_MAX_SHARE * low) * (w < wd), gully)
+        # try 4: height above the west base level (the lowered floor where that is lower). Above the lowered floor alone (try 3) the cap
+        #   was the cuesta's own dip term, 5-45 m on the low southern slope: southern valleys 8-9 m deep (f3_on_f4 review)
+        low = np.maximum(base - np.minimum(S["lowered"], S["thal"] + r.west_base_offset_m), 0)
+        dv = S["dip_floor"] = _dip_valleys(r, S, t) * (w < wd)   # the floor share, for generator's floor calm
+        gully = np.where(k == 0, dv * np.minimum(r.west_gully_depth_m * ak, DIP_VALLEY_MAX_SHARE * low), gully)
     # trough: broad asymmetric U on the thalweg, narrowed on the west where the toe comes close; a shallow creek in its floor
     rt = np.random.default_rng((r.seed, 14))
     dx = S["dx"]
@@ -747,7 +783,7 @@ def macro_parts(r):
     m, n = _margin(r), nodes(r)
     c = (slice(m, m + n), slice(m, m + n))
     valley_floor = ((S["er"] > 0) & (S["dx"] < VALLEY_HALF_M) & (S["hills"] < 1.0)).astype(float)
-    return z[c], dict(dx=S["dx"][c], thal=S["thal"][c], valley_floor=valley_floor[c], dip_pick=_dip_pick(S, w, wd)[c],
+    return z[c], dict(dx=S["dx"][c], thal=S["thal"][c], valley_floor=valley_floor[c], dip_pick=_dip_pick(S, w, wd)[c], dip_floor=S.get("dip_floor", 0 * z)[c],
                       west_pick=_dip_pick(S, w, wd, foot=False, crest_m=WEST_PICK_CREST_M)[c] if r.west_dip_deg else 0 * z[c])   # Form 4 try 3: no foot ramp, see generator
 
 

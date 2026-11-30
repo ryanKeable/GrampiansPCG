@@ -345,14 +345,19 @@ def hybrid_parts(r):
             # Form 3 m2 (2026-11-30): on the main dip slope the detail comes from a second pick that sees the dip valleys (the quilt scales its
             # detail by the picked macro's slope, so the old pick kept the old gullies' crumple). Weight 0 on and east of the crest and on the
             # west lowland (macro._dip_pick), so those keep the old pick exactly.
-            new = macro.macro(replace(old, dip_valleys=True, west_dip_deg=r.west_dip_deg))
-            wgt = p10["dip_pick"]
-            blend = (1 - wgt) * detail + wgt * (quilt.quilt(new, r.seed, r.strike_bearing_deg) - new)
+            # m3 try 6 (ruling 28): the dip slope takes form 4's pick (it sees the dip slope, not the valleys), so form 3's dials re-pick
+            #   nothing. The m2 pick that saw the valleys changed the valley walls' texture by under 1 % (Seed 42 cause check: std of z minus
+            #   its 60 m blur on the walls 7.26 vs 7.19 m) while every dial change reshuffled the 4 m pits; floor calm went with it.
+            blend = detail
+            if r.west_dip_deg:
+                new = macro.macro(replace(old, west_dip_deg=r.west_dip_deg))
+                wgt = p10["west_pick"]
+                blend = (1 - wgt) * detail + wgt * (quilt.quilt(new, r.seed, r.strike_bearing_deg) - new)
             # m2 try 3: the final cut (dial-off surface minus this one, quilt included) eases above the knee so it never passes the top
             # (author 45-70 m; try 2's export reached 75-81 m). The dial-off surface is the old macro plus the old pick's detail, as dials-off runs.
             knee, top = macro.DIP_VALLEY_CUT_M
-            ex = np.maximum(macro.macro(replace(r, cell_m=quilt.CELL_M, dip_valleys=False)) + detail - (z10 + blend) - knee, 0)
-            detail = blend + ex - (top - knee) * np.tanh(ex / (top - knee))
+            ex = np.maximum(macro.macro(replace(r, cell_m=quilt.CELL_M, dip_valleys=False)) - z10 - knee, 0)   # try 6: same detail both sides
+            detail = blend * (1 - macro.DIP_FLOOR_CALM * p10["dip_floor"]) + ex - (top - knee) * np.tanh(ex / (top - knee))   # floor calm
         elif r.west_dip_deg:
             # Form 4 try 3: west of the main crest the detail comes from a pick that sees the new dip slope (the old pick saw a flat apron
             # there: a smooth ramp, f4_solo review). Weight 0 on and east of the crest (macro._dip_pick, no foot ramp), so the east keeps the old pick.

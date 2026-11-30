@@ -39,7 +39,7 @@ def test_east_range_moves_only_the_east(seed):
 
 
 # repinned at each passed form; was e1_m2_try3 2b795fe1...910437, 2a cuts rills on the trunk only
-PINNED_PNG = "055853ca4b3e7b3837da06464e6f716628318b14dfcdafa06e9b75c7336c76e8"   # data/relief_out/f4_m2_try2/seed_42/heightfield_16bit.png (form 4)
+PINNED_PNG = "b4aa695b7cda798a94e15502ab48d101d694904c12fe02de1bc505dc569e03df"   # data/relief_out/f3_m3_try6/seed_42/heightfield_16bit.png (form 3 on)
 
 
 # shortcut: pinned to this machine's platform and numpy (requirements.txt); same Seed on other machines is unverified (CLAUDE.md)

@@ -11,16 +11,15 @@ from scipy.ndimage import uniform_filter
 from relief import macro
 
 R20 = macro.GrampiansRecipe(cell_m=20.0)
-# sha256 of macro_parts(seed 42, cell 20 m) z and dip_pick bytes before Form 4 (working tree of form 3 try 3, 2026-11-30, this machine)
-OFF_Z = "7efc21d8a14afa26b64c10279ed135972e7539b5c56fbfc0327d6edeb1bdb30e"
-OFF_PICK = "7a1179768b06ec53c4ef29a39fa3b962233851c7739fccba89a6f9212b6b1105"
+# sha256 of macro_parts(seed 42, cell 20 m) z with form 3 off (its default), taken at ea80b6a and unchanged by form 3 try 4 (2026-12-01, this machine).
+# Form 3 on (and its dip_pick) is not pinned here: form 3 retunes would break a form 4 test.
+OFF_Z = "a178557b959f83a972b695fe27512873e4b95a0fa985f84cb8a0f03f1f573738"
 
 
 @pytest.mark.fast
 def test_dial_off_is_the_old_macro():
-    z, p = macro.macro_parts(replace(R20, west_dip_deg=0.0, dip_valleys=True))   # hashes taken with form 3 on (its default until ruling 24)
+    z, _ = macro.macro_parts(replace(R20, west_dip_deg=0.0, dip_valleys=False))
     assert hashlib.sha256(z.tobytes()).hexdigest() == OFF_Z
-    assert hashlib.sha256(p["dip_pick"].tobytes()).hexdigest() == OFF_PICK
 
 
 @pytest.mark.fast
