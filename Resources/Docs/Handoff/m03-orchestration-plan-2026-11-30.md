@@ -235,8 +235,46 @@ Census: pass 0, partial 5, fail 8 of 13. Seed 303 shows the same kinds and fault
   - **2a PASSED.** Hash repinned to f2a_try1 (a2999914…). Full suite run before the commit.
 
 ## HANDOFF (2026-11-30)
-- Running agents (resume with SendMessage, do not restart): Form 2a try 1 has been built (`f2a_try1`). The gates are running: a haiku agent runs the data gate D1-D7, and a fresh opus agent runs the visual gate with 303 held out. Neither has been committed. E1 is done; its builder ace9c8bbf1ddcfb67 is idle and not needed. On a pass, commit E1. On a fail, method 2 is used up: escalate to the author with the m2 try 2 / try 3 sheets. Gates on method 1 try 3 done (both fail).
+- Running agents (resume with SendMessage, do not restart): form 3 builder (opus, dip valleys, macro.py west gullies). E1 committed `b3634e5`, 2a `807c333`. 2b closed with no code change (reviewer confirmed). Form 3 then goes to the data gate (haiku) and visual gate (fresh opus, 303 held out).
 - Next: gate `e1_m2_try1` (haiku data gate + fresh opus visual reviewer, 303 held out, plus the two profile checks and the diff map). Escalate to the author only if method 2 also stalls.
 - After the verdicts: pass → commit E1. Fail → method 1 is done (3 tries); revert the failed final try? Rule says revert a failed final try. Try 3 is the clearest so far, so the method 2 builder should start from it rather than from base: decide after the reviewer names the gap. Builder's untried ideas: shorter tongues kept east of x≈3600; fewer, sharper spurs.
 - Uncommitted from this session: E1 try 3 code in `macro.py` (`_east_spurs` etc.), `tests/test_east_spurs.py`, diag doc + picture. Other sessions' uncommitted work unchanged (see `m03-orchestration-handoff-2026-11-30.md`); `GeminiReview/`, `score_test.json` untouched.
 - Next step: when the builder reports try 2 (run `e1_try4`), send it through the data gate (haiku runner, same checks as `e1_try3/data_gate.md`) and the visual gate (fresh opus reviewer, 303 held out) in parallel. Pass → commit E1 by explicit path; fail → try 3 (last for method 1), then method 2 or escalate. After E1: form 2a (rills, design above).
+
+## Form 2b: stopped with no code change (2026-11-30)
+- Measured on `base_2a`, Seeds 42, 101 and 202; 303 not opened.
+- The rule I set (≥ 75 % of 200 m bands within 0.25 of the floor's west edge) fails on every Seed, but **C3 fails it too** (30-40 %). That threshold was the wrong yardstick.
+- Compared with C3 instead: the mean position across the floor is 0.28-0.34 on the Seeds and 0.27-0.32 on C3, under 3 floor-edge rules.
+- By eye, on all three Seeds the creek is the line where the apron meets the floor, as the C3 reading describes.
+- **Ruling 6:** 2b is met by 2a. Moving the thalweg would put the creek further west than C3's. Because the builder chose the measure, a fresh opus reviewer checks the measure and the claim before 2b is closed.
+- **New finding, for forms 7 and 8 (cliff and apron toe line):** the whole floor runs at a steeper bearing than C3's.
+  - It sits ~200 m west in the south (Seed 202 ~500 m) and ~300 m east in the north.
+  - The fix would be in the bearing or offset of the toe line and valley frame.
+- **Blocker logged:** `generator.hybrid_parts` picks quilt detail from `macro.macro(old)`. Any change to the thalweg constants would re-pick quilt detail across the whole Patch. Any later thalweg form must handle this in generator.py.
+
+## Form 3 design: dip valleys and slope (shapes 8 and 7)
+- **Fault (census):** the dip slope has crumpled noise (42, 202) or short, evenly spaced W-E ribs near the crest (101, 303), and no 500-900 m valleys cut back to the crest. D4 is too smooth at 120-240 m on all Seeds.
+- **C3 (reading shape 8, box `0,0,1200,3700`):**
+  - 6 V valleys with rounded spurs between them, at y ≈ 100, 1000, 1650, 2170, 2930 and 3450. Gaps are 900, 650, 520, 760 and 520 m.
+  - 300-1300 m long; the northern two are the longest and deepest, cut back to the crest.
+  - Directions splay: ~240° in the north, ~270-280° in the south.
+  - Mostly unbranched; the SE-facing wall is steeper in the north.
+- **Source today:** `macro._post` west gullies. `v = 1-|sin(π n uw)|` is a periodic field headed at the crest saddles (`west_spur_wavelength_m` 550, `west_gully_depth_m` 60, an author dial of 45-70 m). Periodic means evenly spaced by construction.
+- **Method (common route, as in E1 method 2):** replace the periodic field with discrete seeded valleys on Seed stream (seed, 15), unused since Form 2.
+  - 5-7 valley axes per Patch, gaps drawn from 520-900 m along strike.
+  - Bearing splays from ~240° in the north to ~275° in the south; a straight axis plus a small wobble.
+  - Length drawn from 300-1300 m; the valleys under the highest crest are the longest and reach the crest.
+  - V cross-section deepening downslope, under the existing caps (`GULLY_FULL_SHARE`, `GULLY_MAX_SHARE`). The spurs are simply the uncut ground between valleys.
+  - Optional: at most one side branch.
+  - `west_gully_depth_m` stays inside the author's 45-70 m. The new form needs author sign-off (ARCHITECTURE §2.1 "West gullies" row).
+- **Gates:**
+  - D4/D5 in box `0,0,1200,3700` at bearing ~0-10° (along strike, across the valleys). Compare with C5 `0,0,2500,4000`.
+  - D3 against base_1130.
+  - D2: the east is untouched.
+- **Visual gate:** 5-7 irregular, splayed valleys with rounded spurs; no ribs and no crumple; the northern ones longest. Check on 42, 101 and 202, and on 303 held out.
+- **Not in this form:** west edge lowland (shape 10), benches (9), the quilt's crumple if it comes from quilt texture (the builder checks the cause first; quilt is frozen).
+- **2b closed: CONFIRMED** by a fresh opus reviewer (`Handoff/m03-review-2026-11-30-f2b-stop.md`).
+  - Creek position: 42 at 0.27, 101 at 0.32, 202 at 0.32, held-out 303 at 0.30, against C3 at 0.27, using one rule for all.
+  - No bug in the scripts.
+  - Logged for forms 7/8 and the milestone summary: in the north the creek drifts east (x 3240-3480 vs C3's 3020-3140; 303 reaches 3660-3980), and the Seeds' creek line is crisper than C3's at 20 m.
+  - Only the review doc is committed; there is no code to commit.
