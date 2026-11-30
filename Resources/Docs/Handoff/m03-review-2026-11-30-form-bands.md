@@ -66,3 +66,30 @@ The detrend alone does not catch the comb in the full SE box (it is diluted); th
 | Default output path | PASS by reading the code | It is `RUN/numbers.json`. I did not run it, because that would write into the run folder |
 
 Small leftover, not a fail: if you pass both `--no-d5` and `--bearing`, D5 still runs and counts. That is harmless.
+
+## D4 band rule (gate-definition question, 2026-11-30)
+
+**Verdict: this is a gate bug, not a faithful reading of §2.** Today the band is [min, max] of C3 and the compare boxes. With one compare box that is close to C3, the band is 1-4 % wide. Moving C3's own box a few hundred metres changes its values by 20-30 % (coefficient of variation; up to about 50 % for a single box). A band that narrow fails Seeds on sampling noise alone. "Widened to the spread" should never make the band narrower than C3's own natural spread.
+
+Evidence: D4 for each box moved ±200 and ±400 m in x and y, keeping only moved boxes that stay inside the window. Script: scratch `band.py`. No candidate run's numbers were used.
+
+| Box | Moved boxes | Spread (coefficient of variation) for σ 1 / 3 / 6 / 12 | Range against the base box |
+|---|---|---|---|
+| C3 3000,0,4000,1700 | 9 | 24 / 24 / 25 / 30 % | -59 % to 0 % (it sits in a corner, so it can only move inward) |
+| C3 2500,0,4000,2500 | 9 | 20 / 24 / 24 / 26 % | -54 % to 0 % |
+| C3 1000,1000,2500,3000 | 25 | 23 / 29 / 29 / 27 % | -67 % to +43 % |
+| C4 2000,0,4000,1500 | 9 | 5 / 5 / 4 / 4 % | -8 % to +10 % |
+| C4 1000,1500,2500,3500 | 25 | 17 / 20 / 22 / 23 % | -31 % to +55 % |
+| One-compare band, C3 vs C4 (shape 13 boxes) | – | – | **3 / 1 / 4 / 4 % wide** |
+
+Caveat: a moved box also takes in a different mix of landforms, so these spreads are an upper bound on pure sampling noise. Even so, a typical C3 spread of 20-30 % is ten times the one-compare band.
+
+**Proposed rule (one rule for every form):** for each σ,
+`band = [min(C3 × 0.7, compare values...), max(C3 × 1.3, compare values...)]`
+
+- The ±30 % already in §2 becomes the floor rather than only the fallback. It matches the measured C3 spread of about 20-30 %, so there is no new dial.
+- Compare boxes can only widen the band beyond ±30 %, never narrow it.
+- `band_is_guess` stays true only when there are no compare boxes.
+- For the §2 wording: "Band = C3 ± 30 %, widened further to the values of C2, C4, C5, C6 in boxes of the same landform."
+
+In form_bands.py this is a one-line change in `run()`: `[min(vals + [ref*0.7]), max(vals + [ref*1.3])]`. I did not make it; the builder owns that file.

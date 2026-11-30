@@ -65,6 +65,7 @@ Census: pass 0, partial 5, fail 8 of 13. Seed 303 shows the same kinds and fault
 ## Running agents (resume with SendMessage, do not restart)
 
 - E1 builder (opus) → `data/relief_out/e1_try3`
+- (diag floor stripes done: source = generator rills; form 2a designed below, starts after E1)
 
 
 ## Form run 1: E1 SE spur tips (reading #13), design (orchestrator, 2026-11-30)
@@ -75,3 +76,23 @@ Census: pass 0, partial 5, fail 8 of 13. Seed 303 shows the same kinds and fault
 - **Decoupling (D2):** `east_range=False` stays the old macro bit for bit; `test_east_range_moves_only_the_east` stays green; the quilt still picks from `east_range=False`.
 - **Gates:** D4/D5 on reading #13's box, bearing 0 (spurs repeat N-S); D3 = no gate row in `validation.json` that passed in `base_1130` fails (Seeds 42/101/202); D6 contour pair; D7 hash re-run. Visual: opus reviewer, box + whole + 303.
 - **Tries:** ≤ 3 for this method; stall rule applies.
+
+## Form run 2a: floor stripes (reading #5), design (orchestrator, 2026-11-30)
+- **Source (diag `Handoff/m03-diag-2026-11-30-floor-stripes.md`, Seed 42):** generator `_rills` (`generator.py:206-220`, called `:316`), 3.5 m deep, start at `RILL_A0_M2` = 2e4 m². Macro and macro+quilt show no parallel channels; the final does. The quilt's 1-2 m swales on a 0.3° floor split the flow into several lines, and every line past the threshold gets a rill.
+- **Note:** rills were signed off by the author in Phase 2 Run 1b (`c41975e`). Changing them is the orchestrator's call under VALIDATION §4 (methods are the orchestrator's, author may overrule at milestone end); flagged here for the milestone summary.
+- **Method (common route: channel extraction by drainage-area threshold keeps one trunk on a low-gradient floor):** cut a rill only on the main flow path(s): raise the start threshold so only the trunk(s) carrying the floor's own catchment qualify, and/or keep the single largest-area path per floor reach; side channels fade. No new randomness.
+- **Split from 2b:** "creek along the apron toe" (#6) is a macro line change (`macro.py:338-347`), its own run after 2a.
+- **Gates:** D4/D5 in reading #5's box with the bearing across the floor axis (~107°); visual: no parallel NNE lines on the floor on 42/101/202, kind holds on 303.
+
+### E1 method 1 (discrete spurs), try 1 = `e1_try3` (builder report, not a verdict)
+- Builder: `_east_spurs` (Seed list on stream 17, gaps 600-1400 m, median ~925; own bearing 238-262°, reach, width, height, curve per spur), soft max with the range slope in `_structure`; periodic `_post` spurs removed, per-spur crest lift instead. Dials `east_range_spur_gap_m`, `east_range_spur_bearing_deg`; `east_range_spur_relief_m` 70 → 40. New `tests/test_east_spurs.py`. pytest -m fast 26 passed.
+- Builder's numbers: D5 42 0.138, **101 0.222 (fail)**, 202 0.000 (C3 0.00). D4 fails on every Seed against a C3+C4 band only a few % wide; 120-240 m relief 10-25 % below C3. By eye (builder): no comb; spurs weak, no distinct spur with a dark south flank.
+- **Decision (orchestrator):** a "try" = one candidate sent through the gates; a builder may make ≤ 3 tuning runs inside it (here a1-a3). So this is method 1, try 1.
+- **Decision pending:** the D4 band with one near-identical compare box is near zero width. Sent to V-B (gate reviewer, blind to the E1 numbers) to rule on a general band rule. Not changed by the orchestrator after seeing a fail.
+- Running in parallel: haiku data-gate runner (D1-D7 → `e1_try3/data_gate.md`), opus visual reviewer (→ `Handoff/m03-review-2026-11-30-e1-try3.md`), V-B on the D4 band rule.
+- D4 band rule (V-B, blind to E1 numbers): gate bug; band is now ±30 % of C3 at least, compare boxes only widen it. Applied in `form_bands.py` run() and VALIDATION §2 D4 row; test_form_bands 4 passed. **Re-run form_bands on e1_try3 before judging D4** (box 3000 0 4000 1700, bearing 350, `--compare C4:2000,0,4000,1500`).
+
+## HANDOFF (usage limit reached, 2026-11-30)
+- Running agents (resume with SendMessage, do not restart): data-gate runner (haiku) → `Tools/data/relief_out/e1_try3/data_gate.md`; E1 visual reviewer (opus) → `Handoff/m03-review-2026-11-30-e1-try3.md`.
+- Uncommitted from this session: E1 try 3 code in `macro.py` (`_east_spurs` etc.), `tests/test_east_spurs.py`, diag doc + picture. Other sessions' uncommitted work unchanged (see `m03-orchestration-handoff-2026-11-30.md`); `GeminiReview/`, `score_test.json` untouched.
+- Next step: read both E1 verdicts + re-run D4; pass → commit E1; fail → try 2 with the reviewer's biggest gap (likely more 120-240 m spur relief); then form 2a (rills, design above).

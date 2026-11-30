@@ -76,7 +76,8 @@ def run(c3, seeds, box, bearing=None, compare=(), d5_skipped_on_purpose=False):
     band = {}
     for s in SIGMAS:
         vals = [ref[s]] + [c[s] for c in comp.values()]
-        band[s] = [ref[s] * (1 - GUESS_FRAC), ref[s] * (1 + GUESS_FRAC)] if guess else [min(vals), max(vals)]
+        # ±30 % of C3 is the minimum width; compare boxes only widen it (one near-identical box gave a 1-4 % band, review 2026-11-30)
+        band[s] = [min(vals + [ref[s] * (1 - GUESS_FRAC)]), max(vals + [ref[s] * (1 + GUESS_FRAC)])]
     out = {"box": list(box), "bearing": bearing, "sigma_cells": list(SIGMAS), "band_is_guess": guess,
            "c3": {"d4": ref}, "compare_d4": comp, "band": band, "seeds": {}}
     if bearing is not None:
