@@ -78,15 +78,3 @@ def test_each_valley_is_cut_all_along(seed, monkeypatch):
         measured += 1
         assert np.mean(hits) >= ALONG_SHARE, f"valley at y {ys:.0f}: cut over {np.mean(hits):.0%} of its length, not {ALONG_SHARE:.0%}"
     assert measured >= macro.DIP_VALLEY_N[0] - 1, f"only {measured} valleys measured"
-
-
-@pytest.mark.fast
-@pytest.mark.parametrize("seed", [42, 101, 202])
-def test_new_pick_weight_is_zero_on_and_east_of_the_crest(seed):
-    """Form 3 m2: generator.hybrid_parts blends the second quilt pick by dip_pick; on and east of the crest it must be exactly 0."""
-    r = replace(R20, seed=seed)
-    w = macro.macro_parts(r)[1]["dip_pick"]
-    crest = macro.skeleton(r).crest_line
-    x = np.arange(w.shape[1]) * r.cell_m
-    assert not w[x[None, :] >= crest[:, None]].any()
-    assert w.max() == 1.0 and 0 < w.mean() < 0.5                              # full on the dip slope, not everywhere

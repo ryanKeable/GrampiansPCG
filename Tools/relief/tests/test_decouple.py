@@ -39,7 +39,7 @@ def test_east_range_moves_only_the_east(seed):
 
 
 # repinned at each passed form; was e1_m2_try3 2b795fe1...910437, 2a cuts rills on the trunk only
-PINNED_PNG = "b4aa695b7cda798a94e15502ab48d101d694904c12fe02de1bc505dc569e03df"   # data/relief_out/f3_m3_try6/seed_42/heightfield_16bit.png (form 3 on)
+PINNED_PNG = "10d5d4f13bcd72763c43b759f0467b4f19d092335bacb5ab5404a3aefe9642ba"   # ruling 31 (2026-12-02): local quilt pick, quilt_try1 Seed 42 (was f3_m3_try6 b4aa695b...)
 
 
 # shortcut: pinned to this machine's platform and numpy (requirements.txt); same Seed on other machines is unverified (CLAUDE.md)

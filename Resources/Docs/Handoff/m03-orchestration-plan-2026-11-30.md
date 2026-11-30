@@ -722,3 +722,71 @@ Census: pass 0, partial 5, fail 8 of 13. Seed 303 shows the same kinds and fault
     - valleys fainter than C3's;
     - 42's lowland box at 20, 60 and 120 m;
     - the D3 near-misses.
+
+## Fourth orchestrator (2026-12-02, session local_721faebe)
+
+### Form 5 design: E2 one rounded hill (shape 11)
+- **Fault (census, my look at `f3_m3_try6` 20 m sheets):** no hill on any Seed. C3's floor east margin carries one NNE-elongated hill at about (3650, 2010); the Seeds' floor just rises evenly into the SE rough ground.
+- **Target (reading 11, V-R corrected; author 2026-11-30 "there is one rounded hill"):**
+  - one hill, ~420 x 480 m above its col, ~135 m above the floor (C3 360 → 498 m), prominence ~50 m above the col;
+  - plan rounded, slightly NE-elongated; steeper side east;
+  - on the floor's east margin, joined by a col (~446 m on C3) to the SE spur block to its south;
+  - not a chain: any other bump nearby stays under ~20 m.
+- **Source today (code read; builder confirms):** `macro._outliers` (stream 9) places 1-2 strike-aligned cuestas, 1000-1400 m long, with a steep east face. They scale down to nothing when there is no room east of the thalweg (`room` / `s`), and none reads on the sheets. Builder's first step is the cause check: on the 10 m macro of 42/101/202, how high is each outlier, and where.
+- **Method (common route: a landform stamp, as terrain tools place a single parametric hill or mesa primitive by a Seed, rather than noise):** one Seed-placed hill primitive replacing the outlier cuestas:
+  - rounded profile (smooth shoulders, no ridge line), mildly elliptic with the long axis NNE to NE, steeper east flank;
+  - placed by the Seed relative to features, never by coordinates: on the floor's east margin, north of the SE spur roots, so its south foot meets them in a col;
+  - size and height drawn in bands around C3's (height above the local floor ~100-170 m, footprint ~350-600 m).
+  - The builder may adapt and must say how.
+- **Must not:**
+  - move anything outside the hill zone: cells farther than 900 m from the hill centre change < 0.5 m against `f3_m3_try6` (rills excepted, which run Patch-wide);
+  - re-pick the quilt Patch-wide: the quilt's pick macro keeps the old outlier state (W1 lesson); the hill may get detail from a local pick;
+  - add noise; edit `quilt.py`; retune forms 1-4.
+- **Dial:** `east_hill` (bool); False reproduces the current tree bit for bit (Seed 42 `b4aa695b…`), with a test.
+- **Gates:**
+  - D4 hill box `3300,1600,3950,2400`, compare ±30 % of C3 (no named comparison box of this size; C5's knob is 200 m), `--no-d5`;
+  - extra data row (`hill_row`): per Seed, count of hills with prominence > 30 m on the east margin (target 1), its height above the floor (100-170 m), footprint at half height (300-650 m), east flank mean slope > west flank;
+  - outside-zone diff vs `f3_m3_try6`; D1, D2, D3 vs `f3_m3_try6`, D6, D7; pits.
+  - Visual: shape 11 present and rounded on ≥ 2 of 42/101/202, same kind on 303; not a chain, not a cuesta or ridge; no seam, ring or stamp edge; nothing outside the zone changed.
+- **Split:** none; one opus builder (new method), haiku data gate, fresh opus reviewer with 303 held out. Budget as usual.
+
+### Form 6 design draft: summit block and crest (shapes 2 and 1, ruling 17) — final after form 5 rules
+- **Faults (census of `base_1130`; to re-check on the form 5 output):**
+  - the highest point sits at the north edge on every Seed; C3's is a summit block inside the Patch (913 m at about (1330, 3450), ~700 x 700 m above 750 m, ragged bluffs, steep E and NE), and the crest drops to ~750 m at the north edge;
+  - 101's crest climbs smoothly; C3's has saddles (y≈600, 1000-1070, 2100, each ~50 m below the crest either side) and knobs;
+  - the crest drifts east in the north on 202/303 (x 2240-2360 at the N edge; C3 1500-2100) and pinches the NE floor;
+  - ruling 17: where the south crest sits close to the west edge (202 x 840), shape 10's south strip cannot form.
+- **Method (common route: a crest profile along the ridge, as ridge tools shape a spine by a height curve plus a plan-line curve, both Seed-drawn in bands):** the crest height along strike becomes a Seed-drawn profile with one summit block in the north third (not at the edge), 2-3 saddles and knobs; the crest's plan line keeps C3's gentle curve band (east drift capped). Builder's first step is the cause check: where the current crest height and line come from (`_structure` crest place, cycles, lobes, `_staircase`).
+- **Must not:** move forms 1, 3, 4, 5 beyond what follows the crest (the dip slope follows the crest by design); add noise; edit `quilt.py`. Pick-macro rule as before.
+- **Gates (to fix after form 5):** crest row (per Seed: crest height profile along y, highest point y and its margin to the N edge, saddle count with ≥ 30 m drop, crest x at y 0 / 2000 / 4000); D4 summit box `1000,3200,1700,3900` ±30 % of C3; D3; visual on shapes 1, 2 and the NE floor.
+
+### Ruling 30 (author, 2026-12-02): replan the layers before form 5
+Relayed by the author's forked side session (local_e526997b) as a priority task. The author's words, verbatim:
+> "this needs to be sent back to the main session as a priority task"
+> "nothing should be frozen that needs adjustment while building towards the objective."
+> "plan the generation layers carefully and accurately, measure twice cut once"
+
+- The trigger is the side session's finding in `Explainers/m03-generator-layers.md`. The quilt's "old pick" now switches off 5 form dials, and 3 local patches sit on top of it (form 4's `west_pick`, form 5's hill pick, form 3's floor calm). So each form's texture describes ground that no longer exists.
+- **Lifted:** ARCHITECTURE §3.4 "quilt.py is frozen", and the quilt row's "Frozen" note. Any other freeze that blocks the objective is lifted too.
+  - The Phase 1 measures (`gate.json`, `reference_stats.json`) stay as they are: they are the yardstick, and nothing in this plan needs them changed. If a later step does, that step says so here.
+- **Form 5 paused:**
+  - The builder was stopped after 2 of its 3 runs (`f5_try1`, not gated).
+  - Its uncommitted code stays in the tree: `_east_hill`, `HILL_PICK_SHARE`, the hill pick in `hybrid_parts`, `tests/test_east_hill.py` and `tests/hill_row.py`.
+  - Form 5 resumes on the new quilt, without the hill pick.
+- **Plan:** `Handoff/m03-layer-plan-2026-12-02.md`, written before any code. It is reviewed by a fresh opus agent, then built. Forms 1-4 get a visual re-gate on the new quilt, because texture changes on every Seed.
+
+### Ruling 31 (orchestrator, 2026-12-02): the local quilt pick passes, with near-misses
+- **Gates on `quilt_try1`:** data `m03-gate-2026-12-02-quilt-try1-data.md` (haiku); visual `m03-review-2026-12-02-quilt-try1.md` (fresh opus, 303 held out from the builder).
+- **L1 locality: pass.** Detail change beyond 1.5 km ≤ 0.027 m (old quilt: up to 85 m). L2 determinism: pass. L3: slow quilt/dip/west tests pass (29).
+- **Q1 blind A/B: pass.** Unblinded by the orchestrator after the review: 42 equal, leaning new; 101 new; 202 equal, leaning new. No seams, grid or stamp repeats in either.
+- **R re-gate by eye: forms 1, 2a, 3 and 4 pass on 42/101/202; 303 is the same kind.** Form 1 is slightly too rough rather than too smooth (an even mottle hides C3's smooth WSW tongues); try 6's crumple on 42 and blotch on 101 are gone.
+- **Near-misses, logged (picture is the pass; numbers are a guide):**
+  - Q2 roughness: each Seed slightly further from C3 than try 6 (60 m-blur std); the reviewer sees it as an even fine mottle on the scarp's east face and the dip slope (303 worst). **Biggest gap.**
+  - SE spur box: new number fails (42 at 60 m; 101 at 20/60/120 m), while the picture passes form 1.
+  - Form 3 cut on 202: 72.9 m against ≤ 70 (try 6: 77.5).
+  - 101: a short bright ledge on the scarp at about (1450, 2830), with an 8.3 m pit at 4 m.
+  - Pits over 6 m fell from 4/3/3 to 1/2/1; 42's 15.7 m hollow is gone.
+- **The 9 failing fast tests come from the paused form 5 hill, not the quilt.** The orchestrator checked: with `east_hill=False`, `test_east_range_moves_only_the_east` moves ground west of the valley ≤ 0.3 mm (limit 1 cm); with the hill on, 0.29 m. So `east_hill` defaults to **False** until form 5 passes; `tests/test_east_hill.py` and `tests/hill_row.py` stay uncommitted with form 5.
+- **The mottle goes to the end of the milestone, not a quilt try 2 now.** Why: any quilt change re-textures every form, so a fix now would need forms 1-4 re-gated twice (now and after forms 5-9). One quilt-roughness pass after form 9, re-gated with the milestone review, costs one re-gate. Added to the milestone-sheet items.
+- **On pass:** default output is `quilt_try1` (Seed 42 `10d5d4f1…`, east_hill off); `PINNED_PNG` repinned; `pytest relief -m fast` 49 passed (test_east_hill excluded: form 5, paused); ARCHITECTURE quilt row, generator row, stream note, R1 bullet and the dip valley row updated, each marked needs author sign-off.
+- **Next: form 5 resumes** on the new quilt with builder `a462666e3b7f5eac2`, without the hill pick. Its outside-zone gate now compares with `quilt_try1`, and the hill must not leak west of the valley (the east_range decouple test).

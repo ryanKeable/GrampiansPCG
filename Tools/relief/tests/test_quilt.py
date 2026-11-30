@@ -1,4 +1,4 @@
-"""Hybrid pipeline: macro.py stays DEM-blind and smooth; quilt.py is seeded, keeps the macro, never reuses a stamp, cuts along the cheapest path."""
+"""Hybrid pipeline: macro.py stays DEM-blind and smooth; quilt.py is seeded, keeps the macro, never reuses a stamp nearby, cuts along the cheapest path."""
 import sys
 from dataclasses import replace
 from pathlib import Path
@@ -57,9 +57,12 @@ def test_quilt_seeded_keeps_macro_no_reuse():
     s = Q.MACRO_SIGMA_M / Q.CELL_M
     # detail moves the macro less than a real DEM's own split does (C2-C6: 17-34 m max at this sigma, measured 2026-11-23)
     assert np.abs(ndimage.gaussian_filter(a - z, s, mode="reflect")).max() < 15.0
+    # layer plan 2026-12-02: the no-reuse rule is local. No two fine blocks within REUSE_BLOCKS of each other share source ground
+    b = np.array([(bi, bj) for bi, bj, *_ in log])
     src = np.array([(r, c) for *_, r, c in log])
-    d = np.abs(src[:, None] - src[None]).max(-1) + np.eye(len(src), dtype=int) * 10 ** 6
-    assert d.min() >= Q.REUSE_GAP * Q.library()["P"]      # no stamp (or its flip) used twice in the fine pass
+    d = np.abs(src[:, None] - src[None]).max(-1)
+    near = (np.abs(b[:, None] - b[None]).max(-1) <= Q.REUSE_BLOCKS) & ~np.eye(len(b), dtype=bool)
+    assert near.any() and d[near].min() >= Q.REUSE_GAP * Q.library()["P"]
 
 
 def _lattice(d, per):

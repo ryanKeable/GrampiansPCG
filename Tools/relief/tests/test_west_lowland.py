@@ -18,7 +18,7 @@ OFF_Z = "a178557b959f83a972b695fe27512873e4b95a0fa985f84cb8a0f03f1f573738"
 
 @pytest.mark.fast
 def test_dial_off_is_the_old_macro():
-    z, _ = macro.macro_parts(replace(R20, west_dip_deg=0.0, dip_valleys=False))
+    z, _ = macro.macro_parts(replace(R20, west_dip_deg=0.0, dip_valleys=False, east_hill=False))   # form 5 off too: the pin predates it
     assert hashlib.sha256(z.tobytes()).hexdigest() == OFF_Z
 
 
@@ -52,8 +52,10 @@ def test_north_dip_slope_runs_to_the_west_edge(seed):
 
 def test_quilt_pick_east_of_the_crest_is_unchanged(monkeypatch):
     """f4_try1 gate: the old quilt pick saw west_dip_deg and re-picked detail across the whole Patch (40-49 m east of x 2400). The 10 m
-    hybrid before the rills must not move east of the crest + 5 macro sigma. Rills are skipped: they follow flow from the whole Patch and
+    hybrid before the rills must not move east of the crest + the quilt's stated reach (layer plan 2026-12-02: the quilt now picks from the
+    real macro, locally; was crest + 5 macro sigma with the old pick). Rills are skipped: they follow flow from the whole Patch and
     may move a little (generator's own form, checked on the export). Not fast: two hybrids, ~1 min."""
+    from relief import quilt
     from relief import generator
     monkeypatch.setattr(generator, "_rills", lambda z, *a, **k: z)
     monkeypatch.setattr(generator, "_breach", lambda z, *a, **k: z)
@@ -61,8 +63,8 @@ def test_quilt_pick_east_of_the_crest_is_unchanged(monkeypatch):
     a, b = generator.hybrid(on), generator.hybrid(replace(on, west_dip_deg=0.0))
     crest = macro.skeleton(on).crest_line
     x = np.arange(a.shape[1]) * on.cell_m
-    east = x[None, :] > crest[:, None] + 5 * macro.MACRO_SIGMA_M + on.cell_m
-    assert np.abs(a - b)[east].max() < 1e-2
+    east = x[None, :] > crest[:, None] + quilt.LOCAL_REACH_M + on.cell_m
+    assert east.any() and np.abs(a - b)[east].max() < 0.1      # L1's bound
 
 
 @pytest.mark.fast

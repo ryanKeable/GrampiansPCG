@@ -119,6 +119,8 @@ class GrampiansRecipe:
     east_range_rise_m: float = 600.0     # E1: height the range would reach far east, with east_range_len_m [fitted: +170 m at 1 km, +380 m at 3 km]
     east_range_len_m: float = 3000.0
     east_range_spur_bearing_deg: tuple = (240.0, 260.0)   # E1 m2: each tongue's own true bearing [reading #13: 240-260]
+    east_hill: bool = False              # Form 5 (2026-12-01): one Seed-placed rounded hill on the floor's east margin (_east_hill, stream 9),
+    #   replacing the outlier cuestas (they scaled to 0 m on 42/101/202: no room east of the thalweg); False = the old macro bit for bit
     south_taper_share: float = 0.35      # relief lost at the south edge, eased in over SOUTH_TAPER_M (author round 4: high north, open south)
 
 
@@ -184,6 +186,27 @@ EAST_SPUR_CUT_FADE_M = (3300.0, 500.0, 500.0)   # the cut grows from 0 at x0 ove
 EAST_SPUR_ROOT_LEVEL_M = (445.0, 0.9)   # m2 try 3: in the cut's area ground above this absolute height (m) is pressed down by this
 #   share, so roots sit near C3's whatever the foot's wobble (try 2 x 3800: body 383-597 m by Seed and y)
 EAST_SPUR_WOBBLE_M = 60.0       # spur axes bend this much, on a 900 m field (over 250 m: allowed in macro)
+# Form 5 (2026-12-01): one rounded hill on the floor's east margin [C3 reading shape 11: top 498 m, ~135 m above the floor, ~420 x 480 m
+#   above its col, prominence ~53 m over a col at ~446 m to the SE spur block south of it; NE-elongated; steeper east by eye]. A triweight
+#   (1 - rho^2)^3 stamp: rounded top, no ridge line, zero slope and curvature at the foot (try 1's biweight drew a ring at the foot on 202).
+#   Added after _post (it needs the blurred surface for its height, and dial off stays the old macro exactly), but itself blurred at
+#   MACRO_SIGMA_M, as if before the blur: the quilt adds the real residual under 120 m, so an unblurred stamp was sharpened twice (try 2,
+#   Seed 202: quilt detail +21 m on the top, -4 m mean in a ring at the foot; a 7.7 m closed pit at 101's east foot).
+HILL_DX_SHARE = (0.62, 0.72)     # centre this share of east_range_edge_m east of the thalweg (C3: ~850 m east of the floor's low line)
+HILL_SPUR_GAP_M = (450.0, 650.0) # centre this far north of the northernmost spur tongue's axis at the hill's x, so the south foot runs into
+#   that tongue's north flank in a col (750-950: 202's foot stopped on the flat floor north of the spur box, col at floor level)
+HILL_BEARING_DEG = (25.0, 45.0)  # long-axis bearing, deg east of north (C3 reading: slightly NE-elongated)
+HILL_LONG_M = (380.0, 460.0)     # foot half-length from the centre to the NE end
+HILL_TAIL = (1.4, 1.8)           # the SW half is this x longer: C3's hill is a teardrop, high NE end, a tail running SW into the floor (try 1's
+#   ellipses read as domes dropped on the floor)
+HILL_WEST_M = (460.0, 560.0)     # foot half-width on the west (WNW) side (triweight: half height at 0.45 of the foot, was 0.54)
+HILL_EAST_RATIO = (1.15, 1.35)   # the east flank's mean slope over the west's, after the ramp the hill sits on: the ramp rises east, so it
+#   eases the east flank and steepens the west; a fixed east width (0.45-0.55 x the west) left 101 west-steeper. The east half-width is
+#   solved from the local ramp, within HILL_EAST_CLAMP x the west
+HILL_EAST_CLAMP = (0.3, 0.7)
+HILL_FLANK_C = 1.2               # a biweight's mean flank slope over its half-height footprint ~ this x height / half-width (fitted on 42/101/202)
+HILL_ABOVE_FLOOR_M = (100.0, 140.0)   # drawn top height above the thalweg at the hill's row (C3 ~135 m); the stamp adds what the ramp lacks
+HILL_MIN_ADD_M = 40.0            # never a stamp lower than this (a high ramp would otherwise leave no hill)
 SE_SPUR_LEN_M = 500.0     # across-spur wavelength; spurs run NW-SE, 3x longer than wide
 ER_SMOOTH_M = 150.0       # the distance transform creases (medial axis) and rings round bastions showed as lines in the hillshade
 THALWEG_SMOOTH_M = 300.0  # the combined thalweg line is smoothed again this much
@@ -248,13 +271,6 @@ DIP_VALLEY_ALONG = (0.35, 450.0)   # try 5: the V's width varies +- this share d
 #   grooves). Width only: the floor line keeps its depth (varying the depth dammed the floors: new 10-17 m basins at 4 m)
 DIP_FLOOR_CALM = 0.45            # try 6 run 2 (kept: ruling 28 drops it only if a valley-keyed pick works, and it did not): generator
 #   scales the quilt detail by 1 - this x the floor share, so its bumps do not dam the new floors (run 1: 202 7-8 m floor pits, none in the macro)
-DIP_PICK_CREST_M = 300.0         # try 4 (= WEST_PICK_CREST_M, form 4): the crest edge keeps the old pick's detail, as form 4 had it. At 80 m the
-#   new pick's detail ran up to the crest and 42's crest-edge hollow at (1270, 990) went from 12.4 m (form 4) to 20-21 m; 300 m: 7.1 m.
-#   Form 3 m2 (try 3, was 250: the old pick's detail in the ramp kept the old gullies' even ribs along the crest edge): the quilt's new-pick weight rises from 0 at the main crest to 1 this far west of it (crest and east: old pick)
-DIP_PICK_FOOT_M = 150.0          # ... and falls to 0 over this many strata metres before the dip-slope foot (west lowland: old pick)
-DIP_PICK_SMOOTH_M = 50.0         # m2 try 2: the crest x the weight ramps from is smoothed along y (sigma), after a running minimum over
-#   +-3 sigma so it stays on or west of the crest. Try 1 took it per row, snapped to whole cells: the weight stepped row to row and the two
-#   picks' difference times that step drew a ladder of 10 m cross-stripes along the ramp (review fault A)
 DIP_VALLEY_WOBBLE_M = (60.0, 1200.0)  # axes bend this much on a field this long (m2 try 3, was 25 m on 700 m: straight troughs; over 250 m: allowed in macro)
 DIP_VALLEY_MAX_SHARE = 0.5       # cap, share of the height above the west base level (try 4 run 2; run 1 0.6 put 42's block tilt over band; was 0.75; try 3: above the lowered floor), so each valley
 #   runs out onto it. Where the cap holds, the floor keeps 1 - this of the ground's fall: 0.75 left the floors at a quarter of the slope, and
@@ -266,8 +282,6 @@ DIP_VALLEY_FOOT_SHARE = 0.25     # depth tapers to 0 over this last share of the
 #   w = wd, so without it the cut stopped in a 5 m step along the foot (m3 a1-a2: a straight line on 202; try 2 had 0.4 with the clipped cap)
 DIP_VALLEY_CUT_M = (56.0, 67.0)  # m2 try 3: generator.hybrid_parts eases the final cut (macro and quilt) above the first so it never passes
 #   the second (author 45-70 m; try 2's export reached 75-81 m on 42 north with the quilt's new pick)
-WEST_PICK_CREST_M = 300.0  # Form 4 try 3: the west pick's weight rises from 0 at the main crest to 1 this far west (a1 at form 3's 80 m:
-#   202 crest_sharpness 110 -> 102.5, 101 stream bearing lost; the crest keeps the old pick's detail)
 WEST_GULLY_FADE = 1.0     # Form 4: the old gullies fade out over this last share of their old (west_dip_deg = 0) reach. Try 3's 0.25 left each
 #   gully floor climbing out at its end: closed macro pits up to 28 m (42), 16 m (101), 11 m (202) at 20 m; 1.0 leaves none over 2.2 m
 WEST_STRETCH_M = 100.0    # Form 4: _west_reach's stretch blends from ga at the crest to the mean over this many real metres
@@ -480,12 +494,15 @@ def _structure(r):
         #   VALLEY_HALF_M east of the thalweg
         rb = r.east_range_rise_m * (1 - np.exp(-np.maximum(d, 0) / r.east_range_len_m))
         zb = thal + apron + tf * (np.clip(-dx, 0, W) + np.maximum(dx, 0)) + rb   # m2 try 3: the floor without tongues, for the root level
-        tongues, sharp = _east_spurs(r, re, x, y, zb)                          # m2: metres, added after the cap; sharp: after the blur
+        tongues, sharp, axes = _east_spurs(r, re, x, y, zb)                          # m2: metres, added after the cap; sharp: after the blur
         east = rb + tongues
     else:
-        east, tongues, sharp = r.east_upland_rise_m * up, 0 * x, 0 * x
+        east, tongues, sharp, axes = r.east_upland_rise_m * up, 0 * x, 0 * x, None
     floor = thal + apron + tf * (np.clip(-dx, 0, W) + np.maximum(dx, 0)) + east   # toe height unchanged: (ta/2 + tv) W   # both sides fall to the thalweg
-    hills, face = _outliers(r, ef, b, relief0, np.maximum(ef - dx, 60.0), np.percentile(ef[m:-m, -m - 1], 5))
+    if r.east_hill:                                   # Form 5: the hill replaces the outliers; stream 9 goes to _east_hill
+        hills, face = 0 * x, np.zeros(x.shape, bool)
+    else:
+        hills, face = _outliers(r, ef, b, relief0, np.maximum(ef - dx, 60.0), np.percentile(ef[m:-m, -m - 1], 5))
     c = (slice(m, -m), slice(m, -m))
     ci = np.clip(np.where((k >= 0).any(1), x.shape[1] - 1 - np.argmax((k >= 0)[:, ::-1], 1), 0), 0, x.shape[1] - 1)[m:-m]   # shortcut: the
     #   easternmost k >= 0 cell per row; a fold island east of the crest would pull it east (none seen), upgrade to a tracked line if one does
@@ -493,7 +510,7 @@ def _structure(r):
     sk = Skeleton(cell_m=r.cell_m, crest_line=x[rows, ci], crest_height=(floor + relief * lobe)[rows, ci], saddles=sad["db"][c],
                   base_east=thal[c], base_west=np.minimum(thal + (ta / 2 + tv) * W, thal + r.west_base_offset_m)[c], dx=dx[c], er=er[c])
     return dict(k=k, w=w, q=q, amp=amp, lobe=lobe, lobe_w=lobe_w, sad=sad, gl=gl, remnant=remnant, relief=relief, floor=floor + hills, face=face, thal=thal, dx=dx,
-                hills=hills, ga=ga, er=er, W=W, up=up, a=a, b=b, x=x, y=y, tongues=tongues, sharp=sharp, skeleton=sk)
+                hills=hills, ga=ga, er=er, W=W, up=up, a=a, b=b, x=x, y=y, tongues=tongues, sharp=sharp, axes=axes, xt=xt, skeleton=sk)
 
 
 def _east_spurs(r, rng, x, y, zb):
@@ -526,7 +543,7 @@ def _east_spurs(r, rng, x, y, zb):
     cx, fx, fy = EAST_SPUR_CUT_FADE_M
     lv, kb = EAST_SPUR_ROOT_LEVEL_M
     cut = (EAST_SPUR_CUT_M * (1 - E) + kb * 30.0 * np.logaddexp(0, (zb - lv) / 30.0)) * _smoothstep(np.clip((x - cx) / fx, 0, 1)) * _smoothstep(np.clip((y1 + f - y) / fy, 0, 1))
-    return M * box - cut, Q * box
+    return M * box - cut, Q * box, dict(ys=ys, xr=xr, slope=vy / vx)   # axes, for _east_hill: y = ys + (x - xr) * slope
 
 
 def skeleton(r):
@@ -679,6 +696,39 @@ def _dip_valleys(r, S, t):
     return V * (c + (1 - c) * np.clip(t / DIP_VALLEY_FULL_SHARE, 0, 1)) * _smoothstep(np.clip((1 - t) / DIP_VALLEY_FOOT_SHARE, 0, 1))
 
 
+def _east_hill(r, S, z):
+    """Form 5: one rounded hill (metres to add to the blurred macro z), placed by the Seed (stream 9) relative to features, never map
+    coordinates: HILL_DX_SHARE of the range foot's distance east of the thalweg on its row, HILL_SPUR_GAP_M north of the northernmost spur
+    tongue's axis (so its south foot runs into that tongue's gentle north flank: the col), kept inside the Patch. Elliptic biweight, long axis
+    on HILL_BEARING_DEG, narrower (steeper) on the ESE side; its top HILL_ABOVE_FLOOR_M above the thalweg height on its row."""
+    rng = np.random.default_rng((r.seed, 9))
+    fdx, gap, brg, L, Ww, k, Ht, tail = (rng.uniform(*v) for v in (HILL_DX_SHARE, HILL_SPUR_GAP_M, HILL_BEARING_DEG, HILL_LONG_M, HILL_WEST_M,
+                                                                   HILL_EAST_RATIO, HILL_ABOVE_FLOOR_M, HILL_TAIL))
+    We = 0.5 * Ww                                                             # placement guess; solved from the ramp below
+    x, y, ax = S["x"], S["y"], S["axes"]
+    t0 = x[0]                                                                 # padded grid: same coordinates along rows and columns
+    xh = r.size_m - We                                                        # first guess: then two fixed-point steps (x and y depend on each other)
+    for _ in range(3):
+        yh = float(np.max(ax["ys"] + (xh - ax["xr"]) * ax["slope"])) + gap
+        yh = min(yh, r.size_m - L - 100.0)
+        i = int(np.argmin(np.abs(t0 - yh)))
+        xt = float(S["xt"][i])                                                # the thalweg on that row, before R1's squiggle (so it moves nothing)
+        xh = min(xt + fdx * r.east_range_edge_m, r.size_m - We - 60.0)
+    j = int(np.argmin(np.abs(t0 - xh)))
+    H = max(Ht - (z[i, j] - S["thal"][i, j]), HILL_MIN_ADD_M)
+    dj = round(300.0 / (t0[1] - t0[0]))
+    g = max((z[i, min(j + dj, z.shape[1] - 1)] - z[i, j - dj]) / (2 * dj * (t0[1] - t0[0])), 0.0)   # ramp rising east under the centre
+    a = HILL_FLANK_C * H                                                      # east c H/We - g = k (c H/Ww + g)  ->  We
+    We = float(np.clip(a / (k * (a / Ww + g) + g), *(np.array(HILL_EAST_CLAMP) * Ww)))
+    th = np.radians(brg)
+    u = (x - xh) * np.sin(th) + (y - yh) * np.cos(th)                         # along the long axis
+    s = (x - xh) * np.cos(th) - (y - yh) * np.sin(th)                         # across it, ESE +
+    rho2 = (u / np.where(u > 0, L, tail * L)) ** 2 + (s / np.where(s > 0, We, Ww)) ** 2   # d(rho2)/du, /ds are 0 at 0 either side: no crease
+    S["hill_at"] = dict(x=xh, y=yh, H=H, bearing=brg, L=L, tail=tail, Ww=Ww, We=We)
+    hb = ndimage.gaussian_filter(np.clip(1 - rho2, 0, 1) ** 3, MACRO_SIGMA_M / r.cell_m, mode="nearest")
+    return H * hb / hb.max()                                                  # the blurred top keeps the drawn height
+
+
 def _post(r, S, base):
     """Forms under the macro sigma, added after the blur and smoothed only POST_SIGMA_M (author 2026-11-24): the thalweg trough and creek,
     west dip-slope gullies, southern apron bedrock steps and SE upland spurs. Round 4: steps and gullies are domain-warped at STEP_WARP_LEN_M
@@ -780,27 +830,13 @@ def macro_parts(r):
     z = ((1 - wc) * ndimage.gaussian_filter(full, MACRO_SIGMA_M / r.cell_m, mode="nearest")
          + wc * ndimage.gaussian_filter(full, SCARP_SIGMA_M / r.cell_m, mode="nearest"))
     z = z + _post(r, S, z)
+    hill = _east_hill(r, S, z) if r.east_hill and r.east_range else 0.0   # shortcut: needs the spur axes; no hill with east_range off
+    z = z + hill
     m, n = _margin(r), nodes(r)
     c = (slice(m, m + n), slice(m, m + n))
-    valley_floor = ((S["er"] > 0) & (S["dx"] < VALLEY_HALF_M) & (S["hills"] < 1.0)).astype(float)
-    return z[c], dict(dx=S["dx"][c], thal=S["thal"][c], valley_floor=valley_floor[c], dip_pick=_dip_pick(S, w, wd)[c], dip_floor=S.get("dip_floor", 0 * z)[c],
-                      west_pick=_dip_pick(S, w, wd, foot=False, crest_m=WEST_PICK_CREST_M)[c] if r.west_dip_deg else 0 * z[c])   # Form 4 try 3: no foot ramp, see generator
-
-
-def _dip_pick(S, w, wd, foot=True, crest_m=None):
-    """Form 3 m2: 0..1 weight of the quilt detail picked from the macro with the dip valleys (generator.hybrid_parts). 1 on the main dip slope
-    (k = 0); exactly 0 on and east of the main crest (easternmost k >= 0 cell per row, as in _structure), rising over DIP_PICK_CREST_M real
-    metres west of the crest smoothed along y (DIP_PICK_SMOOTH_M); falling to 0 over DIP_PICK_FOOT_M strata metres before the dip-slope foot, so the west lowland keeps the old pick."""
-    k, x = S["k"], S["x"]
-    ci = np.clip(x.shape[1] - 1 - np.argmax((k >= 0)[:, ::-1], 1), 0, x.shape[1] - 1)
-    cx = x[np.arange(x.shape[0]), ci]                                         # the main crest per row, whole cells
-    sg = DIP_PICK_SMOOTH_M / (x[0, 1] - x[0, 0])
-    cs = ndimage.gaussian_filter1d(ndimage.minimum_filter1d(cx, 2 * round(3 * sg) + 1, mode="nearest"), sg, mode="nearest")
-    crest = _smoothstep(np.clip((cs[:, None] - x) / (crest_m or DIP_PICK_CREST_M), 0, 1)) * (x < cx[:, None])   # mask: exactly 0 on and east of the crest
-    if not foot:                                      # Form 4 try 3 west pick: the whole west side (remnants too), no foot ramp
-        return crest
-    return crest * _smoothstep(np.clip((wd - w) / DIP_PICK_FOOT_M, 0, 1)) * (k == 0)
-
+    valley_floor = ((S["er"] > 0) & (S["dx"] < VALLEY_HALF_M) & (S["hills"] + hill < 1.0)).astype(float)
+    return z[c], dict(hill=(hill + 0 * z)[c], dx=S["dx"][c], thal=S["thal"][c], valley_floor=valley_floor[c],
+                      dip_floor=S.get("dip_floor", 0 * z)[c])
 
 
 def valley(r, z, parts=None):

@@ -69,13 +69,14 @@
 | 2b | Creek on apron toe (6) | closed, no code | `72dda18` |
 | 3 | Dip valleys (8) | passed, ruling 29 | `c70d81a` / `f3_m3_try6` |
 | 4 | West edge lowland (10, 7) | passed, ruling 24 | `ea80b6a` / `f4_m2_try2` |
-| 5 | E2 hill (11) | **next** | |
+| — | Layer replan: local quilt pick | passed, ruling 31 | `quilt_try1` |
+| 5 | E2 hill (11) | **resuming on the new quilt** (design in the plan doc) | `f5_try1` (old quilt, not gated) |
 | 6 | Summit and crest (2, 1) | not started | includes crest position (ruling 17) |
 | 7 | Cliff (3) | not started | |
 | 8 | Apron (4) | not started | |
 | 9 | Benches (9) | not started | |
 
-The form ranking and readings come from `m03-census-2026-11-30.md` (the census of `base_1130`). The current default output is `Tools/data/relief_out/f3_m3_try6`, with Seed 42 hash `b4aa695b…`.
+The form ranking and readings come from `m03-census-2026-11-30.md` (the census of `base_1130`). The current default output is `Tools/data/relief_out/quilt_try1`, with Seed 42 hash `10d5d4f1…` (ruling 31).
 
 ## Lessons from form 3 (to carry forward)
 - **The quilt is chaotic.** Any change to the macro re-picks 4 m detail across the Patch, so pits and borderline D3 rows shuffle. Do not chase them by dial tuning. Judge by eye; a visible pit is a fault.
@@ -90,10 +91,19 @@ The form ranking and readings come from `m03-census-2026-11-30.md` (the census o
 - ruling 17's missing south strip on 202 and 303;
 - 202's paler dip slope;
 - dip-slope relief at 55-84 % of C3's at 240 m;
+- ruling 31: the quilt's even fine mottle on the scarp face and dip slope (one quilt-roughness pass after form 9), 101's scarp ledge, the SE spur box number, 202's 72.9 m cut;
 - form 3: 202's clean north groove, 42's faint south, valleys fainter than C3's, and 42's lowland box failing at 20, 60 and 120 m.
 
 ## Running agents
-None.
+- **Ruling 30 (2026-12-02): the layers are replanned before form 5.** Plan: `m03-layer-plan-2026-12-02.md` (a local quilt pick; quilt unfrozen).
+- The layer-plan review is done: PASS WITH FIXES. Its fixes are in plan §7, and L1's script (`tests/quilt_locality.py`) was fixed by the orchestrator.
+- Quilt builder (opus), agent id `ab907c6cc955a8d2f`: quilt_try1 done (report in layer plan §9; code uncommitted). Resume it with SendMessage for try 2; do not restart it.
+- L1 baseline done: `Tools/data/relief_out/quilt_baseline/locality.json` (old quilt moves 25-86 m beyond 1.5 km).
+- Gates on quilt_try1 done (data `a0b811dfc0f1e29b0`, visual `a679fe39a891b97d0`, both finished): **ruling 31, pass with near-misses**. Committed; default output is `Tools/data/relief_out/quilt_try1` (Seed 42 `10d5d4f1…`), `east_hill` off until form 5 passes.
+- Stray nested folders to delete after the gates: `Tools/data/relief_out/data/relief_out/`.
+- The form 5 builder (`a462666e3b7f5eac2`) was stopped after 2 of its 3 runs (`f5_try1`, not gated). Its code is uncommitted in the tree. It resumes after the quilt change, without the hill pick.
+- Orchestrator: the fourth, session local_721faebe.
+- Next: resume form 5 builder `a462666e3b7f5eac2` (SendMessage) on the new quilt: drop the hill pick, turn `east_hill` on only in its runs, fix the hill's 0.29 m leak west of the valley, compare outside the zone with `quilt_try1`.
 
 ## Uncommitted
 - Card files, `Tools/gen/out/score_test.json` and `GeminiReview/` (ask the author), and other sessions' untracked docs. All are left alone.

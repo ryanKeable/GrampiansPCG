@@ -331,41 +331,22 @@ def hybrid_parts(r):
     Returns (z, parts): parts is macro_parts' dict (dx, thal, valley_floor) zoomed linearly to z's grid, for macro.valley. Patch only, row 0 = south."""
     from relief import macro, quilt
     z10, p10 = macro.macro_parts(replace(r, cell_m=quilt.CELL_M))
-    # R1 (ARCHITECTURE §2): the quilt picks its detail from the macro with the old straight thalweg, and the detail goes on the new macro.
-    # The quilt is chaotic in its input, so picking from the new one would re-pick detail across the whole Patch (W1 lesson).
-    # E1 (2026-11-30, author "decouple this work"): the east range likewise stays out of the pick, so it re-picks nothing elsewhere.
-    # Form 4 (2026-11-30): the dip slope's reach (west_dip_deg) stays out of the old pick too; only the dip-slope pick below sees it.
-    old = replace(r, cell_m=quilt.CELL_M, thalweg_squiggle_m=0.0, east_range=False, dip_valleys=False, west_dip_deg=0.0)
-    if old == replace(r, cell_m=quilt.CELL_M):
-        z10 = quilt.quilt(z10, r.seed, r.strike_bearing_deg)      # dials 0: the old pipeline exactly
-    else:
-        pick = macro.macro(old)
-        detail = quilt.quilt(pick, r.seed, r.strike_bearing_deg) - pick
-        if r.dip_valleys:
-            # Form 3 m2 (2026-11-30): on the main dip slope the detail comes from a second pick that sees the dip valleys (the quilt scales its
-            # detail by the picked macro's slope, so the old pick kept the old gullies' crumple). Weight 0 on and east of the crest and on the
-            # west lowland (macro._dip_pick), so those keep the old pick exactly.
-            # m3 try 6 (ruling 28): the dip slope takes form 4's pick (it sees the dip slope, not the valleys), so form 3's dials re-pick
-            #   nothing. The m2 pick that saw the valleys changed the valley walls' texture by under 1 % (Seed 42 cause check: std of z minus
-            #   its 60 m blur on the walls 7.26 vs 7.19 m) while every dial change reshuffled the 4 m pits; floor calm went with it.
-            blend = detail
-            if r.west_dip_deg:
-                new = macro.macro(replace(old, west_dip_deg=r.west_dip_deg))
-                wgt = p10["west_pick"]
-                blend = (1 - wgt) * detail + wgt * (quilt.quilt(new, r.seed, r.strike_bearing_deg) - new)
-            # m2 try 3: the final cut (dial-off surface minus this one, quilt included) eases above the knee so it never passes the top
-            # (author 45-70 m; try 2's export reached 75-81 m). The dial-off surface is the old macro plus the old pick's detail, as dials-off runs.
-            knee, top = macro.DIP_VALLEY_CUT_M
-            ex = np.maximum(macro.macro(replace(r, cell_m=quilt.CELL_M, dip_valleys=False)) - z10 - knee, 0)   # try 6: same detail both sides
-            detail = blend * (1 - macro.DIP_FLOOR_CALM * p10["dip_floor"]) + ex - (top - knee) * np.tanh(ex / (top - knee))   # floor calm
-        elif r.west_dip_deg:
-            # Form 4 try 3: west of the main crest the detail comes from a pick that sees the new dip slope (the old pick saw a flat apron
-            # there: a smooth ramp, f4_solo review). Weight 0 on and east of the crest (macro._dip_pick, no foot ramp), so the east keeps the old pick.
-            # m2 try 1 carried the old detail west by depth instead: one field, but row-wise stretching drew E-W streaks (f4_m2_try1 hillshade).
-            new = macro.macro(replace(old, west_dip_deg=r.west_dip_deg))
-            wgt = p10["west_pick"]
-            detail = (1 - wgt) * detail + wgt * (quilt.quilt(new, r.seed, r.strike_bearing_deg) - new)
-        z10 = z10 + detail
+    # Layer plan 2026-12-02 (ruling 30): the quilt picks once, locally (quilt.LOCAL_REACH_M), so a form re-picks only the ground it changed;
+    # the old-macro pick and the west, dip and hill re-picks that patched it are gone.
+    pick = z10
+    if r.dip_valleys:
+        # Form 3 (ruling 28): the dip slope's detail is picked from the macro without the dip valleys, so the valleys re-pick nothing and the
+        # export cut is the macro cut. quilt_try1 picked from the valleys: the west third 10-13 % rougher than f3_m3_try6 (42, 202) and the
+        # cut up to 81 m (202). The dial-off macro differs only west of the crest (test_dip_valleys), so this is the real macro elsewhere.
+        pick = macro.macro(replace(r, cell_m=quilt.CELL_M, dip_valleys=False))
+    detail = quilt.quilt(pick, r.seed, r.strike_bearing_deg) - pick
+    if r.dip_valleys:
+        # m2 try 3: the final cut (dial-off surface minus this one) eases above the knee so it never passes the top (author 45-70 m; try 2's
+        # export reached 75-81 m). Same detail both sides, so the macros give the cut.
+        knee, top = macro.DIP_VALLEY_CUT_M
+        ex = np.maximum(pick - z10 - knee, 0)
+        detail = detail * (1 - macro.DIP_FLOOR_CALM * p10["dip_floor"]) + ex - (top - knee) * np.tanh(ex / (top - knee))   # floor calm
+    z10 = z10 + detail
     f = nodes(r) / z10.shape[0]
     z = ndimage.zoom(z10, f, order=3, mode="nearest")   # output nodes(r); corners map to corners
     parts = {k: ndimage.zoom(v, f, order=1, mode="nearest") for k, v in p10.items()}
