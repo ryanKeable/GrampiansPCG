@@ -1,4 +1,4 @@
-# M03 orchestrator handoff: form 4 building (2026-11-30, third orchestrator)
+# M03 orchestrator handoff: form 4 building (2026-11-30, third orchestrator) (superseded by m03-orchestration-handoff-2026-12-02.md)
 
 **Summary.**
 - The author ruled on form 3 (ruling 14): "Widen slope first (Recommended)". Form 4 (west-edge lowland) runs now, then the dip valleys are repeated.
