@@ -119,7 +119,7 @@ class GrampiansRecipe:
     east_range_rise_m: float = 600.0     # E1: height the range would reach far east, with east_range_len_m [fitted: +170 m at 1 km, +380 m at 3 km]
     east_range_len_m: float = 3000.0
     east_range_spur_bearing_deg: tuple = (240.0, 260.0)   # E1 m2: each tongue's own true bearing [reading #13: 240-260]
-    east_hill: bool = False              # Form 5 (2026-12-01): one Seed-placed rounded hill on the floor's east margin (_east_hill, stream 9),
+    east_hill: bool = True               # Form 5 (2026-12-01): one Seed-placed rounded hill on the floor's east margin (_east_hill, stream 9),
     #   replacing the outlier cuestas (they scaled to 0 m on 42/101/202: no room east of the thalweg); False = the old macro bit for bit
     south_taper_share: float = 0.35      # relief lost at the south edge, eased in over SOUTH_TAPER_M (author round 4: high north, open south)
 
@@ -192,21 +192,30 @@ EAST_SPUR_WOBBLE_M = 60.0       # spur axes bend this much, on a 900 m field (ov
 #   Added after _post (it needs the blurred surface for its height, and dial off stays the old macro exactly), but itself blurred at
 #   MACRO_SIGMA_M, as if before the blur: the quilt adds the real residual under 120 m, so an unblurred stamp was sharpened twice (try 2,
 #   Seed 202: quilt detail +21 m on the top, -4 m mean in a ring at the foot; a 7.7 m closed pit at 101's east foot).
-HILL_DX_SHARE = (0.62, 0.72)     # centre this share of east_range_edge_m east of the thalweg (C3: ~850 m east of the floor's low line)
-HILL_SPUR_GAP_M = (450.0, 650.0) # centre this far north of the northernmost spur tongue's axis at the hill's x, so the south foot runs into
-#   that tongue's north flank in a col (750-950: 202's foot stopped on the flat floor north of the spur box, col at floor level)
-HILL_BEARING_DEG = (25.0, 45.0)  # long-axis bearing, deg east of north (C3 reading: slightly NE-elongated)
-HILL_LONG_M = (380.0, 460.0)     # foot half-length from the centre to the NE end
-HILL_TAIL = (1.4, 1.8)           # the SW half is this x longer: C3's hill is a teardrop, high NE end, a tail running SW into the floor (try 1's
-#   ellipses read as domes dropped on the floor)
-HILL_WEST_M = (460.0, 560.0)     # foot half-width on the west (WNW) side (triweight: half height at 0.45 of the foot, was 0.54)
+HILL_DX_SHARE = (0.5, 0.75)      # centre this share of east_range_edge_m east of the thalweg (C3: ~850 m east of the floor's low line)
+HILL_X_BAND_M = (200.0, 600.0)   # try 2 (ruling 33): ... clamped to this far east of the spur tips' limit EAST_SPUR_TIP_X_M (C3 box 3300-3950)
+HILL_Y_BAND_M = (-200.0, 250.0)  # try 2: centre drawn in this band about the spur block's north edge (EAST_SPUR_BOX_M y1; C3 box 1600-2400) ...
+HILL_SPUR_GAP_M = 600.0          # ... but at least this far north of the northernmost spur tongue's axis at the hill's x (never on the
+#   spur roots: the south foot meets that tongue's north flank in a col), up to HILL_Y_MAX_M north of y1. Try 1 followed the spur axes
+#   alone: 42's low spurs put the hill 500 m SW of C3's, on the spur roots
+HILL_Y_MAX_M = 400.0
+HILL_BEARING_DEG = (25.0, 45.0)  # long-axis bearing, deg east of north (C3: 38)
+HILL_LONG_M = (450.0, 520.0)     # f5_try6 (try5 400-480). Foot half-length from the centre to the NE end
+HILL_TAIL = (1.7, 2.1)           # f5_try6 (try5 1.5-1.9). the SW half is this x longer: C3's hill is a teardrop, high NE end, a tail running SW into the floor
+HILL_WEST_M = (290.0, 330.0)     # f5_try7 (try6 270-310: flanks 17-28 deg vs C3 14-18). f5_try6 (try5 320-380: soft round blobs by eye). try 2 (was 460-560: wider than long, try 1's hills read round, 42's axis ESE): foot half-width on the WNW side
 HILL_EAST_RATIO = (1.15, 1.35)   # the east flank's mean slope over the west's, after the ramp the hill sits on: the ramp rises east, so it
-#   eases the east flank and steepens the west; a fixed east width (0.45-0.55 x the west) left 101 west-steeper. The east half-width is
-#   solved from the local ramp, within HILL_EAST_CLAMP x the west
-HILL_EAST_CLAMP = (0.3, 0.7)
-HILL_FLANK_C = 1.2               # a biweight's mean flank slope over its half-height footprint ~ this x height / half-width (fitted on 42/101/202)
-HILL_ABOVE_FLOOR_M = (100.0, 140.0)   # drawn top height above the thalweg at the hill's row (C3 ~135 m); the stamp adds what the ramp lacks
-HILL_MIN_ADD_M = 40.0            # never a stamp lower than this (a high ramp would otherwise leave no hill)
+#   eases the east flank and steepens the west. The east half-width is solved from the local ramp, within HILL_EAST_CLAMP x the west
+HILL_EAST_CLAMP = (0.5, 0.9)
+HILL_FLANK_C = 1.2               # a triweight's mean flank slope over its half-height footprint ~ this x height / half-width
+HILL_PROM_M = (40.0, 52.0)       # f5_try7 (try6 45-60: the quilt added up to 17 m, 202 76 m on the export). try 2 (ruling 33; try 1 drew height above the floor, which gave prominence 31-97 m by Seed): the stamp's
+#   height is solved so the macro hill stands this far above its col to higher ground (C3 53 m over the col to the east rise / spur block)
+HILL_CALM = 0.5                  # f5_try6 (try5 0.7 with the 120 m stamp blur: a mushy blob, no crisp flank). try 2: generator scales the quilt detail by 1 - this x the hill's calm share (smooth shoulders as C3; try 1
+#   read ribbed, radial gullies on 42's NW face, a blotchy knob on 202), as DIP_FLOOR_CALM on the valley floors
+HILL_CALM_FOOT = 0.02            # f5_try7 (try6 0.15: 8.7-9.7 m pits at 101 and 202's SE foot, where the hill was 2-6 m and the calm 0.2-0.3). ... full calm down to this share of the height, so the foot is calmed too (202's 8.4 m pit at the east foot)
+HILL_SIGMA_M = 80.0              # f5_try7 (try6 60: flanks steeper than C3). f5_try6: the stamp is blurred this much (try 1-5: MACRO_SIGMA_M, against the quilt sharpening it twice;
+#   with the calm that mostly goes, and 120 m left no crisp flank)
+HILL_WEST_FADE_M = 300.0         # the blurred stamp fades to 0 over this many m east of the thalweg (dx), and is 0 west of it
+HILL_MIN_ADD_M = 40.0            # never a stamp lower than this
 SE_SPUR_LEN_M = 500.0     # across-spur wavelength; spurs run NW-SE, 3x longer than wide
 ER_SMOOTH_M = 150.0       # the distance transform creases (medial axis) and rings round bastions showed as lines in the hillshade
 THALWEG_SMOOTH_M = 300.0  # the combined thalweg line is smoothed again this much
@@ -696,37 +705,64 @@ def _dip_valleys(r, S, t):
     return V * (c + (1 - c) * np.clip(t / DIP_VALLEY_FULL_SHARE, 0, 1)) * _smoothstep(np.clip((1 - t) / DIP_VALLEY_FOOT_SHARE, 0, 1))
 
 
+def _prominence(z, i, j):
+    """Prominence (m) of the summit at cell (i, j): its height minus the highest level at which its connected ground above that level
+    first holds a higher cell (bisection, 0.25 m). 0 if (i, j) is not a summit."""
+    top, lo, hi = z[i, j], float(z.min()), float(z[i, j])
+    while hi - lo > 0.25:
+        mid = 0.5 * (lo + hi)
+        lab, _ = ndimage.label(z >= mid, np.ones((3, 3)))
+        if z[lab == lab[i, j]].max() > top:
+            lo = mid                                                          # joined to higher ground: the col is above mid
+        else:
+            hi = mid
+    return top - hi
+
+
 def _east_hill(r, S, z):
-    """Form 5: one rounded hill (metres to add to the blurred macro z), placed by the Seed (stream 9) relative to features, never map
-    coordinates: HILL_DX_SHARE of the range foot's distance east of the thalweg on its row, HILL_SPUR_GAP_M north of the northernmost spur
-    tongue's axis (so its south foot runs into that tongue's gentle north flank: the col), kept inside the Patch. Elliptic biweight, long axis
-    on HILL_BEARING_DEG, narrower (steeper) on the ESE side; its top HILL_ABOVE_FLOOR_M above the thalweg height on its row."""
+    """Form 5: one rounded teardrop hill (metres to add to the blurred macro z), placed by the Seed (stream 9) relative to features, never map
+    coordinates: HILL_DX_SHARE of the range foot's distance east of the thalweg (within HILL_X_BAND_M of the spur tips' limit), in
+    HILL_Y_BAND_M about the spur block's north edge but at least HILL_SPUR_GAP_M north of the northernmost spur tongue's axis, so its
+    south foot meets that tongue's north flank in a col. Triweight, long axis on HILL_BEARING_DEG, the SW half HILL_TAIL x longer, narrower on the ESE side; its
+    height solved so the macro hill's prominence is HILL_PROM_M. Returns (metres, calm share 0..1 for the generator)."""
     rng = np.random.default_rng((r.seed, 9))
-    fdx, gap, brg, L, Ww, k, Ht, tail = (rng.uniform(*v) for v in (HILL_DX_SHARE, HILL_SPUR_GAP_M, HILL_BEARING_DEG, HILL_LONG_M, HILL_WEST_M,
-                                                                   HILL_EAST_RATIO, HILL_ABOVE_FLOOR_M, HILL_TAIL))
-    We = 0.5 * Ww                                                             # placement guess; solved from the ramp below
+    fdx, yb, brg, L, Ww, k, P, tail = (rng.uniform(*v) for v in (HILL_DX_SHARE, HILL_Y_BAND_M, HILL_BEARING_DEG, HILL_LONG_M, HILL_WEST_M,
+                                                                  HILL_EAST_RATIO, HILL_PROM_M, HILL_TAIL))
     x, y, ax = S["x"], S["y"], S["axes"]
     t0 = x[0]                                                                 # padded grid: same coordinates along rows and columns
-    xh = r.size_m - We                                                        # first guess: then two fixed-point steps (x and y depend on each other)
+    y1 = EAST_SPUR_BOX_M[1]
+    xh = EAST_SPUR_TIP_X_M + HILL_X_BAND_M[1]                                 # first guess: then fixed-point steps (x and y depend on each other)
     for _ in range(3):
-        yh = float(np.max(ax["ys"] + (xh - ax["xr"]) * ax["slope"])) + gap
-        yh = min(yh, r.size_m - L - 100.0)
+        yh = min(max(y1 + yb, float(np.max(ax["ys"] + (xh - ax["xr"]) * ax["slope"])) + HILL_SPUR_GAP_M), y1 + HILL_Y_MAX_M)
         i = int(np.argmin(np.abs(t0 - yh)))
         xt = float(S["xt"][i])                                                # the thalweg on that row, before R1's squiggle (so it moves nothing)
-        xh = min(xt + fdx * r.east_range_edge_m, r.size_m - We - 60.0)
+        xh = float(np.clip(xt + fdx * r.east_range_edge_m, *(EAST_SPUR_TIP_X_M + np.array(HILL_X_BAND_M))))
     j = int(np.argmin(np.abs(t0 - xh)))
-    H = max(Ht - (z[i, j] - S["thal"][i, j]), HILL_MIN_ADD_M)
     dj = round(300.0 / (t0[1] - t0[0]))
     g = max((z[i, min(j + dj, z.shape[1] - 1)] - z[i, j - dj]) / (2 * dj * (t0[1] - t0[0])), 0.0)   # ramp rising east under the centre
-    a = HILL_FLANK_C * H                                                      # east c H/We - g = k (c H/Ww + g)  ->  We
-    We = float(np.clip(a / (k * (a / Ww + g) + g), *(np.array(HILL_EAST_CLAMP) * Ww)))
     th = np.radians(brg)
     u = (x - xh) * np.sin(th) + (y - yh) * np.cos(th)                         # along the long axis
     s = (x - xh) * np.cos(th) - (y - yh) * np.sin(th)                         # across it, ESE +
-    rho2 = (u / np.where(u > 0, L, tail * L)) ** 2 + (s / np.where(s > 0, We, Ww)) ** 2   # d(rho2)/du, /ds are 0 at 0 either side: no crease
-    S["hill_at"] = dict(x=xh, y=yh, H=H, bearing=brg, L=L, tail=tail, Ww=Ww, We=We)
-    hb = ndimage.gaussian_filter(np.clip(1 - rho2, 0, 1) ** 3, MACRO_SIGMA_M / r.cell_m, mode="nearest")
-    return H * hb / hb.max()                                                  # the blurred top keeps the drawn height
+    west = _smoothstep(np.clip(S["dx"] / HILL_WEST_FADE_M, 0, 1))          # exactly 0 west of the thalweg: the blur tail must not leak
+    #   onto the valley (test_decouple, 0.29 m)
+
+    def stamp(H):
+        a = HILL_FLANK_C * H                                                  # east c H/We - g = k (c H/Ww + g)  ->  We
+        We = float(np.clip(a / (k * (a / Ww + g) + g), *(np.array(HILL_EAST_CLAMP) * Ww)))
+        rho2 = (u / np.where(u > 0, L, tail * L)) ** 2 + (s / np.where(s > 0, We, Ww)) ** 2   # d(rho2)/du, /ds are 0 at 0 either side: no crease
+        hb = ndimage.gaussian_filter(np.clip(1 - rho2, 0, 1) ** 3, HILL_SIGMA_M / r.cell_m, mode="nearest")
+        hb = hb / hb.max() * west
+        zz = z + H * hb
+        ti, tj = np.unravel_index(np.argmax(np.where(hb > 0.5, zz, -np.inf)), zz.shape)
+        return H * hb, _prominence(zz, ti, tj), We
+
+    lo, hi = HILL_MIN_ADD_M, 300.0                                            # prominence grows with H: bisect to P (1 m)
+    while hi - lo > 1.0:
+        mid = 0.5 * (lo + hi)
+        lo, hi = (mid, hi) if stamp(mid)[1] < P else (lo, mid)
+    hill, prom, We = stamp(hi)
+    S["hill_at"] = dict(x=xh, y=yh, H=hi, prom=prom, bearing=brg, L=L, tail=tail, Ww=Ww, We=We)
+    return hill, np.clip(hill / (HILL_CALM_FOOT * hi), 0, 1)
 
 
 def _post(r, S, base):
@@ -830,12 +866,12 @@ def macro_parts(r):
     z = ((1 - wc) * ndimage.gaussian_filter(full, MACRO_SIGMA_M / r.cell_m, mode="nearest")
          + wc * ndimage.gaussian_filter(full, SCARP_SIGMA_M / r.cell_m, mode="nearest"))
     z = z + _post(r, S, z)
-    hill = _east_hill(r, S, z) if r.east_hill and r.east_range else 0.0   # shortcut: needs the spur axes; no hill with east_range off
+    hill, calm = _east_hill(r, S, z) if r.east_hill and r.east_range else (0.0, 0.0)   # shortcut: needs the spur axes; none with east_range off
     z = z + hill
     m, n = _margin(r), nodes(r)
     c = (slice(m, m + n), slice(m, m + n))
     valley_floor = ((S["er"] > 0) & (S["dx"] < VALLEY_HALF_M) & (S["hills"] + hill < 1.0)).astype(float)
-    return z[c], dict(hill=(hill + 0 * z)[c], dx=S["dx"][c], thal=S["thal"][c], valley_floor=valley_floor[c],
+    return z[c], dict(hill=(hill + 0*z)[c], hill_calm=(calm + 0 * z)[c], dx=S["dx"][c], thal=S["thal"][c], valley_floor=valley_floor[c],
                       dip_floor=S.get("dip_floor", 0 * z)[c])
 
 

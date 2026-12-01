@@ -346,6 +346,8 @@ def hybrid_parts(r):
         knee, top = macro.DIP_VALLEY_CUT_M
         ex = np.maximum(pick - z10 - knee, 0)
         detail = detail * (1 - macro.DIP_FLOOR_CALM * p10["dip_floor"]) + ex - (top - knee) * np.tanh(ex / (top - knee))   # floor calm
+    if r.east_hill:                                   # Form 5 try 2: smooth shoulders on the hill, as the floor calm above
+        detail = detail * (1 - macro.HILL_CALM * p10["hill_calm"])
     z10 = z10 + detail
     f = nodes(r) / z10.shape[0]
     z = ndimage.zoom(z10, f, order=3, mode="nearest")   # output nodes(r); corners map to corners

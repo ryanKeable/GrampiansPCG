@@ -70,13 +70,13 @@
 | 3 | Dip valleys (8) | passed, ruling 29 | `c70d81a` / `f3_m3_try6` |
 | 4 | West edge lowland (10, 7) | passed, ruling 24 | `ea80b6a` / `f4_m2_try2` |
 | — | Layer replan: local quilt pick | passed, ruling 31 | `quilt_try1` |
-| 5 | E2 hill (11) | **resuming on the new quilt** (design in the plan doc) | `f5_try1` (old quilt, not gated) |
+| 5 | E2 hill (11) | passed, ruling 34 | `f5_try7` |
 | 6 | Summit and crest (2, 1) | not started | includes crest position (ruling 17) |
 | 7 | Cliff (3) | not started | |
 | 8 | Apron (4) | not started | |
 | 9 | Benches (9) | not started | |
 
-The form ranking and readings come from `m03-census-2026-11-30.md` (the census of `base_1130`). The current default output is `Tools/data/relief_out/quilt_try1`, with Seed 42 hash `10d5d4f1…` (ruling 31).
+The form ranking and readings come from `m03-census-2026-11-30.md` (the census of `base_1130`). The current default output is `Tools/data/relief_out/f5_try7`, with Seed 42 hash `646f31ae…` (ruling 34).
 
 ## Lessons from form 3 (to carry forward)
 - **The quilt is chaotic.** Any change to the macro re-picks 4 m detail across the Patch, so pits and borderline D3 rows shuffle. Do not chase them by dial tuning. Judge by eye; a visible pit is a fault.
@@ -91,7 +91,7 @@ The form ranking and readings come from `m03-census-2026-11-30.md` (the census o
 - ruling 17's missing south strip on 202 and 303;
 - 202's paler dip slope;
 - dip-slope relief at 55-84 % of C3's at 240 m;
-- ruling 31: the quilt's even fine mottle on the scarp face and dip slope (one quilt-roughness pass after form 9), 101's scarp ledge, the SE spur box number, 202's 72.9 m cut;
+- ruling 31: the quilt's even fine mottle on the scarp face and dip slope (one quilt-roughness pass after form 9, with form 5's soft hill, ruling 34), 101's scarp ledge, the SE spur box number, 202's 72.9 m cut;
 - form 3: 202's clean north groove, 42's faint south, valleys fainter than C3's, and 42's lowland box failing at 20, 60 and 120 m.
 
 ## Running agents
@@ -103,7 +103,7 @@ The form ranking and readings come from `m03-census-2026-11-30.md` (the census o
 - Stray nested folders to delete after the gates: `Tools/data/relief_out/data/relief_out/`.
 - The form 5 builder (`a462666e3b7f5eac2`) was stopped after 2 of its 3 runs (`f5_try1`, not gated). Its code is uncommitted in the tree. It resumes after the quilt change, without the hill pick.
 - Orchestrator: the fourth, session local_721faebe.
-- Next: resume form 5 builder `a462666e3b7f5eac2` (SendMessage) on the new quilt: drop the hill pick, turn `east_hill` on only in its runs, fix the hill's 0.29 m leak west of the valley, compare outside the zone with `quilt_try1`.
+- Form 5 passed (ruling 34) and is committed; all form 5 agents are finished. **Next: form 6** (summit and crest): re-check its draft faults on `f5_try7`, finalise the design in the plan doc, brief a fresh opus builder.
 
 ## Uncommitted
 - Card files, `Tools/gen/out/score_test.json` and `GeminiReview/` (ask the author), and other sessions' untracked docs. All are left alone.
