@@ -2,12 +2,14 @@
 
 Type: grilling
 Status: open
-Blocked by: 02, 05
+Blocked by: 02, 05, 13
 
 ## Question
 
 Does spec-driven development (`Handoff/process-review-2026-12-08-spec-driven-development.md`: one-line behaviours, each linked to a test; specloop) fit the clean harness? Don't assume the current process is correct: that review's first verdict was withdrawn as biased (§4).
 
-Answer: which parts to adopt, which not, and for picture-judged behaviour what plays the role of the test.
+Answer which parts to adopt and which not. For picture-judged behaviour, compare the current visual gate and fresh reviewer against a spec line plus a picture check, judged by the same standard.
 
-**Runs in the clean review environment** (ticket 01's answer says how). The brief states: deleting is an allowed outcome; argue the case for change first, then the case for keeping; treat every current rule as a claim under test, not an instruction. Give the reviewer the six causes in `assets/peer-inputs-07.md` §3.
+**Runs in the clean review environment** (map Notes: the brief, the six causes and the Delete-column check).
+
+- 2026-12-08 (from 13's closing): For picture-judged work, the "test" is the reviewer-checked reading of C3, the author's go-ahead and the author's verdict at a claimed pass. Compare spec review against that.

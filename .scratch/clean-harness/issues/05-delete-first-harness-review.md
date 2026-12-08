@@ -2,16 +2,22 @@
 
 Type: grilling
 Status: open
-Blocked by: 01
-Also blocked until: ~/.claude/plans/practice-review-2026-12-08/02-verdict.md exists
+Blocked by: 01, 12, 14 (added 2026-12-08: 12's merged A/B list replaces the A-arm verdict as the input)
 
 ## Question
 
-Apply the global practice-review verdict (session pgenauslandscape-bd) to this project's full harness. For every element: delete it, turn it into code or structure, or keep it, each with evidence of what it saved against what it cost.
+Judge this project's full harness against outcomes on record (Retro 01-06, `m03-lessons.md`, ticket 14's result) and the external sources (the r/aigamedev post; the Tan talk once read). The practice-review verdict, via 12's merged list, is one input under test, not the yardstick. For every element: delete it, turn it into code or structure, or keep it, each with evidence of what it saved against what it cost. Burden of proof is on keeping: an element with no recorded outcome in its favour is deleted, or kept only as a timed trial with an end date.
 
-- Inputs: the verdict; `assets/harness-inventory.md`; `assets/peer-inputs-07.md` (the Lauren Tan talk, findings 1-4, the six causes); Retro 01-06 and `m03-lessons.md`; `Handoff/process-review-2026-12-08-ai-gamedev-reddit.md`.
-- First step: check that the verdict file exists. If it doesn't, stop; don't start a duplicate review.
-- Enforcement order from the talk: code and API design, then lint, types and tests, then verification, then prose last.
+- Inputs: 12's merged list; `assets/harness-inventory.md`; `assets/peer-inputs-07.md` (the Lauren Tan talk, findings 1-4, the six causes); Retro 01-06 and `m03-lessons.md`; `Handoff/process-review-2026-12-08-ai-gamedev-reddit.md`.
+- First step: verify the inventory. Read each hook's logic and record its fires and denies from transcripts (see the cost step below). Add anything the inventory misses, including the author's prompt habits.
+- Enforcement order from the talk (relayed, not read; a claim under test): code and API design, then lint, types and tests, then verification, then prose last.
 - This ticket blocks every ticket that adds rules, hooks, gates or skills.
+- A different fresh clean session audits the answer before the ticket closes.
 
-**Runs in the clean review environment** (ticket 01's answer says how). The brief states: deleting is an allowed outcome; argue the case for change first, then the case for keeping; treat every current rule as a claim under test, not an instruction. Give the reviewer the six causes in `assets/peer-inputs-07.md` §3.
+**Runs in the clean review environment** (map Notes: the brief, the six causes and the Delete-column check).
+
+**Added 2026-12-08 (author, from ticket 01's critique):**
+- Part of the first step: measure what the harness costs. From transcripts, count each hook's fires, denies and false denies, and the stalls a rule caused. An element with no counted effect has no evidence for keeping.
+- Set a usage budget for unattended work (usage limits paused form 6 for 4 days; the reddit review proposes a budget). Moved here from the map's fog.
+
+- 2026-12-08 (from 13's closing): The 60 KB image hook (F29) must not cap the author's or reviewer's review sheets; the hook itself is judged here. The size of the try budget behind the stall rule is left to 02 or 05 (verdict R4).
