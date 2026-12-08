@@ -55,3 +55,4 @@ Claims the audit confirmed or did not dispute (02-handoffs.md, checked by 05-aud
 31. **The 15-image cap and "never guess" (Autopsy):** the AI looked less and asked more.
 32. **The GeminiReview snapshot** (11-23 pure-seed generator): 8-10 of 21 rows per Seed. Hypsometry read 1.77 on every Seed, so that measure is suspect (`unverified`).
 33. **Trusting rule text as fixed:** three of the costs above lasted until the author stepped in. None of the reviews or handoffs flagged a stale rule unprompted.
+34. **Handoffs summarise only the last task:** the 12-08 handoff dropped the open clean-rules experiment, and the next session proposed its own version from memory, drifting from the advice in 6 places (`m03-2026-12-08/06-clean-rules-experiment.md`). Before proposing, read the earlier session's own words, not just the handoff.
