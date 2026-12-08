@@ -18,7 +18,7 @@ OFF_Z = "a178557b959f83a972b695fe27512873e4b95a0fa985f84cb8a0f03f1f573738"
 
 @pytest.mark.fast
 def test_dial_off_is_the_old_macro():
-    z, _ = macro.macro_parts(replace(R20, west_dip_deg=0.0, dip_valleys=False, east_hill=False))   # form 5 off too: the pin predates it
+    z, _ = macro.macro_parts(replace(R20, west_dip_deg=0.0, dip_valleys=False, east_hill=False, summit_crest=False))   # forms 5, 6 off: the pin predates them
     assert hashlib.sha256(z.tobytes()).hexdigest() == OFF_Z
 
 

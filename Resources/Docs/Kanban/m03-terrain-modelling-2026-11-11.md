@@ -32,6 +32,8 @@ Earlier routes (Landlab sim calibration, forces slice, direct ridges, hand-writt
 > "we should always be independently reviewing anything that requires validation" (2026-11-23)
 >
 > "yes and please add this context to the global calude rules" (2026-11-23, agreeing to the narrowed form now in ~/.claude/CLAUDE.md, "The builder doesn't grade its own test")
+>
+> "this is being way to fiddly trying to exactly match c3. the only issue i see by eye is the ravine: its too straight in bearing and not squigly enough along its shape" (2026-11-28)
 
 **Working rules for M03 (fresh-start brief, 2026-11-23).** "Propose the smallest version and ask" applies to planning, not inside a run. Stall rule for the search: N batches with no score gain and no visible change. Terrain is done when each of the 12 C3 forms in `Resources/Schemas/landforms/relief/c3-features.md` shows in the side-by-side, and then the author signs off.
 
@@ -47,6 +49,7 @@ Baking and the Shipping test are M04.
 | Half | Card | Status note |
 |---|---|---|
 | M03a | Cards from the brief's "First tasks" | to be created by the next session |
+| M03a | Remaining generator work (2026-12-06): `…--grampians-generator--` `f6-summit-crest`, `f7-cliff`, `f8-apron`, `f9-benches`, `quilt-roughness`, `pit-sweep`, `cleanup`, `milestone-review` | run in that order; queue and review rule in `Handoff/m03-orchestration-handoff-2026-12-02.md` |
 | M03a | [DEM stats](m03-terrain-modelling-2026-11-11--dem-stats.md) | reference statistics already measured; input to `reference_stats.json` |
 | M03a | [Calibration windows](m03-terrain-modelling-2026-11-11--calibration-windows.md) | C3 tuning window, C2-C6 band |
 | M03b | 11 [Spike: heightfield into Mesh Terrain](m03-terrain-modelling-2026-11-11--heightfield-to-meshterrain.md) | verified: Texture Patch modifier over MCP, within 0.1 cm |

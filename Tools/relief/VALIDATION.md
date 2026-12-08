@@ -21,6 +21,8 @@ This file adds to `ARCHITECTURE.md`. Its layer contracts and guardrails still ho
 >
 > "we should always be independently reviewing anything that requires validation" (2026-11-23)
 >
+> "We still need to make sure our crest is breaking up into multiple peaks like c3 and that that enforces the ranges, gullies and other features of the slopes" (2026-11-24; restored 2026-12-08, it was dropped when rulings moved here)
+>
 > "this is being way to fiddly trying to exactly match c3. the only issue i see by eye is the ravine: its too straight in bearing and not squigly enough along its shape" (2026-11-28)
 >
 > "there is one rounded hill, the other slopes are part of ranges in neighbouring cells. you need to visually inspect the neighbouring cells to build a picture of what these ranges are" (2026-11-30)

@@ -71,12 +71,38 @@
 | 4 | West edge lowland (10, 7) | passed, ruling 24 | `ea80b6a` / `f4_m2_try2` |
 | — | Layer replan: local quilt pick | passed, ruling 31 | `quilt_try1` |
 | 5 | E2 hill (11) | passed, ruling 34 | `f5_try7` |
-| 6 | Summit and crest (2, 1) | not started | includes crest position (ruling 17) |
+| 6 | Summit and crest (2, 1) | **building** | includes crest position (ruling 17) |
 | 7 | Cliff (3) | not started | |
 | 8 | Apron (4) | not started | |
 | 9 | Benches (9) | not started | |
 
 The form ranking and readings come from `m03-census-2026-11-30.md` (the census of `base_1130`). The current default output is `Tools/data/relief_out/f5_try7`, with Seed 42 hash `646f31ae…` (ruling 34).
+
+## Task queue (2026-12-06, fifth orchestrator; supersedes "Next step" below)
+Author (verbatim): "break all remaining tasks for m03 into bite sized orchestration tasks, only review when each task is flagged ready for test - run both a data and visual review."
+
+Author (verbatim, 2026-12-06): "keep going through the queue without checking in" — run the queue to the milestone review unattended; go back to the author only at the milestone end or on escalation.
+Author (verbatim, 2026-12-06): "spawn new sessions when required carrying context over" — when this orchestrator's context runs long, it hands off at a task boundary (no builder or gate running, since background agents cannot be resumed from another session): update this handoff and the plan doc, then start a fresh session that reads this handoff first and continues the queue.
+
+**Review rule:** a builder ends by writing Build notes and setting its card `ready-to-test`. Only then does the orchestrator run both gates at once (haiku data, fresh opus visual with 303), rule in the plan doc, and on a pass commit. The card stays `ready-to-test` (look-and-feel), with its Gate line set to passed. On a fail it goes back to `in-progress`.
+
+All generator tasks touch `macro.py` and re-pick the quilt, so they run **one at a time in this order** (no split across tasks; per task, builder, then both gates in parallel).
+
+| # | Card (`Kanban/m03-terrain-modelling-2026-11-11--grampians-generator--…`) | Status | Gate |
+|---|---|---|---|
+| 1 | `f6-summit-crest` | in-progress (method 2, try 3, the last) | try 2 failed, ruling 38 (summit shape only); builder `aa56c2903172d8e2e` resumed (runs `f6_try13…`). On a fail: escalate, form 7 next |
+| 2 | `f7-cliff` | backlog | |
+| 3 | `f8-apron` | backlog | |
+| 4 | `f9-benches` (optional shape) | backlog | |
+| 5 | `quilt-roughness` | backlog | |
+| 6 | `pit-sweep` | backlog | |
+| 7 | `cleanup` (haiku) | backlog | |
+| 8 | `milestone-review` | backlog | ends with the author |
+| after | M03b cards 12 `editor-module`, 13 `pcg-terrain-graph` | backlog | need the editor and unreal MCP (down on 2026-12-06) |
+
+**Orchestrator 4 (session local_20deb9ba) stood down on 2026-12-06.** None of its agents has an open job: its f6_try3 gates died at the weekly limit, and its builders are idle. Its notes:
+- Data gates have twice measured from the wrong spot: once from the box instead of the feature, once with pit y counted from the north. Every data-gate brief centres on the feature's own position and states the coordinate convention (x east from the W edge, y north from the S edge).
+- The E2 hill's softness (`HILL_CALM` 0.5) belongs to the `quilt-roughness` card.
 
 ## Lessons from form 3 (to carry forward)
 - **The quilt is chaotic.** Any change to the macro re-picks 4 m detail across the Patch, so pits and borderline D3 rows shuffle. Do not chase them by dial tuning. Judge by eye; a visible pit is a fault.
@@ -103,7 +129,7 @@ The form ranking and readings come from `m03-census-2026-11-30.md` (the census o
 - Stray nested folders to delete after the gates: `Tools/data/relief_out/data/relief_out/`.
 - The form 5 builder (`a462666e3b7f5eac2`) was stopped after 2 of its 3 runs (`f5_try1`, not gated). Its code is uncommitted in the tree. It resumes after the quilt change, without the hill pick.
 - Orchestrator: the fourth, session local_721faebe.
-- Form 5 passed (ruling 34) and is committed; all form 5 agents are finished. **Next: form 6** (summit and crest): re-check its draft faults on `f5_try7`, finalise the design in the plan doc, brief a fresh opus builder.
+- Form 5 passed (ruling 34), committed `9d5747e`. Form 6 try 1 built: `f6_try3` (builder `a7f76a2ee8481187c` idle, budget spent; resume with SendMessage for try 2). **Gates running:** haiku data `a55d96e1f03e3a45b` → `m03-gate-2026-12-02-f6-try3-data.md`; fresh opus visual `a8df176cd0bf90cbe` → `m03-review-2026-12-02-f6-try3.md` (runs 303). Then rule as ruling 35. Open on a pass: two `test_west_lowland.py` fails with the dial on (dial-off test needs `summit_crest=False`; 202 east-of-crest 0.51 m from the hill solver's 0.25 m step); ARCHITECTURE §2.1 row and stream 18.
 
 ## Uncommitted
 - Card files, `Tools/gen/out/score_test.json` and `GeminiReview/` (ask the author), and other sessions' untracked docs. All are left alone.

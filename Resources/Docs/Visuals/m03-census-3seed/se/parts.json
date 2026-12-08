@@ -1,0 +1,53 @@
+{
+ "42": {
+  "upland_rise_in_box_p10_p90_m": [
+   0.0,
+   94.1
+  ],
+  "outlier_max_m": 0.0,
+  "outlier_peak_xy_m": [
+   0,
+   3980
+  ],
+  "outlier_area_km2_over_15m": 0.0,
+  "outlier_in_box_max_m": 0.0
+ },
+ "101": {
+  "upland_rise_in_box_p10_p90_m": [
+   0.0,
+   94.8
+  ],
+  "outlier_max_m": 0.0,
+  "outlier_peak_xy_m": [
+   0,
+   3980
+  ],
+  "outlier_area_km2_over_15m": 0.0,
+  "outlier_in_box_max_m": 0.0
+ },
+ "202": {
+  "upland_rise_in_box_p10_p90_m": [
+   0.0,
+   95.0
+  ],
+  "outlier_max_m": 0.0,
+  "outlier_peak_xy_m": [
+   0,
+   3980
+  ],
+  "outlier_area_km2_over_15m": 0.0,
+  "outlier_in_box_max_m": 0.0
+ },
+ "C3_band_40_300": {
+  "bearing": 140.8,
+  "coherence": 0.09
+ },
+ "C3_band_100_600": {
+  "bearing": 46.8,
+  "coherence": 0.04
+ },
+ "C3_band_200_1000": {
+  "bearing": 17.2,
+  "coherence": 0.55
+ }
+}

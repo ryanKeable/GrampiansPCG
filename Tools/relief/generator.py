@@ -325,6 +325,9 @@ def _breach(z, cell, min_m=None, max_m=None):
     return z
 
 
+SUMMIT_REPICK_M = (20.0, 60.0)   # form 6: the old detail where the summit moved the macro < 20 m, new detail over 60 m, blended between
+
+
 def hybrid_parts(r):
     """Hybrid pipeline (author 2026-11-23): relief/macro.py skeleton at the DEM's 10 m, relief/quilt.py real detail, then a cubic resample to
     r.cell_m (401 -> 1001 nodes at 4 m; zoom maps corner to corner, so the spacing is exact), valley-floor rills, then pit breaching.
@@ -339,7 +342,24 @@ def hybrid_parts(r):
         # export cut is the macro cut. quilt_try1 picked from the valleys: the west third 10-13 % rougher than f3_m3_try6 (42, 202) and the
         # cut up to 81 m (202). The dial-off macro differs only west of the crest (test_dip_valleys), so this is the real macro elsewhere.
         pick = macro.macro(replace(r, cell_m=quilt.CELL_M, dip_valleys=False))
-    detail = quilt.quilt(pick, r.seed, r.strike_bearing_deg) - pick
+    src = pick
+    if r.summit_crest:
+        # Form 6 (ruling 37): the detail is picked from the summit_crest=False macro, as form 3 above, so the summit and plateau re-pick
+        # nothing (f6_try5/f6_try9: every bowl, scratch and breach groove in the zone traced to re-picked detail). Cost: the plateau's detail
+        # was chosen for the old ground. The dip calm below still reads the dial-on pick (its cut is the dip valleys').
+        src = macro.macro(replace(r, cell_m=quilt.CELL_M, dip_valleys=False, summit_crest=False)) if r.dip_valleys else             macro.macro(replace(r, cell_m=quilt.CELL_M, summit_crest=False))
+    detail = quilt.quilt(src, r.seed, r.strike_bearing_deg) - src
+    if r.summit_crest:
+        # f6_try10: the old detail kept the old ground's slope scaling (steep face detail on the new flat plateau: rough, with 8-18 m bowls).
+        # Re-scale it by the quilt's own amplitude rule (quilt.AMP_FLOOR..1 by slope), new ground over old; read only, quilt.py untouched.
+        amp = lambda zz: quilt.AMP_FLOOR + (1 - quilt.AMP_FLOOR) * np.clip(quilt._maps(zz, r.strike_bearing_deg)[0] / quilt.AMP_FULL_DEG, 0, 1)
+        detail = detail * amp(pick) / amp(src)
+        # f6_try11: the old detail on ground the summit moved 100-200 m (the N face cut down to fall to the N edge) left 10-14 m bowls on
+        #   every Seed. Where the macro moved more than SUMMIT_REPICK_M, blend to detail picked from the new macro (smooth weight: no seam)
+        lo, hi = SUMMIT_REPICK_M
+        w = ndimage.gaussian_filter(np.clip((np.abs(pick - src) - lo) / (hi - lo), 0, 1), 100.0 / quilt.CELL_M, mode="nearest")
+        if w.max() > 0:
+            detail = (1 - w) * detail + w * (quilt.quilt(pick, r.seed, r.strike_bearing_deg) - pick)
     if r.dip_valleys:
         # m2 try 3: the final cut (dial-off surface minus this one) eases above the knee so it never passes the top (author 45-70 m; try 2's
         # export reached 75-81 m). Same detail both sides, so the macros give the cut.

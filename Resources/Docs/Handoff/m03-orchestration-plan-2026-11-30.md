@@ -814,3 +814,74 @@ Relayed by the author's forked side session (local_e526997b) as a priority task.
   - 202's spur-block pit deepened 7.4 → 10.9 m at (3814, 1047), not visible at 20 m or 4 m (local re-pick). Hills a bit longer than C3's (2.1-2.4 : 1 vs 1.7).
 - **On pass:** `east_hill` default True; `PINNED_PNG` repinned to `646f31ae…` (f5_try7 Seed 42); `test_east_hill.py` and `tests/hill_row.py` committed; ARCHITECTURE §2.1 E2 hill row added, needs author sign-off. Default output is now `Tools/data/relief_out/f5_try7`.
 - **Next: form 6** (summit and crest), design draft above, finalised against `f5_try7`.
+
+### Form 6 design: final (2026-12-02, after ruling 34)
+- The draft above stands, with the base now `f5_try7` (default, Seed 42 `646f31ae…`). The builder's first step re-checks the four draft faults on `f5_try7` (summit at the N edge; 101's smooth crest; the NE crest drift on 202; ruling 17's south strip) and reports which hold, with the cause check (where crest height and line come from).
+- Run folders `f6_try1`, … (`--seeds 42 101 202`); Seed 303 held out. Budget as usual.
+- Must not: move forms 1-5 beyond what follows the crest (dip slope, dip valley heads); the E2 hill stays within ±0.5 m outside what the crest moves; local quilt only (no pick patches); no noise.
+- Gates: crest row (new `tests/crest_row.py`: per Seed, crest height along y, highest point y and margin to the N edge, saddles with ≥ 30 m drop, crest x at y 0/2000/4000) vs C3; D4 summit box `1000,3200,1700,3900` ±30 %; D1-D3, D6, D7; pits; visual on shapes 1, 2 and the NE floor, plus forms 1-5 unchanged by eye.
+
+### Ruling 35 (orchestrator, 2026-12-06): form 6 try 1 (`f6_try3`) fails; try 2 makes the crest change local
+- **Gates:** data `m03-gate-2026-12-02-f6-try3-data.md` (haiku); visual `m03-review-2026-12-06-f6-try3.md` (fresh opus, ran 303). First ruling under the 2026-12-06 review rule (task cards, gates only on `ready-to-test`).
+- **Visual: FAIL.** C1 summit block: pass 42/101/202, fail 303 (an E-W wall 170 m from the N edge, 1020 m). C2 crest line: fail on all four; every crest heads NE (N-edge x 1735-2025 m, C3 1008) instead of bending back NNW; 101's summit is a comb of even ribs. C3: fail 101 (E-W line of hollows, 18.3 m pit at (620, 3688)), 202 (450 m E-W trough near (1600-2050, 2700)), 303 (31.6 m crescent pit at (1592, 3532)). C4: fail 101/202/303. On 202/303 the whole range re-rolls (south scarp ~400 m east, 89-99 % of cells south of y 1900 move); 101 loses its NW dip valleys.
+- **Data:** D1, crest tests, D7 pass; D4 summit box fails on all Seeds. The data gate's pit y values count from the north although labelled SW-origin (reviewer's correction): every new deep pit is inside form 6's zone.
+- **Cause (orchestrator checked the code; builder to confirm it moves the result):** `_structure` applies `xw - _crest_shift(...)` to the whole warped field per row (`macro.py:451-452`) before strike, scarp, valley frame and thalweg are built, so a non-zero shift anywhere moves every form on that row. The valley-frame guard (`macro.py:504-509`) protects against the summit height only.
+- **Try 2 (same method, new placement of the shift; budget 3 runs, `f6_try4…`):**
+  1. Cause check first: with the shift forced to zero south of y 2500, does 202's south move < 0.5 m on > 99 % of cells? Report before building.
+  2. The plan-line correction acts only on the main crest, face and dip slope in the north third, fading to zero by y ~2500 and east of the valley frame's toe (as the summit height already does); the thalweg, floor, east range and forms 1-5 stay within ±0.5 m outside that zone.
+  3. The crest line follows C3's: it bends back NNW toward the N edge (C3 x ≈ 1008 m at y 4000), not NE.
+  4. Summit relief: saddles and knobs, no even ribs (check D5 on the summit box, not only D4); no E-W walls or troughs; no new pit over 6 m in the zone.
+- Gates unchanged, plus D5 on the summit box and a change map south of y 2500.
+
+### Decision (orchestrator, 2026-12-06): form 6 try 2 gates, locality measure and the face fork
+- Try 2 built (`f6_try5`, builder report in the card's Build notes); card `ready-to-test`, so both gates run.
+- **Locality measure changed (orchestrator's call; author may overrule at the milestone end):** the quilt's local re-pick reaches about 750 m past changed ground (L1, ruling 31), so "> 99 % of cells south of y 2500" cannot hold while the north third changes. New measure: the macro moves ≤ 0.5 m south of y 2250, and the export moves < 0.5 m on > 99 % of cells south of y 1750. Forms 1-5 unchanged by eye remains the visual criterion.
+- **Face fork:** in this model the crest is the east face's lip, so the NNW bend moves the face west (face x at y 3900 is 1290-1390 m, C3 ~2070) and widens the NE floor. The visual gate judges this by eye. If it is a visible fault, try 3 is the builder's option 3 (a summit plateau set back west of the lip with a smaller pull, so the face holds NNE): a method change, within the orchestrator's choice.
+- **Pits:** the export pits in the zone come from quilt re-pick on the moved ridge (the macro has none over 2.2 m). A visible pit is still a fault for this form; invisible ones go to the `pit-sweep` card.
+
+### Ruling 36 (orchestrator, 2026-12-06): form 6 try 2 (`f6_try5`) fails; method 2 (summit plateau set back from the face)
+- **Gates:** data `m03-gate-2026-12-06-f6-try5-data.md` (haiku); visual `m03-review-2026-12-06-f6-try5.md` (fresh opus, ran 303 as `f6_try5_303`).
+- **Visual: FAIL.** C1/C2 pass 42, 202, 303; fail 101 (deep saddle at y ~3600, then a 130 m climb to a straight-edged block at the N edge, x ~1170-1300; smooth dome). C3 fails all four: 42 has a 15 m bowl at (1063, 3011) and an E-W scratch at y ~3726; 202 a 140 m knife groove on the NE floor (x 2060-2200, y 3510-3650); 303 has straight bars, a bowl and a wall. C4 fails 303 only (quilt re-pick reaches 27 m south of y 1500). **Question 5: yes.** The face follows the crest west (face x at y 3900 is 1450-1570 m; C3 2070-2330), so the north range becomes a thin NNW tongue and the NE floor is 500-800 m wider than C3's.
+- **Data:** D1 (68 fast, 11 crest, 14 west-lowland), D7 pass. Crest x at the N edge 1028-1186 m (C3 1012). South of y 1750, 0-0.3 % of cells move. D4 summit box fails at 240 m on all three. D5 reads 0.000 for C3 too, so it is dropped for this box. 4 new pits over 6 m.
+- **Method 1 (shift the crest line) closes:** 2 tries, a visible gain (the crest bends) but a structural fault it cannot fix, because the crest is the face's lip.
+- **Method 2, try 1 (budget 3 runs, `f6_try7…`; same builder resumed, gates fresh):**
+  1. The east face, face lip and NE floor stay where `f5_try7` has them (face runs NNE; NE floor width as f5).
+  2. A summit plateau: a broad high block west of the lip in the north third, with its own high line bending back NNW to C3's band (N-edge high line x ~1000-1250 m). The ground between the high line and the lip is the plateau (C3: about 1 km wide at y 3900).
+  3. One summit block, no climb back up at the N edge; saddles and knobs, not a smooth dome.
+  4. Before tuning: a cause check for each straight E-W bar, groove, scratch and the bowls in try 2 (macro or quilt re-pick?), so method 2 does not carry them over.
+  5. Locality: export within 0.5 m on > 99 % of cells south of y 1750; forms 1-5 unchanged by eye.
+- Gates as ruling 35, minus D5 on the summit box; the visual gate also checks the face position and NE floor width against C3.
+
+### Ruling 37 (orchestrator, 2026-12-06): form 6 method 2 try 1 (`f6_try9`) fails; try 2 roughens the summit, removes the E-W lines, keeps the old detail
+- **Gates:** data `m03-gate-2026-12-06-f6-try9-data.md` (haiku); visual `m03-review-2026-12-06-f6-try9.md` (fresh opus, ran 303 as `f6_try9_303`).
+- **Visual: FAIL, with visible progress.** C1 (summit in the north third, falls to the N edge) passes all four. C3 (face and NE floor) passes 42/101/202; 303 fails, but its face is mostly as f5_try7_303's. C5 (forms 1-5 unchanged) passes all four. C2 fails 101/202/303: the summit is a smooth round dome, with nested rings on the contours, not C3's broken, gullied knot (42 passes, rounder than C3). C4 fails all four: 101 has a 700 m straight E-W bar at y ~2945 (x 1300-2000), visible at 20 m; 303 an 850 m E-W wall where its face jogs around the summit, visible at 20 m; 4 m-only pits and scratches on 42 and 202.
+- **Data:** D1 (69 fast, 12 crest, 14 west-lowland), D7 pass. South of y 1750, 0.00 % of cells move; the E2 hill is identical. No climb toward the N edge. D4 summit box: 42 passes all scales; 101 and 202 fail at 20-120 m (about half C3's relief, the dome). Pits over 6 m: 3 new (6.2-8.4 m), none deepened > 3 m, 101's old 8.3 m pit gone. The data gate's "face x" is the high line (1124-1230 m); the face measured by builder and reviewer is 2000-2350 m (C3 ~2040-2070). Future data-gate briefs name both lines.
+- **Fingerprint note:** `macro.py` was saved at 14:33, after f6_try9 ran (the builder's last edit). The D7 rerun on the new code matches f6_try9 bit for bit on 42; 101/202 are unverified on this point. Try 2 reruns all Seeds anyway.
+- **Method 2, try 2 (budget 3 runs, `f6_try10…`; same builder resumed):**
+  1. **Straight E-W lines:** cause check first. The bar and wall run E-W, which points to row-wise (y-only) gates in the plateau start, the no-climb rule or the summit fade. Every gate along the range follows strike and is smooth; no y-only step.
+  2. **Summit:** a broken, gullied knot on the face top, not a radial dome. Bluffs and gullies, as C3's ragged summit. No smooth radial falloff (that is what makes nested rings).
+  3. **Detail fork, taken (orchestrator's call):** in the zone, the quilt detail is picked from the `summit_crest=False` macro, as form 3 does with `dip_valleys=False` (`generator.hybrid_parts`). Why: every remaining pit and scratch traces to quilt re-pick, which macro dials cannot reach, and form 3 proves the pattern. Cost (logged): the plateau's detail is chosen for the old ground. The builder owns `generator.py` for this change only.
+  4. Keep what passes: face, NE floor, high line, N-edge fall, locality south of y 1750, E2 hill.
+
+### Decision (orchestrator, 2026-12-06): form 6 method 2 try 2 gates; the detail blend is accepted
+- Built as `f6_try12` (Build notes on the card); card `ready-to-test`, so both gates run.
+- **Blend accepted:** in the zone, the quilt detail is picked from the `summit_crest=False` macro, then re-picked from the new ground where the macro moved more than 20-60 m (`SUMMIT_REPICK_M`), blended smoothly. Why: the pure old-detail pick left 3-5 pits up to 18.5 m (`f6_try10`); the blend gives 0 new pits over 6 m, with locality at 100 % south of y 2500. The re-pick on the north face top is the cost.
+- The builder's cause check: 101's bar, 202's line and 42's pit were quilt re-pick, and the scratches were breach cuts draining re-pick pits, not y-only gates. It made the gates follow strike anyway.
+- The visual gate also judges the builder's own open fault: each summit reads as a ragged flat-topped mesa with a steep ring edge (42's west side drops ~110 m over 50-100 m), not C3's gullied knot.
+
+### Ruling 38 (orchestrator, 2026-12-06): form 6 method 2 try 2 (`f6_try12`) fails; the last try grows the summit out of the face top
+- **Gates:** data `m03-gate-2026-12-06-f6-try12-data.md` (haiku); visual `m03-review-2026-12-06-f6-try12.md` (fresh opus, ran 303 as `f6_try12_303`).
+- **Visual: FAIL on shape only.** C1 and C5 pass all four; C3 passes 42/101/202 (303's face is carried over from f5_try7_303). C2 and C4 fail all four: the summit is a stamped, pale, flat-topped mesa ringed by a smooth, even wall, sitting beside the face (ring visible at 20 m). Where the rim meets the face there is a 4 m ladder of 6-10 evenly spaced stripes (42 (1360, 3510), 101 (1640, 3135), 202 (1710, 3185)). On 101/202 the plateau north of the summit is low and plain (~50 m below C3's N edge). Fixed since ruling 37: the straight E-W bars and the pits.
+- **Data: the cleanest yet.** D1, D7 pass; D4 summit box passes 12/12; no new pit over 6 m; 0.00 % of cells move south of y 2500 or east of the thalweg; no climb back toward the N edge. High line at y 3900 is 1184-1218 m (C3 1012); face 1830-2330 m (C3 2020). D4 passes because the ring wall supplies relief that C3 gets from gullies, so the picture wins.
+- **Method 2, try 3 (the last; budget 3 runs, `f6_try13…`):**
+  1. **The summit grows out of the face top,** as C3's does: a knot on the lip, steep only on its E and NE sides (census: "ragged bluffs, steep E and NE"), grading gently west into the plateau and the dip slope. No ring wall, no flat top, no steep west or south edge.
+  2. **Ragged by the face's own gullies:** the east face's gorges cut back up into the knot, so its relief comes from gullies and bluffs, not a wall.
+  3. **The ladder:** cause check first (the reviewer's guess, unverified: the knot's gullies step down the bluff where it meets the face). No evenly spaced steps.
+  4. **North plateau:** high ground north of the summit falls to C3's N-edge height (~734 m), not a low shelf; keep no climb back.
+  5. Keep what passes: high line, face position, NE floor, locality, no pits, E2 hill, the detail blend.
+- If this try fails, form 6 is escalated to the milestone sheet (2 methods used) and form 7 starts from the best run so far, behind the dial.
+
+### Ruling 39 (author, 2026-12-08): form 6 paused; no more tries with the current process
+- Author: "No more tries with the current process, too costly and inefficient".
+- `f6_try13` (method 2 try 3) was built on 12-06 and is not gated. Form 6 and forms 7-9 wait for a process change. Evidence: retro `Resources/Docs/Retro/m03-2026-12-08/05-audit.md` (gating, not generation, is the slow and costly stage).
+- Crest-peaks ruling (2026-11-24) restored to `VALIDATION.md` and the form 6 card.

@@ -121,6 +121,10 @@ class GrampiansRecipe:
     east_range_spur_bearing_deg: tuple = (240.0, 260.0)   # E1 m2: each tongue's own true bearing [reading #13: 240-260]
     east_hill: bool = True               # Form 5 (2026-12-01): one Seed-placed rounded hill on the floor's east margin (_east_hill, stream 9),
     #   replacing the outlier cuestas (they scaled to 0 m on 42/101/202: no room east of the thalweg); False = the old macro bit for bit
+    summit_crest: bool = False           # Form 6 (2026-12-02): the crest height along strike gets one Seed-drawn summit block in the north
+    #   third and falls to the N edge with no climb back (_summit, stream 18); method 2: the lip stays, a summit plateau
+    #   sits west of it, its high line bends back NNW (_plateau), the face gorges cut into the summit (_summit_gullies, stream 19); False = the old macro
+    #   bit for bit
     south_taper_share: float = 0.35      # relief lost at the south edge, eased in over SOUTH_TAPER_M (author round 4: high north, open south)
 
 
@@ -299,6 +303,34 @@ THALWEG_EDGE_M = 400.0    # the thalweg stays at least this far inside the Patch
 THALWEG_NOISE_LEN_M = 90.0      # P1: wavelength of the creek's short noise
 STAIR_LEG_DEG = 20.0      # C1: creek legs run at the trend +-this (C3: ~5 and ~45 deg legs about a ~25 deg trend; author "the directlion it's zig zags in")
 PERLIN_STD = 0.305
+# Form 6 (summit block and crest, C3 reading shapes 1-2: 913 m at (1330, 3450), ~700 x 700 m above 750 m, ~750 m at the N edge)
+SUMMIT_B_M = (1250.0, 1550.0)    # f6_try3 (try2 1100-1500: 101 snapped to y 3110). Summit centre, along-strike metres north of the Patch centre (y ~3200-3500), Seed-drawn ...
+SUMMIT_SNAP_M = 250.0            # ... then moved to the highest lobe envelope within this, so the block sits on a lobe peak, not a saddle
+SUMMIT_H_M = (60.0, 100.0)       # block height over the crest ramp (C3: ~110 m over the y 3000 crest)
+SUMMIT_HALF_M = (300.0, 400.0)   # block half-length along strike to its foot; full height within SUMMIT_HALF - SUMMIT_TAPER_M
+SUMMIT_TAPER_M = 250.0
+SUMMIT_FALL_M_PER_KM = (80.0, 160.0)   # north of the summit the crest ramp turns and falls this steeply (C3: 899 -> 734 m over ~500 m)
+PLATEAU_HIGH_X_M = 1000.0        # method 2: the summit plateau's high line reaches this x at the N edge (C3: ~1000-1020 m at y 3900, 753 m)
+PLATEAU_SOUTH_M = 600.0          # the plateau starts this far south of the summit and is full from the summit north (C3: the summit
+#   at y 3450 sits ~450 m west of the face, the plateau is ~1 km wide at y 3900)
+PLATEAU_WEST_M = 600.0           # the plateau's west flank lift fades out over this many m west of the high line (C3 y 3900: 753 m at
+#   x 1000 to 396 m at the W edge, steepest near the edge)
+SUMMIT_LIP_SHARE = 1.0           # try 3: the whole block on the lip (ruling 38: the summit grows out of the face top); widths stay without it
+SUMMIT_GULLY_N = (3, 5)          # try 3: gullies cut back into the summit from the face (C3: 3-4 gullies into the summit block, by eye)
+SUMMIT_GULLY_GAP_M = 150.0       # their axes at least this far apart along strike (C3: gullies ~100-200 m apart on the summit's E face)
+SUMMIT_GULLY_SHARE = (0.6, 1.0)  # each as deep as this share of the summit's added height, Seed-drawn per gully (uneven: not a ladder)
+SUMMIT_GULLY_WALL_DEG = 50.0     # their side walls (f6_try13: the gorges' 32 deg made 100 m deep Vs 320 m wide that merged into one smooth
+#   lowering; C3's summit gullies are ~100-150 m wide, by eye)
+SUMMIT_GULLY_BACK_M = 250.0      # and reaches this far back into the plateau from the lip (C3: gullies cut ~200-300 m back, by eye)
+PLATEAU_SUMMIT_DROP_M = 60.0     # the plateau's high line stays this far below the summit (C3: 913 m summit, the plateau west of it ~850 m)
+PLATEAU_N_EDGE_M = 740.0         # and falls north of the summit to this at the N edge (C3: 734 m crest, 753 m high line at y 3900)
+PLATEAU_RISE_M = 40.0            # the high line stands this much above the lip at full ease (C3 y 3900: 753 m high line, ~700 m lip)
+SUMMIT_EAST_FADE_M = 300.0       # the summit's relief fades out over this many m east of the valley frame's toe
+NO_CLIMB_KNOB_M = 10.0           # north of the summit the crest may climb this much above its lowest point so far (a knob; C3's profile
+#   falls 899 -> 810 m to the N edge with no climb)
+NO_CLIMB_SMOOTH_M = 200.0        # the per-row relief scale that holds it is smoothed this much along y (no steps)
+PLATEAU_SMOOTH_M = 400.0         # the lip line is smoothed this much along y for the high line's x (no jogs)
+PLATEAU_H_SMOOTH_M = 150.0       # ... and the lip height this much for the high line's height (keeps saddles and knobs, softer west)
 
 
 @dataclass(frozen=True)
@@ -394,6 +426,107 @@ def _scarp(r, dist, wu, tr, wl, drop):
     return np.clip(u, 0, 1)
 
 
+def _summit(r, a, b):
+    """Form 6: added to the crest height in the relief only (not in the strata lookup, so the plan line does not move): one block of
+    height H centred at bs along strike, and north of bs the crest ramp turns from rising south_plunge to falling SUMMIT_FALL (stream 18)."""
+    rng = np.random.default_rng((r.seed, 18))
+    bs, H, half, fall = (rng.uniform(*v) for v in (SUMMIT_B_M, SUMMIT_H_M, SUMMIT_HALF_M, SUMMIT_FALL_M_PER_KM))
+    a_main = (np.random.default_rng((r.seed, 3)).uniform(*MAIN_ACROSS) - 0.5) * r.size_m    # the first draw on stream 3, as _structure
+    near = np.abs(a - a_main) < 100.0                                         # cells near the main crest (fold aside)
+    bins = np.arange(bs - SUMMIT_SNAP_M, bs + SUMMIT_SNAP_M + 1, 20.0)
+    lobe = _lobes(r, a, b)[0]
+    env = [lobe[near & (np.abs(b - c) < 10.0)].mean() if (near & (np.abs(b - c) < 10.0)).any() else 0.0 for c in bins]
+    bs = bins[int(np.argmax(env))]
+    block = _smoothstep(np.clip((half - np.abs(b - bs)) / SUMMIT_TAPER_M, 0, 1))
+    return SUMMIT_LIP_SHARE * H * block - (r.south_plunge_m_per_km + fall) / 1000 * np.maximum(b - bs, 0)
+
+
+def _no_climb(h, knob=None):
+    """A crest height profile (south to north) held so that north of its highest point it never climbs more than NO_CLIMB_KNOB_M above the
+    lowest point passed so far: knobs stay, a climb back up to the N edge does not."""
+    knob = NO_CLIMB_KNOB_M if knob is None else knob
+    out, i0 = h.copy(), int(np.argmax(h))
+    lo = h[i0]
+    for i in range(i0 + 1, h.size):
+        out[i] = min(h[i], lo + knob)
+        lo = min(lo, out[i])
+    return out
+
+
+def _plateau(r, S, full):
+    """Form 6 method 2 (ruling 36): a summit plateau set back west of the face's lip, which stays where it is. It starts PLATEAU_SOUTH_M
+    south of the summit (the lip's highest point in the north half) and runs to the N edge. Per row, a high line at xh bends back from the
+    lip to PLATEAU_HIGH_X_M at the N edge; its height is the lip's crest height (summit and fall included) plus PLATEAU_RISE_M, held with no
+    climb north of the summit. East of xh the ground falls linearly to the lip's height at the lip; west of it, at west_dip_deg (form 4's
+    slope). Only raises ground west of the lip. Try 3: the high line stays PLATEAU_SUMMIT_DROP_M below the summit (which sits on the lip)
+    and falls north of it to PLATEAU_N_EDGE_M; distances west of the lip come from the strata, not the per-row lip x. Returns (full, lift)."""
+    sk, m = S["skeleton"], _margin(r)
+    lip = np.pad(sk.crest_line, m, mode="edge")[:, None]
+    y, x = S["y"][:, :1], S["x"]
+    yp = np.arange(sk.crest_height.size) * r.cell_m
+    ys = yp[np.argmax(np.where(yp > r.size_m / 2, sk.crest_height, -np.inf))]   # the summit's y
+    y0 = ys - PLATEAU_SOUTH_M
+    ramp = _smoothstep(np.clip((y - y0) / (r.size_m - y0), 0, 1))             # the high line's bend and rise
+    ci = np.clip(np.round((lip[:, 0] - x[0, 0]) / r.cell_m).astype(int), 0, x.shape[1] - 1)
+    wgt = _along_strike(S["b"], S["b"][np.arange(x.shape[0]), ci], _smoothstep(np.clip((y[:, 0] - y0) / PLATEAU_SOUTH_M, 0, 1)))
+    #   the lift: full from the summit north, eased in along strike (f6_try7: a y-only start gave a 150 m E-W wall at y ~3000)
+    xs = np.pad(ndimage.gaussian_filter1d(sk.crest_line, PLATEAU_SMOOTH_M / r.cell_m, mode="nearest"), m, mode="edge")[:, None]
+    xh = xs - ramp * np.maximum(xs - PLATEAU_HIGH_X_M, 0)
+    zr = ndimage.gaussian_filter1d(sk.crest_height, PLATEAU_H_SMOOTH_M / r.cell_m, mode="nearest") + PLATEAU_RISE_M * ramp[m:-m, 0]
+    zs = zr[int(round(ys / r.cell_m))] - PLATEAU_SUMMIT_DROP_M               # try 3: the high line stays below the summit on the lip ...
+    zr = np.minimum(zr, zs)
+    n_ = yp > ys                                                              # ... and north of it falls smoothly to C3's N-edge height
+    zr[n_] = PLATEAU_N_EDGE_M + (zs - PLATEAU_N_EDGE_M) * (1 - _smoothstep((yp[n_] - ys) / (r.size_m - ys)))   # (f6_try12: a ~680 m shelf)
+    zh = np.pad(_no_climb(zr), m, mode="edge")[:, None]
+    k, w, ga = S["k"], S["w"], S["ga"]
+    dl = np.where(k > 0, 1e4, np.where(k == 0, w / ga, -1.0))                  # real metres west of the lip, from the strata (try 3: the per-row
+    #   lip x stepped one cell every 2-3 rows, and masks cut on it made the 4 m ladder of even stripes)
+    zl = np.pad(ndimage.gaussian_filter1d(sk.crest_height, PLATEAU_H_SMOOTH_M / r.cell_m, mode="nearest"), m, mode="edge")[:, None]
+    wd = np.maximum(lip - xh, r.cell_m)
+    p = np.where(dl <= wd, zh + (zl - zh) * (1 - dl / wd), zh - np.tan(np.radians(r.west_dip_deg)) * (dl - wd))
+    west = _smoothstep(np.clip(1 - (dl - wd) / PLATEAU_WEST_M, 0, 1))         # the west flank's lift ends PLATEAU_WEST_M west of xh (f6_try8:
+    #   it reached the W edge, so the plateau's south end was a 150 m E-W slope across the whole west on 101)
+    lift = wgt * np.maximum(p - full, 0) * west * _smoothstep(np.clip(dl / 60.0, 0, 1))
+    return full + lift, lift
+
+
+def _along_strike(b, b_line, v):
+    """A per-row profile v, read at the crest's along-strike coordinate b_line, spread over the field by each cell's own b: gates that
+    follow strike, not rows (ruling 37: y-only gates made straight E-W lines)."""
+    o = np.argsort(b_line)
+    return np.interp(b, b_line[o], v[o])
+
+
+def _summit_gullies(r, S, rel, back, front):
+    """Form 6 method 2 try 3 (ruling 38): the face's own gorges cut back up into the summit. SUMMIT_GULLY_N V gullies on Seed-drawn
+    along-strike axes (stream 19, at least SUMMIT_GULLY_GAP_M apart) across the summit's length, each as deep as a Seed-drawn share
+    (SUMMIT_GULLY_SHARE) of the summit's added height at the cell, full at the lip, 0 SUMMIT_GULLY_BACK_M back into the plateau and at the
+    foot of the upper riser (the gorges' back and front), walls SUMMIT_GULLY_WALL_DEG. In strata coordinates, so they follow the lip (no per-row
+    steps)."""
+    k, b, ga, w = S["k"], S["b"], S["ga"], S["w"]
+    dz = np.maximum((rel - S["relief_g"]) * S["lobe"], 0)                     # the summit's added height (m)
+    sk, m = S["skeleton"], _margin(r)
+    ci = np.clip(np.round((sk.crest_line - S["x"][0, 0]) / r.cell_m).astype(int), 0, k.shape[1] - 1)
+    rows = np.arange(m, m + ci.size)
+    bl, dl = b[rows, ci], dz[rows, ci]
+    on = bl[dl > 0.3 * dl.max()] if dl.max() > 1 else bl[:0]
+    if not on.size:
+        return 0 * dz
+    rng = np.random.default_rng((r.seed, 19))
+    n, axes = int(rng.integers(SUMMIT_GULLY_N[0], SUMMIT_GULLY_N[1] + 1)), []
+    for _ in range(200):
+        if len(axes) == n:
+            break
+        c = rng.uniform(on.min(), on.max())
+        if all(abs(c - a) >= SUMMIT_GULLY_GAP_M for a, _ in axes):
+            axes.append((c, rng.uniform(*SUMMIT_GULLY_SHARE)))
+    bk = np.where(k == 0, np.clip(1 - w / ga / SUMMIT_GULLY_BACK_M, 0, 1), 0.0)
+    cut = 0 * dz
+    for c, sh in axes:
+        cut = np.maximum(cut, np.maximum(sh * dz * np.maximum(bk, front) - np.abs(b - c) * np.tan(np.radians(SUMMIT_GULLY_WALL_DEG)), 0))
+    return cut
+
+
 def _signed_dist(east_pos, cell):
     """Real metres from the line east_pos == 0 (the main scarp toe), east +. Distance-transform based, so its gradient is 1 everywhere:
     the strata coordinate is stretched 0.4-1.8x by warp and fold (reviewer round 2b: flats, valley drift, an inverted outlier)."""
@@ -405,6 +538,8 @@ def _structure(r):
     x, y = np.meshgrid(t, t)
     c = r.size_m / 2
     xw, yw = noise.warp(np.random.default_rng((r.seed, 1)), x, y, r.macro_warp_m, r.macro_warp_len_m, octaves=3)
+    if r.summit_crest:                                # if: off must stay the old macro bit for bit (the quilt is chaotic)
+        B = _structure(replace(r, summit_crest=False))   # Form 6: the base; its valley frame and floor are kept (below)
     th = np.radians(r.strike_bearing_deg)
     a = (xw - c) * np.cos(th) - (yw - c) * np.sin(th)            # across strike, east +
     b = (xw - c) * np.sin(th) + (yw - c) * np.cos(th)            # along strike, north +
@@ -413,6 +548,7 @@ def _structure(r):
     relief0 = r.crest_elevation_m - r.floor_elevation_m
     d = np.radians(r.dip_deg)
     crest = r.crest_elevation_m + r.south_plunge_m_per_km * b / 1000
+    summit = _summit(r, a, b) if r.summit_crest else 0.0   # added to relief after the valley frame (below)
     thal = r.floor_elevation_m + r.valley_grade_m_per_km * b / 1000           # the thalweg's height
     # apron: toe-to-thalweg width wedges from north to south; the toe sits `lift` above the thalweg, the crest keeps its height
     north = _smoothstep(np.clip((b + c) / r.size_m, 0, 1))
@@ -420,10 +556,13 @@ def _structure(r):
     tv = np.tan(np.radians(r.valley_converge_slope_deg))
     ta = np.tan(np.radians(APRON_TOE_DEG))
     lift = (ta / 2 + tv) * e_t
-    relief = np.maximum(crest - thal - lift, 0.0)
     lo = MIN_RELIEF_SHARE * relief0
-    relief = np.where(relief > 2 * lo, relief, lo + relief ** 2 / (4 * lo))
-    relief = relief * (1 - r.south_taper_share * (1 - _smoothstep(np.clip(y / SOUTH_TAPER_M, 0, 1))))   # high north, open south (round 4)
+
+    def rel(cr):
+        rl = np.maximum(cr - thal - lift, 0.0)
+        rl = np.where(rl > 2 * lo, rl, lo + rl ** 2 / (4 * lo))
+        return rl * (1 - r.south_taper_share * (1 - _smoothstep(np.clip(y / SOUTH_TAPER_M, 0, 1))))   # high north, open south (round 4)
+    relief = rel(crest)
     fold = r.outlier_remnant_strength * relief0 * _smooth_field(np.random.default_rng((r.seed, 2)), a, b, 2.0 * r.macro_warp_len_m, 2.0)
     uplift = r.south_plunge_m_per_km * b / 1000 + fold
     lobe, sad = _lobes(r, a, b)
@@ -445,15 +584,39 @@ def _structure(r):
     k = np.floor(q).astype(int)
     w = (q - k) * r.ridge_spacing_m                                           # distance west of cycle k's crest
     ga = np.maximum(np.hypot(*np.gradient(q * r.ridge_spacing_m, r.cell_m)), 0.2)   # strata metres per real metre (warp + fold stretch)
-    gl = np.hypot(*np.gradient(relief * lobe, r.cell_m))                     # the main lip's along-strike slope (lobe varies along strike)
-    lobe_w = ndimage.gaussian_filter(lobe, r.face_width_smooth_m / r.cell_m, mode="nearest") if r.face_width_smooth_m > 0 else lobe   # F3
-    wu, tr, wl, drop = _scarp_widths(r, ga, lobe_w, relief, gl)
-    er = ndimage.gaussian_filter(_signed_dist(-(q * r.ridge_spacing_m) - (wu + tr + wl) > 0, r.cell_m), ER_SMOOTH_M / r.cell_m,
-                                 mode="nearest")                              # real metres east of the main scarp toe, creases rounded
     rf = replace(r, scarp_steepness_deg=r.valley_frame_scarp_deg, scarp_lower_deg=r.valley_frame_lower_deg,
                  bench_height_share=r.valley_frame_bench_share)
-    ef = ndimage.gaussian_filter(_signed_dist(-(q * r.ridge_spacing_m) - sum(_scarp_widths(rf, ga, lobe, relief, gl)[:3]) > 0, r.cell_m),
-                                 ER_SMOOTH_M / r.cell_m, mode="nearest")      # the same, east of the valley frame's toe
+
+    def frame(rl):
+        gl_ = np.hypot(*np.gradient(rl * lobe, r.cell_m))
+        return ndimage.gaussian_filter(_signed_dist(-(q * r.ridge_spacing_m) - sum(_scarp_widths(rf, ga, lobe, rl, gl_)[:3]) > 0, r.cell_m),
+                                       ER_SMOOTH_M / r.cell_m, mode="nearest")
+    if r.summit_crest:
+        ef = frame(relief)                            # Form 6: the valley frame (toe, thalweg) from the relief without the summit (f6_try1:
+        #   through the 1200 m toe smoothing the summit moved the thalweg, the east range and the hill Patch-wide); the summit reaches the
+        #   main crest, face and dip slope only, fading out east of the frame's toe (f6_try1 also lifted the east cycle's cuesta in the NE)
+        relief_g = relief                             # gorges keep their depth without the summit (f6_try4: 42 got a 4 m macro pit)
+        relief = relief + (rel(crest + summit / lobe) - relief) * np.clip(1 - ef / SUMMIT_EAST_FADE_M, 0, 1)   # / lobe: heights get the
+        #   summit unscaled, so saddles beside it keep their depth (f6_try2: x lobe deepened them to 111-113 m next to the block)
+        m_, rows_ = _margin(r), np.arange(x.shape[0])
+        ci_ = np.round((np.pad(B["skeleton"].crest_line, m_, mode="edge") - x[0, 0]) / r.cell_m).astype(int)
+        fl, ch = B["floor"][rows_, ci_], B["floor"][rows_, ci_] + (relief * lobe)[rows_, ci_]
+        keep = np.ones_like(ch)
+        keep[m_:-m_] = np.clip((_no_climb(ch[m_:-m_]) - fl[m_:-m_]) / np.maximum(ch[m_:-m_] - fl[m_:-m_], 1.0), 0, 1)
+        n_ = round(2 * NO_CLIMB_SMOOTH_M / r.cell_m) + 1          # widen before the blur, so the full cut still lands where it is needed
+        keep = ndimage.gaussian_filter1d(ndimage.minimum_filter1d(keep, n_, mode="nearest"), NO_CLIMB_SMOOTH_M / r.cell_m, mode="nearest")
+        keep = _along_strike(b, b[rows_, ci_], keep)  # try 2: a field of b (strike), not a per-row gate (ruling 37: no y-only steps)
+        relief = relief * (1 - (1 - keep) * np.clip(1 - ef / SUMMIT_EAST_FADE_M, 0, 1))   # method 2: north of the summit the lip falls to
+        #   the N edge with no climb back (f6_try5 101: a 130 m climb to the N edge); the cross-section's relief scales along strike
+    rw = np.minimum(relief, relief_g) if r.summit_crest else relief   # form 6: widths without the summit added, but with the
+    #   no-climb cut (f6_try13 drafts: widths from relief_g alone left 1-5 m macro pits north of the summit, where the face is lower)
+    gl = np.hypot(*np.gradient(rw * lobe, r.cell_m))                         # the main lip's along-strike slope (lobe varies along strike)
+    lobe_w = ndimage.gaussian_filter(lobe, r.face_width_smooth_m / r.cell_m, mode="nearest") if r.face_width_smooth_m > 0 else lobe   # F3
+    wu, tr, wl, drop = _scarp_widths(r, ga, lobe_w, rw, gl)
+    er = ndimage.gaussian_filter(_signed_dist(-(q * r.ridge_spacing_m) - (wu + tr + wl) > 0, r.cell_m), ER_SMOOTH_M / r.cell_m,
+                                 mode="nearest")                              # real metres east of the main scarp toe, creases rounded
+    if not r.summit_crest:
+        ef = frame(relief)                                                   # the same, east of the valley frame's toe
     m = _margin(r)
     # round 4: the thalweg is its own line, one x per row (so it cannot loop): the toe line smoothed TOE_SMOOTH_M along y, plus the apron
     # wedge and a long two-sine meander, kept THALWEG_EDGE_M inside the east edge. shortcut: per row, not per strike line (7.8 deg off)
@@ -512,13 +675,19 @@ def _structure(r):
         hills, face = 0 * x, np.zeros(x.shape, bool)
     else:
         hills, face = _outliers(r, ef, b, relief0, np.maximum(ef - dx, 60.0), np.percentile(ef[m:-m, -m - 1], 5))
+    if r.summit_crest:   # Form 6: the valley frame and floor are the base's. f6_try3's crest shift moved every form on a row (the thalweg's
+        #   1200 m toe smoothing and the staircase carried it 1.5 km south); method 2 moves no strata, and the summit's scarp widths stay off the floor
+        er, W, up, dx, thal, xt, tongues, sharp, axes, hills, face = (B[k] for k in ("er", "W", "up", "dx", "thal", "xt", "tongues", "sharp",
+                                                                                     "axes", "hills", "face"))
+        floor = B["floor"] - hills
     c = (slice(m, -m), slice(m, -m))
     ci = np.clip(np.where((k >= 0).any(1), x.shape[1] - 1 - np.argmax((k >= 0)[:, ::-1], 1), 0), 0, x.shape[1] - 1)[m:-m]   # shortcut: the
     #   easternmost k >= 0 cell per row; a fold island east of the crest would pull it east (none seen), upgrade to a tracked line if one does
     rows = np.arange(m, x.shape[0] - m)
     sk = Skeleton(cell_m=r.cell_m, crest_line=x[rows, ci], crest_height=(floor + relief * lobe)[rows, ci], saddles=sad["db"][c],
                   base_east=thal[c], base_west=np.minimum(thal + (ta / 2 + tv) * W, thal + r.west_base_offset_m)[c], dx=dx[c], er=er[c])
-    return dict(k=k, w=w, q=q, amp=amp, lobe=lobe, lobe_w=lobe_w, sad=sad, gl=gl, remnant=remnant, relief=relief, floor=floor + hills, face=face, thal=thal, dx=dx,
+    out = dict(base=B, relief_g=relief_g) if r.summit_crest else {}   # base: for _dip_valley_axes; relief_g: for the gorges in macro_parts
+    return out | dict(k=k, w=w, q=q, amp=amp, lobe=lobe, lobe_w=lobe_w, sad=sad, gl=gl, remnant=remnant, relief=relief, floor=floor + hills, face=face, thal=thal, dx=dx,
                 hills=hills, ga=ga, er=er, W=W, up=up, a=a, b=b, x=x, y=y, tongues=tongues, sharp=sharp, axes=axes, xt=xt, skeleton=sk)
 
 
@@ -620,10 +789,12 @@ def _dip_valley_axes(r, S):
     bearing; foot is the mouth, half way through the foot fade; the head sits L, at least DIP_VALLEY_HEAD_SHARE of the span, above it), keep (False: the slope span is under DIP_VALLEY_MIN_M, not drawn),
     plus cx (per padded row: the main crest's x, m) and wob (the axes' bend field, m)."""
     rng = np.random.default_rng((r.seed, 15))
-    k, x, y = S["k"], S["x"], S["y"]
+    P = S.get("base", S)                              # Form 6: ranked on the base crest height, so the summit does not redraw the set
+    k, x, y = P["k"], S["x"], S["y"]
     ci = np.clip(x.shape[1] - 1 - np.argmax((k >= 0)[:, ::-1], 1), 0, x.shape[1] - 1)   # easternmost k >= 0 cell per row, as in _structure
     rows = np.arange(x.shape[0])
-    yr, cx, ch = y[:, 0], x[rows, ci], (S["floor"] + S["relief"] * S["lobe"])[rows, ci]
+    yr, cx, ch = y[:, 0], x[rows, ci], (P["floor"] + P["relief"] * P["lobe"])[rows, ci]
+    k = S["k"]
     lo, hi = DIP_VALLEY_Y_M
     g0, g1 = DIP_VALLEY_GAP_M
     for _ in range(200):                              # redraw until the count and the gaps' spread fit (deterministic: same stream)
@@ -798,6 +969,8 @@ def _post(r, S, base):
         low = np.maximum(base - np.minimum(S["lowered"], S["thal"] + r.west_base_offset_m), 0)
         dv = S["dip_floor"] = _dip_valleys(r, S, t) * (w < wd)   # the floor share, for generator's floor calm
         gully = np.where(k == 0, dv * np.minimum(r.west_gully_depth_m * ak, DIP_VALLEY_MAX_SHARE * low), gully)
+    if "plat" in S:                                   # Form 6: no dip valleys or gullies on the raised plateau (they would cut it E-W)
+        gully = gully * (1 - np.clip(S["plat"] / 30.0, 0, 1))
     # trough: broad asymmetric U on the thalweg, narrowed on the west where the toe comes close; a shallow creek in its floor
     rt = np.random.default_rng((r.seed, 14))
     dx = S["dx"]
@@ -837,7 +1010,8 @@ def macro_parts(r):
     rel = S["relief"]
     dip = ak * np.clip(1 - w / wd, 0, 1) ** r.dip_slope_power
     ak1w = amp[np.clip(k + 9, 0, 16)] * np.where(k + 1 == 0, S["lobe_w"], S["remnant"])   # F3: widths from the smoothed lobe
-    wu, tr, wl, drop = _scarp_widths(r, ga, ak1w, rel, np.where(k + 1 == 0, S["gl"], 0.0))
+    wu, tr, wl, drop = _scarp_widths(r, ga, ak1w, np.minimum(rel, S.get("relief_g", rel)), np.where(k + 1 == 0, S["gl"], 0.0))   # form 6: widths without
+    #   the summit, so a taller summit makes a steeper face, not a wider one (ruling 37: 303's face jogged east around the block)
     u = _scarp(r, r.ridge_spacing_m - w, wu, tr, wl, drop)
     scarp = ak1 * u
     full = S["floor"] + rel * np.maximum(dip, scarp)
@@ -858,8 +1032,12 @@ def macro_parts(r):
     back = np.where(k == 0, np.clip(1 - w / ga / r.cliff_bay_depth_m, 0, 1), 0.0)
     front = np.where(k + 1 == 0, np.clip(1 - (r.ridge_spacing_m - w) / wu, 0, 1), 0.0)   # upper riser only: over the tread too it left a
     #   closed hollow at each gorge mouth (reviewer round 4: twin walls on Seed 202)
-    gorge = np.maximum(GORGE_DEPTH_SHARE * rel * S["lobe"] * np.maximum(back, front) - db * np.tan(np.radians(GORGE_WALL_DEG)), 0)
+    gorge = np.maximum(GORGE_DEPTH_SHARE * S.get("relief_g", rel) * S["lobe"] * np.maximum(back, front) - db * np.tan(np.radians(GORGE_WALL_DEG)), 0)
     full = full - gorge
+    if r.summit_crest:                                # Form 6 method 2: the summit plateau west of the lip (_plateau)
+        full, S["plat"] = _plateau(r, S, full)
+        sg = _summit_gullies(r, S, rel, back, front)  # try 3: the face's gorges cut back up into the summit (after the plateau: it fills)
+        full, gorge = full - sg, np.maximum(gorge, sg)   # gorge: so the cliff mask keeps them sharp (scarp sigma)
     cliff = (((u > 0) & (u < 1) & (scarp >= dip) & (ak1 > 0.5)) | (gorge > 1) | S["face"])   # the main scarp, gorges, outlier cuestas
     pad = ndimage.distance_transform_edt(~cliff) * r.cell_m
     wc = ndimage.gaussian_filter(np.clip(1 - (pad - CLIFF_PAD_M) / CLIFF_FADE_M, 0, 1), CLIFF_FADE_M / r.cell_m, mode="nearest")
