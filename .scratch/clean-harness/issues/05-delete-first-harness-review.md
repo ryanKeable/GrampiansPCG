@@ -21,3 +21,5 @@ Judge this project's full harness against outcomes on record (Retro 01-06, `m03-
 - Set a usage budget for unattended work (usage limits paused form 6 for 4 days; the reddit review proposes a budget). Moved here from the map's fog.
 
 - 2026-12-08 (from 13's closing): The 60 KB image hook (F29) must not cap the author's or reviewer's review sheets; the hook itself is judged here. The size of the try budget behind the stall rule is left to 02 or 05 (verdict R4).
+
+- 2026-12-08 (from `assets/review-proposal.md`, a harness-made proposal under test): delete clean-environment audits for routine work, reviews of reviews, the memory note `independent-review-for-validation` and ORCHESTRATION's haiku visual verdicts. Judge each here.

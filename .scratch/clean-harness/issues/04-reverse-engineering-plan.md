@@ -12,4 +12,5 @@ Ignore the current code. Inputs: 02's answer, 03's research doc, the reference D
 
 **Runs in the clean review environment** (map Notes: the brief, the six causes and the Delete-column check).
 
+- 2026-12-08 (from 03's revision): 03 proposes two test tickets as candidate model families, 15 (uplift inversion, a layered engine) and 16 (StyleDEM, a single model). They feed 04 but don't block it; the author picks whether either runs.
 - 2026-12-08 (from 13's closing): A fit is judged by the author's eye on highlighted pictures, not by 02's measures, after a fresh reviewer has checked the form's reading of C3.

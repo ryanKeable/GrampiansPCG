@@ -30,7 +30,7 @@ Every decision needed for a clean harness is made and written down, and the main
 
 ## Not yet specified
 
-- **The engine shape a reverse-engineered model implies.** Once 04 picks a model family: layers or a single model, and how Seeds vary. This may reopen what "a form" means.
+- **The engine shape a reverse-engineered model implies.** Once 04 picks a model family: layers or a single model, and how Seeds vary. This may reopen what "a form" means. 03's doc frames both shapes (its Pointers section, `Resources/Docs/Research/clean-harness-2026-12-08--inverse-procedural-terrain.md`): the uplift-map route is a layered engine (tested by proposed ticket 15), StyleDEM a single-model one (ticket 16).
 - **Order of the build effort** that follows this map.
 
 ## Out of scope
