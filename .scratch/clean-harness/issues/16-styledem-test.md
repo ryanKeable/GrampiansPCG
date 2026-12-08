@@ -2,7 +2,7 @@
 
 Type: test
 Status: open (proposed; the author picks whether it runs)
-Blocked by: 03 (its audit must pass)
+Blocked by: none (03 closed 2026-12-08 on its round-2 fix log, without a second audit)
 Feeds: 04
 
 ## Question
