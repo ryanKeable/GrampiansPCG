@@ -1,7 +1,7 @@
 # Practice review A/B
 
 Type: task
-Status: open
+Status: closed
 Blocked by: none (11 closed 2026-12-08)
 
 ## Question
@@ -61,3 +61,22 @@ Closing (a repo session): check the transcript under `C:\claude-clean\projects\C
 - 10: the global rules part of the merged list, kept separate from this project's rules (01's critique, line 103).
 
 - 2026-12-08 (from 13's closing; for after judging, not given to the judge): the author's global practice input (Q1): "when a claimed pass is made it should task me to verify it personally, this comes in the recommendations in the reddit post to be assessed later". Assess it against the merged list and the reddit review's recommendations.
+
+## Answer (2026-12-08)
+
+**Outputs** (outside the repo: they quote the author's prompts). `C:\clean-review-ab\out\`: `ab.md` (230 lines: four layers, merged list of 27 items with a Delete column, guess, harness effect), `global-change-list.md` (the merged list as edits to `~/.claude` and the prototypes, at the author's ask) and `pgen-retro-note.md` (4 changes for this repo, at the author's ask). Judge's scripts: `out\method\`.
+
+**Key:** X = clean arm (B, ticket 11 run 2). Y = harness arm (A). The judge guessed right at 75%. Phase 2 read the sealed file only after the author's phase 2 prompt (transcript lines 450, 455).
+
+**Gist:** both arms found the same core fault. Loops and unattended runs rarely name a judge, a cap or a usage budget: 1 typed stop in 777 history prompts, and the 12-02 to 12-06 weekly-limit pause. The harness changed Y's slant and method, not its findings. Ponytail plus a mid-run addendum pushed Y toward deleting, and its sonnet/opus routing sent counting to a history-only miner, which caused most of Y's unfair call-outs and over-counts.
+
+**Repo-session inspection** (file references and summaries; no recounts):
+- Summaries match their bodies. Line references checked against the live files: global CLAUDE.md l.8/12/13/14/19/36, ORCHESTRATION l.33/56/61/72, `block-destructive-git.cjs:9`, `guard-images.cjs:16,19`, settings l.96, `Plan.md:38`. One stale: the force-push guard is settings l.277, not 272.
+- `pgen-retro-note.md` change 1 named only `CLAUDE.md` l.9; the author ruled to delete the Seed 42 rule in all three places (logged in 10). Change 4 (the clean-rules experiment) is ticket 14.
+- `ab.md`'s "2 of X's 9 call-outs unfair" counts C3, which the judge didn't re-read.
+
+**No audit of `ab.md` (author, 2026-12-08: "go ahead with the recommendation").** The ticket's opus recheck applied only "if the judge's verdict decides a rule"; it doesn't, since 05 and 10 decide. The map's per-ticket audit was replaced by 10's cheaper rule (one review after the work, a second only on a correctness fault): each arm had its own audit, the judge rechecked both against raw evidence, the inspection's one correctness fault is settled by ruling, and the core finding was reached by both arms and the judge separately. Condition carried forward: **05 and 10 recheck any `ab.md` claim against `material\` before a rule change rests on it.**
+
+**Q1 assessed** ("when a claimed pass is made it should task me to verify it personally"): covered, no new item. For this project 13 already decided it (the author judges every claimed pass by eye, from the reviewer's plain-words review). Globally it is merged items 2 (the exit test is yours), 3 (your verdict on the picture is final) and 13 (`try-this`: on ready-to-test, the run command, what to look at, a yes/no line). The reddit review's proposal 3 (decisions tagged by delegation level; Director calls asked, not made) is the same idea one level up. One limit from Y's sign-off-lag finding (UNIFY "verdicts pending"; card counts unverifiable): the task should go into a queue the author clears, not interrupt each session, or passes pile up unjudged.
+
+**Routed:** merged list → 05 (replaces the A-arm verdict, as set). `Plan.md:38` stale paragraph → 10. Lessons line "a run names its judge, cap and usage budget; a counter enforces the cap" → 05. Global items stay in `global-change-list.md` for the global harness effort, outside this map.

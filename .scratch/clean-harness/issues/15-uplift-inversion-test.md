@@ -3,7 +3,7 @@
 Type: test
 Status: open (proposed; the author picks whether it runs)
 Blocked by: none (03 closed 2026-12-08 on its round-2 fix log, without a second audit)
-Feeds: 04
+Feeds: the comparison step (02 Q5b, 2026-12-09; was 04)
 
 ## Question
 
@@ -17,7 +17,7 @@ Can a U/K map inverted from C3, run forward through stream power from a nearly f
 
 Only a pass earns a second day: vary the map from a Seed.
 
-Judged by the picture: the fresh visual gate, 20 m block-mean hillshade, blurred against blurred (`Retro/m03-lessons.md:13`), with 13's judging (a fresh reviewer, then the author).
+Judged by the picture: the fresh visual gate, 20 m block-mean hillshade, blurred against blurred (`Retro/m03-lessons.md:13`), with 13's judging (a fresh reviewer, then the author), beside C3 and C5 (02 Q3).
 
 Unverified: the inversion method (Schott 2023's full text was not read), steady state at C3, and whether the solver works at 10 m.
 

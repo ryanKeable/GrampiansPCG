@@ -44,3 +44,5 @@ Caveats from the answer's own six-causes check and the audit (read these before 
 Open (none blocks closing): (1) after a rejected claim, whether the try is reverted in full and whether the commit waits for the verdict; (2) what counts as a milestone; (3) highlighted pictures only, or plain plus a highlighted copy, and render settings; (4) whether 02 or the engine effort chooses the diagnostic numbers (ask when 02 opens); (5) what the go-ahead shows the author.
 
 Effects recorded on 02, 04, 05, 06, 07, 10, 12 and 14 (dated notes at the end of each). Nothing in the live harness is changed yet: the deletes above are 10's to apply.
+
+- 2026-12-09 (from 02's closing): the fresh reviewer's reading check also checks the C3 reading and 02's "keeps" list against the DEM before the go-ahead (02 row R1; the DEM contradicts `m03-c3-reading.md` shapes 4, 5, 6, 10 and 11). Every author picture shows C3 and C5 (02 Q3). Judge the arrangement and kinds, not C3's positions (02 Q2).
