@@ -2,7 +2,7 @@
 
 Type: task
 Status: open
-Blocked by: 11
+Blocked by: none (11 closed 2026-12-08)
 
 ## Question
 

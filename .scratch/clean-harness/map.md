@@ -25,6 +25,7 @@ Every decision needed for a clean harness is made and written down, and the main
 <!-- one line per closed ticket: [title](issues/NN-slug.md): gist -->
 
 - [Clean review environment](issues/01-clean-review-environment.md): `CLAUDE_CONFIG_DIR=C:\claude-clean`, started from a plain terminal, loads none of the harness (VS Code leaked a selection). Its bias critique moved every ticket into the clean environment and widened questions so delete and zero are valid answers. It added Who judges and when and Clean vs harness test.
+- [Practice review clean rerun](issues/11-practice-review-clean-rerun.md): the B arm is run 2 in `C:\clean-review-practice\out\`, checked clean (run 1 had loaded the harness by mistake and was overwritten). 12 is unblocked.
 - [Who judges and when](issues/13-who-judges-and-when.md): the author gives a go-ahead before each form is built and judges every claimed pass and milestone end by eye; a fresh reviewer checks each form's reading of C3, handles stalls and tries to disprove a claim before the author sees it; numbers only diagnose, and only correctness (tests, determinism, locality) blocks a claim. About 12 author looks per milestone.
 
 ## Not yet specified

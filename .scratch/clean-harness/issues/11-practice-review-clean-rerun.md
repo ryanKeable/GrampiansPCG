@@ -1,7 +1,7 @@
 # Practice review clean rerun
 
 Type: task
-Status: open
+Status: closed
 Blocked by: 01 (its answer shows the clean environment loads none of the harness)
 
 ## Question
@@ -46,3 +46,19 @@ Checked by a repo session without reading the outputs' content (one grep showed 
 So run 1 is a second **harness** run, blind to A. It cannot show the harness effect, but A vs run 1 shows how much two harness runs differ by chance (the noise floor for 12).
 
 Next (author to confirm): move `out/` outside the folder to `C:\clean-review-runs\run1-harness\` (inside it, the rerun could read run 1 and copy it), then rerun with the HITL steps above in a plain PowerShell window, and check `$env:CLAUDE_CONFIG_DIR` prints `C:\claude-clean` before starting `claude`. Ticket 12 then compares three arms: A, run 1 (noise), clean B (harness effect).
+
+## Answer (2026-12-08, run 2)
+
+The B arm is run 2, in `C:\clean-review-practice\out\`: `00-brief.md` (41 lines), `01-extraction.md` (127), `02-verdict.md` (146, Delete table at line 124), `03-audit.md` (187), plus `method/` and `audit/` scripts and data.
+
+| Check | Result |
+|---|---|
+| Ran under `C:\claude-clean` | Yes: `C:\claude-clean\projects\C--clean-review-practice\f6bb87fa-a3f9-4d41-b583-8370b8a9d0e6.jsonl`, 06:21-09:21 UTC (a usage-limit pause in the middle) |
+| Harness loaded | No. Ponytail, Explanatory style and "private global instructions" markers: 0. The few hits for the working-method text come from tool results only (the session reading `material/harness/`), not from hooks or system context |
+| Blind to A and to run 1 | No `practice-review-a-arm`, `C:\clean-review\material` or run-1 paths in the transcript |
+| Author input mid-run | None that steers it: a stray terminal paste before the prompt, and the automatic usage-limit resume |
+| Independent audit | One opus subagent wrote 03 |
+
+Run 1 did not survive: run 2 wrote into the same `out/`, so run 1's files were overwritten. Its transcript remains at `~/.claude/projects/C--clean-review-practice/2ff000f1-1886-42f6-a3a9-01a8cb846e1a.jsonl`, and its Write/Edit calls could rebuild the files if 12 wants the noise arm. Until then 12 is two-arm (A vs clean B).
+
+The author pasted 03's corrected short list into the repo session after the run. It is not recorded here, so 12 stays the place where it is weighed against A.
