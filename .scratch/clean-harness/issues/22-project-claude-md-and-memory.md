@@ -38,3 +38,4 @@ Why its own ticket: 08's install listed "PGen project CLAUDE.md rewrite" and "me
 ## Log
 
 - 2026-12-11: **ticket written** (author: "yes", splitting it out of 20). Dropped after 08's install; found when the author asked why 08 hadn't replaced the project file.
+- 2026-12-11: **the outside check doesn't back the cut.** `/doctor` called the live 51-line file "already lean", with nothing to cut, and offered only two optional moves of about 250 est. tokens (21, "/doctor result"). It checks for duplication, contradiction and what a session could derive, not for stale or M03-only lines, so it neither supports nor refutes 08. The case for the 51 → 35 cut rests on 08 and 20's survey alone. Say so when the author reads the diff (Proof).

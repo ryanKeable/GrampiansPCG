@@ -1,7 +1,7 @@
 # Context-engineering post: fit against the installed harness
 
 Type: analysis
-Status: open (fit done and reviewed 2026-12-11: reviews 1-2 sent back and fixed, review 3 no fault; author answered 4 questions; open for the /doctor try and the ledger entries)
+Status: open (fit done and reviewed 2026-12-11: reviews 1-2 sent back and fixed, review 3 no fault; author answered 4 questions; /doctor tried and recorded 2026-12-11; open for the ledger entries)
 judge: check (a fresh reviewer tries to disprove the fit calls; the author answers the questions)
 Blocked by: nothing
 Feeds: ticket 22 (project CLAUDE.md and memory; its step 3 takes 21's accepted points); the ledger (P12-P16)
@@ -97,17 +97,41 @@ These are live in what a PGen session loads today. Each one was in this session'
 | 1. Ticket 22 before or after 20 | "Wait for 20" | 22 keeps its order. C1-C3 stay live until 22 lands; 21's accepted CLAUDE.md points (P13) go in through 22's step 3 |
 | 2. "(Recommended)" | "Lift the ban" | Delete the last sentence of global `CLAUDE.md:6` (through `rule-carrier`, D15) and the `no-recommended` hook plus its registration in `~/.claude/settings.json`. Removes C4 and half of C5. Not done yet: changes to the installed harness are out of this ticket's scope (go-ahead page §7) |
 | 3. Shorter go-ahead | "Shorter for analysis" | Analysis and doc work get a 5-part page: your words, method, who judges, out of scope, reviews. A change to the global `go-ahead` skill; not done yet, same reason |
-| 4. `/doctor` | "Try it once" | The author types `/doctor` in a PGen session; the result is recorded against rows 3, 19, 20 and 23. Pending |
+| 4. `/doctor` | "Try it once" | The author types `/doctor` in a PGen session; the result is recorded against rows 3, 19, 20 and 23. Done 2026-12-11; see "/doctor result" below |
 | 5. Row 17, the look screen (asked in another session, pasted in) | "I dont mind allowing claude to verify my taste first, if it fails i become the judge", clarified as "Claude screens; you still sign" | Built 2026-12-11 (go-ahead `.claude/go-ahead/2026-12-11-look-screen.md`): `claim-review` SKILL.md steps 2 and 4 and checklist; `brief.py review --taste` with 6 tests (4 fail on the old script); `Resources/Docs/taste.md` (4 rows after the author cut the 3 compare-method rows; the author's words verbatim by script, no verdict column; two claim-reviews sent back restated verdicts that added words); the PGen `.claude/go-ahead.md` names the file; ledger D14 amended |
 
 Ledger rows to add (another session was editing the ledger and map on 2026-12-11, so they are listed here first): **P12** is ticket 22, unchanged. **P13** goes to 22's step 3. **P14** is now Decided for the "(Recommended)" half: Q2 lifts the ban and deletes the hook. The `CLAUDE.md:19` half stays Proposed. **P15** stays Proposed. **P16** is Decided (Q3).
+
+## /doctor result (Q4)
+
+The author ran `/doctor` in a PGen session on 2026-12-11 at 10:05 local time, then cleared the session. The report was read back from that session's transcript (`~/.claude/projects/D--Unreal-Projects-PGenAusLandscape/d9ad4eaf-3437-420e-a114-d6c60e154135.jsonl`, entries 217-269).
+
+| Row | 08's call | What `/doctor` said |
+|---|---|---|
+| 3 (overconstraining) | Cut the project file from 51 to 35 lines | Live 51-line file "already lean", about 1.2k est. tokens; nothing to cut |
+| 19 (lightweight, gotchas) | Same cut | Same. Two optional moves only: "Pictures" to `Resources/Docs/CLAUDE.md`, Live Coding and C++ lines to `Source/CLAUDE.md` (about 250 est. tokens) |
+| 20 (don't state the obvious) | Cut 3 lines (C6) | Found nothing a session could work out for itself |
+| 23 (split long skills) | Restore the upstream `references/` files | Not covered; `/doctor` doesn't check skill length |
+
+**So what.** The outside check doesn't back 08's cut, and it doesn't refute it. `/doctor` checks for duplication, contradiction and what a session could derive. It doesn't check whether a line is out of date or M03-only, and those were 08's grounds (row 2, 20's survey). Ticket 22's case for the cut rests on 08 and 20 alone, and the ticket notes this.
+
+Changes it made, on the author's answer "keep all unreal skills, the rest as recommended":
+- 15 `skillOverrides` set to `"off"` in `~/.claude/settings.json` (backup `settings.json.bak-2026-12-11-doctor`).
+- Quotes around the `description:` value in `go-ahead`, `rule-carrier` and `new-project-kickoff`.
+
+Its "Try this" result, as seen in the next session's skill list (2026-12-11):
+- The 3 user skills (game-feel, wayfinder-ticket, wayfinder-frontier-prompt) are gone.
+- The 12 plugin skills switched off by `plugin:name` (8 mattpocock-skills, 4 ponytail) still load, so the override did not apply to them. Turning them off in `/skills` hasn't been tried.
+
+Not checked by `/doctor`: which prompt hook adds about 300 est. tokens to every message. It also timed `git-guard` and `push-ask` once each without asking first; both only read input.
 
 ## Checks
 
 - Every point in the post has a row: the post's sections (Unhobbling, five "Then/Now" pairs, CLAUDE.md, Skills, References, Try simplifying) were read in full from `page.txt`.
 - Quotes: checked by script against `page.txt` (see Review).
 - Line numbers: `cat -n` on the live project and global `CLAUDE.md`, 08's file, and `pgen-unreal` SKILL.md, 2026-12-11.
-- Not checked: `/doctor` inside a session; the Fable field guide and the "Unhobbling agent harnesses" post (2026-12-08) the page links (not fetched); whether the ue-cpp upstream `references/` still exist at that commit.
+- `/doctor`: read back from the cleared session's transcript; the plugin-skill override was checked against the next session's skill list (see "/doctor result").
+- Not checked: the Fable field guide and the "Unhobbling agent harnesses" post (2026-12-08) the page links (not fetched); whether the ue-cpp upstream `references/` still exist at that commit.
 
 ## Review
 
