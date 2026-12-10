@@ -1,7 +1,7 @@
 # Lint base: global and generator lints
 
 Type: build
-Status: built; claim-reviews 1-3 sent back, fixed or recorded; review 4 pending (2026-12-11)
+Status: ready-to-test: claim-review 4 found no fault (2026-12-11); awaiting the author's try
 judge: check
 Go-ahead: [.claude/go-ahead/2026-12-11-lint-base.md](../../../.claude/go-ahead/2026-12-11-lint-base.md) (author: "yes, build it")
 
