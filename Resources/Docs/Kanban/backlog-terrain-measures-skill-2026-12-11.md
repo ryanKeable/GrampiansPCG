@@ -14,11 +14,11 @@ order: "c3"
 ---
 # terrain-measures skill
 
-Moved here from clean-harness ticket 19 (the lint base, 2026-12-11): it needs the generator layout or measure scripts, so it isn't a commit-time lint. Rows S1-S23 and T1-T6 are from 06's standard (`C:\clean-review-06\out\06-standard.md`); ledger rows in [recommendations.md](../../../.scratch/clean-harness/assets/recommendations.md).
+Moved here from clean-harness ticket 19 (the lint base, 2026-12-11): it needs the generator layout or measure scripts, so it isn't a commit-time lint. Rows S1-S23 and T1-T6 are from 06's standard (`C:\clean-review-06\out\06-standard.md`); ledger rows in `.scratch/clean-harness/assets/recommendations.md` (untracked, not linked).
 
 ## Scope
 
-08 Part B ruled **adapt** the draft [terrain-measures-draft-SKILL.md](../Handoff/skill-adoption-2026-12-08/terrain-measures-draft-SKILL.md); the author dropped the with/without retest (08 Q2). Its seven changes:
+08 Part B ruled **adapt** the draft `Resources/Docs/Handoff/skill-adoption-2026-12-08/terrain-measures-draft-SKILL.md` (untracked, not linked); the author dropped the with/without retest (08 Q2). Its seven changes:
 1. Apply the reviewer's fixes 1-9.
 2. Move `fit_range_m` into a script with a known-answer test; the skill holds no code.
 3. Index the measure scripts the next effort keeps (at least 04's), not `gen/score` and the frozen gate.

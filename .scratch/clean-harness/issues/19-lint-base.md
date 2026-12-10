@@ -1,7 +1,7 @@
 # Lint base: global and generator lints
 
 Type: build
-Status: built, awaiting claim-review and the author's try (2026-12-11)
+Status: built; claim-review 1 sent back (7 items), fixed or recorded; review 2 pending (2026-12-11)
 judge: check
 Go-ahead: [.claude/go-ahead/2026-12-11-lint-base.md](../../../.claude/go-ahead/2026-12-11-lint-base.md) (author: "yes, build it")
 
@@ -21,6 +21,7 @@ The author (2026-12-11): "before we start touching the engine, even A/B comparin
 - Try 1, fixture suite `~/.claude/lint-base/tests/run_tests.py`: 23 of 23 (first run 20 of 23, all three faults in my clean fixtures: import order, the namespace comment, and the timing case that used it). Slowest commit 3.7 s.
 - Try 2, replay (read-only, diagnostic). PGen old `Tools/` (261 files): ruff-lint 1,937 hits in 67 files (1,659 are long lines), format 66 files, size flags 18, Seed ban 65 hits in 30 files (29 unseeded `default_rng`, 26 `sys.path`, 10 `time.time`), mypy 2,581 errors with no project environment (1,741 are missing imports or untyped calls), Vulture 4. PGen docs (220): 1 broken link (calibration-windows card line 16). PGen C++ (2 files): 1 blank last line. IncrementalFogOfWar's own C# (140 files): 2,341 whitespace hits in 22 files.
 - In PGen: a staged `import random` in `Tools/pgen/` was stopped (2.4 s); nothing left staged.
+- Claim-review 1 sent back 7 items (departures from the page, C# and C++ narrower than the claim, NumPy files fail mypy in PGen, timing without C# or a cold cache, card links to untracked files, doc-lint gaps). Fixed: the doc lint now requires targets in git (old copy passed the six cards, new copy stopped 7 links; links changed to plain paths), reads reference links, spaced paths and `<img>`; suite 27 of 27, cold-cache commit with C# 4.4 s. Recorded on the page's "As built": file names, C# whitespace only, Epic approximation, the NumPy/mypy block (shown in PGen), the `streams.py` exemption also lifting the `sys.path` ban.
 
 ## Not done
 
