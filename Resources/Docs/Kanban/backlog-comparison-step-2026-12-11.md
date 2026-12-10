@@ -1,0 +1,31 @@
+---
+id: "backlog-comparison-step-2026-12-11"
+status: "backlog"
+priority: "high"
+assignee: null
+epic: null
+dueDate: null
+created: "2026-12-11T00:00:00.000Z"
+modified: "2026-12-11T00:00:00.000Z"
+completedAt: null
+labels: ["backlog"]
+judge: "author"
+order: "c3"
+---
+# Comparison step: new methods against the old engine
+
+The first effort after the clean-harness map (closed 2026-12-11). Moved from the map's "Out of scope" and "Not yet specified" sections, with tickets [15](../../../.scratch/clean-harness/issues/15-uplift-inversion-test.md) and [16](../../../.scratch/clean-harness/issues/16-styledem-test.md).
+
+## Holds
+
+- [04's plan](../../../.scratch/clean-harness/issues/04-reverse-engineering-plan.md) against the current engine, and the code against 02's prototypes P1-P3 and their hypothesis (form 6 failed from the old engine's set-up, the author's instinct).
+- Test 15 (uplift inversion, a layered engine) and test 16 (StyleDEM, a single model): proposed; the author picks whether either runs. Method and risks: [03's research doc](../Research/clean-harness-2026-12-08--inverse-procedural-terrain.md).
+- "Tools in concert, unpacked and reapplied": find what made forms 1-5 work; their passed shapes are the reference.
+- 03's stamping verdict; session 07's dead-code finding (does code from failed methods feed the periodic shapes?).
+- **Not yet specified, owned here:** the engine shape (layers or one model, and how Seeds vary; may reopen what "a form" means) and the generator's own architecture. Decide them before the generator-layout card is built.
+
+## Suggested order of the effort (Claude's read, 2026-12-11; not ruled)
+
+Generator layout, then the generator environment and correctness tests, then `ticket.py`, then terrain-measures and relief-compare, then this comparison. Engine checks wait until there is terrain to import. This card's design decision (engine shape) comes before the layout card.
+
+No more form 6 tries under the current process (ruling 39).

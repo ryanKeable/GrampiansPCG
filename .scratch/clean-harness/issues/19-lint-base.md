@@ -1,7 +1,7 @@
 # Lint base: global and generator lints
 
 Type: build
-Status: ready-to-test: claim-review 4 found no fault (2026-12-11); awaiting the author's try
+Status: closed (2026-12-11). Claim-review 4 found no fault; the try was run at the author's "do #1" and the commit was stopped; the author: "yes" to marking it tested
 judge: check
 Go-ahead: [.claude/go-ahead/2026-12-11-lint-base.md](../../../.claude/go-ahead/2026-12-11-lint-base.md) (author: "yes, build it")
 

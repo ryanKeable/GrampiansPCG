@@ -1,7 +1,7 @@
 # StyleDEM test (single model)
 
 Type: test
-Status: open (proposed; the author picks whether it runs)
+Status: moved to the comparison step card `Resources/Docs/Kanban/backlog-comparison-step-2026-12-11.md` when the map closed (2026-12-11); still proposed, the author picks whether it runs
 Blocked by: none (03 closed 2026-12-08 on its round-2 fix log, without a second audit)
 Feeds: the comparison step (02 Q5b, 2026-12-09; was 04)
 

@@ -1,7 +1,7 @@
 # Result check for rule files and card status (shell route)
 
 Type: build
-Status: open (backlog; not started)
+Status: moved to card `Resources/Docs/Kanban/backlog-shell-route-result-check-2026-12-11.md` when the map closed (2026-12-11); not started
 Blocked by: nothing
 Feeds: 08's `rule-gate` and `verified-gate` (they check Edit/Write tools only since 2026-12-10)
 
