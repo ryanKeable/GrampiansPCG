@@ -1,0 +1,20 @@
+# Seed ban (06 S12): randomness comes only from the Seed, through streams.py.
+# Applies to this folder only; run scripts, tests and notebooks live outside it.
+extend = "../../ruff.toml"
+
+[lint]
+extend-select = ["NPY002", "TID251"]
+
+[lint.flake8-tidy-imports.banned-api]
+"sys.path".msg = "No sys.path edits: install the code as a package (06 S16)"
+"random".msg = "Seed ban: take the form's stream from streams.py"
+"time.time".msg = "Seed ban: no clock in the generator"
+"time.time_ns".msg = "Seed ban: no clock in the generator"
+"datetime.datetime.now".msg = "Seed ban: no clock in the generator"
+"datetime.datetime.today".msg = "Seed ban: no clock in the generator"
+"numpy.random.default_rng".msg = "Seed ban: only streams.py makes generators"
+"numpy.random.Generator".msg = "Seed ban: only streams.py makes generators"
+"numpy.random.SeedSequence".msg = "Seed ban: only streams.py makes generators"
+
+[lint.per-file-ignores]
+"streams.py" = ["TID251"]

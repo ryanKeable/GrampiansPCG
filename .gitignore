@@ -94,3 +94,8 @@ Tools/data/*
 # Python caches
 __pycache__/
 *.pyc
+
+# lint-base
+.lint-venv/
+.lint-cache/
+.lint/trial-log.csv

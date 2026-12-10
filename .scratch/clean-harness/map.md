@@ -7,14 +7,15 @@ Branch: `clean-harness` (local; the repo is public, so nothing is pushed unless 
 
 Every decision needed for a clean harness is made and written down, and the main one (does the harness beat a plain session?) is tested once (ticket 14): the generator's objective, and who judges it and how, against C3 and its neighbours; a plan to reverse-engineer them as procedural terrain; and the smallest set of structure, tests, linters, hooks, skills and prose rules the evidence supports. Zero in any category is a valid result. Building it is the next effort.
 
-## Where it stands (2026-12-10)
+## Where it stands (2026-12-11)
 
-12 of 18 tickets closed (01, 02, 03, 04, 05, 06, 08, 11, 12, 13, 14, 17); 07 merged into 06, and 09 and 10 into 08 (2026-12-09). All three recommendation tickets are closed; installing 08's harness is the critical path.
+12 of 19 tickets closed (01, 02, 03, 04, 05, 06, 08, 11, 12, 13, 14, 17); 07 merged into 06, and 09 and 10 into 08 (2026-12-09). 08's harness installed 2026-12-10. Ticket 19 (the lint base) is the map's last effort (author, 2026-12-11); its generator items moved to six backlog cards.
 
 | Next move | Tickets |
 |---|---|
+| **Author tries it** | 19: lint base built; the author's `Try this:` is on the ticket |
 | **Author starts it** | 15, 16: proposed tests for the comparison step, the author picks whether either runs |
-| **Author decides** | 08's harness installed 2026-12-10 (ticket 08 "Install"); `rule-gate` and `verified-gate` on per project, Edit/Write tools only (shell route: 18); `terrain-measures` becomes a card |
+| **Backlog** | 18 (shell-route result check); `terrain-measures` is now a card |
 
 ## Notes
 
@@ -46,6 +47,7 @@ Every decision needed for a clean harness is made and written down, and the main
 - [Tests linters structure and specs](issues/06-tests-linters-structure.md): the standard is in `C:\clean-review-06\out\06-standard.md`. Design faults out first. Cheap fact checks block a commit (format, lint, the Seed ban, types, dead code and imports, the board check, and one form per commit read from the diff). The full check installs only from the hashed lockfile and checks each change stays in its form's box. Checks against a chosen number only flag; every new check is a trial to the milestone close. Only 13's three (tests, same Seed same bytes, locality on the export) block a claim. Specs: adopt the parts (one-line behaviours as acceptance criteria in the map JSON), not specloop. Table: 44 rows, 7 Delete, 18 Code, 9 Structure, 5 Keep, 1 Keep as prose; two conflicts with 05, both settled by the author. **Closed after 3 rounds without a third audit** (author's call): the second audit failed on one fault, round 3 fixed it, and its S17, S23, row 42 and S7 choices were made under the author's 2026-12-10 hand-over to best practice, unchecked by a fresh session.
 - [Processes to hooks and skills](issues/08-processes-to-hooks-and-skills.md): most of the harness is deleted (37 of 154 rows lead with delete; global CLAUDE.md 37 → 19 lines, project 51 → 35; 17 of 18 memory notes go). What's left: 8 skills, `ticket.py` and the run scripts, 7 hooks (5 new). No handoff files: a live `status` command instead. Review failed on small faults, fixed; a narrow audit on the two judgement fixes failed on 2 more, fixed. The author widened two hooks at close (ledger D18, D19).
 - [Reddit post and talk ideas](issues/17-reddit-and-talk-ideas.md): 176 ideas from the post and the talk, fitted against 05, each "both" row with a global and a project line. The author answered 7 questions, among them forced prompting for new tasks, "lightest that holds", keep auto memory, and ask before any push. Round 2 fixed the review's 8 faults and added 5 ideas. **Closed on the author's call** after the second audit failed narrowly: 4 rows (R109, T20, R5, R53) overstate the global harness, and 08 applies the audit's fixes (global "already there" is 38, not 42).
+- [Lint base](issues/19-lint-base.md): built 2026-12-11. A global lint base (`~/.claude/lint-base/`, installer `~/.claude/bin/lint-install.py`) runs as a git pre-commit hook from hashed, pinned tools; PGen has it for new `Tools/` code, docs and C++, with the Seed ban on `Tools/pgen/`. Fixtures 23/23. Generator items went to six backlog cards.
 - [Result check for rule files and card status](issues/18-rule-and-status-result-check.md): open. Catch shell and script writes to rule files and card status by comparing files before and after each shell call, not by reading the command; the Edit/Write gates stay.
 
 ## Recommendations for the new harness

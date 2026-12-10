@@ -1,0 +1,1 @@
+extend = ".lint/ruff-base.toml"

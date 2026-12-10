@@ -1,0 +1,9 @@
+# Global lint base (06 S11, S16). Projects extend this from their root ruff.toml.
+# Size limits (06 S13) are not here: run.py reports them as flags and never blocks.
+line-length = 100
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "ERA001", "TID251"]
+
+[lint.flake8-tidy-imports.banned-api]
+"sys.path".msg = "No sys.path edits: install the code as a package (06 S16)"
