@@ -1,5 +1,5 @@
 ---
-id: "m03-terrain-modelling-2026-11-11--grampians-generator--milestone-review"
+id: "m03-terrain-modelling-2026-11-11--grampians-generator--f9-benches"
 status: "backlog"
 priority: "medium"
 assignee: null
@@ -9,9 +9,11 @@ created: "2026-12-06T00:00:00.000Z"
 modified: "2026-12-06T00:00:00.000Z"
 completedAt: null
 labels: ["m03", "orchestration"]
-order: "b37"
+order: "b33"
 ---
-# Milestone-end review and author sheet
+# Form 9: benches (census shape 9, optional)
+
+> Archived 2026-12-11 (clean-harness ticket 20, author: "archive"): old-engine work the clean-harness map paused (04-plan). History, not instructions.
 
 **Standing author rulings** (copied unchanged from `_archive/handoff/m03-orchestration-handoff-2026-12-02.md`):
 
@@ -37,9 +39,10 @@ order: "b37"
 
 **Review rule (2026-12-06).** The builder finishes by writing Build notes and setting `status: ready-to-test`. Only then does the orchestrator run two fresh gates, in parallel: a haiku **data gate** and a fresh opus **visual gate** (Seed 303 held out from the builder, run only by the visual gate). Ruling goes in `_archive/handoff/m03-orchestration-plan-2026-11-30.md`. Pass: commit by path, card stays `ready-to-test` (look-and-feel; the author rules at the milestone end), Gate line set to passed. Fail: card back to `in-progress`, next try. Rules, budget and commands: the live handoff.
 
-Blocked by: every card above passed or escalated. **Gate:** not started.
+Blocked by: form 8. **Gate:** not started.
 
-- **Job:** the orchestrator assembles one picture sheet (C3 | 42 | 101 | 202 | 303) plus 10 lines, including the milestone-sheet items from the plan doc; writes Build notes on the generator card and sets it `ready-to-test` (never `verified`).
-- **Data gate:** full `pytest relief` suite; D7 determinism on all four Seeds; every form's data row.
-- **Visual gate:** a fresh opus review of C3 | 42 | 101 | 202 | 303, whole Patch and each form box.
-- Then the author rules. Escalated items wait for them here.
+- **Faults (census):** benches absent (101, 202, 303) or noise steps only (42). Bench box sheet: `Visuals/m03-census-1130/benches.jpg`.
+- **Optional shape:** if two methods fail or stall, escalate to the milestone sheet; it does not block the milestone review.
+- **Owns:** `Tools/relief/macro.py` (bench terms only), a new `tests/test_benches.py`.
+- **Data gate:** D4 bench boxes; D1-D3, D6, D7; pits.
+- **Visual gate:** benches read as C3's; nothing else changed by eye.

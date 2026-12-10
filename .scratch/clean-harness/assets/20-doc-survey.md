@@ -10,7 +10,8 @@
   - Their links in 21 docs and cards were rewritten. Code comments were left alone, because code is out of scope.
 - The project `CLAUDE.md` is queued as rule #4 (08's file plus a Terrain section pointing at 02 and 04). It needs the author's accept.
 - Memory pruning is not done. Neither are the stale open cards or the trim of images in `Visuals/`. See "Left open" below.
-- Applied without a fresh reviewer and without the author's sign-off on this table. The author asked for the changes to be applied straight away.
+- **Archive pruned** (author's rule: delete what nothing outside the archive names). Round 1 deleted 61. The fresh review found 7 of those still named, so round 2 restored all 61 and fixed the matcher: of 203 files, 154 are kept and 49 deleted (`_archive/DELETED.md`, `20-archive-links.md`).
+- **Proof is `20-checks.py`** (coverage, stale lines, archive), not a hand table. This follows the author's 2026-12-11 ruling to follow best practice and the context-engineering post; see the ticket's Done section.
 
 ## Kept, stale lines fixed
 
@@ -39,13 +40,28 @@ Kept as is: `GLOSSARY.md`, `VSCODE-SETUP.md`, `References/INDEX.md` and the sour
 
 - `handoff/`: all 92 `m03-*` handoffs and folders, plus `phase1-audit/` (93 entries). Left in `Handoff/`: the 12-08 and 12-10 process reviews and the skill-adoption files, which are inputs to the map.
 - `GeminiReview/` (3 files).
-- Known side effect: relative links inside the archived handoffs that point out of the folder now miss by one level. They are history, so this was accepted.
+- Known side effect: relative links inside the archived handoffs that point out of the folder now miss by one level, and so do links to the 49 deleted files. They are history, so this was accepted.
 
 ## Left open
 
 1. **Memory pruning** (20's last step, from `08-rules.md`): not done. It needs its own short session.
-2. **Stale open cards.** 8 cards hold old-engine work the map paused: `f6-summit-crest` (in-progress, ruling 39), `f7-cliff`, `f8-apron`, `f9-benches`, `pit-sweep`, `quilt-roughness`, `cleanup` and `milestone-review`. 3 more are `ready-to-test` but superseded (retro 04): `calibration-windows`, `dem-stats` and `phase1-measures`. No status means "closed", so they were not touched. The author decides.
+2. **Stale open cards: archived** (author, 2026-12-11). 13 cards moved to `_archive/kanban/`, each with a banner giving the reason: the M03 epic, the grampians-generator card and its sub-cards f6-f9, pit-sweep, quilt-roughness, cleanup and milestone-review (old engine; ruling 39 for f6), and calibration-windows, dem-stats and phase1-measures (superseded by 02). Still on the board: `export-contract` and `visual-audit`, whose parent card is archived.
 3. **`Visuals/` trim:** about 270 pictures of failed tries (retro 04's trim list). Images were out of scope.
 4. **GLOSSARY gaps (an idea, not built):** C3, C5, ring, form, recipe, dial, claimed pass and judge are used everywhere and not defined.
 5. **`04-differences.md` and 02's differences table** (P7) were not folded in row by row. Their substance (C3 reading, Seeds, who judges) is covered by the fixes above.
 6. **Code comments** in `Tools/relief/visual_audit.py` and `Tools/ridges/*.py` still name `Handoff/` paths.
+
+## `CLAUDE.md` lines that point at surveyed docs (for ticket 22)
+
+Ticket 22 owns `CLAUDE.md`. The queued rule #4 drops or replaces lines 7-9.
+
+| Line | Points at | Now |
+|---|---|---|
+| 3 | `Resources/Docs/GLOSSARY.md` | Kept as current |
+| 7 | `Resources/Docs/Handoff/m03-fresh-start-brief.md` | Moved to `_archive/handoff/`; dead path. #4 replaces the line with the 02 and 04 pointers |
+| 8 | `Tools/relief/ARCHITECTURE.md` | Old-engine banner; #4 calls it reference for the comparison step |
+| 11 | `Explainers/m03-terrain-approaches.md` | Kept, with a note on its stale section; `.claude/go-ahead.md` points here too |
+| 12 | `Resources/Schemas/landforms/elements.md` | Old-engine banner. The "Approximate" rule still cites it for the author's named omissions; #4 keeps that pointer |
+| 14 | `Resources/Docs/Plan.md` | Kept and fixed |
+| 19 | `Resources/Docs/VISUAL-EXPLANATIONS.md` | Fixed (the image-hook clause removed) |
+| 46 | `Resources/Docs/Kanban/` | 13 stale open cards archived to `_archive/kanban/`, including the M03 epic. Ticket 22: line 10 ("standing rulings sit at the top of the active card") now has no active M03 card; the rulings are in the archived epic and generator card |

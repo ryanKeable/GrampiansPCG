@@ -13,6 +13,8 @@ order: "b36"
 ---
 # Clean-up: dead code and stray output
 
+> Archived 2026-12-11 (clean-harness ticket 20, author: "archive"): old-engine work the clean-harness map paused (04-plan). History, not instructions.
+
 **Standing author rulings** (copied unchanged from `_archive/handoff/m03-orchestration-handoff-2026-12-02.md`):
 
 > "looks like C3 to the author; geology is a source of ideas, not a test" (2026-11-21)

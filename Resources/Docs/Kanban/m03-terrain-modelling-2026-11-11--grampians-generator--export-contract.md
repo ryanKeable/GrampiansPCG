@@ -13,6 +13,8 @@ order: "b22"
 ---
 # Export contract, tracked importer, mirror marker (audit rank 5)
 
+> Parent card archived 2026-12-11 (ticket 20): `Resources/Docs/_archive/kanban/m03-terrain-modelling-2026-11-11--grampians-generator.md`. Its standing rulings are there. The `epic:` id names that archived card.
+
 **Standing author rulings** (copied unchanged from `_archive/handoff/m03-handoff-2026-11-28.md`):
 
 > "looks like C3 to the author; geology is a source of ideas, not a test" (2026-11-21)

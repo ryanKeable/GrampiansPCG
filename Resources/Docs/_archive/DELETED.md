@@ -1,13 +1,9 @@
 # Deleted from the archive (2026-12-11, clean-harness ticket 20)
 
-These 61 files had no link from any doc, record, card, map file, code or memory outside `_archive/` (full table: `.scratch/clean-harness/assets/20-archive-links.md`). Links inside other archived files may now miss. To restore one: `git checkout 70be2e5 -- <path below>` (handoffs and GeminiReview were at `Resources/Docs/Handoff/` and `GeminiReview/` in that commit).
+These 49 files had no mention in any doc, record, card, map file, code or memory outside `_archive/`. Mentions counted: by file name, by card or doc ID (also at a sentence's end), by card suffix (`--forces-slice`), inside brace lists, and in names shortened with `…`. Full table: `.scratch/clean-harness/assets/20-archive-links.md`. Links inside other archived files may now miss. To restore one: `git checkout 70be2e5 -- <path>`; files in `_archive/handoff/` were at `Resources/Docs/Handoff/` in that commit.
 
-- `Resources/Docs/Handoff/m03-gate-2026-11-30-f3-m2-try2-data.md`
-- `Resources/Docs/Handoff/m03-gate-2026-11-30-f3-m2-try3-data.md`
-- `Resources/Docs/Handoff/m03-handoff-2026-11-27b.md`
-- `Resources/Docs/Handoff/m03-orchestration-handoff-2026-11-30-f4.md`
-- `Resources/Docs/Handoff/m03-review-2026-11-30-f3-m2-try2.md`
-- `Resources/Docs/Handoff/m03-review-2026-11-30-f3-m2-try3.md`
+- `Resources/Docs/_archive/handoff/m03-handoff-2026-11-27b.md`
+- `Resources/Docs/_archive/handoff/m03-orchestration-handoff-2026-11-30-f4.md`
 - `Resources/Docs/_archive/m03-before-fresh-start/Explainers/m03-apron-width.md`
 - `Resources/Docs/_archive/m03-before-fresh-start/Explainers/m03-base-options.md`
 - `Resources/Docs/_archive/m03-before-fresh-start/Explainers/m03-creep-cost.md`
@@ -40,26 +36,18 @@ These 61 files had no link from any doc, record, card, map file, code or memory 
 - `Resources/Docs/_archive/m03-before-fresh-start/Kanban/backlog-mirrored-cuesta-2026-11-22.md`
 - `Resources/Docs/_archive/m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--autopsy-fixes.md`
 - `Resources/Docs/_archive/m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--check-stats-20m.md`
-- `Resources/Docs/_archive/m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--direct-ridges.md`
-- `Resources/Docs/_archive/m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--erosion-stage.md`
-- `Resources/Docs/_archive/m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--forces-slice.md`
-- `Resources/Docs/_archive/m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--graph-params-test.md`
-- `Resources/Docs/_archive/m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--interactive-tuning-viewer.md`
 - `Resources/Docs/_archive/m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--landform-checker.md`
 - `Resources/Docs/_archive/m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--nonlinear-creep.md`
 - `Resources/Docs/_archive/m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--process-pictures.md`
 - `Resources/Docs/_archive/m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--procgen-relief--erosion.md`
-- `Resources/Docs/_archive/m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--procgen-relief--generator.md`
 - `Resources/Docs/_archive/m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--procgen-relief--methods-plan.md`
 - `Resources/Docs/_archive/m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--procgen-relief--schema.md`
 - `Resources/Docs/_archive/m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--procgen-relief--tune.md`
-- `Resources/Docs/_archive/m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--procgen-relief.md`
 - `Resources/Docs/_archive/m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--python-sim--assemble.md`
 - `Resources/Docs/_archive/m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--python-sim--finish.md`
 - `Resources/Docs/_archive/m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--python-sim--loop.md`
 - `Resources/Docs/_archive/m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--python-sim--outputs.md`
 - `Resources/Docs/_archive/m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--python-sim--recipe.md`
 - `Resources/Docs/_archive/m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--python-sim--stack.md`
-- `Resources/Docs/_archive/m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--schemas-extend.md`
 - `Resources/Docs/_archive/m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--step-convergence.md`
 - `Resources/Docs/_archive/m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--texture-statistic.md`

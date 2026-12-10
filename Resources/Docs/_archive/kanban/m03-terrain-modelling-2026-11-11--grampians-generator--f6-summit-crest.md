@@ -13,6 +13,8 @@ order: "b30"
 ---
 # Form 6: summit block and crest (census shapes 2, 1)
 
+> Archived 2026-12-11 (clean-harness ticket 20, author: "archive"): no more form 6 tries (ruling 39); route C is now the old engine. History, not instructions.
+
 **Standing author rulings** (copied unchanged from `_archive/handoff/m03-orchestration-handoff-2026-12-02.md`):
 
 > "looks like C3 to the author; geology is a source of ideas, not a test" (2026-11-21)

@@ -11,6 +11,8 @@ ls = lambda *a: subprocess.run(['git','-C',ROOT,'ls-files',*a],capture_output=Tr
 allf = sorted(set(ls()) | set(ls('--others','--exclude-standard')))
 arc = [f for f in allf if f.startswith(ARC)]
 roots = [f for f in allf if not f.startswith(ARC) and os.path.splitext(f)[1].lower() in TEXT]
+SELF = {'.scratch/clean-harness/assets/20-archive-links.md', '.scratch/clean-harness/assets/20-archive-links.py', '.scratch/clean-harness/issues/20-stale-docs-survey.md'}  # ticket 20's own records list every file
+roots = [f for f in roots if f not in SELF]
 outside_names = collections.Counter(os.path.basename(f) for f in allf if not f.startswith(ARC))
 def read(p):
     try:
@@ -20,6 +22,12 @@ def read(p):
 texts = {f: read(f'{ROOT}/{f}') for f in roots}
 for n in os.listdir(MEM): texts['memory/' + n] = read(f'{MEM}/{n}')
 texts = {k: v for k, v in texts.items() if v}
+BRACE = re.compile(r'([\w./-]*)\{([^{}\n]+)\}([\w./-]*)')
+def expand(t):  # a/b--{x,y}.md -> a/b--x.md a/b--y.md
+    return ' '.join(pre + part.strip() + post for pre, mid, post in BRACE.findall(t) for part in mid.split(','))
+texts = {k: v + '\n' + expand(v) for k, v in texts.items()}
+ELLIPSIS = re.compile(r'(?:\u2026|\.\.\.)([\w.-]{8,})')
+tails = [(src, m) for src, t in texts.items() for m in ELLIPSIS.findall(t)]
 def key(f):
     b = os.path.basename(f)
     generic = outside_names[b] > 0 or b.lower() in {'readme.md', 'index.md', 'notes.md'}
@@ -40,15 +48,24 @@ def keep_folder(d, src):
     top = d.count('/') == ARC.count('/')  # a top-level archive folder: a mention of it keeps only its README
     for f in (entry if (entry or top) else members): why[f].append(src + ' (folder)')
 def stem_in(text, stem):
-    r = _rx.get('ID:' + stem) or _rx.setdefault('ID:' + stem, re.compile(r'(?<![\w.-])' + re.escape(stem) + r'(?![\w.-])'))
+    r = _rx.get('ID:' + stem) or _rx.setdefault('ID:' + stem, re.compile(r'(?<![\w.-])' + re.escape(stem) + r'(?![\w-])(?!\.\w)'))
+    return r.search(text) is not None
+def suf_in(text, suf):  # leading hyphens allowed: `--suffix`
+    r = _rx.get('SUF:' + suf) or _rx.setdefault('SUF:' + suf, re.compile(r'(?<![\w.])-*' + re.escape(suf) + r'(?![\w-])(?!\.\w)'))
     return r.search(text) is not None
 # pass 1: outside roots
+for src, tail in tails:   # names shortened with an ellipsis: match the file whose name ends with the tail
+    for f in arc:
+        if os.path.basename(f).endswith(tail): why[f].append(src + ' (shortened)')
 for src, t in texts.items():
     for f, k in keys.items():
         if refs_in(t, k): why[f].append(src)
         else:
             stem = os.path.splitext(os.path.basename(f))[0]
             if f.endswith('.md') and len(stem) >= 12 and stem_in(t, stem): why[f].append(src + ' (id)')
+            elif f.endswith('.md') and '--' in stem:  # cards cited by their suffix: `--forces-slice`, 'the forces-slice card'
+                suf = stem.split('--', 1)[1]
+                if len(suf) >= 10 and suf.count('-') >= 1 and suf_in(t, suf): why[f].append(src + ' (card suffix)')
     for d, k in fkeys.items():
         if refs_in(t, k): keep_folder(d, src)
 out = sys.argv[1]

@@ -13,6 +13,8 @@ order: "b21"
 ---
 # Phase 1: audit and freeze the measures (ARCHITECTURE.md §4)
 
+> Archived 2026-12-11 (clean-harness ticket 20, author: "archive"): superseded by 02-objective (retro 04); its status is left as it was. History, not instructions.
+
 **Summary.** Phase 1 has one job: make the measures trustworthy before any generator dial moves. Four fixes are in so far:
 - `to20` keeps edges;
 - the west gullies use stream `(seed, 15)`;

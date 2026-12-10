@@ -13,6 +13,8 @@ order: "a0"
 ---
 # M03 - Terrain modelling
 
+> Archived 2026-12-11 (clean-harness ticket 20, author: "archive"): superseded by 02-objective and 04-plan; route C (`Tools/relief/`) is now the old engine. History, not instructions.
+
 Blocked by: [M02](m02-research-phase-2026-11-11.md)
 
 **Fresh start (author, 2026-11-23).** M03 restarts from the handoff brief: [`_archive/handoff/m03-fresh-start-brief.md`](../_archive/handoff/m03-fresh-start-brief.md) (live copy: https://claude.ai/artifact/79Gac58x6LM66FY92dVYBL). The brief is the plan for M03a. Where an older research doc recommends something else, the brief wins; say so when it matters.

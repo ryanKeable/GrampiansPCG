@@ -13,7 +13,7 @@ order: "b2"
 ---
 # M04 - Seeded runtime terrain
 
-Blocked by: [M03](m03-terrain-modelling-2026-11-11.md)
+Blocked by: [M03](../_archive/kanban/m03-terrain-modelling-2026-11-11.md)
 
 Prove the baked terrain loads in a Shipping build and generate the 4x4 km Patch from a Seed with a visible bounded edge. Source: Plan.md Stage 0-1; DoD gap: 4x4 km bounded diorama.
 

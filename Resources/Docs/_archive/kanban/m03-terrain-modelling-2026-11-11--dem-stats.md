@@ -13,6 +13,8 @@ order: "a1"
 ---
 # DEM statistics script for window A
 
+> Archived 2026-12-11 (clean-harness ticket 20, author: "archive"): superseded by 02-objective (retro 04); its status is left as it was. History, not instructions.
+
 Blocked by: none
 
 Write and save the script that measures the real terrain the simulation must reproduce. The M02 journal records that the window-A measuring script and output "were not saved"; this closes that gap. This card only measures. Which statistics tune the simulation and which check it is decided in `calibration-method`.

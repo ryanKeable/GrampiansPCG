@@ -13,6 +13,8 @@ order: "b20"
 ---
 # Pure-seed Grampians generator (GrampiansRecipe)
 
+> Archived 2026-12-11 (clean-harness ticket 20, author: "archive"): route C (`Tools/relief/`) is now the old engine (04-plan); the Seed 42 rule is deleted (D5). History, not instructions.
+
 Blocked by: none
 
 **Standing author rulings** (copied unchanged from the parent card):

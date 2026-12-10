@@ -13,6 +13,8 @@ order: "a0W"
 ---
 # Calibration windows
 
+> Archived 2026-12-11 (clean-harness ticket 20, author: "archive"): superseded by 02-objective (retro 04); its status is left as it was. History, not instructions.
+
 Blocked by: [calibration-method](m03-terrain-modelling-2026-11-11--calibration-method.md), [dem-stats](m03-terrain-modelling-2026-11-11--dem-stats.md)
 
 Measure candidate 4 x 4 km windows and split the statistics into `tuning.json` and `check.json`. The author picks window B from the table.

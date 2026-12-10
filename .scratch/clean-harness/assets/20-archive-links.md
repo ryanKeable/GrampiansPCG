@@ -1,9 +1,10 @@
-# Ticket 20: every link into _archive (2026-12-11)
+# Ticket 20: every link into _archive (2026-12-11, round 2)
 
-Made by `20-archive-links.py` (run from the repo root: `python -I .scratch/clean-harness/assets/20-archive-links.py <out.md>`). A file is kept when a text file outside `_archive/` names it: by file name (with its folder for names used elsewhere), by card or doc ID without `.md`, or by a folder that has a README. Links between archived files don't count. Before this run: 203 files. Kept 142, deleted 61. "(id)" means matched by ID; "(folder)" means matched by folder. Two known false keeps: `Explainers/forces-to-fields.md` (ticket 20's own list names the Research doc) and possibly `handoff/m03-independent-review.md`.
+Made by `20-archive-links.py` (from the repo root: `python -I .scratch/clean-harness/assets/20-archive-links.py <out.md>`). A file is kept when a text file outside `_archive/` (ticket 20's own records excluded) names it: by file name (with its folder when the name is used elsewhere), by ID without `.md` (including at a sentence's end), by card suffix, inside a brace list, in a name shortened with `…`, or through a folder with a README. Links between archived files don't count. Round 1 deleted 61; the fresh review found 7 still named (a full stop, brace lists, `…`, card suffixes), so round 2 restored all 61 and re-judged: 203 files, 154 kept, 49 deleted. A loose plain-text search of the 49 found one hit, `Retro/m03-2026-12-08/04-other.md` naming the Research doc `…--methods-plan-gaps`, not the card `…--methods-plan`.
 
 | Archive file | Verdict | Referenced by (first 3; total) |
 |---|---|---|
+| `DELETED.md` | delete |  |
 | `GeminiReview/check_field.md` | keep | `Resources/Docs/Retro/m03-2026-12-08/04-other.md` (1) |
 | `GeminiReview/generator.py` | keep | `Resources/Docs/Retro/m03-2026-12-08/04-other.md` (1) |
 | `GeminiReview/validation.json` | keep | `Resources/Docs/Kanban/m03-terrain-modelling-2026-11-11--grampians-generator.md`; `Tools/relief/grampians_check.py` (2) |
@@ -13,11 +14,11 @@ Made by `20-archive-links.py` (run from the repo root: `python -I .scratch/clean
 | `handoff/m03-diag-2026-11-30-floor-stripes.md` | keep | `Resources/Docs/Retro/m03-2026-12-08/02-handoffs.md`; `Resources/Docs/Retro/m03-2026-12-08/05-audit.md` (2) |
 | `handoff/m03-e1-method1-try3.patch` | keep | `Resources/Docs/Retro/m03-2026-12-08/02-handoffs.md` (1) |
 | `handoff/m03-finish-and-import-2026-11-25.md` | keep | `Resources/Docs/Kanban/m03-terrain-modelling-2026-11-11--grampians-generator.md`; `Resources/Docs/Retro/m03-2026-12-08/02-handoffs.md` (2) |
-| `handoff/m03-fresh-start-brief.md` | keep | `.scratch/clean-harness/assets/harness-inventory.md`; `.scratch/clean-harness/issues/20-stale-docs-survey.md`; `CLAUDE.md` (8) |
+| `handoff/m03-fresh-start-brief.md` | keep | `.scratch/clean-harness/assets/harness-inventory.md`; `CLAUDE.md`; `Resources/Docs/Kanban/m03-terrain-modelling-2026-11-11.md` (7) |
 | `handoff/m03-gate-2026-11-30-f2a-try1-data.md` | keep | `Resources/Docs/Retro/m03-2026-12-08/02-handoffs.md` (1) |
 | `handoff/m03-gate-2026-11-30-f3-m2-data.md` | keep | `Resources/Docs/Retro/m03-2026-12-08/02-handoffs.md` (1) |
-| `handoff/m03-gate-2026-11-30-f3-m2-try2-data.md` | delete |  |
-| `handoff/m03-gate-2026-11-30-f3-m2-try3-data.md` | delete |  |
+| `handoff/m03-gate-2026-11-30-f3-m2-try2-data.md` | keep | `Resources/Docs/Retro/m03-2026-12-08/02-handoffs.md (shortened)` (1) |
+| `handoff/m03-gate-2026-11-30-f3-m2-try3-data.md` | keep | `Resources/Docs/Retro/m03-2026-12-08/02-handoffs.md (shortened)` (1) |
 | `handoff/m03-gate-2026-11-30-f4-solo-data.md` | keep | `Resources/Docs/Retro/m03-2026-12-08/02-handoffs.md` (1) |
 | `handoff/m03-gate-2026-11-30-f4-try1-data.md` | keep | `Resources/Docs/Retro/m03-2026-12-08/02-handoffs.md` (1) |
 | `handoff/m03-gate-2026-12-01-f3-on-f4-data.md` | keep | `Resources/Docs/Retro/m03-2026-12-08/02-handoffs.md` (1) |
@@ -84,8 +85,8 @@ Made by `20-archive-links.py` (run from the repo root: `python -I .scratch/clean
 | `handoff/m03-review-2026-11-30-f2a-try1.md` | keep | `Resources/Docs/Retro/m03-2026-12-08/02-handoffs.md` (1) |
 | `handoff/m03-review-2026-11-30-f2b-stop.md` | keep | `Resources/Docs/Retro/m03-2026-12-08/02-handoffs.md` (1) |
 | `handoff/m03-review-2026-11-30-f3-m2-try1.md` | keep | `Resources/Docs/Retro/m03-2026-12-08/02-handoffs.md` (1) |
-| `handoff/m03-review-2026-11-30-f3-m2-try2.md` | delete |  |
-| `handoff/m03-review-2026-11-30-f3-m2-try3.md` | delete |  |
+| `handoff/m03-review-2026-11-30-f3-m2-try2.md` | keep | `Resources/Docs/Retro/m03-2026-12-08/02-handoffs.md (shortened)` (1) |
+| `handoff/m03-review-2026-11-30-f3-m2-try3.md` | keep | `Resources/Docs/Retro/m03-2026-12-08/02-handoffs.md (shortened)` (1) |
 | `handoff/m03-review-2026-11-30-f4-solo.md` | keep | `Resources/Docs/Retro/m03-2026-12-08/02-handoffs.md` (1) |
 | `handoff/m03-review-2026-11-30-f4-try1.md` | keep | `Resources/Docs/Retro/m03-2026-12-08/02-handoffs.md` (1) |
 | `handoff/m03-review-2026-11-30-form-bands.md` | keep | `Resources/Docs/Retro/m03-2026-12-08/02-handoffs.md` (1) |
@@ -170,40 +171,40 @@ Made by `20-archive-links.py` (run from the repo root: `python -I .scratch/clean
 | `m03-before-fresh-start/Kanban/backlog-determinism-tidyup-2026-11-20.md` | delete |  |
 | `m03-before-fresh-start/Kanban/backlog-mirrored-cuesta-2026-11-22.md` | delete |  |
 | `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--autopsy-fixes.md` | delete |  |
-| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--calibration-method.md` | keep | `Resources/Docs/Kanban/m03-terrain-modelling-2026-11-11--calibration-windows.md`; `Resources/Docs/Research/m03-terrain-modelling-2026-11-11--interactive-tuning-viewer.md` (2) |
-| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--calibration-run.md` | keep | `Resources/Docs/Research/m03-terrain-modelling-2026-11-11--calibration-report.md (id)` (1) |
+| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--calibration-method.md` | keep | `Resources/Docs/Journal/m03-terrain-modelling-evidence.md (card suffix)`; `Resources/Docs/Kanban/m03-terrain-modelling-2026-11-11--calibration-windows.md`; `Resources/Docs/Kanban/m03-terrain-modelling-2026-11-11--dem-stats.md (card suffix)` (10) |
+| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--calibration-run.md` | keep | `Resources/Docs/Journal/m03-terrain-modelling-evidence.md (card suffix)`; `Resources/Docs/Research/m03-terrain-modelling-2026-11-11--calibration-report.md (id)`; `Resources/Docs/Research/m03-terrain-modelling-2026-11-11--interactive-tuning-viewer.md (card suffix)` (3) |
 | `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--check-stats-20m.md` | delete |  |
-| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--deformation-research.md` | keep | `Resources/Docs/Research/m03-terrain-modelling-2026-11-11--deformation-research.md (id)`; `Resources/References/deformation/sources.md (id)` (2) |
-| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--direct-ridges.md` | delete |  |
-| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--erosion-stage.md` | delete |  |
-| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--forces-slice.md` | delete |  |
-| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--forces-to-fields.md` | keep | `Resources/Docs/Research/m03-terrain-modelling-2026-11-11--forces-to-fields.md (id)` (1) |
-| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--graph-params-test.md` | delete |  |
-| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--interactive-tuning-viewer.md` | delete |  |
+| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--deformation-research.md` | keep | `.scratch/clean-harness/assets/20-doc-survey.md (card suffix)`; `Resources/Docs/Research/clean-harness-2026-12-08--inverse-procedural-terrain.md (card suffix)`; `Resources/Docs/Research/clean-harness-2026-12-08--inverse-procedural-terrain.md (shortened)` (8) |
+| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--direct-ridges.md` | keep | `Resources/Docs/Journal/m03-terrain-modelling-evidence.md (card suffix)`; `Tools/ridges/model.py (id)`; `Tools/ridges/traced.py (id)` (3) |
+| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--erosion-stage.md` | keep | `Resources/Docs/Journal/m03-terrain-modelling-evidence.md (card suffix)`; `Tools/erosion/model.py (id)` (2) |
+| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--forces-slice.md` | keep | `Resources/Docs/Journal/m03-terrain-modelling-evidence.md (card suffix)` (1) |
+| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--forces-to-fields.md` | keep | `.scratch/clean-harness/assets/20-doc-survey.md (card suffix)`; `Resources/Docs/Journal/m02-research-phase-evidence.md`; `Resources/Docs/Research/m03-terrain-modelling-2026-11-11--deformation-research.md (card suffix)` (8) |
+| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--graph-params-test.md` | keep | `Resources/Docs/Journal/m02-research-phase-evidence.md` (1) |
+| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--interactive-tuning-viewer.md` | keep | `.scratch/clean-harness/assets/20-doc-survey.md (card suffix)`; `Resources/Docs/Retro/m03-2026-12-08/04-other.md (card suffix)`; `Resources/Docs/Retro/m03-2026-12-08/04-other.md (shortened)` (3) |
 | `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--landform-checker.md` | delete |  |
 | `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--landform-list.md` | keep | `Resources/Schemas/landforms/elements.md (id)` (1) |
-| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--late-uplift.md` | keep | `Resources/Docs/Research/m03-terrain-modelling-2026-11-11--late-uplift.md (id)` (1) |
+| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--late-uplift.md` | keep | `.scratch/clean-harness/assets/20-doc-survey.md (card suffix)`; `Resources/Docs/Research/clean-harness-2026-12-08--inverse-procedural-terrain.md (card suffix)`; `Resources/Docs/Research/clean-harness-2026-12-08--inverse-procedural-terrain.md (shortened)` (7) |
 | `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--nonlinear-creep.md` | delete |  |
-| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--parameter-schemas.md` | keep | `Resources/Docs/Research/m03-terrain-modelling-2026-11-11--parameter-schemas.md (id)` (1) |
+| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--parameter-schemas.md` | keep | `.scratch/clean-harness/assets/20-doc-survey.md (card suffix)`; `Resources/Docs/Journal/m02-research-phase-evidence.md`; `Resources/Docs/Research/m03-terrain-modelling-2026-11-11--parameter-schemas.md (id)` (5) |
 | `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--process-pictures.md` | delete |  |
 | `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--procgen-relief--erosion.md` | delete |  |
-| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--procgen-relief--generator.md` | delete |  |
+| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--procgen-relief--generator.md` | keep | `Resources/Docs/Journal/m03-terrain-modelling-evidence.md (card suffix)` (1) |
 | `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--procgen-relief--methods-plan.md` | delete |  |
 | `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--procgen-relief--research.md` | keep | `Resources/Docs/Research/m03-terrain-modelling-2026-11-11--procgen-relief-methods.md (id)` (1) |
 | `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--procgen-relief--schema.md` | delete |  |
 | `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--procgen-relief--tune.md` | delete |  |
-| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--procgen-relief.md` | delete |  |
+| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--procgen-relief.md` | keep | `Resources/Docs/Journal/m03-terrain-modelling-evidence.md (card suffix)`; `Resources/Docs/Plan.md (card suffix)`; `memory/feedback_look-before-verifying-terrain.md (card suffix)` (3) |
 | `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--python-sim--assemble.md` | delete |  |
 | `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--python-sim--finish.md` | delete |  |
 | `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--python-sim--loop.md` | delete |  |
 | `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--python-sim--outputs.md` | delete |  |
 | `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--python-sim--recipe.md` | delete |  |
 | `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--python-sim--stack.md` | delete |  |
-| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--python-sim.md` | keep | `Resources/Docs/Research/m03-terrain-modelling-2026-11-11--interactive-tuning-viewer.md` (1) |
-| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--schemas-extend.md` | delete |  |
-| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--start-surface.md` | keep | `Resources/Schemas/terrain/startsurface.schema.json (id)` (1) |
+| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--python-sim.md` | keep | `Resources/Docs/Journal/m03-terrain-modelling-evidence.md (card suffix)`; `Resources/Docs/Research/m03-terrain-modelling-2026-11-11--interactive-tuning-viewer.md`; `Resources/Docs/Research/m03-terrain-modelling-2026-11-11--terrain-rules.md (card suffix)` (3) |
+| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--schemas-extend.md` | keep | `Resources/Docs/Research/m03-terrain-modelling-2026-11-11--terrain-rules.md (card suffix)` (1) |
+| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--start-surface.md` | keep | `.scratch/clean-harness/assets/20-doc-survey.md (card suffix)`; `Resources/Docs/Research/clean-harness-2026-12-08--inverse-procedural-terrain.md (card suffix)`; `Resources/Docs/Research/clean-harness-2026-12-08--inverse-procedural-terrain.md (shortened)` (6) |
 | `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--step-convergence.md` | delete |  |
-| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--terrain-rules.md` | keep | `Resources/Docs/Research/m03-terrain-modelling-2026-11-11--terrain-rules.md (id)` (1) |
+| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--terrain-rules.md` | keep | `.scratch/clean-harness/assets/20-doc-survey.md (card suffix)`; `Resources/Docs/Research/m03-terrain-modelling-2026-11-11--deformation-research.md (card suffix)`; `Resources/Docs/Research/m03-terrain-modelling-2026-11-11--terrain-rules.md (id)` (13) |
 | `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--texture-statistic.md` | delete |  |
-| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--toolsets-survey.md` | keep | `Resources/Docs/Research/m03-terrain-modelling-2026-11-11--toolsets-survey.md (id)` (1) |
+| `m03-before-fresh-start/Kanban/m03-terrain-modelling-2026-11-11--toolsets-survey.md` | keep | `Resources/Docs/Journal/m02-research-phase-evidence.md`; `Resources/Docs/Research/m03-terrain-modelling-2026-11-11--toolsets-survey.md (id)` (2) |
 | `m03-before-fresh-start/README.md` | keep | `Resources/Docs/Kanban/m03-terrain-modelling-2026-11-11.md (folder)`; `Resources/Docs/Plan.md (folder)`; `Resources/Docs/Retro/m03-2026-12-08/01-commits.md (folder)` (5) |

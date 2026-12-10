@@ -1,5 +1,5 @@
 ---
-id: "m03-terrain-modelling-2026-11-11--grampians-generator--pit-sweep"
+id: "m03-terrain-modelling-2026-11-11--grampians-generator--milestone-review"
 status: "backlog"
 priority: "medium"
 assignee: null
@@ -9,9 +9,11 @@ created: "2026-12-06T00:00:00.000Z"
 modified: "2026-12-06T00:00:00.000Z"
 completedAt: null
 labels: ["m03", "orchestration"]
-order: "b35"
+order: "b37"
 ---
-# Pit sweep: no visible closed hollows
+# Milestone-end review and author sheet
+
+> Archived 2026-12-11 (clean-harness ticket 20, author: "archive"): old-engine work the clean-harness map paused (04-plan). History, not instructions.
 
 **Standing author rulings** (copied unchanged from `_archive/handoff/m03-orchestration-handoff-2026-12-02.md`):
 
@@ -37,10 +39,9 @@ order: "b35"
 
 **Review rule (2026-12-06).** The builder finishes by writing Build notes and setting `status: ready-to-test`. Only then does the orchestrator run two fresh gates, in parallel: a haiku **data gate** and a fresh opus **visual gate** (Seed 303 held out from the builder, run only by the visual gate). Ruling goes in `_archive/handoff/m03-orchestration-plan-2026-11-30.md`. Pass: commit by path, card stays `ready-to-test` (look-and-feel; the author rules at the milestone end), Gate line set to passed. Fail: card back to `in-progress`, next try. Rules, budget and commands: the live handoff.
 
-Blocked by: quilt roughness (it re-picks detail, which moves pits). **Gate:** not started.
+Blocked by: every card above passed or escalated. **Gate:** not started.
 
-- **Faults:** pits over 6 m on every Seed, including form 6's new ones (up to 23.6 m on 202 at (1639, 1122)) and the milestone sheet's 6-7 m pits. A visible pit is a fault.
-- **First step:** list every pit over 6 m per Seed with its cause (macro shape or quilt re-pick).
-- **Owns:** whichever drainage step the cause check names (expected `macro.py` or `generator.py` post step), a new `tests/test_pits.py`.
-- **Data gate:** pits over 6 m per Seed (target: none visible, count reported); D1-D3, D6, D7.
-- **Visual gate:** no visible pit at 20 m or 4 m; nothing else changed by eye.
+- **Job:** the orchestrator assembles one picture sheet (C3 | 42 | 101 | 202 | 303) plus 10 lines, including the milestone-sheet items from the plan doc; writes Build notes on the generator card and sets it `ready-to-test` (never `verified`).
+- **Data gate:** full `pytest relief` suite; D7 determinism on all four Seeds; every form's data row.
+- **Visual gate:** a fresh opus review of C3 | 42 | 101 | 202 | 303, whole Patch and each form box.
+- Then the author rules. Escalated items wait for them here.

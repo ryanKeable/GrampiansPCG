@@ -86,7 +86,7 @@ Rule (approved): **macro may hold these named deterministic forms, with zero ran
 | `check_field` (21 rows) | Real windows pass only 6–10 rows | Re-derive each band from C2–C6 |
 | Scarp cliff-band width (new row) | No measure exists. A 34 m wire cliff would pass today. | Across-strike span (m) of ground over 30° on the main scarp, with the band set from C2–C6 (the author expects about 170–220 m on C3) |
 
-**Pass condition: the two-part gate** (author 2026-11-24; replaces "19 of 21 rows"). Code: `landforms/gate.py`; design and audits on the phase1-measures card.
+**Pass condition: the two-part gate** (author 2026-11-24; replaces "19 of 21 rows"). Code: `landforms/gate.py`; design and audits on the phase1-measures card (archived: `Resources/Docs/_archive/kanban/m03-terrain-modelling-2026-11-11--phase1-measures.md`).
 - **Part A, 12 orientation-free rows,** measured in each field's strike frame: C2–C6 each pass every row under leave-one-out bands (the other four windows, widened 25 %).
 - **Part B, 14 C3-framing rows,** banded on C3's sub-windows: flat grid, tilted plane and fBm each fail at least 2 rows.
 - Rotated and flipped C3 pass Part A.
@@ -144,6 +144,6 @@ The export contract (row/column sides, Z encoding, registration, mask channels, 
 ## 7. Sources
 
 - Ordered task list: `Resources/Docs/_archive/handoff/m03-round6-reconciled-tasks.md`.
-- Card: `Resources/Docs/Kanban/m03-terrain-modelling-2026-11-11--grampians-generator.md`.
+- Card (archived 2026-12-11): `Resources/Docs/_archive/kanban/m03-terrain-modelling-2026-11-11--grampians-generator.md`.
 - Quilting method: Efros and Freeman 2001; Zhou et al. 2007.
 - Library data: Vicmap Elevation, CC BY 4.0, State of Victoria.

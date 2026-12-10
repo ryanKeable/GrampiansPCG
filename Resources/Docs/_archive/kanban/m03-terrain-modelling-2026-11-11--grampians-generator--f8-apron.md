@@ -1,5 +1,5 @@
 ---
-id: "m03-terrain-modelling-2026-11-11--grampians-generator--quilt-roughness"
+id: "m03-terrain-modelling-2026-11-11--grampians-generator--f8-apron"
 status: "backlog"
 priority: "medium"
 assignee: null
@@ -9,9 +9,11 @@ created: "2026-12-06T00:00:00.000Z"
 modified: "2026-12-06T00:00:00.000Z"
 completedAt: null
 labels: ["m03", "orchestration"]
-order: "b34"
+order: "b32"
 ---
-# Quilt roughness pass (rulings 31, 34)
+# Form 8: apron toe (census shape 4)
+
+> Archived 2026-12-11 (clean-harness ticket 20, author: "archive"): old-engine work the clean-harness map paused (04-plan). History, not instructions.
 
 **Standing author rulings** (copied unchanged from `_archive/handoff/m03-orchestration-handoff-2026-12-02.md`):
 
@@ -37,9 +39,11 @@ order: "b34"
 
 **Review rule (2026-12-06).** The builder finishes by writing Build notes and setting `status: ready-to-test`. Only then does the orchestrator run two fresh gates, in parallel: a haiku **data gate** and a fresh opus **visual gate** (Seed 303 held out from the builder, run only by the visual gate). Ruling goes in `_archive/handoff/m03-orchestration-plan-2026-11-30.md`. Pass: commit by path, card stays `ready-to-test` (look-and-feel; the author rules at the milestone end), Gate line set to passed. Fail: card back to `in-progress`, next try. Rules, budget and commands: the live handoff.
 
-Blocked by: form 9 (any quilt change re-textures every form, so it runs once, after the last form). **Gate:** not started.
+Blocked by: form 7 (shares the cliff foot). **Gate:** not started.
 
-- **Faults:** an even fine mottle on the scarp's east face and the dip slope (ruling 31, 303 worst); the E2 hill looks airbrushed next to C3's crisp knob (ruling 34, `HILL_CALM`); 101's bright scarp ledge near (1450, 2830).
-- **Owns:** `Tools/relief/quilt.py`, quilt-related dials in `macro.py` (`HILL_CALM`, `DIP_FLOOR_CALM`), quilt tests.
-- **Data gate:** Q2 roughness (60 m-blur std) vs C3; L1 locality; D1-D3, D6, D7; pits.
-- **Visual gate:** a re-gate of forms 1-9 by eye on 42/101/202 (303 held out): mottle gone, hill crisper, no form lost.
+- **Faults (census):** the apron's toe line is straight, not lobed; on 202 cliff blocks slump onto the apron. Apron box sheet: `Visuals/m03-census-1130/floor.jpg`.
+- **First step:** re-check on the form 7 output, with a cause check.
+- **Owns:** `Tools/relief/macro.py` (apron terms only), a new `tests/test_apron.py`.
+- **Must not:** move the creek on the apron toe (form 2b) or the floor (form 2a) beyond the toe.
+- **Data gate:** D4 apron box; D1-D3, D6, D7; pits.
+- **Visual gate:** lobed toe like C3's; no slumped blocks; floor and creek unchanged by eye.

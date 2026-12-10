@@ -1,5 +1,5 @@
 ---
-id: "m03-terrain-modelling-2026-11-11--grampians-generator--f7-cliff"
+id: "m03-terrain-modelling-2026-11-11--grampians-generator--quilt-roughness"
 status: "backlog"
 priority: "medium"
 assignee: null
@@ -9,9 +9,11 @@ created: "2026-12-06T00:00:00.000Z"
 modified: "2026-12-06T00:00:00.000Z"
 completedAt: null
 labels: ["m03", "orchestration"]
-order: "b31"
+order: "b34"
 ---
-# Form 7: east cliff rhythm (census shape 3)
+# Quilt roughness pass (rulings 31, 34)
+
+> Archived 2026-12-11 (clean-harness ticket 20, author: "archive"): old-engine work the clean-harness map paused (04-plan). History, not instructions.
 
 **Standing author rulings** (copied unchanged from `_archive/handoff/m03-orchestration-handoff-2026-12-02.md`):
 
@@ -37,11 +39,9 @@ order: "b31"
 
 **Review rule (2026-12-06).** The builder finishes by writing Build notes and setting `status: ready-to-test`. Only then does the orchestrator run two fresh gates, in parallel: a haiku **data gate** and a fresh opus **visual gate** (Seed 303 held out from the builder, run only by the visual gate). Ruling goes in `_archive/handoff/m03-orchestration-plan-2026-11-30.md`. Pass: commit by path, card stays `ready-to-test` (look-and-feel; the author rules at the milestone end), Gate line set to passed. Fail: card back to `in-progress`, next try. Rules, budget and commands: the live handoff.
 
-Blocked by: form 6. **Gate:** not started.
+Blocked by: form 9 (any quilt change re-textures every form, so it runs once, after the last form). **Gate:** not started.
 
-- **Faults (census):** an evenly spaced gully rhythm on 101 and 303 (D5 0.54 and 0.36, C3 0.14; faint by eye); 202's cliff breaks into blocky lobes. Cliff box sheet: `Visuals/m03-census-1130/`.
-- **First step:** re-check these on the form 6 output; report which still hold, with a cause check (where gully spacing comes from).
-- **Owns:** `Tools/relief/macro.py` (cliff and gully terms only), a new `tests/test_cliff.py`.
-- **Must not:** move forms 1-6 beyond what follows the cliff; add noise.
-- **Data gate:** D5 cliff box regularity toward C3's 0.14; cliff band width; D1-D3, D6, D7; pits.
-- **Visual gate:** no even gully rhythm, no blocky lobes; cliff still continuous and taller in the north; nothing else changed by eye.
+- **Faults:** an even fine mottle on the scarp's east face and the dip slope (ruling 31, 303 worst); the E2 hill looks airbrushed next to C3's crisp knob (ruling 34, `HILL_CALM`); 101's bright scarp ledge near (1450, 2830).
+- **Owns:** `Tools/relief/quilt.py`, quilt-related dials in `macro.py` (`HILL_CALM`, `DIP_FLOOR_CALM`), quilt tests.
+- **Data gate:** Q2 roughness (60 m-blur std) vs C3; L1 locality; D1-D3, D6, D7; pits.
+- **Visual gate:** a re-gate of forms 1-9 by eye on 42/101/202 (303 held out): mottle gone, hill crisper, no form lost.
