@@ -164,7 +164,7 @@ Cliff band width, first measure: C3 120 m (sub-window band 90-140 m), not the 17
 
 ## Gate build, audit 2 (2026-11-24 13:14, builder; not yet reviewed)
 
-Raw output: `Resources/Docs/Handoff/phase1-audit/` (`p1_gate.py`, `.log`, `.json`).
+Raw output: `Resources/Docs/_archive/handoff/phase1-audit/` (`p1_gate.py`, `.log`, `.json`).
 - Part A, 12 rows: all five windows pass leave-one-out. Rotated and flipped C3 fail 0 rows.
 - Threshold-free main crest, edge margin 3/5/8 cells: C3 min and max identical, median within 6.5 m; C5 identical. The 10 m stability rule passes.
 - Controls fail Part B rows: fBm 10, plane 13, flat 13. They fail Part A rows: fBm 6, plane 7, flat 8.

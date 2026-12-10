@@ -1,5 +1,7 @@
 # Base, forces and erosion: research for the three-stage model
 
+> **Research for a frozen route (2026-12-11, clean-harness ticket 20).** This fed an M03 route that has since been frozen (see `Resources/Docs/Retro/m03-lessons.md`). It stays as research, not as a plan.
+
 Card `m03-terrain-modelling-2026-11-11--deformation-research`. Written 2026-11-19. Reads the M02 geology doc (IDs [A]-[I]), `forces-to-fields` (IDs [G][T][S1]-[S4][R1][D1]), `terrain-rules` and `landscape-evolution-models`. Why this card exists: `Resources/Docs/Explainers/m03-research-to-model-drift.md`.
 
 ## Summary

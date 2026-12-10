@@ -1,5 +1,7 @@
 # Interactive viewer for the calibration rounds
 
+> **Research for a frozen route (2026-12-11, clean-harness ticket 20).** This fed an M03 route that has since been frozen (see `Resources/Docs/Retro/m03-lessons.md`). It stays as research, not as a plan.
+
 ## Summary
 
 - **The question:** what is the smallest free way to run `Tools/sim` so you can change dial values, press run, and see the comparison table plus the four pictures (real vs simulated height map, overlaid histograms, dial sweep chart, shaded relief)?

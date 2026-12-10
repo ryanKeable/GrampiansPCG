@@ -1,5 +1,7 @@
 # Landform elements (draft)
 
+> **Old engine, kept as reference (2026-12-11, clean-harness ticket 20).** This describes route C or an earlier M03 route, which is frozen: no more form tries under it (ruling 39). It is not instructions. The objective is `.scratch/clean-harness/assets/02-objective.md`; the next method comes from the comparison step. Read it to compare against the old engine. These elements were the pass/fail list; numbers now only diagnose (ticket 13).
+
 Card `m03-terrain-modelling-2026-11-11--landform-list`. Draft 2026-11-19. Ranges are all `unmeasured` until the checker card measures them on the tuning windows (the check window is held out until the end).
 
 ## Summary

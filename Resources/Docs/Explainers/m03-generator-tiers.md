@@ -1,5 +1,7 @@
 # Is there a natural structure? Skeleton → profile → forms → texture → water
 
+> **Old engine, kept as reference (2026-12-11, clean-harness ticket 20).** This describes route C or an earlier M03 route, which is frozen: no more form tries under it (ruling 39). It is not instructions. The objective is `.scratch/clean-harness/assets/02-objective.md`; the next method comes from the comparison step. Read it to compare against the old engine.
+
 **Summary.**
 - Yes. The code already runs in this order, from big to small. But the order is only written down by file (macro, quilt, generator; ARCHITECTURE §1). Inside `macro.py` the tiers are mixed together.
 - Five tiers: **skeleton** (where things are and how high) → **profile** (the shape between those points) → **named forms** (gorges, gullies, creek) → **real texture** (quilt) → **water and export**.

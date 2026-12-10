@@ -1,5 +1,7 @@
 # C3 feature schema: the rows, in plain words
 
+> **Old engine, kept as reference (2026-12-11, clean-harness ticket 20).** This describes route C or an earlier M03 route, which is frozen: no more form tries under it (ruling 39). It is not instructions. The objective is `.scratch/clean-harness/assets/02-objective.md`; the next method comes from the comparison step. Read it to compare against the old engine.
+
 These rows are diagnostics for the AI. The check the author judges is the form-by-form side-by-side in `c3-features.md`, section "Forms" (autopsy wave 3, 2026-11-21).
 
 Ranges are in `ranges.json` (rebuilt from C3 with `python -m relief.schema build`, run from `Tools/`). A field is scored as the **median over five 3 x 3 km sub-windows**, like the existing checker. C3's range for a row is the **lowest to highest of its own five sub-windows**. Method settings are rough placeholders, not tuned to any result.

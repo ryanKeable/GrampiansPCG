@@ -1,5 +1,7 @@
 # Terrain rules: one rule per force
 
+> **Research for a frozen route (2026-12-11, clean-harness ticket 20).** This fed an M03 route that has since been frozen (see `Resources/Docs/Retro/m03-lessons.md`). It stays as research, not as a plan.
+
 Card `m03-terrain-modelling-2026-11-11--terrain-rules`. Written 2026-11-18. Reads `forces-to-fields` (IDs [G][T][B][A][V1][S1][R1][S3][D1]), `landscape-evolution-models` and `sandstone-erodibility-k`. Design settled with the author in a grill on 2026-11-18 (decisions at the end).
 
 ## Summary

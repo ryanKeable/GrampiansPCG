@@ -10,8 +10,8 @@ What "done" means for the project's deliverable: a seeded, procedurally generate
 ## Generator
 
 - The Patch is **seeded and procedural**. Its rules derive from real Grampians data.
-- **Decided (2026-11-17):** terrain is generated offline in the editor from a recipe (Seed plus author-set dials) and baked into the app. The app loads baked terrain at launch. Generating a new Patch at launch is Nice tier. Its output is scored by the calibration loop in `Resources/Docs/Handoff/m03-fresh-start-brief.md`: a distance against frozen C3 reference statistics, scaled by how far real windows C2-C6 spread from C3, with the author signing off the picture (2026-11-23).
-- **Decided (2026-11-12):** deterministic Seeds are demoted to **Nice**. The target is still "the same recipe gives the same terrain" when re-baked, but it does not block "done". Vegetation scatter may vary between runs (whether it is baked or generated at launch is open).
+- **Decided (2026-11-17):** terrain is generated offline in the editor from a recipe (Seed plus author-set dials) and baked into the app. The app loads baked terrain at launch. Generating a new Patch at launch is Nice tier. What it must produce is in `.scratch/clean-harness/assets/02-objective.md` (2026-12-09): new Patches of C3's kind of country. The author judges the result by eye beside C3 and C5; numbers only diagnose, and only correctness checks (tests, same Seed same bytes, locality) block a claim (clean-harness ticket 13). The 2026-11-23 calibration loop is archived.
+- **Decided (2026-11-12):** deterministic Seeds are demoted to **Nice**. The target is still "the same recipe gives the same terrain" when re-baked, but it does not block "done". Vegetation scatter may vary between runs (whether it is baked or generated at launch is open). **Revised 2026-12-09 (ticket 13):** the generator's export must be identical for the same Seed on this machine, and that blocks a claim. The same terrain across machines and through PCG stays Nice and `unverified`.
 
 ## Tiers
 
@@ -21,7 +21,7 @@ Only Must items block "done".
 |------|----------|
 | Must | Terrain, vegetation, sky and lighting, free-flight camera, minimal HUD (pick a baked recipe, quit) |
 | Should | Water |
-| Nice | Fauna/FX, audio, walk mode, deterministic Seeds (same recipe, same terrain), launch-time generation from a typed Seed |
+| Nice | Fauna/FX, audio, walk mode, deterministic Seeds across machines and PCG re-bakes, launch-time generation from a typed Seed |
 
 ## Performance
 
@@ -31,7 +31,7 @@ Only Must items block "done".
 
 ## Review seeds
 
-Three fixed Seeds are used for every review: **42, 1337 and 2026.** The same three are used for every review. Terrain is baked per recipe, so the Review shots are repeatable. Shape work uses Seed 42 only; all three Seeds are used from the final build on (author, 2026-11-19).
+Four fixed Seeds are used for every review and ship as the prototype: **42, 101, 202 and 303** (author, 2026-12-09, clean-harness ticket 02; replaces 42, 1337 and 2026, and the Seed-42-only rule). Every review picture shows C3 and C5 beside them. Terrain is baked per recipe, so the Review shots are repeatable.
 
 ## "AAA" acceptance
 
@@ -44,7 +44,7 @@ Two parts:
 
 - Generation rules draw on free or open-source data; sources are a guide, and a dial may be fitted to the reference. Data used is free or open-source with its licence recorded.
 - The user compares the Review shots against photos in `Resources/References`.
-- The DEM supplies the landform schema's ranges (tuning windows) and a held-out check window.
+- The DEM supplies the reference: C3, the ring of cells around it where they shape C3, and C5 (ticket 02). Numbers measured on it diagnose; they don't judge.
 
 ## Out of scope
 

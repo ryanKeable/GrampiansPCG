@@ -13,7 +13,7 @@ order: "b22"
 ---
 # Export contract, tracked importer, mirror marker (audit rank 5)
 
-**Standing author rulings** (copied unchanged from `Handoff/m03-handoff-2026-11-28.md`):
+**Standing author rulings** (copied unchanged from `_archive/handoff/m03-handoff-2026-11-28.md`):
 
 > "looks like C3 to the author; geology is a source of ideas, not a test" (2026-11-21)
 >
@@ -56,4 +56,4 @@ Split: built by one sonnet subagent while A2 waits for sign-off. Its files don't
 - Coverage: n × cell (4004 m) is right. The spike Run 1 read 955 cm off at 400000 cm, and within 0.1 cm at 402000 cm (201 px = pixel registration). At 1001 px it is `unverified`; the settling check is a 1001 px ramp field, read back at the edges to 1 cm.
 - Mirror: north = +Y under a left-handed engine is probably a mirror image (`unverified`). The L marker is a 400 m arm north and a 200 m foot east at (1000 m, 3500 m). In the top view with +X right, an upright L passes. **Open author decision** at import: flip rows on export (changes PNG bytes), patch Y scale −1 (`unverified`), or accept.
 - Checks: Seed 42 PNG sha256 match across `l1_try3`, `rank5_before`, `rank5_after` and `rank5_after2` (f2da3b…, ac9e8f…, 2cade9…). `pytest relief/tests/test_contract.py relief/tests/test_phase1.py`: 10 passed.
-- Review: `Handoff/m03-review-2026-11-28-export-contract.md`. It failed step 4 on the first pass; after the fixes it is **PASS WITH CONDITIONS**. Still open (low): `readback_heightfield.py` holds only the 5 spike points, and `make_heightfield.py` at N=1001 would overwrite the 201 px spike files. Every in-editor step is `unverified`.
+- Review: `_archive/handoff/m03-review-2026-11-28-export-contract.md`. It failed step 4 on the first pass; after the fixes it is **PASS WITH CONDITIONS**. Still open (low): `readback_heightfield.py` holds only the 5 spike points, and `make_heightfield.py` at N=1001 would overwrite the 201 px spike files. Every in-editor step is `unverified`.

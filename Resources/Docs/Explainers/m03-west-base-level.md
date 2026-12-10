@@ -1,5 +1,7 @@
 # The missing landform: a west lowland (west base level)
 
+> **Old engine, kept as reference (2026-12-11, clean-harness ticket 20).** This describes route C or an earlier M03 route, which is frozen: no more form tries under it (ruling 39). It is not instructions. The objective is `.scratch/clean-harness/assets/02-objective.md`; the next method comes from the comparison step. Read it to compare against the old engine.
+
 **Summary.**
 - The author asked which new landform the west slope needs. The review said "a steep crest shoulder". Measuring before building points to a **bigger, more basic gap**.
 - **C3 falls to the same low ground on both sides of the range.** Its lowest ground west of the crest is within 0–20 m of its lowest ground east, in every third.

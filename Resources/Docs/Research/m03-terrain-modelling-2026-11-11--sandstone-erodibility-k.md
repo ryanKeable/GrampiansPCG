@@ -1,5 +1,7 @@
 # Sandstone erodibility K and hard-versus-soft ratio
 
+> **Research for a frozen route (2026-12-11, clean-harness ticket 20).** This fed an M03 route that has since been frozen (see `Resources/Docs/Retro/m03-lessons.md`). It stays as research, not as a plan.
+
 Research for M03 terrain modelling, 2026-11-16. K (erodibility) is the rock term in the stream power law `E = K A^m S^n` (E erosion rate, A drainage area, S slope). Units m^(1-2m) per year, so K values only compare at the same m.
 
 ## Summary

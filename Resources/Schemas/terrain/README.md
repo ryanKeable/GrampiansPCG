@@ -1,5 +1,7 @@
 # Terrain parameter dictionary
 
+> **Old engine, kept as reference (2026-12-11, clean-harness ticket 20).** This describes route C or an earlier M03 route, which is frozen: no more form tries under it (ruling 39). It is not instructions. The objective is `.scratch/clean-harness/assets/02-objective.md`; the next method comes from the comparison step. Read it to compare against the old engine.
+
 Agent contract only. The editor data asset stays the runtime source; nothing here is loaded by the game. Research and verdict: `Resources/Docs/Research/m03-terrain-modelling-2026-11-11--parameter-schemas.md`. Facts (defaults, ranges, source IDs, pipeline steps): `Resources/Docs/Research/m03-terrain-modelling-2026-11-11--forces-to-fields.md`, section Parameters.
 
 Draft: JSON Schema 2020-12.

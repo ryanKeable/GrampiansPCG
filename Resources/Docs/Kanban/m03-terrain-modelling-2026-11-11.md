@@ -15,7 +15,7 @@ order: "a0"
 
 Blocked by: [M02](m02-research-phase-2026-11-11.md)
 
-**Fresh start (author, 2026-11-23).** M03 restarts from the handoff brief: [`Handoff/m03-fresh-start-brief.md`](../Handoff/m03-fresh-start-brief.md) (live copy: https://claude.ai/artifact/79Gac58x6LM66FY92dVYBL). The brief is the plan for M03a. Where an older research doc recommends something else, the brief wins; say so when it matters.
+**Fresh start (author, 2026-11-23).** M03 restarts from the handoff brief: [`_archive/handoff/m03-fresh-start-brief.md`](../_archive/handoff/m03-fresh-start-brief.md) (live copy: https://claude.ai/artifact/79Gac58x6LM66FY92dVYBL). The brief is the plan for M03a. Where an older research doc recommends something else, the brief wins; say so when it matters.
 
 Earlier routes (Landlab sim calibration, forces slice, direct ridges, hand-written relief steps) are archived in `Resources/Docs/_archive/m03-before-fresh-start/`. Their code in `Tools/` (`calibrate`, `sim`, `forces`, `erosion`, `ridges`, `relief`, `landforms`) is frozen reference: read it for ideas, don't extend it.
 
@@ -49,7 +49,7 @@ Baking and the Shipping test are M04.
 | Half | Card | Status note |
 |---|---|---|
 | M03a | Cards from the brief's "First tasks" | to be created by the next session |
-| M03a | Remaining generator work (2026-12-06): `…--grampians-generator--` `f6-summit-crest`, `f7-cliff`, `f8-apron`, `f9-benches`, `quilt-roughness`, `pit-sweep`, `cleanup`, `milestone-review` | run in that order; queue and review rule in `Handoff/m03-orchestration-handoff-2026-12-02.md` |
+| M03a | Remaining generator work (2026-12-06): `…--grampians-generator--` `f6-summit-crest`, `f7-cliff`, `f8-apron`, `f9-benches`, `quilt-roughness`, `pit-sweep`, `cleanup`, `milestone-review` | run in that order; queue and review rule in `_archive/handoff/m03-orchestration-handoff-2026-12-02.md` |
 | M03a | [DEM stats](m03-terrain-modelling-2026-11-11--dem-stats.md) | reference statistics already measured; input to `reference_stats.json` |
 | M03a | [Calibration windows](m03-terrain-modelling-2026-11-11--calibration-windows.md) | C3 tuning window, C2-C6 band |
 | M03b | 11 [Spike: heightfield into Mesh Terrain](m03-terrain-modelling-2026-11-11--heightfield-to-meshterrain.md) | verified: Texture Patch modifier over MCP, within 0.1 cm |

@@ -1,5 +1,7 @@
 # Contour comparison: C3 vs current reliefs (scarp try 3)
 
+> **Old engine, kept as reference (2026-12-11, clean-harness ticket 20).** This describes route C or an earlier M03 route, which is frozen: no more form tries under it (ruling 39). It is not instructions. The objective is `.scratch/clean-harness/assets/02-objective.md`; the next method comes from the comparison step. Read it to compare against the old engine.
+
 **Summary.** This compares the five fields using the contour lines alone: real C3 and Seeds 42, 101, 202 and 303 from the current `macro.py` (try 3, a 30° face with no bench). Each row is one feature you can see in the contours. The verdict marks whether the Seed reads like C3. These are readings by eye from the picture, not measurements.
 
 - The scarp face is in the right place on every Seed.

@@ -13,7 +13,7 @@ order: "b21"
 ---
 # Visual audit: frozen per-fault checks vs C3 (Step 0)
 
-Standing rulings: see the parent card (copied unchanged there). Design: `Resources/Docs/Handoff/m03-visual-audit-review.md` §2 and §4 Step 0.
+Standing rulings: see the parent card (copied unchanged there). Design: `Resources/Docs/_archive/handoff/m03-visual-audit-review.md` §2 and §4 Step 0.
 
 **Owns:** `Tools/relief/visual_audit.py`, `Tools/relief/tests/test_visual_audit.py`, `Resources/Schemas/landforms/visual_audit.json`.
 

@@ -1,5 +1,7 @@
 # Why the simulated Patch looks smooth and banded
 
+> **Old engine, kept as reference (2026-12-11, clean-harness ticket 20).** This describes route C or an earlier M03 route, which is frozen: no more form tries under it (ruling 39). It is not instructions. The objective is `.scratch/clean-harness/assets/02-objective.md`; the next method comes from the comparison step. Read it to compare against the old engine.
+
 Diagnosis of the current Landlab simulation, written 2026-11-19 after the author's review of round 9 b. Recipe: `Tools/calibrate/best_so_far_recipe.json` (Seed 42). Scripts: `Tools/calibrate/diagnose.py`, `analyse_diag.py`, `compare_diag.py`.
 
 ## Summary

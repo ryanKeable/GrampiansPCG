@@ -1,5 +1,7 @@
 # C3 and its ring: the reference reading (2026-11-30)
 
+> **Superseded reading (2026-12-11, clean-harness ticket 20).** Ticket 02 checked the C3 reading on the DEM and found errors in kind (the "flat floor" is a valley pitching south whose sides meet at an S-shaped creek; also the "rounded hill" and the "west lowland"). Use the corrected keeps list in `.scratch/clean-harness/assets/02-objective.md`. This doc is history, not a checklist. Shapes 4, 5, 6, 10 and 11 are the ones the DEM contradicts (02's table, row R1).
+
 **Summary.** This is what the real terrain in C3 looks like, shape by shape, read from plain hillshades of the Vicmap 10 m DEM. It is the checklist a reviewer uses to judge a generated Patch.
 - C3 is cut by one long ridge running NNE, about a quarter of the way in from the west. Its east side is a cliff; its west side is a long gentle slope (a **dip slope**: the slope that follows the tilt of the rock layers).
 - The crest climbs from ~550 m in the south to 913 m near the north edge, with dips (saddles) along the way.
@@ -196,7 +198,7 @@ Real-vs-fake tells: real valleys and spurs are irregular in spacing, splay in di
 | 13 | SE spur tips | An off-Patch range to the east whose WSW spurs reach in only at the SE corner, lumpy, with irregular valleys; not a block or ramp inside the Patch. |
 
 ## Corrections after review (2026-11-30)
-Per `Handoff/m03-review-2026-11-30-reading.md`, each re-checked on the 20 m DEM: 11 rewritten as one hill (my re-check: ~400 x 460 m above 446 m, agrees); 13 spacing now ~600-1,400 m, median ~900; 5 width now 0.5-1.2 km (my rows: 760-1,000 m at y 200-1800, 520-680 m at y 2200-3800, agrees); 1 gains the y≈2100 saddle (572 m at x 1320, agrees); 2 enlarged to ~700 m; C5 ridge and cliff boxes capped at y 2800. No disagreements left.
+Per `_archive/handoff/m03-review-2026-11-30-reading.md`, each re-checked on the 20 m DEM: 11 rewritten as one hill (my re-check: ~400 x 460 m above 446 m, agrees); 13 spacing now ~600-1,400 m, median ~900; 5 width now 0.5-1.2 km (my rows: 760-1,000 m at y 200-1800, 520-680 m at y 2200-3800, agrees); 1 gains the y≈2100 saddle (572 m at x 1320, agrees); 2 enlarged to ~700 m; C5 ridge and cliff boxes capped at y 2800. No disagreements left.
 
 ## Checks run
 - All 13 shapes have every field (where, size, plan, steep side, height, outside, 20 m, compare); 8 and 13 also have their repeat.

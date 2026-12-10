@@ -1,5 +1,7 @@
 # Geology spec for the M03 generator
 
+> **Old engine, kept as reference (2026-12-11, clean-harness ticket 20).** This describes route C or an earlier M03 route, which is frozen: no more form tries under it (ruling 39). It is not instructions. The objective is `.scratch/clean-harness/assets/02-objective.md`; the next method comes from the comparison step. Read it to compare against the old engine.
+
 One page, distilled 2026-11-23 from `Resources/Schemas/landforms/elements.md`, the M02 geology research (`Research/m02-research-phase-2026-11-11--grampians-geology.md`) and the erodibility research (`Research/m03-terrain-modelling-2026-11-11--sandstone-erodibility-k.md`). Open the full research only to check a specific fact. Geology is a source of ideas, not a test (author, 2026-11-21): every number below may be fitted to C3, and the fit is logged in the M03 card's Build notes.
 
 ## Summary

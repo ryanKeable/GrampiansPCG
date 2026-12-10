@@ -1,5 +1,7 @@
 # How procedural terrain usually meets a reference target
 
+> **Note (2026-12-11, clean-harness ticket 20).** The section "Where we are against this" is 2026-11-23 history: route C replaced family 5, and route C is frozen too. For sourced prior art see `Resources/Docs/Research/clean-harness-2026-12-08--inverse-procedural-terrain.md`.
+
 **Summary.** There are roughly five ways people make terrain that looks like a real place. Games and film mostly use the fast ones: sculpted noise plus a quick erosion pass tuned by eye, or the real elevation data itself with procedural detail added. Methods that learn from real elevation data ("example-based") match a reference most directly. A physics simulation of tectonics and erosion over millions of years, which is what we built, is mainly a research method. It is slow to tune, and graphics papers that use it aim for "plausible", not "matches the statistics of one real place". We picked the hardest, least-travelled route. And the step everything needs (heights into Mesh Terrain in Unreal) is still untested.
 
 **So what for the Patch:** the generator can probably be a faster, more common method that uses the Vicmap DEM directly, while the Unreal import route gets proven in parallel, since every method needs it.

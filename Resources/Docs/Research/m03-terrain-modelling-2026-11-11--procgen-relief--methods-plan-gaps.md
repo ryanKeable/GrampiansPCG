@@ -1,5 +1,7 @@
 # Procedural relief: gaps for six visible forms
 
+> **Research for a frozen route (2026-12-11, clean-harness ticket 20).** This fed an M03 route that has since been frozen (see `Resources/Docs/Retro/m03-lessons.md`). It stays as research, not as a plan.
+
 Written 2026-11-22. Fills gaps in `m03-terrain-modelling-2026-11-11--procgen-relief-methods.md` (not repeated here). Primary sources only; anything I could not open is marked `unverified`.
 
 ## Summary

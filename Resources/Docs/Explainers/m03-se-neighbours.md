@@ -1,5 +1,7 @@
 # What the south-east of C3 really is: the foot of the next range (2026-11-30)
 
+> **Read with ticket 02 (2026-12-11, clean-harness ticket 20).** The rule here (a shape from a neighbour cell is built off the Patch) still holds, but 02 found the "rounded hill" wording wrong on the DEM. Use the keeps list in `.scratch/clean-harness/assets/02-objective.md`.
+
 **Summary.** The author pointed out that C3's SE slopes belong to ranges in the neighbouring cells, so the SE was read again with the cells around C3 in view (plain hillshade from the Vicmap 10 m DEM, no overlays). Reading by eye: the SE is not a landform of its own. It is the ragged western foot of a big range east of C3 (the Mount William Range, per the research doc, `unverified` name). That range's body rises east to ~1100 m; long spurs run west and south-west off it, down to the flat valley floor, and only their tips cross into C3, at the SE corner. A southern lobe of the same range sits just south of C3. Between the main ridge and that range is a broad flat floor running NNE. On the floor, near the range's edge, sits one rounded hill. The generator gets all of this wrong in kind: it builds a ramp in every row, NW-SE stripes and ramp-shaped outlier hills, inside the Patch.
 
 ![C3 and its east and south neighbours, annotated](../Visuals/m03-se/neighbours/se_east_south_annotated.jpg)

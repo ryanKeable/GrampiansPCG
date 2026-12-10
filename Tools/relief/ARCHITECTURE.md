@@ -1,5 +1,7 @@
 # Grampians generator: architecture and gates
 
+> **Old engine, kept as reference (2026-12-11, clean-harness ticket 20).** This describes route C or an earlier M03 route, which is frozen: no more form tries under it (ruling 39). It is not instructions. The objective is `.scratch/clean-harness/assets/02-objective.md`; the next method comes from the comparison step. Read it to compare against the old engine.
+
 **Summary.** The generator builds the 4 × 4 km Patch from a Seed in three layers:
 - `macro.py` makes the large shape. It never reads real elevation data.
 - `quilt.py` adds small-scale detail copied from real Vicmap terrain (Vicmap is Victoria's elevation dataset).
@@ -64,7 +66,7 @@ Rule (approved): **macro may hold these named deterministic forms, with zero ran
 1. **No coordinate pins.** No map positions or presets (`C3_PRESET`, `FIX*`, `F7A..F14`). All randomness comes from the Seed.
 2. **No flat-pan depression filling.** Pits 4–6 m deep are breached through a least-cost outlet only, cut no deeper than 6 m (author 2026-11-24, Run 1b). Pits under 4 m stay. Basins over 6 m stay closed: they come from macro and quilt, and their fix belongs to those layers (follow-up), not to a deep generator slot.
 3. **No random noise under 250 m in `macro.py`,** and none in post-quilt passes. The named forms in §2.1 are allowed.
-4. ~~**`quilt.py` is frozen.**~~ **Lifted by the author on 2026-12-02** (ruling 30): "nothing should be frozen that needs adjustment while building towards the objective." The quilt's pick is redesigned under `Resources/Docs/Handoff/m03-layer-plan-2026-12-02.md`.
+4. ~~**`quilt.py` is frozen.**~~ **Lifted by the author on 2026-12-02** (ruling 30): "nothing should be frozen that needs adjustment while building towards the objective." The quilt's pick is redesigned under `Resources/Docs/_archive/handoff/m03-layer-plan-2026-12-02.md`.
 5. **No generator dial is tuned until Phase 1 passes.**
 6. **One landform per run in Phase 2.** Never batch form changes. Round 5 changed six at once, and nobody could tell which one hurt.
 7. **The builder never grades its own test.** A fresh opus reviewer checks every pass. No commit until the author rules on the picture.
@@ -141,7 +143,7 @@ The export contract (row/column sides, Z encoding, registration, mask channels, 
 
 ## 7. Sources
 
-- Ordered task list: `Resources/Docs/Handoff/m03-round6-reconciled-tasks.md`.
+- Ordered task list: `Resources/Docs/_archive/handoff/m03-round6-reconciled-tasks.md`.
 - Card: `Resources/Docs/Kanban/m03-terrain-modelling-2026-11-11--grampians-generator.md`.
 - Quilting method: Efros and Freeman 2001; Zhou et al. 2007.
 - Library data: Vicmap Elevation, CC BY 4.0, State of Victoria.

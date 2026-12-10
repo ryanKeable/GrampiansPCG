@@ -1,6 +1,6 @@
 # Procedural relief: how others build it and check it
 
-Research card: `m03-terrain-modelling-2026-11-11--procgen-relief--research`. Written 2026-11-19. Brief: `Resources/Docs/Handoff/m03-procgen-relief.md`. Method: primary sources only where I could open them; anything I could not open is marked `unverified`.
+Research card: `m03-terrain-modelling-2026-11-11--procgen-relief--research`. Written 2026-11-19. Brief: `Resources/Docs/_archive/handoff/m03-procgen-relief.md`. Method: primary sources only where I could open them; anything I could not open is marked `unverified`.
 
 ## Summary
 

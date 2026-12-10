@@ -1,5 +1,7 @@
 # Grampians generator: validation gates, run loop and handoff (2026-11-30)
 
+> **Old engine, kept as reference (2026-12-11, clean-harness ticket 20).** This describes route C or an earlier M03 route, which is frozen: no more form tries under it (ruling 39). It is not instructions. The objective is `.scratch/clean-harness/assets/02-objective.md`; the next method comes from the comparison step. Read it to compare against the old engine. Its gates, run loop and handoff rules are replaced by tickets 05, 08 and 13 (a fresh reviewer and the author judge by eye; numbers diagnose). Its standing rulings were carried into 02's keeps list.
+
 **Summary.**
 - **Goal** (author, 2026-11-30): "produce terrain generation tools that work in concert to generalise seeded replicatation the type of mountain ranges and valleys and overall geological formations that are present in c3 and its neightbour cells where they influence c3".
 - **Who judges:** an orchestrator session plans the work, hands tasks to subagents and has every result checked by fresh reviewers. The author judges only at milestone end, or on an escalation: "I should not be required to make granular judgements and changes."
@@ -97,7 +99,7 @@ When every form in the reading passes both gates, the orchestrator does three th
 
 ## 6. Handoff (any session that stops mid-work)
 
-Write `Resources/Docs/Handoff/m03-<topic>-handoff-<date>.md` with:
+Write `Resources/Docs/_archive/handoff/m03-<topic>-handoff-<date>.md` with:
 1. the standing-rulings block above, unchanged, and the author's last message verbatim;
 2. a table of forms: reading entry, status (not started / building / gate failed / passed), last run folder, D and V verdicts;
 3. background agents still running (to resume with SendMessage, not restart);

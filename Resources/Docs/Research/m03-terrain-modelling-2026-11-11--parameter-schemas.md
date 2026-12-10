@@ -1,5 +1,7 @@
 # JSON schemas for terrain parameters
 
+> **Research for a frozen route (2026-12-11, clean-harness ticket 20).** This fed an M03 route that has since been frozen (see `Resources/Docs/Retro/m03-lessons.md`). It stays as research, not as a plan.
+
 Research and pilot for card `m03-terrain-modelling-2026-11-11--parameter-schemas`. Written 2026-11-13. Pilot files: `Resources/Schemas/terrain/`. Facts about the parameters come from `m03-terrain-modelling-2026-11-11--forces-to-fields.md` (called F2F here).
 
 ## Summary

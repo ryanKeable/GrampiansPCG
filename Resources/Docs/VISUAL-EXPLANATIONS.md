@@ -54,7 +54,7 @@ Claude is weak at spatial layout (Epic says LLMs struggle with spatial operation
 
 **2. Generated SVG goes through a render-and-check loop.**
 1. Write the SVG using the style guide below.
-2. Render it: `powershell -File .claude/scripts/render-svg.ps1 <svg> <png-out> [width] [height]` (headless Edge, nothing to install). Write the output to the scratchpad, not the repo. The script prints the path of a 480px-wide JPEG (a hook blocks larger images); read that. Check one panel at a time if labels are too small to read.
+2. Render it: `powershell -File .claude/scripts/render-svg.ps1 <svg> <png-out> [width] [height]` (headless Edge, nothing to install). Write the output to the scratchpad, not the repo. The script prints the path of a 480px-wide JPEG; read that. Check one panel at a time if labels are too small to read.
 3. Look at the PNG and check: no text over other text, arrows or lines; no label cut off; every body that is one thing is one continuous shape; each material is clearly a different colour; the labels say what the picture means.
 4. Fix and re-render until it passes. After 3 rounds that still fail, stop and tell the author what is wrong.
 5. Delete the PNG and JPEG. Say in the reply that you checked a render, not that it looks good: whether it looks good is the author's call.

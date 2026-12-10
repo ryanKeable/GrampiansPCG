@@ -25,7 +25,7 @@ Statuses read from frontmatter. Card bodies and Build notes were not read except
 | `--f6-summit-crest` | 1 | `in-progress` | Live. |
 | `--export-contract`, `--visual-audit`, `--phase1-measures`, `--calibration-windows`, `--dem-stats` | 5 | `ready-to-test` | Done work, never tested or closed. Phase 1 measures were superseded by VALIDATION.md gates; likely stale. `unverified`. |
 | `--heightfield-to-meshterrain` | 1 | `verified` | The only verified M03 card. |
-| `--f7-cliff`, `--f8-apron`, `--f9-benches` | 3 | `backlog` | Live queue (forms 7-9 in `Handoff/m03-census-2026-11-30.md`). |
+| `--f7-cliff`, `--f8-apron`, `--f9-benches` | 3 | `backlog` | Live queue (forms 7-9 in `_archive/handoff/m03-census-2026-11-30.md`). |
 | `--quilt-roughness`, `--pit-sweep`, `--cleanup`, `--milestone-review` | 4 | `backlog` | Live, but `--cleanup` and `--pit-sweep` may overlap review 3's trim list. |
 | `--editor-module`, `--pcg-terrain-graph` | 2 | `backlog` | M03b (Unreal import). Parked, not stale. |
 | M04-M11 | 8 | `backlog` | Future milestones. |
@@ -41,16 +41,16 @@ Contradiction: the project rule "never set `verified` unless asked to test" plus
 | `Research/m02-...--terrain-generation-techniques.md` (11-17) | Hybrid: stream power at launch, DEM only to tune numbers | Followed in M02/Route A (simulate, calibrate). Replaced 11-24 by a different hybrid (DEM detail, Seeded shape) | Route A failed; new hybrid works | `01-commits.md` section 2 |
 | `Research/m03-...--landscape-evolution-models.md` | Landlab prototype to tune K, U, D, ship own C++ loop | Followed (12 calibration rounds). It said no sandstone K exists, so K was a placeholder | Failed: no tors, cliffs or branching valleys | archive README; `01-commits.md` |
 | `Research/m03-...--procgen-relief-methods.md` | Base shape, then noise, then strata, then erosion last | Followed in Route A. Route C also builds base shape first and puts erosion last (or none) | Idea survives; erosion dropped | `Tools/relief/ARCHITECTURE.md` |
-| `Research/m03-...--network-first-terrain.md` | Try a branching network first; check why erosion makes a comb | Never built (`unverified`) | Comb faults recurred in E1 and the SE spur work (review 2) | `Handoff/m03-se-design-2026-11-30.md` |
+| `Research/m03-...--network-first-terrain.md` | Try a branching network first; check why erosion makes a comb | Never built (`unverified`) | Comb faults recurred in E1 and the SE spur work (review 2) | `_archive/handoff/m03-se-design-2026-11-30.md` |
 | `Research/m03-...--rock-noise-layers.md` | Do not add rock-thickness drift or Worley cracks (invisible) | Followed: neither built | Good: saved work. | doc summary |
 | `Research/m03-...--start-surface.md` | Start nearly flat, 0-1 m roughness | Applies to Route A only; moot now | Superseded | n/a |
 | `Research/m03-...--late-uplift.md`, `sandstone-erodibility-k.md`, `forces-to-fields.md`, `terrain-rules.md`, `deformation-research.md`, `parameter-schemas.md` | Route A inputs (uplift, K, forces, schema) | `forces.lookup` strata thicknesses survive in `macro.py` line 31. The rest unused | Superseded | `01-commits.md` |
 | `Research/m03-...--interactive-tuning-viewer.md` | Marimo viewer | Never built (`unverified`) | Unused | n/a |
 | `Research/m03-...--calibration-windows.md`, `dem-stats.md`, `calibration-report.md` | C2-C6 windows, C3 statistics | Followed, still live (C3 is the reference for every gate) | Success | `03-data.md` section 1 |
-| `Research/m03-se-eastern-slopes-2026-11-30.md` | SE block: no striped grain; broad lumpy hills, fault trends | Used by the SE session (11-30). Form E1 then needed 6 tries on spurs | Helped design; shapes still hard | `Handoff/m03-se-design-2026-11-30.md` |
+| `Research/m03-se-eastern-slopes-2026-11-30.md` | SE block: no striped grain; broad lumpy hills, fault trends | Used by the SE session (11-30). Form E1 then needed 6 tries on spurs | Helped design; shapes still hard | `_archive/handoff/m03-se-design-2026-11-30.md` |
 | `Explainers/m03-terrain-approaches.md` | Use real DEM plus detail (family 3/4); prove Unreal import in parallel | Not followed by the brief on 11-23; the author asked for the hybrid the same day. That is Route C | Route C works | CLAUDE.md "Terrain methods start from what games usually do" |
 | `Explainers/m03-sim-diagnosis.md`, `m03-contour-comparison-try3.md`, `m03-west-base-level.md`, `m03-c3-reading.md`, `grampians-formation.md`, `m03-generator-tiers.md`, `m03-generator-layers.md`, `m03-se-neighbours.md` | Reading C3 and the layer model | `c3-reading`, `generator-layers`, `se-neighbours` are live; `sim-diagnosis` is kept as Route A lesson | Mixed: reading docs helped | `Tools/relief/ARCHITECTURE.md` |
-| Other research (M01/M02: MCP, PCG, EVC species, transcripts, `unreal-astra-...`) | Non-terrain | Not M03 | Keep; `unreal-astra-mont-saint-michel-workflow.md` is untracked, from another session | `Handoff/m03-orchestration-handoff-2026-12-02.md` |
+| Other research (M01/M02: MCP, PCG, EVC species, transcripts, `unreal-astra-...`) | Non-terrain | Not M03 | Keep; `unreal-astra-mont-saint-michel-workflow.md` is untracked, from another session | `_archive/handoff/m03-orchestration-handoff-2026-12-02.md` |
 
 Pattern: the research that said "this is hard, small effects, skip it" was followed and saved work. The research that recommended a physics route was followed and failed. The route that worked was named in an explainer with all names marked `unverified` and was not followed until the author asked. Lesson for the project CLAUDE.md rule "Terrain methods start from what games usually do": it works only if it is applied before a plan is chosen, not after.
 

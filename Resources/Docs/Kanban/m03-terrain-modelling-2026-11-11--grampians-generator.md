@@ -500,7 +500,7 @@ Two independent opus reviewers, read-only. Each finding was proved with a script
 
 **Author, verbatim:** "but this has not had a full review of the code. Everything needs to be reconciled and noted as tasks for fixing to be taking to a new session"
 
-The gen prompt, the external review, both opus reviews and the round-5 lessons are reconciled into one ordered list: `Resources/Docs/Handoff/m03-round6-reconciled-tasks.md`. Order: yardstick, rills, lobes and west slope, scarp (by picture), breaching, cleanup. Nothing is built. Code stays at round 4b.
+The gen prompt, the external review, both opus reviews and the round-5 lessons are reconciled into one ordered list: `Resources/Docs/_archive/handoff/m03-round6-reconciled-tasks.md`. Order: yardstick, rills, lobes and west slope, scarp (by picture), breaching, cleanup. Nothing is built. Code stays at round 4b.
 
 ## Phase 2 Run 1: valley-floor rills and pit breaching (2026-11-24)
 
@@ -683,9 +683,9 @@ Builder's verdict: not passed. The cliff tier works; the talus tier, the histogr
 
 ## Visual-audit route (2026-11-24): replaces per-round picture review
 
-**Author's message, verbatim (2026-11-24):** "Run revised prompt" (the revised prompt is §4 of `Resources/Docs/Handoff/m03-visual-audit-review.md`; the author's original request, which it revises, opened: "Instead of asking me to review matplotlib plots round-by-round, build a deterministic visual-feature audit (`relief/visual_audit.py`) measured directly against `C3`, use it to solve our remaining visual irregularities autonomously in at most 3 bounded iterations, clean up the repo, and commit.")
+**Author's message, verbatim (2026-11-24):** "Run revised prompt" (the revised prompt is §4 of `Resources/Docs/_archive/handoff/m03-visual-audit-review.md`; the author's original request, which it revises, opened: "Instead of asking me to review matplotlib plots round-by-round, build a deterministic visual-feature audit (`relief/visual_audit.py`) measured directly against `C3`, use it to solve our remaining visual irregularities autonomously in at most 3 bounded iterations, clean up the repo, and commit.")
 
-**Design:** `Resources/Docs/Handoff/m03-visual-audit-review.md` §2 (fixes), §4 (steps), §6 (check → owning form). It changes ARCHITECTURE.md §5 for this route: the author signs off one picture at the end, not one per run; the frozen audit stands in between. One form per iteration still holds.
+**Design:** `Resources/Docs/_archive/handoff/m03-visual-audit-review.md` §2 (fixes), §4 (steps), §6 (check → owning form). It changes ARCHITECTURE.md §5 for this route: the author signs off one picture at the end, not one per run; the frozen audit stands in between. One form per iteration still holds.
 
 **Split:** wave 0 audit build (opus subagent, owns `Tools/relief/visual_audit.py`, `Tools/relief/tests/test_visual_audit.py`, `Resources/Schemas/landforms/visual_audit.json`) while the main session reverts `macro.py` and regenerates the `c41975e` baseline; wave 1 fresh opus reviewer of the audit; waves 2–6 one form each in `macro.py`/`generator.masks` (main session, coupled: same file, judged by the audit); wave 7 reviewer of the final pass; wave 8 archive (`generator.py`, `round3_archive.py`, tests). Run 2 exports kept as a negative control in `Tools/data/relief_out/run2_negative/`.
 
@@ -799,13 +799,13 @@ Pre-existing: `test_macro_never_reads_a_dem_and_is_smooth` fails (0.0595 > 0.05)
 Not reviewed yet by a fresh reviewer.
 
 ### Reconciled plan (2026-11-24, awaiting the author)
-The author found the scarp not sheer enough and the slopes running on from the peaks. The plan is in `Resources/Docs/Handoff/m03-plan-reconcile-2026-11-24.md`: Form A (narrow spine, sheer face) comes first, then Form 2 is re-fitted as Form B, plus a discrepancy list and three forks. The new picture format is the heightmap with baked contours (`Resources/Docs/Visuals/m03-plan-heightmap-contours.png`). Nothing is built; `macro.py` holds Form 2 try 2, uncommitted.
+The author found the scarp not sheer enough and the slopes running on from the peaks. The plan is in `Resources/Docs/_archive/handoff/m03-plan-reconcile-2026-11-24.md`: Form A (narrow spine, sheer face) comes first, then Form 2 is re-fitted as Form B, plus a discrepancy list and three forks. The new picture format is the heightmap with baked contours (`Resources/Docs/Visuals/m03-plan-heightmap-contours.png`). Nothing is built; `macro.py` holds Form 2 try 2, uncommitted.
 
 Independent review of the plan and all generator scripts (2026-11-24): both PASS WITH CONDITIONS; summary at the end of the plan doc.
 
 ### 2026-11-27: baseline, tooling, west lowland
-- Author decisions D1-D3 (all yes): `Resources/Docs/Handoff/m03-finish-and-import-2026-11-25.md`, "Author decisions". Baseline committed as 8ceab94 (`FLANK_EASE_MIN = 1.0`).
-- Tooling (audit ranks 2, 1, 3, skeleton part of 4): `relief/run.py`, `relief/measures.py`, `macro.Skeleton`, provenance in `heightfield.json`. All 12 PNGs byte-identical to `data/relief_out/baseline_d1`. Reviewer: `Handoff/m03-review-2026-11-27-tooling.md`.
+- Author decisions D1-D3 (all yes): `Resources/Docs/_archive/handoff/m03-finish-and-import-2026-11-25.md`, "Author decisions". Baseline committed as 8ceab94 (`FLANK_EASE_MIN = 1.0`).
+- Tooling (audit ranks 2, 1, 3, skeleton part of 4): `relief/run.py`, `relief/measures.py`, `macro.Skeleton`, provenance in `heightfield.json`. All 12 PNGs byte-identical to `data/relief_out/baseline_d1`. Reviewer: `_archive/handoff/m03-review-2026-11-27-tooling.md`.
 - **Phase 2 run L1, one landform: the west lowland (tier 1 skeleton).** Visible fault: the west side stops on a raised floor 74-156 m above the east floor; C3 falls to the same low ground both sides (`Explainers/m03-west-base-level.md`). Change: `macro_parts` lowers the floor west of the main crest to `thal + west_base_offset_m`, eased in along the dip slope; one new dial. Measure: `measures.skeleton` west-minus-east per third, C3 -1/-18/-11 m.
 
 #### Build notes: west lowland L1 (2026-11-27)
@@ -814,8 +814,8 @@ Independent review of the plan and all generator scripts (2026-11-24): both PASS
   | Run | West minus east (m) | Crest height (m) | Review |
   |---|---|---|---|
   | Baseline `baseline_d1` | +157 / +117 / +86 | 773 / 666 / 500 | - |
-  | Try 1 `l1_west_lowland` | -7 / +7 / -6 | 776 / 672 / 497 | FAIL: `Handoff/m03-review-2026-11-27-west-lowland.md` (middle out of range; gully cap cut ~35 m pockets) |
-  | Try 3 `l1_try3` | -18 / -7 / -13 | 781 / 660 / 496 | PASS WITH CONDITIONS: `Handoff/m03-review-2026-11-27-west-lowland-try3.md` |
+  | Try 1 `l1_west_lowland` | -7 / +7 / -6 | 776 / 672 / 497 | FAIL: `_archive/handoff/m03-review-2026-11-27-west-lowland.md` (middle out of range; gully cap cut ~35 m pockets) |
+  | Try 3 `l1_try3` | -18 / -7 / -13 | 781 / 660 / 496 | PASS WITH CONDITIONS: `_archive/handoff/m03-review-2026-11-27-west-lowland-try3.md` |
 
 - Try 2 (macro only, not exported): the gullies are capped by the old floor, and the drop eases in over a fixed `west_ease_m`. Deep basins went 23 → 5 (max 20 m, the same as the baseline). Changing the ease width alone did not move the middle third (+9 m at 600-1300 m). Cause: the lowest west ground sits at the Patch edge, where the main dip slope still stands 30-37 m above the base.
 - Try 3 caps the main (k = 0) dip-slope width at `west_ease_m`, so the dip slope ends where the lowland reaches its base. This also changes the dip slope with the lowland off; the reviewer is asked to judge whether that counts as a second landform.
@@ -862,7 +862,7 @@ Landform: the east face. The fault was that the east drop 300 m east of the cres
 
 - Face angle alone barely moves the drop at 300 m. The face is built as an upper riser over the top half of the relief, then a concave talus from `scarp_lower_deg` down to 8°. The drop 300 m out is mostly talus.
 - The candidate is `a2_s35_lo30`. It is within 5 m of C3 in the north and middle. The south is 20 m short in every variant, and the south crest is about 40 m below C3's (482–488 m against 525 m), so that gap is probably skeleton tier, not the face (`unverified` until the reviewer checks it).
-- Review: `Handoff/m03-review-2026-11-28-a2-east-face.md`. **FAIL as a one-landform run.** The gain in the middle third is real, not a crest-pick artefact; most of the south gain is the crest pick. The run fails on two counts:
+- Review: `_archive/handoff/m03-review-2026-11-28-a2-east-face.md`. **FAIL as a one-landform run.** The gain in the middle third is real, not a crest-pick artefact; most of the south gain is the crest pick. The run fails on two counts:
   1. The east outlier hills grow 50–135 m, and audit 7a goes 1 → 3. `_outliers` sizes and places the hills from the scarp toe (`er`, `e_t`), so a narrower face moves them.
   2. The frozen Part B `cliff_band_width_m` reads 140 m against a band of 80–120 m: a 35° riser over half the relief is too wide a > 30° band.
   The south is short because the face is too low (183 m against C3's 200 m), not too gentle. The crest also drops 9–20 m in every third.
@@ -905,8 +905,8 @@ Round 2, the two-tier face (the author's 2026-11-24 ruling: short cliff over 30�
 
 - Macro at 10 m: the outlier hills (max 47.8 m, 0.149 km² over 20 m) and the thalweg `dx` are bit-identical across the three face settings.
 - 7a = 2 at s35 still passes. The audit's thalweg is the lowest ground east of the real toe, so it shifts with the apron, while the hills don't.
-- Pictures: `relief_out/od_*/contours_vs_c3.png`. Review: `Handoff/m03-review-2026-11-28-outlier-decouple.md`.
-- Review: **PASS WITH CONDITIONS** (opus, `Handoff/m03-review-2026-11-28-outlier-decouple.md`). Hills and `dx` stay identical across a 45-case face grid. Tests: 107 passed (`relief/tests`, smoothness excluded).
+- Pictures: `relief_out/od_*/contours_vs_c3.png`. Review: `_archive/handoff/m03-review-2026-11-28-outlier-decouple.md`.
+- Review: **PASS WITH CONDITIONS** (opus, `_archive/handoff/m03-review-2026-11-28-outlier-decouple.md`). Hills and `dx` stay identical across a 45-case face grid. Tests: 107 passed (`relief/tests`, smoothness excluded).
 - Condition, logged: the valley frame holds for `scarp_lower_deg` ≥ 24 and `bench_height_share` ≤ 0.65. Wider faces push the real toe within 150 m of the thalweg (lower 20°, share ≥ 0.5), or east of it (share 0.75).
   - Before going outside that range, add the guard `xt ≥ real toe + 150`.
   - The guard re-links the thalweg to the face wherever it acts, so it is not added now.
@@ -946,7 +946,7 @@ Author's last message (verbatim): "Signed off, do A2". Outlier decouple signed o
 - Pick: `od_s35_lo30`, the only try that meets criteria 1 and 3. Time-box spent (2 rounds, 10 tries).
 - Finding: the face that matches C3's drops (s37 / l32) widens the cliff band to 140 m. The frozen 80–120 m band and C3's drop pull against each other at a global dial. Gate rows flip between neighbouring dials (7a, crest sharpness), so a pass here is fragile.
 - Profiles: `Visuals/m03-a2-redo-profiles.png`. North and middle track C3; the south is shallow from 200 m out (face height, skeleton tier).
-- Review: **PASS WITH CONDITIONS** (opus, `Handoff/m03-review-2026-11-28-a2-redo.md`).
+- Review: **PASS WITH CONDITIONS** (opus, `_archive/handoff/m03-review-2026-11-28-a2-redo.md`).
   - 1b: a real 20 m slope step at the toe (15° → 17.5°, 320–340 m from the crest). It is not a visible bench.
   - Fragile: cliff band 120 at limit 120, and crest sharpness 105.0 at its lower edge. L1 sits at the same two edges.
   - New artefact: the SE outlier hill (E 3.2–3.6, N 0.4–0.8 km) moved its summit about 230 m NW and split in two (+79 m over 0.06 km², 7a 1 → 2). The macro is identical, so the quilt re-picking patches is the likely cause (`unverified`). There are also two small new knobs, at the north end and at the south crest tip.
@@ -1041,7 +1041,7 @@ Author's last message (verbatim): "Approve, build W1". The shoulder is approved 
 - Expected: `test_decouple.py::test_seed42_heightfield_matches_a2_final` fails, because the Seed 42 PNG changes. Re-pin it to the signed-off run once the author rules.
 - Pictures: `Tools/data/relief_out/w1_try3/contours_vs_c3.png`, `Resources/Docs/Visuals/m03-w1-w1_try3-profiles.png`.
 - Not committed.
-- **Review: FAIL** (opus, `Handoff/m03-review-2026-11-28-w1-west-top.md`). Criteria 1–3, 6 and 7 pass; criterion 5 fails.
+- **Review: FAIL** (opus, `_archive/handoff/m03-review-2026-11-28-w1-west-top.md`). Criteria 1–3, 6 and 7 pass; criterion 5 fails.
   - **The builder's "mostly the quilt" reading is wrong for the crest.** With the old quilt detail laid on the new macro, about 20 of the south crest's 28 m drop comes from the macro. The shoulder lowers the ground just west of the macro crest, where `a2_final`'s tracked crest sat. The builder's 20 m-grid check missed this because the tracked crest moves.
   - East drop at 300 m: the north change is all quilt re-pick; the middle is mostly macro (+10 of +14 m); the south is split.
   - The macro also lowers the lip, 0–100 m east of the crest, by up to 30–34 m. So the shoulder does reach the east face.
@@ -1079,7 +1079,7 @@ Author's last message (verbatim): "Approve, build W1". The shoulder is approved 
 - The rounded crest fixed the macro: crest within 5 m and lip within 1 m (the new test). The export didn't follow. The south crest is still −27 m, and the middle east drop at 300 m is now +29 m, although the macro there is unchanged from 200 m east of the crest.
 - **Reading** (`unverified`, not isolated on try 4): the frozen quilt re-picks its detail whenever the macro slopes change, and that re-pick now drives criterion 5. Any change to the west top's macro moves the export's crest and east face through the quilt.
 - **Stalled:** 4 tries, and criterion 5 wasn't met on the export in any of them. A different method is needed. One candidate is to let the quilt pick its detail from the pre-W1 slopes, then add the shoulder. Whether that is possible without editing the frozen `quilt.py` is `unverified`.
-- **Revert:** `git apply -R` of `Resources/Docs/Handoff/m03-w1-west-top-try4.patch`. The patch holds the macro code, the ARCHITECTURE line and the test, so it can be applied again. `test_decouple.py` passes again: 2/2, the heightfield matches a2_final.
+- **Revert:** `git apply -R` of `Resources/Docs/_archive/handoff/m03-w1-west-top-try4.patch`. The patch holds the macro code, the ARCHITECTURE line and the test, so it can be applied again. `test_decouple.py` passes again: 2/2, the heightfield matches a2_final.
 
 ### W1 check: quilt picks from the pre-W1 slopes (author: "Yes, check it", 2026-11-28)
 
@@ -1136,8 +1136,8 @@ Author's last message (verbatim): "Approve, build W1". The shoulder is approved 
   - Rock (6a) is a real fault the author would likely see: 97 % of the new rock cells are on the shoulder. Crest sharpness is mostly a measurement edge (2.5–5 m steps, band 7.5 m wide).
   - Confirmed: width 0 reproduces HEAD's macro and parts bit for bit; no new randomness; the W1-off export matches `a2_final`'s hash.
   - Any next route needs a per-row crest check (worst row, not the median) and a lip-band check (20–180 m east).
-- **Parked (recommended), reverted.** W1 code as of try 6 (macro block, width-0 guard, pick-old in `hybrid_parts`, ARCHITECTURE lines, `test_west_top.py` with the hash test) is saved as `Resources/Docs/Handoff/m03-w1-west-top-try6.patch`. Apply it with `git apply`. Try 5 is the same with `west_top_deg` 25, `west_top_width_m` 200, and the shoulder in the crisp band. The tree is back to the signed-off `a2_final`.
-- **Author ruling (verbatim, 2026-11-28): "Park W1".** W1 is parked until the skeleton tier. To resume, start from `Handoff/m03-w1-west-top-try6.patch` and the review's per-row crest and lip checks. The tree holds the signed-off `a2_final`. `test_decouple.py` is not re-pinned.
+- **Parked (recommended), reverted.** W1 code as of try 6 (macro block, width-0 guard, pick-old in `hybrid_parts`, ARCHITECTURE lines, `test_west_top.py` with the hash test) is saved as `Resources/Docs/_archive/handoff/m03-w1-west-top-try6.patch`. Apply it with `git apply`. Try 5 is the same with `west_top_deg` 25, `west_top_width_m` 200, and the shoulder in the crisp band. The tree is back to the signed-off `a2_final`.
+- **Author ruling (verbatim, 2026-11-28): "Park W1".** W1 is parked until the skeleton tier. To resume, start from `_archive/handoff/m03-w1-west-top-try6.patch` and the review's per-row crest and lip checks. The tree holds the signed-off `a2_final`. `test_decouple.py` is not re-pinned.
 
 ### 2026-11-28: 12-form census of `a2_final`, design (author: "Yes, run it")
 Question: how far is M03a from done? Done = each of the 12 C3 forms in `Resources/Schemas/landforms/relief/c3-features.md` shows in the side-by-side, then the author signs off.
@@ -1148,7 +1148,7 @@ Question: how far is M03a from done? Done = each of the 12 C3 forms in `Resource
 - Output: `Resources/Docs/Visuals/m03-forms-a2/` (new folder; the 2026-11-21 set stays as history).
 
 ### 2026-11-28: 12-form census of `a2_final`, result
-Pictures: `Resources/Docs/Visuals/m03-forms-a2/` (`whole.jpg` and the crops; `numbers.json`; `forms_a2.py`). Review: `Resources/Docs/Handoff/m03-review-2026-11-28-forms-census.md` (fresh opus, re-measured from the 20 m grids).
+Pictures: `Resources/Docs/Visuals/m03-forms-a2/` (`whole.jpg` and the crops; `numbers.json`; `forms_a2.py`). Review: `Resources/Docs/_archive/handoff/m03-review-2026-11-28-forms-census.md` (fresh opus, re-measured from the 20 m grids).
 
 | # | Form | Builder | Reviewer | Recorded |
 |---|---|---|---|---|
@@ -1328,7 +1328,7 @@ The fork measured the creek in `p1_try2` against C3 (`creek_trace.py`, `creek_di
 - `test_ravine` threshold 60 → 40 m (the 15 m squiggle moves the line ~60 m). Fast tests pass (16).
 
 ### 2026-11-30: SE, H1 reverted, E1 east range spur tips, design
-- **H1 (outlier room beside each hill) is reverted in full**, per ARCHITECTURE §5.6. The author saw no C3 likeness in try 1 or try 2. Lesson: prominence numbers and sections said "better", but the plain hillshade showed no match. Judge every run by the plain hillshade first. Details: [m03-se-design-2026-11-30.md](../Handoff/m03-se-design-2026-11-30.md).
+- **H1 (outlier room beside each hill) is reverted in full**, per ARCHITECTURE §5.6. The author saw no C3 likeness in try 1 or try 2. Lesson: prominence numbers and sections said "better", but the plain hillshade showed no match. Judge every run by the plain hillshade first. Details: [m03-se-design-2026-11-30.md](../_archive/handoff/m03-se-design-2026-11-30.md).
 - **New reading** (the author confirmed it with "Yes, matches"): the SE is the spur tips of a separate range east of the Patch, plus one rounded hill. See [m03-se-neighbours.md](../Explainers/m03-se-neighbours.md).
 - **Landform:** the east range's spur tips. **Fault:** a smooth ramp in every row (95 m over 1.2 km) with knife-line NW-SE stripes. C3 shows rounded spur tongues running W/SW off a range that rises 200-300 m.
 - **Measured on the DEM** (C3 and the 3x3 ring, 20 m):

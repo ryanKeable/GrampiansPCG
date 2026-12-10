@@ -13,7 +13,7 @@ order: "b30"
 ---
 # Form 6: summit block and crest (census shapes 2, 1)
 
-**Standing author rulings** (copied unchanged from `Handoff/m03-orchestration-handoff-2026-12-02.md`):
+**Standing author rulings** (copied unchanged from `_archive/handoff/m03-orchestration-handoff-2026-12-02.md`):
 
 > "looks like C3 to the author; geology is a source of ideas, not a test" (2026-11-21)
 >
@@ -37,7 +37,7 @@ order: "b30"
 
 **Author's last message (verbatim):** "break all remaining tasks for m03 into bite sized orchestration tasks, only review when each task is flagged ready for test - run both a data and visual review."
 
-**Review rule (2026-12-06).** The builder finishes by writing Build notes and setting `status: ready-to-test`. Only then does the orchestrator run two fresh gates, in parallel: a haiku **data gate** and a fresh opus **visual gate** (Seed 303 held out from the builder, run only by the visual gate). Ruling goes in `Handoff/m03-orchestration-plan-2026-11-30.md`. Pass: commit by path, card stays `ready-to-test` (look-and-feel; the author rules at the milestone end), Gate line set to passed. Fail: card back to `in-progress`, next try. Rules, budget and commands: the live handoff.
+**Review rule (2026-12-06).** The builder finishes by writing Build notes and setting `status: ready-to-test`. Only then does the orchestrator run two fresh gates, in parallel: a haiku **data gate** and a fresh opus **visual gate** (Seed 303 held out from the builder, run only by the visual gate). Ruling goes in `_archive/handoff/m03-orchestration-plan-2026-11-30.md`. Pass: commit by path, card stays `ready-to-test` (look-and-feel; the author rules at the milestone end), Gate line set to passed. Fail: card back to `in-progress`, next try. Rules, budget and commands: the live handoff.
 
 Blocked by: form 5 (passed, ruling 34).
 **Gate:** method 1 failed (rulings 35, 36). Method 2 try 1 failed (ruling 37); try 2 FAILED (ruling 38, 2026-12-06): stamped ring-walled mesa beside the face, 4 m terrace ladder; everything else passes. Method 2 try 3 was built as `f6_try13` (12-06) and never gated. **Paused by the author, 2026-12-08:** "No more tries with the current process, too costly and inefficient". No gate on `f6_try13` and no new try until the process changes (see `Resources/Docs/Retro/m03-2026-12-08/05-audit.md`).

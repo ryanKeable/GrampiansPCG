@@ -1,5 +1,7 @@
 # Late uplift near the Grampians: how much, when, what shape (rule E3)
 
+> **Research for a frozen route (2026-12-11, clean-harness ticket 20).** This fed an M03 route that has since been frozen (see `Resources/Docs/Retro/m03-lessons.md`). It stays as research, not as a plan.
+
 Card `m03-terrain-modelling-2026-11-11--late-uplift`. Written 2026-11-19. Checks the claims in `Resources/Docs/Explainers/m03-late-uplift.md`.
 
 ## Summary

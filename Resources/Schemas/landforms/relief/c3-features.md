@@ -1,5 +1,7 @@
 # C3 feature survey: what C3 has that our fields don't (2026-11-19, second pass)
 
+> **Superseded reading (2026-12-11, clean-harness ticket 20).** Ticket 02 checked the C3 reading on the DEM and found errors in kind (the "flat floor" is a valley pitching south whose sides meet at an S-shaped creek; also the "rounded hill" and the "west lowland"). Use the corrected keeps list in `.scratch/clean-harness/assets/02-objective.md`. This doc is history, not a checklist.
+
 ## Forms: C3 next to Seed 42 (autopsy wave 3, 2026-11-21)
 
 **Summary.** One entry per form C3 has. Each gives (a) the form in plain words, (b) the model that builds it, in words, (c) the check: C3 (left, marked up) next to Seed 42 (right, same crop, same markup), with numbers read along the whole form, not as sub-window medians. A form stays because C3 has it, not because it once caught a failure. "Built" means the crop looks right, not that a dial exists. Seed 42 is the relief at **step 5, before erosion**, so the floor, trunk river and gullies (erosion's job, gated behind steps 1-4) are shown but not judged yet. Rebuild: `python -m relief.forms` from `Tools/` (about 10 s); numbers in `Resources/Docs/Visuals/m03-forms/numbers.json`.

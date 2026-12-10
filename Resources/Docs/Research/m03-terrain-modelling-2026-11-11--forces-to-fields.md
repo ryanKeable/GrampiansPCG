@@ -1,5 +1,7 @@
 # Geological forces as fields
 
+> **Research for a frozen route (2026-12-11, clean-harness ticket 20).** This fed an M03 route that has since been frozen (see `Resources/Docs/Retro/m03-lessons.md`). It stays as research, not as a plan.
+
 Research for card `m03-terrain-modelling-2026-11-11--forces-to-fields`. Written 2026-11-13. Builds on `m02-research-phase-2026-11-11--grampians-geology.md` (called M02-geo here). Picture version comes later in `Resources/Docs/Explainers/forces-to-fields.md`.
 
 ## Summary

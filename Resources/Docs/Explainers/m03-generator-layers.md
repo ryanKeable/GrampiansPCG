@@ -1,5 +1,7 @@
 # How the generator builds and layers each feature of the Patch (2026-12-02)
 
+> **Old engine, kept as reference (2026-12-11, clean-harness ticket 20).** This describes route C or an earlier M03 route, which is frozen: no more form tries under it (ruling 39). It is not instructions. The objective is `.scratch/clean-harness/assets/02-objective.md`; the next method comes from the comparison step. Read it to compare against the old engine.
+
 **Summary.**
 - The Patch is built in three layers. Each later layer adds to what the earlier one made:
   - **macro**: the large shapes at 10 m, with no real elevation data;
