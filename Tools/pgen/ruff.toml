@@ -15,6 +15,23 @@ extend-select = ["NPY002", "TID251"]
 "numpy.random.default_rng".msg = "Seed ban: only streams.py makes generators"
 "numpy.random.Generator".msg = "Seed ban: only streams.py makes generators"
 "numpy.random.SeedSequence".msg = "Seed ban: only streams.py makes generators"
+"numpy.random.RandomState".msg = "Seed ban: legacy generator; use the form's stream from streams.py"
+"numpy.random.BitGenerator".msg = "Seed ban: only streams.py makes generators"
+"numpy.random.PCG64".msg = "Seed ban: only streams.py makes generators"
+"numpy.random.PCG64DXSM".msg = "Seed ban: only streams.py makes generators"
+"numpy.random.Philox".msg = "Seed ban: only streams.py makes generators"
+"numpy.random.MT19937".msg = "Seed ban: only streams.py makes generators"
+"numpy.random.SFC64".msg = "Seed ban: only streams.py makes generators"
+"time.perf_counter".msg = "Seed ban: no clock in the generator"
+"time.perf_counter_ns".msg = "Seed ban: no clock in the generator"
+"time.monotonic".msg = "Seed ban: no clock in the generator"
+"time.monotonic_ns".msg = "Seed ban: no clock in the generator"
+"time.process_time".msg = "Seed ban: no clock in the generator"
+"datetime.date.today".msg = "Seed ban: no clock in the generator"
+"os.urandom".msg = "Seed ban: no OS randomness in the generator"
+"uuid.uuid1".msg = "Seed ban: no OS randomness in the generator"
+"uuid.uuid4".msg = "Seed ban: no OS randomness in the generator"
+"secrets".msg = "Seed ban: no OS randomness in the generator"
 
 [lint.per-file-ignores]
 "streams.py" = ["TID251"]
