@@ -2,7 +2,8 @@
 
 Usage: python doc_lint.py <repo_root> <file.md>...   Exit 1 if any path is broken.
 A target must be tracked or staged (git index), so a link that works only on this disk fails.
-Covers inline links, <path with spaces>, reference definitions ([x]: path) and <img src>.
+Covers inline links, linked images ([![i](a.png)](b.md)), <path with spaces>, reference definitions
+([x]: path) and <img src>.
 Skips web links, mail links, pure #anchors, and anything inside code blocks or inline code.
 """
 
@@ -13,6 +14,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 LINK = re.compile(r"!?\[[^\]]*\]\(\s*(?:<([^>]+)>|([^)\s]+))(?:\s+\"[^\"]*\")?\s*\)")
+LINKED_IMG = re.compile(r"\[!\[[^\]]*\]\([^)]*\)\]\(\s*(?:<([^>]+)>|([^)\s]+))")
 REF = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*(?:<([^>]+)>|(\S+))")
 IMG = re.compile(r"<img\s[^>]*src=\"([^\"]+)\"", re.IGNORECASE)
 FENCE = re.compile(r"^\s*(```|~~~)")
@@ -30,7 +32,7 @@ def targets(text: str) -> list[tuple[int, str]]:
         if in_fence:
             continue
         line = INLINE_CODE.sub("", line)
-        pairs = LINK.findall(line) + REF.findall(line)
+        pairs = LINK.findall(line) + LINKED_IMG.findall(line) + REF.findall(line)
         found += [(n, a or b) for a, b in pairs] + [(n, m) for m in IMG.findall(line)]
     return found
 

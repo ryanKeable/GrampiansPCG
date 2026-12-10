@@ -1,7 +1,7 @@
 # Lint base: global and generator lints
 
 Type: build
-Status: built; claim-reviews 1 and 2 sent back, fixed or recorded; review 3 pending (2026-12-11)
+Status: built; claim-reviews 1-3 sent back, fixed or recorded; review 4 pending (2026-12-11)
 judge: check
 Go-ahead: [.claude/go-ahead/2026-12-11-lint-base.md](../../../.claude/go-ahead/2026-12-11-lint-base.md) (author: "yes, build it")
 
@@ -18,11 +18,12 @@ The author (2026-12-11): "before we start touching the engine, even A/B comparin
 
 ## Checks
 
-- Try 1, fixture suite `~/.claude/lint-base/tests/run_tests.py`: 23 of 23 at first build, now 38 of 38 after the reviews (first run 20 of 23, all three faults in my clean fixtures: import order, the namespace comment, and the timing case that used it). Slowest commit 3.7 s.
+- Try 1, fixture suite `~/.claude/lint-base/tests/run_tests.py`: 23 of 23 at first build, now 42 of 42 after the reviews (first run 20 of 23, all three faults in my clean fixtures: import order, the namespace comment, and the timing case that used it). Slowest commit 3.7 s.
 - Try 2, replay (read-only, diagnostic). PGen old `Tools/` (261 files): ruff-lint 1,937 hits in 67 files (1,659 are long lines), format 66 files, size flags 18, Seed ban 65 hits in 30 files (29 unseeded `default_rng`, 26 `sys.path`, 10 `time.time`), mypy 2,581 errors with no project environment (1,741 are missing imports or untyped calls), Vulture 4. PGen docs (220): 1 broken link (calibration-windows card line 16). PGen C++ (2 files): 1 blank last line. IncrementalFogOfWar's own C# (140 files): 2,341 whitespace hits in 22 files.
 - In PGen: a staged `import random` in `Tools/pgen/` was stopped (2.4 s); nothing left staged.
 - Claim-review 1 sent back 7 items (departures from the page, C# and C++ narrower than the claim, NumPy files fail mypy in PGen, timing without C# or a cold cache, card links to untracked files, doc-lint gaps). Fixed: the doc lint now requires targets in git (old copy passed the six cards, new copy stopped 7 links; links changed to plain paths), reads reference links, spaced paths and `<img>`; suite 27 of 27, cold-cache commit with C# 4.4 s. Recorded on the page's "As built": file names, C# whitespace only, Epic approximation, the NumPy/mypy block (shown in PGen), the `streams.py` exemption also lifting the `sys.path` ban.
 - Claim-review 2 sent back 4 items. Fixed: the Seed ban missed `RandomState` (both import forms), `PCG64`/`Philox` and other bit generators, `time.perf_counter`/`monotonic`, `os.urandom`, `uuid4` and `secrets` (Ruff's `NPY002` covers only the old functions); all are now banned, one fixture each, and a PGen probe with `RandomState` is stopped. The C# base forced CRLF: on 135 real IncrementalFogOfWar files that gave 9,699 hits against 2,352 without it, so the line-ending rule is gone and a clean LF file is a fixture. The size-limit fixture flags and lets the commit through, as the page says; the claim now says "stopped or flagged". Suite 38 of 38.
+- Claim-review 3 sent back 6 items; run before fixing, three were confirmed. Fixed (author: "run the fixes"): the exemption is now `./streams.py` (tested: a bare name and `/streams.py` matched a nested `forms/streams.py`, `./` did not); the `np.random.Generator` type is no longer banned, so a form can take `rng: np.random.Generator`, while every maker of one stays banned (a `Generator(PCG64())` fixture is stopped); the doc lint checks a linked image's outer target. The cold timing case now holds a NumPy-importing pair under `mypy_python`: 6.8 s. PGen probes: a nested `streams.py` with `import random` is stopped; a typed form passes the ban. Suite 42 of 42. Left as found (recorded): the cold case clears only `.lint-cache`; PGen's `--all` is red on the two old faults.
 
 ## Not done
 

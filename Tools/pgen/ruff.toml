@@ -13,7 +13,6 @@ extend-select = ["NPY002", "TID251"]
 "datetime.datetime.now".msg = "Seed ban: no clock in the generator"
 "datetime.datetime.today".msg = "Seed ban: no clock in the generator"
 "numpy.random.default_rng".msg = "Seed ban: only streams.py makes generators"
-"numpy.random.Generator".msg = "Seed ban: only streams.py makes generators"
 "numpy.random.SeedSequence".msg = "Seed ban: only streams.py makes generators"
 "numpy.random.RandomState".msg = "Seed ban: legacy generator; use the form's stream from streams.py"
 "numpy.random.BitGenerator".msg = "Seed ban: only streams.py makes generators"
@@ -34,4 +33,6 @@ extend-select = ["NPY002", "TID251"]
 "secrets".msg = "Seed ban: no OS randomness in the generator"
 
 [lint.per-file-ignores]
-"streams.py" = ["TID251"]
+# "./" pins this to the one streams.py beside this file, not any file of that name.
+# The Generator type stays usable (forms take rng: np.random.Generator); everything that makes one is banned.
+"./streams.py" = ["TID251"]
