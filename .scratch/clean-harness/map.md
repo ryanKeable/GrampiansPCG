@@ -7,9 +7,9 @@ Branch: `clean-harness` (local; the repo is public, so nothing is pushed unless 
 
 Every decision needed for a clean harness is made and written down, and the main one (does the harness beat a plain session?) is tested once (ticket 14): the generator's objective, and who judges it and how, against C3 and its neighbours; a plan to reverse-engineer them as procedural terrain; and the smallest set of structure, tests, linters, hooks, skills and prose rules the evidence supports. Zero in any category is a valid result. Building it is the next effort.
 
-## Where it stands: closed (2026-12-11)
+## Where it stands: open, 20-22 remain (2026-12-11)
 
-The map is closed (author: "yes", 2026-12-11). 13 tickets closed (01-06, 08, 11-14, 17, 19); 07 merged into 06, and 09 and 10 into 08; 15 and 16 moved to the comparison step card and 18 to its own card. The destination is met: every decision is written down, ticket 14 tested the harness against a plain session, 08 installed the harness and 19 the lint base.
+13 of 22 tickets closed (01-06, 08, 11-14, 17, 19); 07 merged into 06, and 09 and 10 into 08; 15 and 16 moved to the comparison step card and 18 to its own card (author: "yes", 2026-12-11). Still open, from another session: **20** stale docs survey (applied, no fresh review; memory pruning and stale cards open), **21** context engineering post (open), **22** project CLAUDE.md and memory (blocked by 20). The map closes when those three do. (Corrected 2026-12-11: a commit had marked the map closed while 20-22 were open.)
 
 | Carried to the board (`Resources/Docs/Kanban/`) | Card |
 |---|---|
