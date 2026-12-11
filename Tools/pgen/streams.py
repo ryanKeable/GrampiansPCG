@@ -13,6 +13,7 @@ STREAMS = {
     "crest.peak_shapes": 4,  # the saddle level (first draw), then each peak's width west
     "crest.peak_east": 5,  # the peaks' width down the cliff, south and north
     "valley.line": 6,  # the creek's line: start, bearing, bends
+    "dip.place": 7,  # the dip-slope valleys: depth, width, length, splay, snake per saddle
 }
 
 
