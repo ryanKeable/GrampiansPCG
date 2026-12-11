@@ -14,6 +14,23 @@ order: "a1"
 ---
 # Overnight: one whole-Patch composition, evidence-based, by known methods
 
+## Morning note (2026-12-11, written 22:06)
+- **Ran:** a layered-rock base (hard sandstone cap over soft mudstone, tilted west), then cut by published erosion methods: valley cutting, creep and slumping. Seeds 42, 101, 202, 303 at 20 m. Every value has a source or is marked fit/`unverified` (`.scratch/overnight/values.md`).
+- **Try this:** open `.scratch/overnight/out/final_plain.png` and `final_highlight.png`. Compare the bottom row (new) with C3, top left. Look at the crest line, the dip-slope valleys west of it, the apron and the creek (cyan).
+- **What failed:** the new row reads plainer than the old engine on all four Seeds (my read; you judge).
+  - The crest is almost straight on 202 and 303, and the cliff is a smooth dark band, not C3's broken rock.
+  - The creek runs in stair steps on 101, 202 and 303.
+  - The apron hardly widens north, and there are no SE spur tips.
+  - The summits are 754-874 m (C3 913 m); 101's summit is mid-Patch.
+  - 101 has E-W bands across its valley floor, and 303 has E-W ledges.
+  - Pits up to 20 m deep were filled (Seed 42).
+- **Review 2 (claim-review, taste on): send-back.** Everything above is now named in the log. It also found these to be drawn shapes, not causes: the crest's bends, the knob, the east offset, and RETREAT/ZLIFT. It also named several steps with no published method. These are recorded in `values.md`; the terrain was not changed after the review.
+- **Calls made:** six, one line each in the Log. They were the start, the engine, the 20 m cell, 6 Myr, no uplift or deposition, and stopping at 22:02.
+- **Decision for you: which route do we continue from?**
+  - **A**, keep tonight's erosion route and fix the crest wiggle and creek next. You'd see the same rock-made cliff, but with C3's wandering crest.
+  - **B**, go back to the old engine's forms and feed them tonight's measured values. You'd see the old row's look, with crest heights and tilt from the strip.
+  - Reply "A" or "B", or say what you see.
+
 Started 2026-12-11 about 21:20 Melbourne time (10:20 UTC). The author is asleep until morning. This card is the whole brief. Run `date` first and keep to the times below.
 
 ## The author's words (2026-12-11)
@@ -108,3 +125,21 @@ A failure outside your change: stop that thread, log it, carry on elsewhere. A l
 - Faults left in the final, seen on the sheet: the crest band is a clean dark slope, not C3's broken knobbly cliff (02: sharpness may come from Unreal); the east rise carries parallel E-W channels; the knob is smaller than C3's; 101 has a bench line down its apron and the lowest ground at 234 m (C3 305); the creek is flat on 42, 101, 202 and the pull-away is a third of C3's; at 10 m the model gives a different look (not resolution-independent). Against the old engine on the same sheet, the old engine still reads closer to C3 on all four Seeds (builder's read; the author judges).
 - 21:57-22:01, two more methods for the flat cliff band and the flat creek, each stopped: deposition in the valley-cutting step (Yuan et al. 2019, the FastScape erosion-deposition solver) - creek fall 6-16 m/km, pull-away smaller (3-5 deg), no visible gain on the sheet; a lower rest angle for fractured cap rock (Jako 2011's hardness-set angle), two tries - the cliff band breaks a little more but the knob on 42 is lost. Neither is in the final; both stay in `engine.py` switched off. The final reproduces byte for byte on all four Seeds after these edits (`cmp`).
 - 22:02, call 6: no more building. The visible faults left (cliff band, east channels, small knob, flat creek) each had two tries with no visible gain; the next step for them is the author's (see the morning note). Values as built are in `values.md` "As built", with the licences (NumPy, SciPy, numba, Pillow; no copied code).
+- 22:03, review 2 (claim-review, taste on, agent a712485e): **send-back**.
+  - Faults not named in the log, now named:
+    - pits filled up to 19.65 m (42) and 11.1 m (202);
+    - stair-step creek on 101, 202 and 303 (highlight sheet);
+    - crest nearly straight on 202 and 303 (taste row 4);
+    - E-W bands across 101's valley floor and E-W ledges on 303's dip slope (taste row 4);
+    - 101's west side rougher and darker than C3;
+    - summits 754, 756, 778 and 874 m against C3's 913 m;
+    - 101's summit at y 2850 m, not near the north end (the orientation check passes it);
+    - no SE spur tips on any Seed;
+    - the apron hardly widens north (02's keeps).
+  - Values with no source, now in `values.md` "Added after review 2": `x0`, `past`, the 13.5 m/km floor, the bend smoothing, the fracture beta and the lens sizes.
+  - Named as drawn shapes, not causes: the bends, the knob lens, the east offset, and RETREAT/ZLIFT.
+  - Steps with no published method, listed in `values.md`: the bends, the lens, the east offset, the pre-shift, the fracture field and the slump share.
+  - The sheet stamp named 47b427d (before the final commit). Re-rendered after this commit.
+  - Only comments changed in `engine.py`; same bytes on all four Seeds (`cmp`, 22:04).
+  - No third review (the card allows two).
+  - The reviewer says the author might rule the other way on: the straight crest (sharpness from Unreal, 02), the fills (clean drained contours), the lens and bends as causes, the summit drift (C5 has a south summit), and the stamp.

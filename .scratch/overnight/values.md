@@ -15,7 +15,7 @@ Measures: `.scratch/overnight/measure.py` → `out/causes_measured.json`, on 04'
 | 5 | Dip of the cap's top surface (the dip slope) | 9-16 deg, but never so gentle that the cap top stays more than ~20 m above the valley level at the west edge | measured: valid windows' median interfluve gradient 8.7, 10.1, 13.3 (C3; p25-p75 11.3-17.4), 15.9, 16.0. 02: "falling west to about the valley's level at or past the west edge"; C3 west edge 305-395 m (measured), within ~20 m of the creek's height (02) |
 | 6 | Cap thickness | 62-286 m (C3 cliff height p10-p90), centred on 143 m | measured: 04 `sig_numbers.json` `d_cliff_apron.cliff_height_m_p10_median_p90` 61.6 / 143.2 / 285.6. Field note [E] "hard sandstone beds about 150 m thick" (`unverified`) agrees. Cliff height is a shape; it is used as the cap's thickness because the cliff is the cap's exposed edge (fit: C3) |
 | 7 | Hard-to-soft erodibility ratio | 10-200, drawn on a log scale, centred near 30 | `m03-...--sandstone-erodibility-k.md` summary: "ratio 30 (10 to 200)". The Utah 2.1-2.8 is a weak-versus-strong mudstone pair, not sandstone over mudstone, so it is left out |
-| 8 | Soft K (m 0.5, n 1) | 3e-7 m^0 /yr (research "base K") with run time fitted (row 13) | same note: base K 3e-7 (5e-8 to 3e-6), low confidence on absolute K, so only K x time matters and it is fitted |
+| 8 | Soft K (m 0.5, n 1) | 3e-7 m^0 /yr (research "base K") with run time fitted (row 13); **built at 3e-6, see "As built"** | same note: base K 3e-7 (5e-8 to 3e-6), low confidence on absolute K, so only K x time matters and it is fitted |
 | 9 | Weak zones (joints / small faults) across the cap, eroding like the soft rock | Poisson placement along strike, mean spacing 150-300 m; bearing within +-30 deg of the dip direction; width 40-100 m | **`unverified`: no Grampians joint measure was found.** Research names the cause only ([B] "cracks along joints", "ranges cut by valleys along faults"). Not taken from the dip valleys: the measured valley spacing (04 `sig_numbers.json` c: median 560-640 m, CV 0.28-0.51) and splay (`valleys.json`) are used as checks on the result, not as inputs. "Erodes like mudstone" is `unverified` (crushed rock) |
 | 10 | Threshold slope, hard cap | 34-47 deg | fit: C3 and the valid windows' cliff faces (90th percentile slope, 10 m DEM, 0-400 m east of the crest: 47.3 C5, 43.2, 36.6 C3, 34.9, 34.1). A finished slope used as the threshold the slumping step keeps rock at; no rock-mechanics source |
 | 11 | Threshold slope, soft rock and debris | 9.0-15.2 deg | fit: C3 (apron slope p10 / median / p90 9.0 / 10.5 / 15.2, 04 `sig_numbers.json` d). 04 ruled out dry loose talus at its 30-35 deg resting angle as the apron (`angle_of_repose_talus_ruled_out`); this row is a soft-rock threshold slope, not that, and is `unverified` as a cause. The geology note's outwash "up to about 5%" (~3 deg) is the far fan foot, which the stream-power step makes, not this threshold |
@@ -51,3 +51,16 @@ Where the build differs from the table above, or adds a value the table does not
 Not run from the pipeline: step 4 (a separate gully pass) and step 6 (gully texture). Tried and left out: nonlinear creep (Roering 1999; rounded the cliff away), cliff-only slumping (lost the apron), uplift of 200 m over the run (raised the west plinth), deposition (Yuan et al. 2019; no visible gain), a lower angle for fractured cap (no visible gain).
 
 Libraries: NumPy, SciPy (BSD-3), numba (BSD-2), Pillow (MIT-CMU) for the checks. No code copied; every method written from its paper.
+
+Added after review 2 (2026-12-11 22:04; values that had no row):
+
+| Value | Built | Source or call |
+|---|---|---|
+| Crest x (`x0`) | 1300-2100 m drawn | measured: C3 crest x 1197 m, C5 2285 m (04 crest tracker), less the 250 m retreat; a position, so a shape more than a cause |
+| Cap past the west edge (`past`) | 0-300 m | `unverified`; row 5 says "at or past the west edge"; the code does not use row 5's ~20 m rule |
+| Valley floor fall | 13.5 m/km north to south | 02's low line, 372 → 318 m over 4 km |
+| Bend smoothing | 1.2 km along strike | fit, no source |
+| Fracture field slope | beta 3 | `unverified` |
+| Knob lens sizes | 70 m half-width, 400 m ramp, 300 m body, 60 m nose; place and bearing drawn | fits to C3's knob (row 15); a drawn shape |
+
+Review 2 also names as drawn shapes, not causes: the crest's bends, the east range's offset angle, the knob, and RETREAT/ZLIFT (set so the crest lands where C3's does). No published method is named for the bends, the graded lens, the east offset, the RETREAT/ZLIFT shift, the stretched fracture field, or the slump rule's share (half the largest excess, split by excess). Those are my own steps.

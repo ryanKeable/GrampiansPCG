@@ -63,14 +63,14 @@ def draw_causes(seed: int) -> Causes:
         zmid=float(r.uniform(531.0, 869.0)),
         plunge=float(r.uniform(12.0, 99.0)),
         dip_deg=float(r.uniform(9.0, 16.0)),
-        past=float(r.uniform(0.0, 300.0)),
+        past=float(r.uniform(0.0, 300.0)),  # m: the cap reaches valley level this far past the west edge, `unverified` (row 5's "at or past the west edge"; replaces row 5's ~20 m rule)
         cap=float(np.clip(r.normal(143.0, 60.0), 62.0, 286.0)),
         ratio=float(np.exp(r.uniform(np.log(10.0), np.log(RATIO_MAX)))),
         ang_hard=float(r.uniform(34.0, 47.0)),
         ang_soft=float(r.uniform(9.0, 15.2)),
         east_rise_deg=float(r.uniform(2.0, 7.2)),
         zplain=float(r.uniform(305.0, 395.0)),
-        zsouth=318.0,
+        zsouth=318.0,  # row 16: 02's low line ends at 318 m in the south
         e0=E0,
     )
 
@@ -133,7 +133,8 @@ def build(seed: int, g: Grid) -> tuple[np.ndarray, Rock, np.ndarray, Causes, dic
     # random offset along strike, std BEND m (fit: the strip's crest bends 75-139 m std).
     rb = stream(seed, "bend")
     vs = np.linspace(-4000.0, 4000.0, 801)
-    off = gblur(rb.standard_normal(801), 120.0)  # ~1.2 km correlation along strike (10 m steps)
+    off = gblur(rb.standard_normal(801), 120.0)  # ~1.2 km correlation along strike (10 m steps), fit (no source)
+    # A drawn offset of the outcrop line: closer to a finished shape than a cause (review 2)
     off = off / off.std() * BEND
     u = u - np.interp(v, vs, off)
     zc = c.zmid + ZLIFT + c.plunge * v / 1000.0  # ZLIFT: the run's own lowering of the cap (fit)
@@ -156,7 +157,7 @@ def build(seed: int, g: Grid) -> tuple[np.ndarray, Rock, np.ndarray, Causes, dic
     # row 9 (unverified): fracture density varies through the cap ([B] "cracks along joints").
     # A random field sets a K multiplier between 1 (sound rock) and the soft rock's K (crushed); most rock is sound.
     rj = stream(seed, "joints")
-    f = fbm(z0.shape, g.dx, 3.0, rj)
+    f = fbm(z0.shape, g.dx, 3.0, rj)  # beta 3 `unverified` (no joint-spacing measure; row 9)
     f = gblur(f, 1.0)
     if JOINT_TOP > 0:
         f = f - gblur(f, JOINT_TOP / g.dx)  # fracture zones no wider than about JOINT_TOP
@@ -171,7 +172,9 @@ def build(seed: int, g: Grid) -> tuple[np.ndarray, Rock, np.ndarray, Causes, dic
     f = (f - f.mean()) / f.std()
     weak = c.ratio ** np.clip(JOINT_SIGMA * f, 0.0, 1.0)
     joints = {"field_sigma": JOINT_SIGMA, "share_over_5x": round(float((weak > 5).mean()), 3)}
-    # row 15 (unverified): one NE-trending hard lens east of the strike line
+    # row 15 (unverified): one NE-trending hard lens east of the strike line. Its place, bearing and
+    # sizes (70 m half-width, 400 m ramp, 300 m body, 60 m nose) are fits to C3's knob, so the lens is
+    # a drawn shape in disguise (review 2), not a measured cause
     rl = stream(seed, "lens")
     lu, lv = rl.uniform(1200.0, 2000.0), rl.uniform(-1200.0, 1000.0)
     la = np.radians(rl.uniform(30.0, 60.0))  # bearing east of north, in the u-v frame
@@ -541,7 +544,7 @@ JOINT_TOP = 200.0  # row 9, `unverified`: fracture zones no wider than about 200
 JOINT_STRETCH = 2.0  # joint sets run down-dip, 2x longer than wide (C3 strongly directional, 04 a), fit
 EAST_OFF = -1.0  # draw the east range's strike offset, 3-19 deg (valley-line card strip measure)
 BEND = 100.0  # m std of the outcrop line's bends (fit: the strip's crest bends 75-139 m std)
-RETREAT = 250.0  # m: the cap starts this far east of the drawn crest (fit: the run's own scarp retreat)
+RETREAT = 250.0  # m: the cap starts this far east of the drawn crest (fit to a finished-shape target: the crest lands in rows 2-3)
 ZLIFT = 130.0  # m: and this much higher (fit: the run's own lowering of the cap)
 E0 = 40.0  # m: soft ground east of the scarp stood this high above the valley before erosion, `unverified`, fit
 NOISE_60 = 5.5  # row 14: pre-erosion detail std under 60 m (C3's today, `unverified` as a pre-erosion size)
