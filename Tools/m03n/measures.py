@@ -208,8 +208,11 @@ def drainage(z: Arr, cu: dict[str, Any]) -> dict[str, Any]:
     return {"channels": chan, "trunk": (pr, pc), "area": A, "m": m}
 
 
-def floor_and_east(z: Arr, cu: dict[str, Any]) -> dict[str, Any]:
-    """Strike-valley floor (gentle ground east of the scarp foot) and the eastern hills."""
+def floor_and_east(z: Arr, cu: dict[str, Any], dr: dict[str, Any]) -> dict[str, Any]:
+    """Strike-valley floor (gentle ground east of the scarp foot) and the eastern hills.
+
+    Hills are counted only east of the creek (the trunk channel), so the scarp's footslope
+    west of the floor is not taken for hills."""
     h, w = z.shape
     s = slope_deg(gaussian_filter(z, 1.5))
     cols = np.arange(w)[None, :]
@@ -226,14 +229,22 @@ def floor_and_east(z: Arr, cu: dict[str, Any]) -> dict[str, Any]:
         if best:
             fz.append(np.median(z[r, bstart : bstart + best]))
     fzm = float(np.median(fz)) if fz else float("nan")
-    hills = east & ~floor & (z > fzm + 20)
+    pr, pc = dr["trunk"]
+    if len(pr) > 20:
+        order = np.argsort(pr)
+        creek_col = np.interp(np.arange(h), pr[order], pc[order])
+    else:
+        creek_col = cu["scarp_foot_col"].astype(float)
+    hills = east & ~floor & (z > fzm + 20) & (cols > creek_col[:, None])
     hz = z[hills]
+    first = [int(np.argmax(hills[r])) - int(cu["crest_col"][r]) for r in range(h) if hills[r].any()]
     crest_med = float(np.median(cu["crest_z"]))
     return {
         "floor": floor,
         "hills": hills,
         "m": {
             "floor_width_m_med": round(float(np.median(widths))),
+            "hills_start_from_crest_m": round(float(np.median(first)) * CELL_M) if first else None,
             "floor_width_m_p10_p90": [round(float(v)) for v in np.percentile(widths, [10, 90])],
             "floor_below_crest_m": round(crest_med - fzm),
             "east_hills_share": round(float(hills.mean()), 3),
@@ -268,7 +279,7 @@ def measure_all(z: Arr) -> dict[str, Any]:
     cu = cuesta(z)
     out = {"cuesta": cu, "cliffs": cliffs(z, cu), "dip_valleys": dip_valleys(z, cu)}
     out["drainage"] = drainage(z, cu)
-    out["floor_east"] = floor_and_east(z, cu)
+    out["floor_east"] = floor_and_east(z, cu, out["drainage"])
     out["west"] = west_lowland(z, cu)
     return out
 

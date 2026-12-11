@@ -41,14 +41,15 @@
   },
   "floor_east": {
    "floor_width_m_med": 860,
+   "hills_start_from_crest_m": 2000,
    "floor_width_m_p10_p90": [
     469,
     1130
    ],
    "floor_below_crest_m": 272,
-   "east_hills_share": 0.239,
-   "east_hills_relief_m": 175,
-   "east_hills_rough_m_sd": 16
+   "east_hills_share": 0.146,
+   "east_hills_relief_m": 167,
+   "east_hills_rough_m_sd": 18
   },
   "west": {
    "lowland_share": 0.017,
@@ -98,14 +99,15 @@
   },
   "floor_east": {
    "floor_width_m_med": 10,
+   "hills_start_from_crest_m": 820,
    "floor_width_m_p10_p90": [
     0,
     40
    ],
    "floor_below_crest_m": 447,
-   "east_hills_share": 0.14,
-   "east_hills_relief_m": 150,
-   "east_hills_rough_m_sd": 14
+   "east_hills_share": 0.101,
+   "east_hills_relief_m": 130,
+   "east_hills_rough_m_sd": 11
   },
   "west": {
    "lowland_share": 0.028,
