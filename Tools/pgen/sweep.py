@@ -17,8 +17,19 @@ from typing import Any
 
 import numpy as np
 
-from .shape import SIZE, F, X, Y, slow, softplus
+from .shape import CELL, SIZE, F, X, Y, slow, softplus
 from .streams import stream
+
+
+def along(a: F, sigma: float) -> F:
+    """A per-row value smoothed along y (Gaussian, sigma in metres): its straight-line trend is
+    kept and only the bends about it are smoothed, so the edges aren't pulled."""
+    b = np.polyfit(Y, a, 1)
+    pad = int(np.ceil(3 * sigma / CELL))
+    g = np.exp(-0.5 * (np.arange(-pad, pad + 1) * CELL / sigma) ** 2)
+    res = np.pad(a - np.polyval(b, Y), pad, mode="reflect")
+    out: F = np.polyval(b, Y) + np.convolve(res, g / g.sum(), mode="valid")
+    return out
 
 
 def sweep(
@@ -60,7 +71,12 @@ def sweep(
     # grows (fit: C3, slope = 14.3 - 0.0173 x cliff height, deg and m); its width is height over
     # slope. On C3's own relief this gives 479 / 1152 m south / north against 440 / 1160.
     apron_h = share * rel_s
-    tap = np.tan(np.radians(14.3 - 0.0173 * (rel_s - apron_h) + slope_off))
+    tap0 = np.tan(np.radians(14.3 - 0.0173 * (rel_s - apron_h) + slope_off))
+    # The apron's foot, smoothed along the range (sigma 800 m): neighbouring debris fans merge, so
+    # the foot is smoother than the cliff above it. Unsmoothed it bent 137-215 m about a line
+    # against the crest's 77-90 (apron try 1); the slope takes up the difference.
+    foot = along(xc + Wc + apron_h / tap0, 800.0)
+    tap = apron_h / np.maximum(foot - xc - Wc, 50.0)
     cliff = relief - apron_h
 
     u = X[None, :] - xc[:, None]  # metres east of the crest
