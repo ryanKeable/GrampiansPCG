@@ -103,3 +103,7 @@ __pycache__/
 # Comparison step (2026-12-11): downloaded code, venvs and large regenerable arrays stay local
 .scratch/comparison-step/*/ext/
 .scratch/comparison-step/**/*.npz
+# Test 16 (StyleDEM, research-use licence): decoded terrain, latents and their pictures never leave this machine
+.scratch/comparison-step/16-styledem/out/*.npy
+.scratch/comparison-step/16-styledem/out/try*.png
+.scratch/comparison-step/16-styledem/result.png

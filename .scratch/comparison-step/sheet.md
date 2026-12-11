@@ -7,7 +7,7 @@
 Card: `Resources/Docs/Kanban/backlog-comparison-step-2026-12-11.md` (`judge: author`). Go-ahead: `.claude/go-ahead/2026-12-11-comparison-step.md`. Nothing was built; the author decides.
 
 **What the reviewers flagged for you first** (lines where you might rule the other way; full lists in each `review-*.md`):
-- Test 16: a non-commercial research licence may be fine for a private case study, so the stop may be too strict.
+- Test 16: try 3 (C3's 80 m layout fed back in) may read as a pass at 80 m; the builder and I read it as a near copy, not new country.
 - Part C: "fourth method" may be loose speech for the fourth try, and failures 13-15 may be fairly cited for coupling (the local pick still re-picks inside 1.5 km).
 - Test 15: the picture shows no cuesta crest, no scarp and about 40 % of C3's relief. You may accept "fail" as it stands, despite review 2's solver doubt.
 - The look screen did not run on any review: the review tool refused the taste file (see "Fault found"). So nothing was screened against `taste.md`, and you see every picture.
@@ -17,7 +17,7 @@ Card: `Resources/Docs/Kanban/backlog-comparison-step-2026-12-11.md` (`judge: aut
 | Part | Result | Reviews |
 |---|---|---|
 | A. Test 15, uplift inversion | **Unresolved.** The forward run lost the crest line and the scarp, but the solver didn't hold C3 when started from C3 | 1: send-back, fixed once. 2: **send-back, so the part stops** |
-| B. Test 16, StyleDEM | **Stopped by its rule at step 1 (licence).** Nothing downloaded or run | 1: no fault found |
+| B. Test 16, StyleDEM | **Fail.** From the model's code alone, the cliff and dip valleys are lost; the version that keeps them is a near copy of C3 | Stop: no fault. Decode: 1 send-back (ship guard, fixed), 2 no fault |
 | C. Analysis | Below. My readings are marked | 1: send-back, fixed once. 2: **send-back, so the part stops** with two known errors (below) |
 | Recommendation | A layered engine of feature lines, not one model | (part of C) |
 
@@ -36,9 +36,14 @@ From left: try 1 (from nearly flat), try 2 (from C3 itself, as a code check), C3
 
 ### B. Test 16: StyleDEM (ticket 16, prototype P2)
 
-![Test 16: C3 and C5 beside the licence table](16-styledem/result.png)
+Run after the author lifted the licence stop. The picture is kept local, not committed: `16-styledem/result.png` (git-ignored, research-use output). The author sees it on the results page.
 
-No decode was made. The decoder (`generator/`) is under NVIDIA's licence, "research or evaluation purposes only" (clause 3.3). The add-on bundles NVIDIA files marked "all rights reserved", and the weights state no licence. Under the brief, a non-commercial or unclear licence is a stop. Its real question (does a France-trained model keep the cuesta, cliff and dip valleys?) is still open. Details: `16-styledem/LICENCES.md`.
+**Fail (builder's claim; review 2: no fault found).** C3 was encoded with the 5 m model and decoded three ways:
+- **Try 1, the model's code alone** (what a Seed would set): the cliff band is lost, the dip-slope valleys smear, and only the broad east-facing lean survives.
+- **Try 2, plus C3's 320 m layout** (the add-on's default): the cliff is a smooth wall, and the bench east of it is gone.
+- **Try 3, plus C3's 80 m layout:** close to C3, but mostly copied from the input. It isn't new country.
+
+Weights loaded as plain arrays (no pickled code ran); GPU peak about 1.8 GB. Reviews: the licence stop (no fault); the decode, review 1 sent back on a missing ship guard (fixed: decodes, latents and their pictures are git-ignored); review 2, no fault found.
 
 ## 2. The analysis (`analysis/analysis.md`)
 
@@ -80,7 +85,7 @@ No decode was made. The decoder (`generator/`) is under NVIDIA's licence, "resea
 ## 4. Not run, and why
 
 - **P1** (the fresh whole-Patch sketch): it builds form 6's shape, and ruling 39 stops form 6 tries.
-- **Test 16, steps 2-3:** its licence stop.
+- **Test 16, day 2** (varying the code by Seed): needs the author to judge day 1.
 - **Test 15:** try 3, day 2 and the smoothed-map idea (stopped after review 2's send-back, and day 2 needs a pass).
 - **Refused tools:** none.
 - **The look screen:** not run (see "Fault found").

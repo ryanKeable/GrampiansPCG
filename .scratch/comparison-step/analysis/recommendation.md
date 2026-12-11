@@ -20,7 +20,7 @@
 - Noise texture may lose what the quilt gave: "C3's blotchiness is shape at 100-300 m" (failure 20). That band sits between layers 3 and 4, and no layer here owns it.
 - C3's drainage is fully joined. Composition leaves hollows, and pit breaching only handles 4-6 m.
 - Route C already passed forms 1-5. A new engine has to earn those passes again; the old passes don't carry over.
-- One model (StyleDEM) is still untested on cuestas. It was stopped on its licence, not on a result, so this recommendation doesn't rule it out.
+- One model (StyleDEM) was tested after the licence ruling: from its code alone it lost the cliff and the dip valleys, and the version that kept them was a near copy of C3. That counts against a single model as the engine. It is one model and one test, though.
 
 **What the generator-layout card would need:**
 - "A form gets only its box" (its T1-T6 list) redefined: a line owns its own term over the Patch, and a placed shape owns its footprint. The locality check becomes "a change to one item changes only that item's term".
