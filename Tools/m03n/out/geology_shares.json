@@ -1,0 +1,70 @@
+{
+ "C5": {
+  "Serra Sandstone": 0.266,
+  "Wartook Sandstone": 0.264,
+  "Silverband Formation": 0.227,
+  "Glen Hills Sandstone Member": 0.132,
+  "colluvium": 0.063,
+  "Moora Moora Sandstone": 0.041,
+  "Wannon Sandstone Member": 0.007,
+  "alluvium": 0.0
+ },
+ "C5_west_to_east_400m": [
+  "colluvium",
+  "Wartook Sandstone",
+  "Wartook Sandstone",
+  "Serra Sandstone",
+  "Serra Sandstone",
+  "Wartook Sandstone",
+  "Silverband Formation",
+  "Glen Hills Sandstone Member",
+  "Glen Hills Sandstone Member",
+  "Silverband Formation"
+ ],
+ "C3": {
+  "colluvium": 0.297,
+  "Silverband Formation": 0.197,
+  "Serra Sandstone": 0.137,
+  "alluvium": 0.129,
+  "Wartook Sandstone": 0.126,
+  "Major Mitchell Sandstone": 0.071,
+  "Moora Moora Sandstone": 0.02,
+  "Teddy Bear Conglomerate Member": 0.013,
+  "Wannon Sandstone Member": 0.011
+ },
+ "C3_west_to_east_400m": [
+  "colluvium",
+  "Wartook Sandstone",
+  "Serra Sandstone",
+  "Silverband Formation",
+  "Silverband Formation",
+  "Silverband Formation",
+  "Silverband Formation",
+  "colluvium",
+  "colluvium",
+  "Major Mitchell Sandstone"
+ ],
+ "lithology": {
+  "Dwyer Granite": " granite (dominant); rhyolitic rock (minor [proportion])",
+  "Glen Hills Sandstone Member": " sandstone (dominant); mudstone (subordinate)",
+  "Kalymna Falls Sandstone": " hornfels (dominant)",
+  "Mafeking Granodiorite": " granodiorite (all)",
+  "Major Mitchell Sandstone": " arenite (dominant); siltstone (minor [proportion])",
+  "Moora Moora Sandstone": " arenite (dominant); siltstone (rare)",
+  "Murray Hill Sandstone": " hornfels (dominant)",
+  "Nekeeya Gravel": " conglomerate (dominant)",
+  "Newer Volcanic Group": " alkali basalt (major [proportion]); tholeiitic basalt (major [proportion]); tuff (minor [proportion]); scoria (minor [proportion]); alluvium (minor [proportion])",
+  "Serra Sandstone": " quartz arenite (dominant)",
+  "Silverband Formation": " mudstone (dominant); sandstone (minor [proportion])",
+  "Teddy Bear Conglomerate Member": " conglomerate (dominant)",
+  "Wannon Sandstone Member": " arenite (dominant); mudstone (minor [proportion])",
+  "Wartook Sandstone": " sandstone (dominant); siltstone (rare)",
+  "alluvium": " silt [material] (significant); sand (significant); gravel [material] (significant)",
+  "colluvium": " diamictite (dominant); rubble (significant); clay [lithology] (significant); silt [material] (significant); sand (significant); gravel [material] (significant)",
+  "dyke, felsic": " aplite (dominant)",
+  "granite-derived colluvium": " sand (all)",
+  "slump deposits": " rubble (significant); silt [material] (significant); clay [lithology] (significant); clay [lithology] (significant); diamictite (significant)",
+  "swamp and lake deposits": " mud (major [proportion]); silt [material] (significant); clay [lithology] (significant); peat (minor [proportion]); dolostone (rare)"
+ },
+ "fault_count_in_strip": 42
+}
