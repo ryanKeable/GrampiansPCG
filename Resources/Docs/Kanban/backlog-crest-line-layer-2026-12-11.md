@@ -1,12 +1,13 @@
 ---
 id: "backlog-crest-line-layer-2026-12-11"
-status: "backlog"
+status: "ready-to-test"
 priority: "high"
 assignee: null
 epic: null
 dueDate: null
 created: "2026-12-11T00:00:00.000Z"
 modified: "2026-12-11T00:00:00.000Z"
+review: "send-back (review 1, sonnet, taste screen on): seams on 4 Seeds; peaks faint by eye. Tries 3 of 3 used; fail unless the author rules otherwise"
 completedAt: null
 labels: ["backlog"]
 judge: "author"
@@ -29,3 +30,9 @@ The objective's item: "One ridge running north to north-north-east through the P
 Proposed method (from 04's account and the shapes that passed): a Seeded crest polyline; peaks and saddles placed along it with a minimum gap, spacing drawn from the strip's measured spread; heights sized by prominence above the col (failure 22); a cross-section swept along the line. At most 3 tries, stop after 2 with no visible change. Work folder outside `Tools/relief/`.
 
 The author, 2026-12-11: "Crest" (read as `crest go`, to the option "start it as its own session once the taste fix is done"). Started while the taste-file card (`backlog-taste-file-wildcard-2026-12-11`) was still open: run its `claim-review` with `--taste` once that card lands; if it has not, say on the sheet that the review ran without the taste screen. The five parts above stand as proposed.
+
+## Run, 2026-12-11
+
+Three tries, all used. Sheet: `.scratch/crest-line/sheet.md`; review: `.scratch/crest-line/review-1.md` (send-back); run record: `.scratch/crest-line/note.md`. Try 3 made knobs and a northern summit on every Seed, without try 1's E-W bars. The review found seams at the summit rows, from the height trend applied to whole rows (`unverified` cause), and peaks too faint to read by eye. The sheet asks the author: `accept`, `fail` or `try 4`.
+
+Dials fitted to C3: the crest's start x (900-1500 m), the cliff's share of the relief (all of it at a 550 m crest, half at 900 m), and the cliff width (450-600 m south, 300-400 m north).

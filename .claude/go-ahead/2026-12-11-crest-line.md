@@ -1,4 +1,4 @@
-Approved: author, 2026-12-11, "Crest" (read as `crest go`, to the option "start it as its own session once the taste fix is done"), on card `Resources/Docs/Kanban/backlog-crest-line-layer-2026-12-11.md`, whose five parts "stand as proposed". This page writes the card's method out; it changes no method, try count or scope. level: Director.
+Approved: author, 2026-12-11, "Crest" (q-7001c9; then "Crest go", q-8b09ed) (read as `crest go`, to the option "start it as its own session once the taste fix is done"), on card `Resources/Docs/Kanban/backlog-crest-line-layer-2026-12-11.md`, whose five parts "stand as proposed". This page writes the card's method out; it changes no method, try count or scope. level: Director.
 
 # Crest line: the first layer, tested on its own
 

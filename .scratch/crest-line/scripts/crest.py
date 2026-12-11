@@ -45,7 +45,7 @@ def crest_line(seed, y):
 
 
 def crest_height(seed, y):
-    """Trend rising to a summit in the north third, and the peaks along it (try 2: peaks are
+    """Trend rising to a summit in the north third, and the peaks along it (peaks are
     placed as single soft shapes in build(); saddles are the low ground between them)."""
     r = stream(seed, 2)
     ys = r.uniform(2600, 3700)                      # objective: summit near the north
