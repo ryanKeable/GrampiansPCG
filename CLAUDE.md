@@ -3,11 +3,11 @@
 A seeded, procedurally generated Grampians landscape (the Patch, 4x4 km) in Unreal Engine 5.8, built with AI as a case study. Use the terms in `Resources/Docs/GLOSSARY.md` as written.
 
 ## Terrain
-- What the generator must make: `.scratch/clean-harness/assets/02-objective.md` (new Patches of C3's kind of country; Seeds 42, 101, 202 and 303; every author picture shows C3 and C5). The next method comes from the comparison step, starting from `.scratch/clean-harness/assets/04-plan.md`.
-- `Tools/relief/` is the old engine (route C), frozen; its `ARCHITECTURE.md` and `VALIDATION.md` are reference for that comparison, not rules. Anything in `Resources/Docs/_archive/` is history, not instructions.
+- What the generator makes: "What the generator makes" in `Resources/Docs/Kanban/m03n-terrain-by-forms-2026-12-11.md`. How: `Resources/Docs/method-objective.md` (the author's words; it wins over any plan, card or rule).
+- `_archive/` and `Resources/Docs/_archive/` are history: don't read, cite or compare against them unless the author asks.
 
 ## Method
-- Approximate: a geology detail enters the model only if it changes a landform the author would see (`Resources/Schemas/landforms/elements.md`). Trial to the next milestone close.
+- Approximate: a geology detail enters the model only if it changes a form the author would see. Trial to the next milestone close.
 - Research is saved in `Resources/Docs/Research/`; each question names the visible feature it explains.
 
 ## Pictures
