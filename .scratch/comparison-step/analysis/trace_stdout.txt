@@ -1,0 +1,32 @@
+{
+ "seconds": 27.6,
+ "z_shape": [
+  1001,
+  1001
+ ],
+ "z_range_m": [
+  277.68868088174185,
+  920.6796692443108
+ ],
+ "tools_modules_outside_relief_loaded": [
+  "forces",
+  "forces.model",
+  "gen",
+  "gen.common"
+ ],
+ "loaded_before_generation": [
+  "forces",
+  "forces.model",
+  "gen",
+  "gen.common"
+ ],
+ "calls_outside_relief": {
+  "forces.model.lookup": 2,
+  "forces.model.inverse": 2,
+  "forces.model._tilt": 2,
+  "forces.model._fold": 2,
+  "forces.model.applied": 2
+ },
+ "note": "functions imported lazily inside relief functions (from gen import common) are counted only if loaded before generation"
+}
+exit 0

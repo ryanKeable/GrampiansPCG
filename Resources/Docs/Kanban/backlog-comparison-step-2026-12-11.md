@@ -1,12 +1,12 @@
 ---
 id: "backlog-comparison-step-2026-12-11"
-status: "backlog"
+status: "ready-to-test"
 priority: "high"
 assignee: null
 epic: null
 dueDate: null
 created: "2026-12-11T00:00:00.000Z"
-modified: "2026-12-11T00:00:00.000Z"
+modified: "2026-12-11T13:00:00.000Z"
 completedAt: null
 labels: ["backlog"]
 judge: "author"
@@ -29,3 +29,9 @@ The first effort after the clean-harness map (closed 2026-12-11). Moved from the
 Generator layout, then the generator environment and correctness tests, then `ticket.py`, then terrain-measures and relief-compare, then this comparison. Engine checks wait until there is terrain to import. This card's design decision (engine shape) comes before the layout card.
 
 No more form 6 tries under the current process (ruling 39).
+
+## Run (2026-12-11, branch `comparison-step`)
+
+Ran the approved go-ahead `.claude/go-ahead/2026-12-11-comparison-step.md`. The sheet is `.scratch/comparison-step/sheet.md`. Test 15: unresolved (review 2 send-back: its solver didn't hold C3). Test 16: stopped at its licence check. Analysis and engine-shape recommendation: feature-line layers, recommended only; nothing built. Five questions for the author are on the sheet.
+
+review: claim-review on sonnet (builders on opus), without the taste screen (the tool refused `taste.md`; fault on the sheet). Test 16: 1 review, no fault found. Test 15: 2 reviews, send-back both, so the part stopped. Analysis: 2 reviews, send-back both, so it stopped with two known errors named on the sheet. Files: `.scratch/comparison-step/*/review-*.md`.

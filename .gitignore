@@ -99,3 +99,7 @@ __pycache__/
 .lint-venv/
 .lint-cache/
 .lint/trial-log.csv
+
+# Comparison step (2026-12-11): downloaded code, venvs and large regenerable arrays stay local
+.scratch/comparison-step/*/ext/
+.scratch/comparison-step/**/*.npz
