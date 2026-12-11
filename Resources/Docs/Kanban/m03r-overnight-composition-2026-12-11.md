@@ -143,3 +143,4 @@ A failure outside your change: stop that thread, log it, carry on elsewhere. A l
   - Only comments changed in `engine.py`; same bytes on all four Seeds (`cmp`, 22:04).
   - No third review (the card allows two).
   - The reviewer says the author might rule the other way on: the straight crest (sharpness from Unreal, 02), the fills (clean drained contours), the lens and bends as causes, the summit drift (C5 has a south summit), and the stamp.
+- 22:07, sheet re-rendered: stamp repo 9ad0035, new 6a0d107c16 (same heights as before); orientation PASS.
