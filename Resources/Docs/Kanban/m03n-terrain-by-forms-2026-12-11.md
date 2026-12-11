@@ -94,6 +94,15 @@ Everything in `_archive/m03-abandoned-2026-12-11/` and `Resources/Docs/_archive/
 ## Gaps to settle before the prompt (one at a time with the author)
 1. ~~What the generator must make~~ **Settled: B**, see "What the generator makes".
 2. **CLAUDE.md is stale.** Its Terrain and Method lines point sessions at `02-objective.md` (now replaced by this card's "What the generator makes"), `04-plan.md`, `Tools/relief/` and `Resources/Schemas/landforms/elements.md`, which are now archived or in question. Every session reads it first, so it would bring the old context back. Only the author edits it (through `rule-carrier`).
+   - Proposed text. It replaces the first two Terrain bullets, and in Method it changes only the first bullet:
+     > ## Terrain
+     > - What the generator makes: "What the generator makes" in `Resources/Docs/Kanban/m03n-terrain-by-forms-2026-12-11.md`. How: `Resources/Docs/method-objective.md` (the author's words; it wins over any plan, card or rule).
+     > - `_archive/` and `Resources/Docs/_archive/` are history: don't read, cite or compare against them unless the author asks.
+     >
+     > ## Method
+     > - Approximate: a geology detail enters the model only if it changes a form the author would see. Trial to the next milestone close.
+   - **A, apply it:** the author pastes it, or tells Claude to edit `CLAUDE.md` this once. Works: yes, because every session then starts from the new objective.
+   - **B, leave `CLAUDE.md` as it is:** the run prompt tells the session to ignore those lines. Works: no, because every other session still reads the old pointers first.
 3. **Done.** What finished looks like for this milestone: for example, every form graded and signed, then the whole Patch on all four Seeds signed. Also where it ends: heights in Python, or in Mesh Terrain in Unreal.
 4. **Who grades a form.** The author by eye for every form, or the reviewer screening first with the author signing.
 5. **Try budget and stop.** How many tries a form gets before work stops and the author is told.
