@@ -58,6 +58,7 @@ Reopened by the author. Go-ahead: `.claude/go-ahead/2026-12-11-taste-screen-gate
   - Checks: verified-gate 117/117 (+7 cases; 3 fail on the try-3 gate); all hook tests 592/592.
   - Review (sonnet, no taste: nothing to see): **no fault found**. Might rule the other way: `look: none` added seconds before the move passes (the gate can't tell when the plan was approved; your eye is the guard); `look: None`/`"none"` count too.
   - Listed, not built: the project's `.claude/go-ahead.md` "Judge on the card" line could also ask for `look: none` on cards with nothing to see.
+- **`look: none` removed** (author: "Why would I want to visibly review a code change though? That's the incremental efforts we want to avoid", then "Do it"). A lets Claude skip the taste check with one line, so it didn't hold. "Visible" is the judge line: `judge: author` only for visible work, `judge: check` for code, rules and harness, set on the plan page the author approves. Gate and tests back to try 3 (105/105; all hook tests 580/580); claim-review step 4 says it. This card is code, so it moves to `judge: check`; the gate keeps that line the author's to change.
 - **Before "Visible only", every `judge: author` card needed a taste-armed review**, not only visible work, because the project names a taste file. That's how the goal reads; say if non-visual cards should be let off.
 
 ## Known limit
