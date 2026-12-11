@@ -151,3 +151,69 @@ Picture: `Tools/m03n/out/forms_gen/r2/cuesta.png`.
 6. The card Log has no entries for the round-1 plan fixes or the try-2 dial changes, nor round 1's outcome.
 7. Forms list: C5's broad dissected east slope (about half the window) is filed under the scarp; C5's west straight valley at 2.7 km north and the small hill at 1.5/1.5 km not placed; the lowland has no share measure in the table.
 Author might rule the other way: shared stream power may count as form by form; a draw-level test may be enough; unverified marks in the research check may suffice; labelled unsourced choices may be fine; folding C5's east slope into forms 4 and 8 may be acceptable.
+
+## Western lowland, try 3 (stopped form; r3, commit 14e72bf, heights sha1 541e74b215): send-back
+1. Seeds 101, 202, 303: share 0.002 (C3 0.017, C5 0.028); the dip slope runs to the west edge with no gentle low foot.
+2. Seed 42: lowland in the north-west (y 2.3-4, x 0-0.7), speckled sharp-edged texture, share 0.008; C3/C5 smooth, in the south half.
+3. The claim said only the dial range changed, but the diff also removed `k_scale` from WestDials (it fed the try-2 stream-power stage, which try 3 dropped). Builder's note: true, and not stated in the claim; logged as a fault of the claim.
+Author might rule the other way: the lowland is mostly beyond the Patch, so a small share could pass; 42's speckle is the fitted rough foot; the removed dial is part of the intended change.
+Picture: `Tools/m03n/out/forms_gen/r3/west.png`. Form stopped (gap 5): no further try.
+
+## Creek, try 3: send-back
+1. Seed 202: the traced creek stops at about y 3.35 (x 3.6) with a hook, 0.65 km short of the north edge; length 5.62 km.
+2. Seeds 42, 101, 303: a free end 0.1-0.3 km inside an edge (42 y 0.1; 101 hook at y 3.85; 303 y 0.3); C3 reaches both edges.
+3. Seeds 202 and 303: a near-regular sine of near-constant amplitude and wavelength (clearest on 202, y 0.5-2.9); C3's is irregular, with straight reaches, tight bends and a diagonal drift.
+4. Lead: no Seed shows C3's diagonal drift (x 1.9 south to 3.1 north).
+Sinuosity 1.49-1.64 is in range.
+Author might rule the other way: short ends are D8 drawing artefacts; regularity is taste, since the sinuosity is in range; C5's own creek is a short straight stub.
+Picture: `Tools/m03n/out/forms_gen/r3/drainage.png`.
+
+## Dip-slope valleys, try 3: send-back
+1. Seed 42: only about three clearly cut valleys, short, wide and shallow, with large smooth planes between (the crossings say 9.7); they do not clearly reach the lowland.
+2. Seeds 101, 202, 303: long, near-parallel, almost straight grooves, all WSW, thin tips and little fine branching; broad smooth spurs, where C3/C5 are finely dissected.
+3. Seed 101: horizontal streaks at y 0.8-1.0 and y 2.5 (x 0.8-1.2); a few flat bands near the lowland edge on 202 and 303.
+Spacing 414-460 m in range; 303 median depth 52.9 m (C3 21.7, C5 39.0) is a lead.
+Author might rule the other way: valleys run down-dip at about the reference spacing, so the same kind of form; 42's depth is the lowland's doing; the banding is a render artefact; "too regular" is taste.
+Picture: `Tools/m03n/out/forms_gen/r3/dip_valleys.png`.
+
+## Cliffs, try 3: send-back
+1. All Seeds: red (over 45 deg) on the eastern hills far from the crest (42 x 3.7-3.9, y 3.7-3.9; 202 x 3.85, y 3.2; 303 x 3.6-3.9 at y 3.9 and y 2.2-2.4; 101 east edge at y 1.9).
+2. The cliff is one continuous thin ribbon from y 0 to y 4 (clearest on 101, 202, 303); C3/C5 have chunky clumps with long gaps; the joint thinning does not show.
+3. Seed 303: rows with cliff 0.83 (range 0.41-0.76).
+4. Not tied to high crest except on 101 (thick only in the north, the reference pattern).
+Over-45 share 0.009-0.017, near the C3-C5 range.
+Author might rule the other way: the stray red is a few percent; C5's cliff is nearly continuous from y 0 to 3; 101 resembles C5.
+Picture: `Tools/m03n/out/forms_gen/r3/cliffs.png`.
+
+## Scarp and footslope, try 3: send-back
+1. Seeds 42, 202, 303: scarp width 590 / 570 / 630 m against C3 740, C5 790; the east side drops then goes flat near 1 km (a hockey stick); 101 730.
+2. Seed 101: height 365 m, gradient 0.52 (C3 243 / 0.36, C5 317 / 0.42); 303 gradient 0.49; 101 and 303 a tall, dark, near-uniform face.
+3. East-face gullies on 101, 202, 303 an evenly spaced comb of short parallel streaks; C5's vary, C3's face has almost none.
+Author might rule the other way: widths 20-25 % short sit in a loose benchmark; 101 is one tall outlier; C5 does have face gullies; 42's section is close to C3's.
+Picture: `Tools/m03n/out/forms_gen/r3/cuesta.png`.
+
+## Eastern hills, try 3: send-back
+1. Seed 101: share 0.077, relief 103 m, below both references (C3 0.146 / 167, C5 0.101 / 130); a thin strip at the east edge.
+2. Roughness 23 / 22 / 24 m on 42, 202, 303 (C3 18, C5 11): ripple and ridge texture where the reference has broader lumps.
+3. Seeds 42 and 202: hills run the full height of the east edge; shares 0.17-0.18 on 42, 202, 303, above both references; C3's are in the south-east only, C5's a thin strip.
+4. Seed 202: short horizontal white streaks near x 3.4-3.6, y 3.4.
+Author might rule the other way: 101's strip is like C5's; the roughness reads as the same lumpy kind; the ring shows hills running on north and south; the streaks are a plot artefact.
+Picture: `Tools/m03n/out/forms_gen/r3/floor_east.png`.
+
+## Strike-valley floor, try 3: send-back
+1. Seeds 101, 202, 303: the green band is about 1.4-1.5 km across in the picture; 303's median 940 m and p10-p90 530-1130 m sit above C3 (860; 469-1130).
+2. No Seed reads as the C5 end (floor about 10 m, hills against the scarp foot); every Seed's median is 570 m or more, and the hills start 1.7-2.1 km from the crest (C5 820 m).
+3. Shape: every floor is a near-vertical band of constant width; C3's is a diagonal wedge following the NNE trend and narrowing north; the margin tilt does not show.
+4. Seeds 42, 101: a ragged, comb-like edge at the scarp foot (fingers 0.3-0.5 km); 42's floor broken into patches.
+5. Artefacts: horizontal lines on 202 near x 3.4, y 3.4; faint horizontal banding on 101.
+Author might rule the other way: 42, 101, 202 medians are inside 10-860 m; 303's 940 m is a lead; a vertical band is inside the loose benchmark; the fingers are a gully fan.
+Picture: `Tools/m03n/out/forms_gen/r3/floor_east.png`.
+
+## Cuesta, try 3: send-back
+1. Seeds 42 and 202: crest maxima 740 / 750 m (C3 913, C5 989); no pale summit blocks (C3 about 3.5 km north; C5 about 1.0 and 2.4 km).
+2. Scarp width 570-630 m on 202, 42, 303 (C3 740, C5 790): steep then flat, not steep then waning.
+3. Seed 101: gradient 0.52; 2 notches (C3 3, C5 4); the face a regular comb of dark teeth at about 100 m spacing.
+4. Horizontal banding on the dip slope (101 at y 2.2-2.7; 42 at y 1.6; 202 at y 1.8); possibly the row-wise along_crest interpolation (cause not checked).
+5. The crest bends as smooth, rounded S-curves of about 1 km wavelength (42, 101, 303); C3/C5 run near-straight with small angular steps and kinks.
+Author might rule the other way: crest heights sit inside the dial range; widths 15-25 % short are a lead; banding belongs to the valleys' grade; smooth bends still "bend along strike".
+Picture: `Tools/m03n/out/forms_gen/r3/cuesta.png`.
