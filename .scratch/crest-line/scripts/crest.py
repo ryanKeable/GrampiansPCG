@@ -1,5 +1,8 @@
 """The crest-line layer: a Seeded crest line with peaks and saddles, and a cuesta
 cross-section swept along it. Only the crest and its cross-section are built.
+The height trend along the crest (summit, fall north of it) shapes the crest and the ground
+within a few hundred metres of it; the far dip slope and the ground east of the cliff follow
+a slow level (the relief smoothed along y), so the summit can't tilt whole rows (try 4).
 
 Usage: python crest.py [seed ...]        (default: 42 101 202 303)
 Writes out/seed<N>.npz (z at 10 m, crest x per row, the placed peaks and saddles) and
@@ -14,7 +17,7 @@ import sys
 
 import numpy as np
 
-from common import OUT, running_mean
+from common import OUT
 
 N, CELL, SIZE = 400, 10.0, 4000.0
 MEAS = json.loads((OUT / "measure.json").read_text())
@@ -25,6 +28,15 @@ DROPS = np.array([d for d in MEAS["peak_saddle_drop_m"] if d >= 20.0])    # the 
 def softplus(v, w):
     """max(v, 0) with the corner rounded over about w metres."""
     return w * np.logaddexp(0, v / w)
+
+
+def slow(f, sigma=500.0):
+    """f(y) smoothed along y with a Gaussian (sigma in metres), at the Patch rows. f is evaluated
+    past both edges first, so the edges are not bent by padding."""
+    pad = int(np.ceil(3 * sigma / CELL))
+    ye = SIZE - (np.arange(-pad, N + pad) + 0.5) * CELL
+    g = np.exp(-0.5 * (np.arange(-pad, pad + 1) * CELL / sigma) ** 2)
+    return np.convolve(f(ye), g / g.sum(), mode="valid")
 
 
 def stream(seed, item):
@@ -84,9 +96,11 @@ def build(seed):
     trend, pk, a, i2 = crest_height(seed, y)
     rm = stream(seed, 4)                            # the peak shapes
     B = rm.uniform(0.4, 0.6) * np.median(DROPS)     # saddle level below the trend
-    ht = trend(y) - B                               # the swept ridge runs at saddle level
     r = stream(seed, 3)                             # the cross-section
-    base = 372 - 54 * y / SIZE                      # objective: low line 372 -> 318 m going north
+    def base_at(v):
+        return 372 - 54 * v / SIZE                  # objective: low line 372 -> 318 m going north
+
+    base = base_at(y)
     k = r.uniform(0.3, 2.5)                         # dip slope: 0.3 ~ plane (C5), 2.5 concave (C3)
     past = r.uniform(0, 300)                        # dip slope meets base level at or past the west edge
     wc_s, wc_n = r.uniform(450, 600), r.uniform(300, 400)   # cliff width, south/north (fit: C3)
@@ -97,11 +111,17 @@ def build(seed):
     Wc = wc_s + (wc_n - wc_s) * f
     tap = np.tan(np.radians(ap_s + (ap_n - ap_s) * f))
     Fl = fl_s + (fl_n - fl_s) * f
-    relief = np.maximum(ht - base, 20)
-    # try 3: the apron and the ground east of it follow the crest's height smoothed over 1.5 km,
-    # so a fast change in the trend (the summit) can't draw a line across the valley
-    rel_s = running_mean(relief, 151)
-    apron_h = np.minimum(rel_s * 0.5 * np.clip((ht - 550) / 350, 0, 1), relief - 20)  # fit: C3 S/N
+    def relief_at(v):
+        return np.maximum(trend(v) - B - base_at(v), 20)   # the swept ridge runs at saddle level
+
+    relief = relief_at(y)
+    # try 4: the trend (the summit and the fall north of it) shapes only the crest and the ground
+    # near it. The far dip slope, the apron and everything east of it follow a slow level: the
+    # relief smoothed along y (Gaussian, sigma 500 m). In try 3 the west dip slope took each row's
+    # whole relief, so the fall north of the summit tilted the whole slope at once and drew E-W
+    # seams where the fall starts and ends; and the apron's share used the raw trend.
+    rel_s = slow(relief_at)
+    apron_h = np.minimum(rel_s * 0.5 * np.clip((rel_s + base - 550) / 350, 0, 1), rel_s - 20)  # fit: C3 S/N
     cliff = relief - apron_h
 
     X = x[None, :]
@@ -110,12 +130,16 @@ def build(seed):
     Dw = (xc + past)[:, None]
     tw = np.clip(uc / Dw, 0, 1)
     gw = (np.exp(-k * tw) - np.exp(-k)) / (1 - np.exp(-k))
-    zw = base[:, None] + relief[:, None] * gw
+    near = np.exp(-(uc / 400.0) ** 2)               # the trend's own shape fades over ~400 m
+    zw = base[:, None] + (rel_s[:, None] + (relief - rel_s)[:, None] * near) * gw
     tc = np.clip(uc / Wc[:, None], 0, 1)
     s = tc * tc * (3 - 2 * tc)
     apron = apron_h[:, None]
     ua = np.maximum(uc - Wc[:, None], 0)
-    za = softplus(apron - tap[:, None] * ua, 15)
+    # try 4: scaled so it starts at exactly the apron height. In try 3 softplus added 15*ln2 =
+    # 10 m where the apron is low (the south), a step up at the crest on the east side that drew
+    # a thin lit N-S line along the crest.
+    za = softplus(apron - tap[:, None] * ua, 15) * apron / softplus(apron, 15)
     lenA = apron / tap[:, None]
     ue = softplus(ua - lenA - Fl[:, None], 60)
     ze = base[:, None] + cliff[:, None] * (1 - s) + za + rise * ue

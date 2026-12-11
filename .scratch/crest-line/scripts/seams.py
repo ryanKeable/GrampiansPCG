@@ -1,13 +1,14 @@
-"""Mark the E-W seams on try 3's Seeds (diagnosis only; the generator is not changed).
+"""Mark the E-W seams on a try's Seeds (diagnosis only; the generator is not changed).
 
-Usage: python seams.py
+Usage: python seams.py [tag]        (tag names the output, default try3; reads the current out/seed<N>.npz)
 A seam is a row where the shading changes along y in step across a wide run of columns, west
 or east of the crest. Score per row and side = mean of d(hillshade)/dy over that side's columns
 (signed, so only an in-step change scores). A row is marked if it scores in the top 1.5 % and over 2.5x the side's median.
-Writes out/seams_try3.png: plain hillshade, seams in yellow (west) and cyan (east),
+Writes out/seams_<tag>.png: plain hillshade, seams in yellow (west) and cyan (east),
 summit row as a dotted magenta line.
 """
 import json
+import sys
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -34,11 +35,11 @@ def seams(hs, xc, min_gap=8):
     return found
 
 
-def main():
+def main(tag):
     W, k = 520, 520 / 200
     img = Image.new("RGB", (4 * W + 50, W + 60), "white")
     dr = ImageDraw.Draw(img)
-    dr.text((10, 6), "Try 3 seams: yellow = west of the crest, cyan = east; dotted magenta = summit row. "
+    dr.text((10, 6), f"{tag} seams: yellow = west of the crest, cyan = east; dotted magenta = summit row. "
             "A seam = a row where the shading changes in step across the slope.", fill="black")
     log = {}
     for i, s in enumerate(SEEDS):
@@ -63,9 +64,9 @@ def main():
         img.paste(im, (ox, 45))
         dr.text((ox, 28), f"Seed {s}  (summit y {info['summit_y']:.0f} m)", fill="black")
         log[s] = [{"side": a, "y_m": round(4000 - (r + .5) * CELL), "score": round(b, 4)} for a, r, b in found]
-    img.save(OUT / "seams_try3.png")
+    img.save(OUT / f"seams_{tag}.png")
     print(json.dumps(log, indent=0))
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else "try3")
