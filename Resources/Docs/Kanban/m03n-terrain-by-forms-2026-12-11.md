@@ -41,6 +41,12 @@ The author: "B but update the terminology to better fit the new objective for th
 - **Where the generator's job ends:** the forms, at the scale the 10 m DEM shows. Finer sharpness may be added in Unreal (`unverified`).
 - **Grading:** a form grade (each form against the same form in the reference relief) and an overall grade (the whole Patch against C3 and C5). Both use the reference's picture and DEM as a loose benchmark.
 
+## Done (gap 3, settled: A)
+- Every form on the forms list has a form grade the author has signed.
+- Then the whole Patch has an overall grade the author has signed, on Seeds 42, 101, 202 and 303.
+- Both are judged on Python heights, as pictures beside C3 and C5.
+- Unreal is out of this milestone. It stays on `backlog-unreal-import-2026-12-11`.
+
 ## Ignore
 Everything in `_archive/m03-abandoned-2026-12-11/` and `Resources/Docs/_archive/`: the old engine (route C, `Tools/relief`), every earlier route, the M03R rebuild (`Tools/pgen`), the comparison sheet, the retro and lessons, the old forms list (`Schemas/landforms`), and every earlier measure, try and ruling made on them. Don't read, cite or compare against them unless the author asks.
 
@@ -103,10 +109,11 @@ Everything in `_archive/m03-abandoned-2026-12-11/` and `Resources/Docs/_archive/
      > - Approximate: a geology detail enters the model only if it changes a form the author would see. Trial to the next milestone close.
    - **A, apply it:** the author pastes it, or tells Claude to edit `CLAUDE.md` this once. Works: yes, because every session then starts from the new objective.
    - **B, leave `CLAUDE.md` as it is:** the run prompt tells the session to ignore those lines. Works: no, because every other session still reads the old pointers first.
-3. **Done.** What finished looks like for this milestone: for example, every form graded and signed, then the whole Patch on all four Seeds signed. Also where it ends: heights in Python, or in Mesh Terrain in Unreal.
-   - **A, ends at heights.** Done when every form has a form grade the author has signed, and then the whole Patch has an overall grade the author has signed, on Seeds 42, 101, 202 and 303 (Python heights, pictures beside C3 and C5). Unreal stays on `backlog-unreal-import-2026-12-11`. Works: yes, because the milestone stays on form, where the project stalled.
-   - **B, ends in Unreal.** As A, plus the four Seeds standing in Mesh Terrain in the editor. Works: yes, but it adds engine risk to a milestone about form.
+3. **Settled: A** (the author, 2026-12-11). See "Done".
 4. **Who grades a form.** The author by eye for every form, or the reviewer screening first with the author signing.
+   - **A, the reviewer screens, the author signs.** A fresh reviewer tries to disprove each form against the reference relief, and against `taste.md` if it is kept. Only what survives reaches the author, who signs every form. Works: yes, because the author sees fewer weak tries and still signs every form.
+   - **B, the author grades only the whole.** The reviewer passes or fails the forms. Works: no, because review numbers have passed work the author then rejected.
+   - **C, the author grades every form directly, with no screen.** Works: yes, but every weak try costs the author's time.
 5. **Try budget and stop.** How many tries a form gets before work stops and the author is told.
 6. **Taste record.** Keep `taste.md` for the reviewer? Its rows are the author's words about earlier terrain (straight crest, seismograph creek).
 7. **One session at a time.** Another session has open changes in `.scratch/clean-harness/` and in the M03R card's log. Is it still running?
