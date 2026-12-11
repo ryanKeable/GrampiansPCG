@@ -8,7 +8,6 @@ Methods:
   (Braun and Willett 2013, Geomorphology 180-181, 170-179).
 """
 
-import heapq
 from typing import Any
 
 import numpy as np
@@ -22,27 +21,72 @@ DD = np.array([1.4142135, 1, 1.4142135, 1, 1, 1.4142135, 1, 1.4142135])
 
 def fill(z: Arr, eps: float = 1e-4) -> Arr:
     """Priority flood from the edges; every cell drains to an edge afterwards."""
+    return np.asarray(_fill(np.ascontiguousarray(z, dtype=np.float64), eps), dtype=np.float64)
+
+
+@njit(cache=True)  # type: ignore[untyped-decorator]
+def _fill(z: Arr, eps: float) -> Arr:
     h, w = z.shape
     out = z.copy()
-    seen = np.zeros(z.shape, bool)
-    pq: list[tuple[float, int, int]] = []
+    seen = np.zeros((h, w), np.bool_)
+    cap = h * w + 1
+    hv = np.empty(cap)
+    hi = np.empty(cap, np.int64)
+    n = 0
     for r in range(h):
-        for c in (0, w - 1):
-            heapq.heappush(pq, (out[r, c], r, c))
-            seen[r, c] = True
-    for c in range(1, w - 1):
-        for r in (0, h - 1):
-            heapq.heappush(pq, (out[r, c], r, c))
-            seen[r, c] = True
-    while pq:
-        v, r, c = heapq.heappop(pq)
-        for k in range(8):
-            rr, cc = r + DR[k], c + DC[k]
+        for c in range(w):
+            if r == 0 or c == 0 or r == h - 1 or c == w - 1:
+                seen[r, c] = True
+                # push
+                k = n
+                n += 1
+                hv[k] = out[r, c]
+                hi[k] = r * w + c
+                while k > 0:
+                    p = (k - 1) // 2
+                    if hv[p] <= hv[k]:
+                        break
+                    hv[p], hv[k] = hv[k], hv[p]
+                    hi[p], hi[k] = hi[k], hi[p]
+                    k = p
+    while n > 0:
+        v = hv[0]
+        i = hi[0]
+        n -= 1
+        hv[0] = hv[n]
+        hi[0] = hi[n]
+        k = 0
+        while True:
+            a = 2 * k + 1
+            if a >= n:
+                break
+            b = a + 1
+            m = b if b < n and hv[b] < hv[a] else a
+            if hv[k] <= hv[m]:
+                break
+            hv[m], hv[k] = hv[k], hv[m]
+            hi[m], hi[k] = hi[k], hi[m]
+            k = m
+        r = i // w
+        c = i % w
+        for q in range(8):
+            rr = r + DR[q]
+            cc = c + DC[q]
             if 0 <= rr < h and 0 <= cc < w and not seen[rr, cc]:
                 seen[rr, cc] = True
                 if out[rr, cc] <= v:
                     out[rr, cc] = v + eps
-                heapq.heappush(pq, (out[rr, cc], rr, cc))
+                k = n
+                n += 1
+                hv[k] = out[rr, cc]
+                hi[k] = rr * w + cc
+                while k > 0:
+                    p = (k - 1) // 2
+                    if hv[p] <= hv[k]:
+                        break
+                    hv[p], hv[k] = hv[k], hv[p]
+                    hi[p], hi[k] = hi[k], hi[p]
+                    k = p
     return out
 
 
