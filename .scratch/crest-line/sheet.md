@@ -1,5 +1,18 @@
 # Crest line: the sheet (2026-12-11)
 
+## Try 4 (seams only; added after the author's "Fix it at the source")
+
+![Try 4, plain](out/try4_plain.png)
+
+| Seam | Try 4 |
+|---|---|
+| Thin N-S line along the south crest (the author's circles) | **Gone.** It was a 10 m step at the crest, from the apron's rounding (`out/check_seam2_south.png`) |
+| E-W edge at the summit row | **Weaker, not gone:** west scores down 34-59% (`out/seams_try3_vs_try4.md`) |
+| Short bright/dark pairs across the crest (42 y 1290, 202 y 460, 303 y 1000) | Unchanged. The peak-off check shows **they come from the narrow peak shapes**, not the sweep (`out/check_pairs_peaks_off.png`) |
+| Peak layouts, counts, summits | Identical to try 3 |
+
+Reviews 2 and 3 sent it back (`review-2.md`, `review-3.md`), so try 4 stops. No look send-back.
+
 **Result: fail at the try limit (3 of 3), unless you rule otherwise.** The fresh review sent the claim back (`review-1.md`). There is no fix, because a 4th try needs your say.
 
 **What the reviewer flagged for you first** (lines where you might rule the other way):
