@@ -40,10 +40,16 @@ def reach(form: str) -> set[str]:
 
 
 def nudge(v: object) -> object:
+    """A small change that keeps a dial valid (shares stay under 1): +1 for counts,
+    +5 % and a little for other numbers."""
     if isinstance(v, tuple):
-        return tuple(type(a)(a * 1.1 + 1) for a in v)
-    if isinstance(v, int | float):
-        return type(v)(v * 1.1 + 1)
+        return tuple(nudge(a) for a in v)
+    if isinstance(v, bool):
+        return v
+    if isinstance(v, int):
+        return v + 1
+    if isinstance(v, float):
+        return v * 1.05 + 0.01
     return v
 
 

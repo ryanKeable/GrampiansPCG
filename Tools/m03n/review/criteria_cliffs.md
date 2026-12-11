@@ -1,10 +1,10 @@
-# Review criteria: form grade, the cliffs (M03N, try 2)
+# Review criteria: form grade, the cliffs (M03N, try 3)
 
 The card: Resources/Docs/Kanban/m03n-terrain-by-forms-2026-12-11.md. The method: Resources/Docs/method-objective.md. Forms list and methods: Resources/Docs/Kanban/m03n-terrain-by-forms-2026-12-11--forms-and-methods.md.
 
 You grade one form against the same form in the reference relief (C3 and C5), on Seeds 42, 101, 202 and 303. The reference picture and DEM are a loose benchmark: the form must read as the same kind of form, in the same place in the west-to-east order and with the same connections, with its position, size and shape within the range C3 and C5 show. Numbers only diagnose; the pictures judge. Send back if any Seed's the cliffs would not pass as C3's or C5's the cliffs to someone who knows the reference, and say which Seed and what is wrong in a way the builder can act on.
 
-1. The picture Tools/m03n/out/forms_gen/r2/cliffs.png shows C3, C5 and the four Seeds with the form drawn on by the same script. Open it and Tools/m03n/out/forms_gen/r2/relief_set.png (whole Patches, same colours and light). For the reference alone: Tools/m03n/out/forms_ref/cliffs.png, Tools/m03n/out/ref_c3_c5.png, Tools/m03n/out/ref_ring.png (neighbouring cells).
-2. Measures for C3, C5 and each Seed: Tools/m03n/out/forms_gen/r2/measures.json, key "cliffs". A Seed far outside the C3-C5 range on a measure is a lead to check in the picture, not a fail by itself.
+1. The picture Tools/m03n/out/forms_gen/r3/cliffs.png shows C3, C5 and the four Seeds with the form drawn on by the same script. Open it and Tools/m03n/out/forms_gen/r3/relief_set.png (whole Patches, same colours and light). For the reference alone: Tools/m03n/out/forms_ref/cliffs.png, Tools/m03n/out/ref_c3_c5.png, Tools/m03n/out/ref_ring.png (neighbouring cells).
+2. Measures for C3, C5 and each Seed: Tools/m03n/out/forms_gen/r3/measures.json, key "cliffs". A Seed far outside the C3-C5 range on a measure is a lead to check in the picture, not a fail by itself.
 3. Specific to this form: Cliffs (ground over 45 degrees, red) sit at the top of the east face, mainly where the crest is high, and not scattered across other forms.
 4. The stamp on the picture names the commit and a heights hash; it must match the claim.

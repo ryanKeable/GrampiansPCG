@@ -27,21 +27,49 @@ Smaller features, each placed in a form above (call logged in the card):
 - The small knob in C3's south-east (one hill on a mapped fault): part of form 8.
 - The C5 east face's parallel gullies: part of form 4.
 
-## Step 3: one known method per form, and how it is graded
+## Step 3: one known method per form, and how it is graded (try 3)
 
-The generator is `Tools/m03n/gen.py` (try 2). Each form has its own dials (one dataclass per form), its own random stream (the Seed plus the form's number), a `draw_<form>` that takes only the Seed and that form's dials, and a `build_<form>`. `Tools/m03n/test_forms.py` changes each of the 48 dials in turn and checks that no other form's draws move. Every dial carries a note in the code: the C3 and C5 measure it spans, "fitted" (set so the Seeds' measure lands in the C3-C5 range) or "unsourced" (a modelling choice). The one shared step is stream power: it cuts every form at once (water crosses form boundaries), with strength set per form from each form's own dials. The order of building is the order above, with the connections the reference shows: the dip slope eases into the lowland, the scarp meets the floor, the floor is shaped around the creek, the hills rise from the floor's east edge.
+The generator is `Tools/m03n/gen.py` (try 3, the one change of method each form gets under card gap 5). Each form has its own dials (one dataclass per form), its own random stream (the Seed plus the form's number), a `draw_<form>` that takes only the Seed and that form's dials, and its own build function(s):
 
-| # | Form | Method | Evidence | Graded by |
-|---|---|---|---|---|
-| 1 | Western lowland | A plain at a base level, lower to the south and west, with rough texture (method `unverified`) | colluvium on the map | picture; lowland height and share |
-| 2 | Cuesta | Feature curve plus profile: a crest line (bearing, three-sine wander) with a cross-section (Génevaux et al. 2013); crest height in blocks between notches; a hard caprock band along the crest | west dip and east face [VRO]; Serra crest (map) | picture and cross-section beside C3/C5; crest height range, notches, dip gradient, asymmetry |
-| 3 | Cliffs | Wood's free face at the top of the scarp where the crest is high, with crag roughness; the band barely creeps | "Easterly facing cliffs" [VRO] | picture; over-45-degree share and where it sits |
-| 4 | Scarp and footslope | Wood's slope: free face, then a waning debris slope meeting the floor | "scree slopes on the east" [VRO] | cross-section; scarp drop, width, gradient |
-| 5 | Dip-slope valleys | Stream power (Braun and Willett 2013) with creep (Perron et al. 2009 sets the spacing), rock strength varied by joints and faults | pinnate streams perpendicular to the dip slope [VRO] | picture; spacing, median depth, deepest tenth |
-| 6 | Floor | Fill to a base level, rising 1.5 % away from the creek; its width is what the scarp leaves before the hills begin, so it can pinch out as in C5 (method `unverified`) | Silverband and alluvium (map); subsequent streams [VRO] | picture; floor width and height |
-| 7 | Creek | River first (Génevaux et al. 2013): a random-walk meander (Langbein and Leopold 1966) laid on the floor, carved 1-6 m | as above | picture with D8 flow on top; direction, sinuosity, incision |
-| 8 | Eastern hills | Fractal noise with a NNE grain, rising east from the floor's edge (Musgrave et al. 1989, citation `unverified`), kept below the crest, then cut by the same stream power | Major Mitchell / Glen Hills (map) | picture; relief and roughness |
+| Form | Build function(s) |
+|---|---|
+| cuesta | `build_cuesta`, then `along_crest` and `on_crest` |
+| cliffs | `build_cliffs` |
+| scarp | `scarp_rule`, `build_scarp_base` and `build_scarp` |
+| dip valleys | `build_valleys` |
+| floor | `build_floor_level` and `build_floor` |
+| creek | `build_creek` and `carve_creek` |
+| hills | `build_hills` |
+| lowland | `build_west` |
 
-**Plans compared by measuring.** Each change during the first build was judged on the four Seeds' measures (`Tools/m03n/table.py`) and the form pictures beside C3/C5, and is logged in the card. Examples: creep added for valley spacing (about 190 m to 390-500 m; C3/C5 375-556 m); creep kept off the intact dip surface (the dip slope's cross-section straightened on Seeds 42 and 101; 202 and 303 stay more peaked than C3/C5).
+`gen.CONNECTS` lists which forms each form's output feeds: the reference's connections, for example the scarp's base sets where the creek runs. `Tools/m03n/test_forms.py` changes each dial in turn and checks two things:
+- no other form's draws move;
+- no form's heights move except the dial's own form and the forms it connects to.
 
-**Not tried, listed.** A full landscape-evolution run on dipping layers (Tucker and Slingerland 1994) would make every form at once, which is the failure `method-objective.md` names; it is not used.
+Its result is in `Tools/m03n/out/test_forms.txt`. The connections are many, because the forms touch: the floor starts where the scarp ends. So "fixed alone" means a form's method and dials are its own; it does not mean its neighbours never move.
+
+Two helpers, each written for this project:
+- `slump.py` is rock that slumps to the angle its layer holds;
+- `network.py` is a stream tree grown up a slope.
+
+Status marks follow `Research/m03n-terrain-by-forms-2026-12-11--research-check.md`, where "unverified" means no quote was read this session. The tool and paper sources for the try-3 methods come from the earlier notes `Research/m03-terrain-modelling-2026-11-11--procgen-relief-methods.md` and `--network-first-terrain.md`. They were not re-read this session, so they are `unverified` here too.
+
+| # | Form | Method (try 3) | Source, status | Evidence | Graded by |
+|---|---|---|---|---|---|
+| 1 | Western lowland | **Stopped after try 2** (gap 5: the research names no method). Try 2's plain is kept: base level, lower to the south and west, rough texture. Its dial range was corrected to the measured lowland height (270-330 m; try 2 had 180-250) | none (`unverified`) | colluvium on the map | picture; lowland height and share |
+| 2 | Cuesta | Crest as a feature curve: a straight line at the bearing plus noise bends. The ridge is built across the straight line, then laid along the bent one, fading by 3 km east. A bedding surface (the top of the hard layer) dips west through the crest | Génevaux et al. 2013 (citation checked; method details `unverified`) | west dip and east face [VRO]; Serra crest (map) | picture and cross-section; crest height range, wander, notches, dip gradient |
+| 3 | Cliffs | The hard cap's thickness along strike: thick where the crest is high, thinned in joint blocks (a Voronoi map). The cap holds a free face of 65 degrees | strata hardness: Houdini "Strata Erodability", World Machine "Hardness Mask", Jakó and Tóth 2011 (all `unverified` this session) | "Easterly facing cliffs" [VRO] | picture; over-45-degree share and where it sits |
+| 4 | Scarp and footslope | Rock slumps to the angle its layer holds. The surface is solved as the steady state of talus slumping, by a shortest-path pass from the creek: the cap is a free face; the soft rock below eases from 0.45-0.6 to 0.06 near the base (Wood's waning slope); alluvium at the base is nearly flat. Running water then cuts gullies in the soft face, which slumps again with each place keeping its first angle | World Machine Thermal Erosion "repose angle"; Houdini strata ramp; Jakó and Tóth 2011; Wood 1942 (all `unverified`) | "scree slopes on the east" [VRO] | cross-section; scarp drop, width, gradient |
+| 5 | Dip-slope valleys | A stream tree grows from outlets along the dip slope's foot, up to 70 m short of the crest: tips wander, sometimes split, and keep a gap from other trees. Channel depth grows with the nodes upstream. The slope is cut to the steady slope rising from the channels at the valley-side angle, then softened | Kelley et al. 1988; Génevaux et al. 2013 (`unverified`) | pinnate streams perpendicular to the dip slope [VRO] | picture; spacing, median depth, deepest tenth |
+| 6 | Floor | River first: alluvium laid around the creek, rising 1.5 % away from it. Its width is the scarp's alluvium band, and it pinches out where that is thin (C5) | Génevaux et al. 2013 (`unverified`) | Silverband and alluvium (map) | picture; floor width and height |
+| 7 | Creek | Sine-generated curve: direction angle = w sin(2 pi s / M), with w and M wobbling a little along the channel. Laid at the scarp's base line, with a flat bed 1-6 m below the floor and banks under 45 degrees | Langbein and Leopold 1966 (**checked**: "direction angles are sine functions of channel distance") | as above | picture with D8 flow; direction, sinuosity, incision |
+| 8 | Eastern hills | Ridged noise grained NNE (Musgrave's ridged multifractal), rising east from an irregular margin at 3.0-3.5 km (or from the creek where it runs further east). Then cut by stream power and creep on the hills alone | Musgrave et al. 1989 (`unverified`); Braun and Willett 2013 (`unverified`); Culling 1960 (`unverified`) | Major Mitchell / Glen Hills (map) | picture; relief and roughness |
+
+**Plans compared by measuring.** Each try-3 change was judged on the four Seeds' measures (`Tools/m03n/measures.py`) and the whole Patch beside C3/C5. The main calls are in the card's Log.
+
+**Not fixed from the plan review (try 2), listed:**
+- C5's broad, dissected east slope is still filed under the scarp, not a form of its own.
+- C5's west straight valley and the small hill at 1.5 km / 1.5 km are not placed.
+- The lowland has no share in the step-2 table.
+
+**Not tried, listed.** A full landscape-evolution run on dipping layers (Tucker and Slingerland 1994) would make every form at once, which is the failure `method-objective.md` names. The slumping solver is used inside the ridge only, with each form's dials kept separate.
