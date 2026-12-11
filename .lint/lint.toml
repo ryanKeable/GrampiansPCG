@@ -1,10 +1,11 @@
 # Lint scope for PGen (clean-harness ticket 19). New code only: the old Tools/ folders are
 # excluded until the comparison step decides what survives (map: "ignore the current code").
 # The generator package is Tools/pgen/; its own ruff.toml adds the Seed ban.
-# Set mypy_python here once the generator has its own environment (card: generator lockfile).
+# mypy reads NumPy's types from the generator's own environment (S17, Tools/pgen/requirements.lock).
 
 [python]
 paths = ["Tools/"]
+mypy_python = ".pgen-venv/Scripts/python.exe"
 exclude = ["Tools/.venv/", "Tools/calibrate/", "Tools/data/", "Tools/erosion/", "Tools/forces/", "Tools/gen/", "Tools/landforms/", "Tools/relief/", "Tools/ridges/", "Tools/unreal/", "Tools/dem_stats.py"]
 
 [docs]

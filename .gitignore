@@ -97,6 +97,7 @@ __pycache__/
 
 # lint-base
 .lint-venv/
+.pgen-venv/
 .lint-cache/
 .lint/trial-log.csv
 
