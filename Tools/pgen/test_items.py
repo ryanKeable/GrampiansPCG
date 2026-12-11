@@ -7,24 +7,25 @@ from pathlib import Path
 
 import numpy as np
 
-from . import crest, streams, sweep
+from . import crest, streams, sweep, valley
 from .shape import F
-from .sweep import Dials
+from .valley import Dials
 
 SEEDS = (42, 101, 202, 303)
-ITEMS = ("crest", "sweep")
+ITEMS = ("crest", "sweep", "valley")
 SHARED = {"shape", "streams"}
 
 
 def terms(seed: int, dials: Dials) -> tuple[F, F]:
     """(the sweep's term, the peaks' term), as generate() puts them together."""
     ln = crest.line(seed)
+    vl = valley.line(seed, dials)
 
     def ridge(v: F) -> F:
         out: F = ln.trend(v) - ln.B
         return out
 
-    return sweep.sweep(seed, dials, ln.xc, ridge)[0], crest.peaks(ln)
+    return sweep.sweep(seed, ln.xc, ridge, vl.xv, vl.low)[0], crest.peaks(ln)
 
 
 def with_stream(name: str, seed: int, dials: Dials) -> tuple[F, F]:
@@ -40,7 +41,8 @@ def with_stream(name: str, seed: int, dials: Dials) -> tuple[F, F]:
 def test_locality() -> None:
     """A changed stream or dial moves its own item's term and its dependents' only. The sweep
     reads the crest line, so a crest stream may move it; but the sweep never reads the peaks'
-    east width, so crest.peak_east moves the peaks' term alone."""
+    east width, so crest.peak_east moves the peaks' term alone. The valley line's stream and dials
+    move the sweep only."""
     for seed in SEEDS:
         d = Dials()
         s0, p0 = terms(seed, d)
@@ -48,6 +50,8 @@ def test_locality() -> None:
         assert np.array_equal(p0, p1) and not np.array_equal(s0, s1), seed
         s1, p1 = with_stream("crest.peak_east", seed, d)
         assert np.array_equal(s0, s1) and not np.array_equal(p0, p1), seed
+        s1, p1 = with_stream("valley.line", seed, d)
+        assert np.array_equal(p0, p1) and not np.array_equal(s0, s1), seed
         s1, p1 = terms(seed, Dials(base_south=360.0, base_north=300.0))
         assert np.array_equal(p0, p1) and not np.array_equal(s0, s1), seed
 

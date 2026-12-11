@@ -1,14 +1,15 @@
 """The Patch generator: layers of feature lines (the comparison step, 2026-12-11).
 
-One pure entry: generate(seed, dials) -> heights. Items today: the crest line (crest.py) and the
-sweep (sweep.py). This is the only place items are put together (COMPOSITION.md).
+One pure entry: generate(seed, dials) -> heights. Items today: the crest line (crest.py), the
+valley line (valley.py) and the sweep (sweep.py). This is the only place items are put together
+(COMPOSITION.md).
 """
 
 from typing import Any, NamedTuple
 
-from . import crest, sweep
+from . import crest, sweep, valley
 from .shape import F, Y
-from .sweep import Dials
+from .valley import Dials
 
 __all__ = ["Crest", "Dials", "build", "generate"]
 
@@ -22,14 +23,15 @@ class Crest(NamedTuple):
 
 def build(seed: int, dials: Dials | None = None) -> Crest:
     ln = crest.line(seed)
+    vl = valley.line(seed, dials or Dials())
 
     def ridge(v: F) -> F:
         out: F = ln.trend(v) - ln.B
         return out
 
-    zs, info = sweep.sweep(seed, dials or Dials(), ln.xc, ridge)
+    zs, info = sweep.sweep(seed, ln.xc, ridge, vl.xv, vl.low)
     z = zs + crest.peaks(ln)
-    return Crest(z, ln.xc, ln.trend(Y), {"seed": seed, **ln.info, **info})
+    return Crest(z, ln.xc, ln.trend(Y), {"seed": seed, **ln.info, **vl.info, **info})
 
 
 def generate(seed: int, dials: Dials | None = None) -> F:
