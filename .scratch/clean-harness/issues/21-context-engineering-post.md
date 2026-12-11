@@ -1,10 +1,10 @@
 # Context-engineering post: fit against the installed harness
 
 Type: analysis
-Status: open (fit done and reviewed 2026-12-11: reviews 1-2 sent back and fixed, review 3 no fault; author answered 4 questions; /doctor tried and recorded 2026-12-11; open for the ledger entries)
+Status: closed (2026-12-11, author: "We should finish 21 then", go-ahead `.claude/go-ahead/2026-12-11-close-ticket-21.md`). Fit reviewed (reviews 1-2 sent back and fixed, review 3 no fault); author answered 4 questions; /doctor recorded; ledger rows added as P14-P18
 judge: check (a fresh reviewer tries to disprove the fit calls; the author answers the questions)
 Blocked by: nothing
-Feeds: ticket 22 (project CLAUDE.md and memory; its step 3 takes 21's accepted points); the ledger (P12-P16)
+Feeds: ticket 22 (project CLAUDE.md and memory; its step 3 takes 21's accepted points); the ledger (P14-P18; numbered P12-P16 here before the ledger's own P12 and P13 were found)
 
 ## Question
 
@@ -77,11 +77,11 @@ These are live in what a PGen session loads today. Each one was in this session'
 
 | # | Recommendation | Rows |
 |---|---|---|
-| P12 | Install 08's project `CLAUDE.md` and memory pruning as one step before more PGen work; they remove C1-C3. **Already ticket 22** (written by another session 2026-12-11, blocked by 20); 21 adds only the case for landing it early | 2, 3, 4 |
-| P13 | Before it lands, cut 08's project l.33, l.24 and the LFS half of l.30 (stated in the repo already); move l.14-16 (Pictures) behind a pointer | 13, 19, 20 |
-| P14 | Where a hook carries a rule, the prose half goes (global l.19 second sentence; l.6 last sentence if C4 keeps the hook) | 14 |
-| P15 | Restore the ue-cpp skills' upstream `references/` files (MIT; record in `ue-cpp-SOURCES.md`) | 23 |
-| P16 | A shorter go-ahead for analysis and doc work | 22 |
+| P14 | Install 08's project `CLAUDE.md` and memory pruning as one step before more PGen work; they remove C1-C3. **Already ticket 22** (written by another session 2026-12-11, blocked by 20); 21 adds only the case for landing it early | 2, 3, 4 |
+| P15 | Before it lands, cut 08's project l.33, l.24 and the LFS half of l.30 (stated in the repo already); move l.14-16 (Pictures) behind a pointer | 13, 19, 20 |
+| P16 | Where a hook carries a rule, the prose half goes (global l.19 second sentence; l.6 last sentence if C4 keeps the hook) | 14 |
+| P17 | Restore the ue-cpp skills' upstream `references/` files (MIT; record in `ue-cpp-SOURCES.md`) | 23 |
+| P18 | A shorter go-ahead for analysis and doc work | 22 |
 
 ## Questions for the author (one at a time, after the review)
 
@@ -94,13 +94,13 @@ These are live in what a PGen session loads today. Each one was in this session'
 
 | Q | Answer (as chosen) | What it does |
 |---|---|---|
-| 1. Ticket 22 before or after 20 | "Wait for 20" | 22 keeps its order. C1-C3 stay live until 22 lands; 21's accepted CLAUDE.md points (P13) go in through 22's step 3 |
+| 1. Ticket 22 before or after 20 | "Wait for 20" | 22 keeps its order. C1-C3 stay live until 22 lands; 21's accepted CLAUDE.md points (P15) go in through 22's step 3 |
 | 2. "(Recommended)" | "Lift the ban" | Delete the last sentence of global `CLAUDE.md:6` (through `rule-carrier`, D15) and the `no-recommended` hook plus its registration in `~/.claude/settings.json`. Removes C4 and half of C5. Not done yet: changes to the installed harness are out of this ticket's scope (go-ahead page §7) |
 | 3. Shorter go-ahead | "Shorter for analysis" | Analysis and doc work get a 5-part page: your words, method, who judges, out of scope, reviews. A change to the global `go-ahead` skill; not done yet, same reason |
 | 4. `/doctor` | "Try it once" | The author types `/doctor` in a PGen session; the result is recorded against rows 3, 19, 20 and 23. Done 2026-12-11; see "/doctor result" below |
 | 5. Row 17, the look screen (asked in another session, pasted in) | "I dont mind allowing claude to verify my taste first, if it fails i become the judge", clarified as "Claude screens; you still sign" | Built 2026-12-11 (go-ahead `.claude/go-ahead/2026-12-11-look-screen.md`): `claim-review` SKILL.md steps 2 and 4 and checklist; `brief.py review --taste` with 6 tests (4 fail on the old script); `Resources/Docs/taste.md` (4 rows after the author cut the 3 compare-method rows; the author's words verbatim by script, no verdict column; two claim-reviews sent back restated verdicts that added words); the PGen `.claude/go-ahead.md` names the file; ledger D14 amended |
 
-Ledger rows to add (another session was editing the ledger and map on 2026-12-11, so they are listed here first): **P12** is ticket 22, unchanged. **P13** goes to 22's step 3. **P14** is now Decided for the "(Recommended)" half: Q2 lifts the ban and deletes the hook. The `CLAUDE.md:19` half stays Proposed. **P15** stays Proposed. **P16** is Decided (Q3).
+Ledger rows, added 2026-12-11 at the close. The ledger already held a P12 (rule probe) and a P13 (load budget) from 08, so this ticket's rows are **P14-P18** there: **P14** is ticket 22 (Decided, Q1; 20 has closed). **P15** goes to 22's step 3 (Proposed). **P16** is Decided for the "(Recommended)" half (Q2 lifts the ban and deletes the hook); the `CLAUDE.md:19` half stays Proposed. **P17** stays Proposed. **P18** is Decided (Q3).
 
 ## /doctor result (Q4)
 
@@ -142,10 +142,16 @@ Not checked by `/doctor`: which prompt hook adds about 300 est. tokens to every 
   4. Row 2 called `CLAUDE.md:14` M03-only.
   All fixed: rows 27-30 added; 3 and 19 are now "fits"; 10 cites the live file and `verified-gate`; 22 names `go-ahead`; row 2's l.14 claim dropped. Recount by script: 30 rows, 12 / 9 / 2 / 6 / 1, every quote found in `page.txt`. The reviewer could not disprove the quotes, the line numbers, C1-C6, C9 or the memory quotes.
   One deviation from the skill: the brief's list of untracked files was cut by hand to the ticket's own file and named neighbours.
-- **Review 2 (2026-12-11, fresh `reviewer` on sonnet): send-back, one fault.** C6 and P13 cited 08's l.32, which is the heading `## Files and board`; the docs line is l.33. Fixed. A script listed every 08-file line the ticket cites next to that line's text, and all match. Nothing else disproved: the 30 rows, the 12 / 9 / 2 / 6 / 1 counts, the live and global `CLAUDE.md` lines, C1, C2 and C5.
+- **Review 2 (2026-12-11, fresh `reviewer` on sonnet): send-back, one fault.** C6 and P13 (now P15) cited 08's l.32, which is the heading `## Files and board`; the docs line is l.33. Fixed. A script listed every 08-file line the ticket cites next to that line's text, and all match. Nothing else disproved: the 30 rows, the 12 / 9 / 2 / 6 / 1 counts, the live and global `CLAUDE.md` lines, C1, C2 and C5.
   It noted these as possible author rulings, not faults: row 9 (examples in skills, not only `CLAUDE.md:6`), row 25 (the DEM is an analogy for the post's mockup), row 10 (a loose match), row 17 (could be n/a, since rubric reviewers aren't installed).
 - **Review 3 (2026-12-11, fresh `reviewer` on sonnet): no fault found.** Every 08-file citation matches its line; recount 30 rows, 12 / 9 / 2 / 6 / 1. Scope was the fix only: the live `CLAUDE.md` lines, quotes and fit calls were last checked in review 2.
 - **Look screen claim-reviews (2026-12-11, fresh `reviewer` on sonnet each).**
   - Review 1, send-back: verdict labels were Claude's reading; taste pictures resolved only from the repo root; "reviewer only" is prose. The first two were fixed (2 new tests, 8 of 8 pass, 5 fail on the old script); the third is left to the author.
   - Review 2, send-back: the restatement column added words ("than Y", "sharper") and the notes steered row 1. Fixed by removing the column and cutting the notes to provenance.
   - Review 3: **no fault found**. Open for the author: whether rows 5-7 (how to compare) count as taste; forms 1-5 sign-off before they enter the record.
+  - Answered 2026-12-11. Rows 5-7: the author cut them ("cut"; see `Resources/Docs/taste.md`). Forms 1-5, the author: "I can't really judge whether the heightfields look correct taste wise. I can only point out perceived discrepancies", then "Which I have done in the past and the changes have reflected that and got us closer to target". Forms 1-5 stay out of the taste record as accepted shapes; a signed pass means no discrepancy seen (ledger D14 note).
+
+## Log
+
+- 2026-12-11: **closed** (author: "We should finish 21 then"; go-ahead `.claude/go-ahead/2026-12-11-close-ticket-21.md`, author: "Yes"). Ledger rows P14-P18 added, renumbered past the ledger's P12 and P13; D14 note added; taste record and comparison-step card updated.
+- 2026-12-11: **close review (`claim-review`, fresh `reviewer` on sonnet): no fault found.** It checked P14-P18 against the page, every P number in 21, 22 and the map, the quotes against the prompt log, and the scope. Noted for the author, not faults: `.claude/go-ahead/2026-12-11-ticket-22.md` still uses 21's old numbers (P12-P16); `map.md`'s ticket 22 line and 22's own "Blocked by" still say blocked by 20. Both are left to ticket 22's session.

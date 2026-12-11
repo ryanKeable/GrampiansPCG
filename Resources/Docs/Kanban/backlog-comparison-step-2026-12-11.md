@@ -20,7 +20,7 @@ The first effort after the clean-harness map (closed 2026-12-11). Moved from the
 
 - [04's plan](../../../.scratch/clean-harness/issues/04-reverse-engineering-plan.md) against the current engine, and the code against 02's prototypes P1-P3 and their hypothesis (form 6 failed from the old engine's set-up, the author's instinct).
 - Test 15 (uplift inversion, a layered engine) and test 16 (StyleDEM, a single model): proposed; the author picks whether either runs. Method and risks: [03's research doc](../Research/clean-harness-2026-12-08--inverse-procedural-terrain.md).
-- "Tools in concert, unpacked and reapplied": find what made forms 1-5 work; their passed shapes are the reference.
+- "Tools in concert, unpacked and reapplied": find what made forms 1-5 work; their passed shapes are the reference. "Passed" means the discrepancies the author named were fixed. The author, 2026-12-11: "I can't really judge whether the heightfields look correct taste wise. I can only point out perceived discrepancies", then "Which I have done in the past and the changes have reflected that and got us closer to target".
 - 03's stamping verdict; session 07's dead-code finding (does code from failed methods feed the periodic shapes?).
 - **Not yet specified, owned here:** the engine shape (layers or one model, and how Seeds vary; may reopen what "a form" means) and the generator's own architecture. Decide them before the generator-layout card is built.
 
