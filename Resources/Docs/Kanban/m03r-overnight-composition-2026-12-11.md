@@ -27,8 +27,8 @@ Started 2026-12-11 about 21:20 Melbourne time (10:20 UTC). The author is asleep 
 - Decisions for the author are short and say which option works: [q-c6e22f: "Where is my short actionable decisions ?"]; [q-65b7b5: "Ok if B was right all along why was I asked?"]. So: don't ask what the evidence settles.
 - Judge the whole, not code steps: [q-3299ec: "It's so hard to tell without the rest of the process in place"]. So: one whole-Patch sheet in the morning.
 - Momentum: [q-e5803a: "I want to keep moving rhe code forward"]. Process loops cost the author: [q-23ad99: "My god the circle jerk off bullshit I've had to deal with with this project."]. So: few reviews, no menus.
-- Both earlier bases were hand-drawn: [q-06e7e9: "We also built good base form with the original 1-5 , what is the difference?"]. So: the old forms are reference; the new start is chosen by the pillars.
-- Not for this card: [q-843b1a: "What decides the directional flow of a valley and why does c5/3 have more saddles?"] (answered in chat: downhill along the beds' tilt; the erosion step should make this happen, not a drawn turn); [q-4b0276: "B and note the mistakes for review at close of session"] (the M03R card's close list); [q-80b87c: "Read C:\Users\minion\AppData\Local\Temp\claude\s\156255539155\scratchpad\rebuild-prompt.txt and follow it as your starting brief."] (the earlier start of session d8e7b40a).
+- The start is open: [q-06e7e9: "We also built good base form with the original 1-5 , what is the difference?"] and [q-aec039: "Are you meant to build the base off dice rolls too or evidence based randomisation?"]. So: choose the start (old forms 1-5, `pgen` layers 1-2, or a layered rock base) by the pillars, and show which of its values come from evidence.
+- Not for this card: [q-843b1a: "What decides the directional flow of a valley and why does c5/3 have more saddles?"] (session d8e7b40a's answer, not checked: downhill along the beds' tilt, so valleys should come from erosion, not a drawn turn); [q-4b0276: "B and note the mistakes for review at close of session"] (the M03R card's close list); [q-80b87c: "Read C:\Users\minion\AppData\Local\Temp\claude\s\156255539155\scratchpad\rebuild-prompt.txt and follow it as your starting brief."] (the earlier start of session d8e7b40a).
 
 ## The two pillars (when in doubt, go back to these)
 1. **The objective:** `.scratch/clean-harness/assets/02-objective.md`, with the rulings in the M03R card's "Settled" section (`m03r-generator-rebuild-2026-12-11.md`). Seeds 42, 101, 202, 303; judged beside C3 and C5 at 20 m.
@@ -49,7 +49,7 @@ Started 2026-12-11 about 21:20 Melbourne time (10:20 UTC). The author is asleep 
 
 Tools in reach: Landlab 2.11 in `Tools/.venv` (MIT: `LithoLayers`, `StreamPowerEroder`, `SpaceLargeScaleEroder`, `PriorityFloodFlowRouter`, `LinearDiffuser`, `ChiFinder`). Noise and talus slumping are short NumPy code. An RTX 3060 GPU is present.
 
-The start: the large shape is `Tools/pgen/` layers 1-2 (crest, cross-section, creek; commit dd39602). Leave out today's dip-valley item (`dips.py`): valleys must come from the erosion. Old forms 1-5 in `Tools/relief/` are reference only (frozen). If the evidence says start differently, say why on the log.
+The start, chosen by the pillars (log the choice and why): the candidates are the old forms 1-5 in `Tools/relief/` (the author: "good base form"; run them, don't edit them), `Tools/pgen/` layers 1-2 (crest, cross-section, creek; dd39602), or a layered rock base built under the pipeline's step 1. Whichever you pick, list which of its values are measured and which are drawn by chance. Session d8e7b40a's call, which you may overturn with evidence: leave out the hand-drawn dip valleys (`dips.py`, today's three failed tries), because of [q-fa9345: "randomly generated on chance rather than randomized off geological rules"].
 
 ## Read before building (the newest source wins)
 - Why earlier tries failed: `Resources/Docs/Retro/m03-lessons.md` (1, 16-23, 28 above all). Route A (Landlab): a smooth start, made-up K, a small grid, and maybe single-direction routing. Test 15 (`backlog-test15-solver-recheck-2026-12-11.md`): the solver didn't hold C3; no cliff from stream power alone.
@@ -58,17 +58,17 @@ The start: the large shape is `Tools/pgen/` layers 1-2 (crest, cross-section, cr
 - The board: the M03R card's log (today's tries and their send-backs).
 
 ## Done (what the author sees in the morning)
-- **One sheet:** `.scratch/overnight/out/final_plain.png`, plus `_highlight` and `_contours`, from `Tools/compare/sheet.py` (`--old data/yardstick/run1`): C3, C5, the old engine and the new, all four Seeds, 20 m.
+- **One sheet:** `.scratch/overnight/out/final_plain.png` from `Tools/compare/sheet.py` (`--old data/yardstick/run1`): C3, C5 and the new composition on all four Seeds, at 20 m. The sheet also shows the old engine, which the M03R "Done" line compares against.
 - **A morning note** at the top of this card, at most 10 lines: what ran, a `Try this:` line, what failed, each call made overnight, and the first decision for the author (the choice, the options, how to reply).
 - **Always a composition:** if the erosion route fails, still render the best composition reached, labelled with what failed and why. A sheet the author can judge beats an unfinished perfect one.
 
 ## Self-management
 - **Times (Melbourne):** building stops by 05:30. Sheet, review and morning note done by 07:00. Before any run over a minute, log on this card what it is and how long it will take.
-- **No author until morning.** Where a go-ahead page would ask, decide by the two pillars. Write one log line each (the call, the evidence) and list them in the morning note. Write the go-ahead page for the record (`.claude/go-ahead/2026-12-11-overnight-composition.md`). The author's message [q-2216d7: "I'm going to bed and I'd like to see a final composition in the morning to judge on"] approves this run, within this card's scope.
-- **Tries:** each pipeline step gets at most 3 tries, each with one new outside check. Two tries with no visible change: change method per the research, or stop that step, log it, and go on with the next. Check a cause before building on it.
+- **No author until morning.** The author asked for a session with "the ability to manage itself". Where you would ask, decide by the two pillars instead. Write one log line each (the call, the evidence) and list them in the morning note. No go-ahead page: the morning sheet is what the author judges, and the author works back from there.
+- **No loops:** two tries at one step with no visible change means change method per the research, or log it and move on. Check a cause before building on it.
 - **Look before you claim:** read every sheet you render before writing about it.
-- **Reviews (keep subagent use low; lesson 10):** one `reviewer` check of the C3 or source numbers you set values from, before you build on them. One `claim-review` with the taste screen (`--taste Resources/Docs/taste.md`) on the final sheet. Return results as is; put send-backs in the morning note. At most 4 reviewer runs overnight.
-- **Git:** new branch `overnight-composition` from `crest-line`. Commit by path; the lint hook must pass; never `--no-verify`. No push.
+- **Reviews (two at most):** one `reviewer` check of the C3 or source numbers you set values from, before you build on them, and one `claim-review` with the taste screen (`--taste Resources/Docs/taste.md`) on the final sheet. Return the results as is; put send-backs in the morning note.
+- **Git:** commit by path on a new branch `overnight-composition` from `crest-line`, so the morning can see every step; the lint hook must pass; never `--no-verify`. No push.
 - **Licences:** record each library and any copied code. MIT and similar are fine. GPL code may be read only. Nothing research-only ships.
 
 ## Don't touch
