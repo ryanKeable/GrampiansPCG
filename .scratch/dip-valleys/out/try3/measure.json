@@ -1,0 +1,104 @@
+{
+ "42": {
+  "heads_y": [
+   16.0,
+   594.0,
+   1148.0,
+   1680.0,
+   2496.0,
+   3250.0,
+   3700.0
+  ],
+  "deepest_cut_m": 50.7,
+  "pit_max_m_with": 0.0,
+  "pit_max_m_without": 0.0,
+  "pit_area_over_1m_ha_with": 0.0,
+  "pit_area_over_1m_ha_without": 0.0,
+  "pit_max_m_dips_on_plane": 0.0,
+  "pit_max_m_dips_on_20m_per_km_plane": 15.52,
+  "pit_max_m_dips_on_flat": 35.8,
+  "heads_in_patch_spacing_cv": 0.21,
+  "valleys_600m_west_y": [
+   3690.0,
+   2290.0,
+   1110.0
+  ],
+  "spacing_cv": null
+ },
+ "101": {
+  "heads_y": [
+   -350.0,
+   301.0,
+   1165.0,
+   1896.0,
+   2515.0,
+   3028.0,
+   3724.0
+  ],
+  "deepest_cut_m": 36.7,
+  "pit_max_m_with": 0.0,
+  "pit_max_m_without": 0.0,
+  "pit_area_over_1m_ha_with": 0.0,
+  "pit_area_over_1m_ha_without": 0.0,
+  "pit_max_m_dips_on_plane": 0.0,
+  "pit_max_m_dips_on_20m_per_km_plane": 8.91,
+  "pit_max_m_dips_on_flat": 26.74,
+  "heads_in_patch_spacing_cv": 0.17,
+  "valleys_600m_west_y": [
+   3590.0,
+   2570.0,
+   2250.0,
+   1410.0
+  ],
+  "spacing_cv": 0.41
+ },
+ "202": {
+  "heads_y": [
+   57.0,
+   649.0,
+   1462.0,
+   2299.0,
+   2876.0,
+   3409.0,
+   3737.0
+  ],
+  "deepest_cut_m": 42.9,
+  "pit_max_m_with": 0.0,
+  "pit_max_m_without": 0.0,
+  "pit_area_over_1m_ha_with": 0.0,
+  "pit_area_over_1m_ha_without": 0.0,
+  "pit_max_m_dips_on_plane": 0.44,
+  "pit_max_m_dips_on_20m_per_km_plane": 12.77,
+  "pit_max_m_dips_on_flat": 33.75,
+  "heads_in_patch_spacing_cv": 0.28,
+  "valleys_600m_west_y": [
+   2850.0,
+   1590.0,
+   690.0
+  ],
+  "spacing_cv": null
+ },
+ "303": {
+  "heads_y": [
+   30.0,
+   746.0,
+   1580.0,
+   2739.0,
+   4006.0
+  ],
+  "deepest_cut_m": 53.6,
+  "pit_max_m_with": 0.0,
+  "pit_max_m_without": 0.0,
+  "pit_area_over_1m_ha_with": 0.0,
+  "pit_area_over_1m_ha_without": 0.0,
+  "pit_max_m_dips_on_plane": 0.0,
+  "pit_max_m_dips_on_20m_per_km_plane": 20.44,
+  "pit_max_m_dips_on_flat": 39.86,
+  "heads_in_patch_spacing_cv": 0.21,
+  "valleys_600m_west_y": [
+   1490.0,
+   550.0
+  ],
+  "spacing_cv": null
+ }
+}

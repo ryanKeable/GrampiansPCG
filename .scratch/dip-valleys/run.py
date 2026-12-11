@@ -66,13 +66,19 @@ for s in (42, 101, 202, 303):
     zd = dips.term(s, ln.xc, ln.pk)[0]
     f1, f0 = fill(z), fill(z - zd)
     # harder case: the dips alone on a plane falling west at 80 m/km (gentler than any dip slope here)
-    fp = fill(zd + 0.08 * (np.arange(400) * 10.0)[None, :])
+    plane = (np.arange(400) * 10.0)[None, :]
+    fp, fp20, fp0 = fill(zd + 0.08 * plane), fill(zd + 0.02 * plane), fill(zd)
     ys, cv = spacing(z, xc)
+    hd = np.array([h for h in info["dip_heads_y"] if 0 <= h <= 4000]); hg = np.diff(hd)
+    hcv = round(float(hg.std() / hg.mean()), 2) if len(hg) > 1 else None
     res[s] = {"heads_y": info["dip_heads_y"], "deepest_cut_m": round(float(-zd.min()), 1),
               "pit_max_m_with": round(float(f1.max()), 2), "pit_max_m_without": round(float(f0.max()), 2),
               "pit_area_over_1m_ha_with": round(float((f1 > 1).sum() * 0.01), 2),
               "pit_area_over_1m_ha_without": round(float((f0 > 1).sum() * 0.01), 2),
               "pit_max_m_dips_on_plane": round(float(fp.max()), 2),
+              "pit_max_m_dips_on_20m_per_km_plane": round(float(fp20.max()), 2),
+              "pit_max_m_dips_on_flat": round(float(fp0.max()), 2),
+              "heads_in_patch_spacing_cv": hcv,
               "valleys_600m_west_y": ys, "spacing_cv": None if cv is None else round(cv, 2)}
     print(s, res[s])
 (OUT / "measure.json").write_text(json.dumps(res, indent=1))
