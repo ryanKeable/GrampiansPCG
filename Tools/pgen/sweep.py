@@ -72,10 +72,11 @@ def sweep(
     # slope. On C3's own relief this gives 479 / 1152 m south / north against 440 / 1160.
     apron_h = share * rel_s
     tap0 = np.tan(np.radians(14.3 - 0.0173 * (rel_s - apron_h) + slope_off))
-    # The apron's foot, smoothed along the range (sigma 800 m): neighbouring debris fans merge, so
+    # The apron's foot, smoothed along the range (sigma 500 m): neighbouring debris fans merge, so
     # the foot is smoother than the cliff above it. Unsmoothed it bent 137-215 m about a line
-    # against the crest's 77-90 (apron try 1); the slope takes up the difference.
-    foot = along(xc + Wc + apron_h / tap0, 800.0)
+    # against the crest's 77-90 (apron try 1); the slope takes up the difference. fit: 500 m puts
+    # the low line's bends at 76-144 m on the four Seeds, the strip's 75-139 (800 m gave 37-86).
+    foot = along(xc + Wc + apron_h / tap0, 500.0)
     tap = apron_h / np.maximum(foot - xc - Wc, 50.0)
     cliff = relief - apron_h
 
