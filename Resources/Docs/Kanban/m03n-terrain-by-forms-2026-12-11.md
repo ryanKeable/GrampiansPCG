@@ -28,6 +28,7 @@ order: "a0"
   - "Measure and compare plans and claims, don't guess or assume to solve a problem"
   - "Be adversarial on review."
   - "If I have missed anything or there are gaps. Let's solve them before building the prompt"
+  - "Scripts are deterministic, favour them over notes, memories and other references when building the generator"
 
 ## What the generator makes (gap 1, settled 2026-12-11: B)
 The author: "B but update the terminology to better fit the new objective for this milestone". This keeps the goal, the Seeds and the reference from `02-objective.md` (now `_archive/m03-abandoned-2026-12-11/scratch/clean-harness/assets/02-objective.md`), in this milestone's terms. 02's keeps list, its DEM numbers and its rulings are not carried over; the forms list (step 2) replaces them.
@@ -95,6 +96,9 @@ Everything in `_archive/m03-abandoned-2026-12-11/` and `Resources/Docs/_archive/
 - Measure and compare plans and claims; no guessing or assuming to solve a problem. A cause is shown to change the result before anything is built on it.
 - Review is adversarial. A fresh reviewer who did not build the work tries to disprove each plan and each claim, and can only send back.
 - A visible result is done when the author has seen it and said so. Numbers only diagnose.
+- Scripts over notes (the author's words above):
+  - Every measure, check and comparison picture is a script that anyone can re-run with the same result, not a note or a remembered number.
+  - Where a note, memory or reference disagrees with what a script measures, the script wins, and the note is corrected.
 
 ## Gaps to settle before the prompt (one at a time with the author)
 1. ~~What the generator must make~~ **Settled: B**, see "What the generator makes".
