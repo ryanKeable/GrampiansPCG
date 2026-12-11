@@ -24,3 +24,10 @@ Moved here from clean-harness ticket 19 (the lint base, 2026-12-11): it needs th
 - **S23**: one form per change (diff part at commit, box part in the full check).
 - If the learned-model route (ticket 16) is chosen: add `torch` random calls to the Seed ban.
 - Decide where old `Tools/` code goes once the comparison step has picked what survives; then shrink the exclude list in `.lint/lint.toml`.
+
+## Run 1 (2026-12-11): the crest moved into `Tools/pgen/`, not committed
+Go-ahead `.claude/go-ahead/2026-12-11-crest-to-pgen.md` (author: "Yes"). Built: `Tools/pgen/__init__.py` (`generate(seed, dials)`), `streams.py` (streams keyed by name, same numbers as the crest test), `crest.py` (try 4, unchanged; the measured spacings and drops copied in as constants). `.scratch/crest-line/scripts/crest.py` is now a thin runner; try 4's own code is in `out/crest_try4.py.txt`, its outputs in `out/try4_saved/`.
+- Check: Seeds 42, 101, 202 and 303 give try 4's heights, crest line and trend exactly (largest difference 0.0 m), and the same drawn values.
+- ruff (with the Seed ban) and ruff-format pass. `mypy --strict` passes when pointed at a Python that has NumPy.
+- **Blocked:** the commit lint runs mypy in `.lint-venv`, which has no NumPy, so the commit is stopped (`import-not-found`). `mypy_python` is left to S17 on `backlog-generator-correctness-tests-2026-12-11`. The files are left uncommitted until the author chooses.
+- Flag (not blocking): `build()` has 53 statements (limit 50).
