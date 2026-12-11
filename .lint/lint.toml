@@ -5,7 +5,7 @@
 
 [python]
 paths = ["Tools/"]
-mypy_python = ".pgen-venv/Scripts/python.exe"
+mypy_python = "./.pgen-venv/Scripts/python.exe"  # "./" so Windows does not search PATH
 exclude = ["Tools/.venv/", "Tools/calibrate/", "Tools/data/", "Tools/erosion/", "Tools/forces/", "Tools/gen/", "Tools/landforms/", "Tools/relief/", "Tools/ridges/", "Tools/unreal/", "Tools/dem_stats.py"]
 
 [docs]
