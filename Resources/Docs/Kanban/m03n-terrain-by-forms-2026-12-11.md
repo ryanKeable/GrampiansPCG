@@ -93,7 +93,7 @@ Everything in `_archive/m03-abandoned-2026-12-11/` and `Resources/Docs/_archive/
 
 ## Gaps to settle before the prompt (one at a time with the author)
 1. ~~What the generator must make~~ **Settled: B**, see "What the generator makes".
-2. **CLAUDE.md is stale.** Its Terrain and Method lines point sessions at `02-objective.md` (now replaced by this card's "What the generator makes"), `04-plan.md`, `Tools/relief/` and `Resources/Schemas/landforms/elements.md`, which are now archived or in question. Every session reads it first, so it would bring the old context back. Only the author edits it (through `rule-carrier`).
+2. **Settled: A** (the author: "Edit this time"). The edit is queued as rule #9 by the CLAUDE.md hook; it takes effect when the author runs `! node "C:/Users/minion/.claude/bin/rule-apply.cjs" 9`. Was: **CLAUDE.md is stale.** Its Terrain and Method lines point sessions at `02-objective.md` (now replaced by this card's "What the generator makes"), `04-plan.md`, `Tools/relief/` and `Resources/Schemas/landforms/elements.md`, which are now archived or in question. Every session reads it first, so it would bring the old context back. Only the author edits it (through `rule-carrier`).
    - Proposed text. It replaces the first two Terrain bullets, and in Method it changes only the first bullet:
      > ## Terrain
      > - What the generator makes: "What the generator makes" in `Resources/Docs/Kanban/m03n-terrain-by-forms-2026-12-11.md`. How: `Resources/Docs/method-objective.md` (the author's words; it wins over any plan, card or rule).
@@ -104,6 +104,8 @@ Everything in `_archive/m03-abandoned-2026-12-11/` and `Resources/Docs/_archive/
    - **A, apply it:** the author pastes it, or tells Claude to edit `CLAUDE.md` this once. Works: yes, because every session then starts from the new objective.
    - **B, leave `CLAUDE.md` as it is:** the run prompt tells the session to ignore those lines. Works: no, because every other session still reads the old pointers first.
 3. **Done.** What finished looks like for this milestone: for example, every form graded and signed, then the whole Patch on all four Seeds signed. Also where it ends: heights in Python, or in Mesh Terrain in Unreal.
+   - **A, ends at heights.** Done when every form has a form grade the author has signed, and then the whole Patch has an overall grade the author has signed, on Seeds 42, 101, 202 and 303 (Python heights, pictures beside C3 and C5). Unreal stays on `backlog-unreal-import-2026-12-11`. Works: yes, because the milestone stays on form, where the project stalled.
+   - **B, ends in Unreal.** As A, plus the four Seeds standing in Mesh Terrain in the editor. Works: yes, but it adds engine risk to a milestone about form.
 4. **Who grades a form.** The author by eye for every form, or the reviewer screening first with the author signing.
 5. **Try budget and stop.** How many tries a form gets before work stops and the author is told.
 6. **Taste record.** Keep `taste.md` for the reviewer? Its rows are the author's words about earlier terrain (straight crest, seismograph creek).
