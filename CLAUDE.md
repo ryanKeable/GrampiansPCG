@@ -25,7 +25,7 @@ A seeded, procedurally generated Grampians landscape (the Patch, 4x4 km) in Unre
 ## Generation
 - Terrain generation is editor-only, in an editor module; Shipping loads baked terrain. Launch-time generation is Nice tier and must work in Shipping.
 - A landscape is a recipe: a Seed plus author-set dials. Dials are not random. A dial may be fitted to C3 (note it in the card).
-- Data and code used are free or open-source with the licence recorded; CC BY attribution ships in the app.
+- Data and code used are free or open-source with the licence recorded; CC BY attribution ships in the app. The project is a private case study, not sold: research-only licences are allowed, recorded per use, and that code never ships.
 - Git LFS covers binaries. Don't merge or rebase branches that change the same `.uasset`.
 
 ## Files and board
