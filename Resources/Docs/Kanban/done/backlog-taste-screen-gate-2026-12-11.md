@@ -1,13 +1,13 @@
 ---
 id: "backlog-taste-screen-gate-2026-12-11"
-status: "ready-to-test"
+status: "done"
 priority: "high"
 assignee: null
 epic: null
 dueDate: null
 created: "2026-12-11T00:00:00.000Z"
-modified: "2026-12-11T08:30:00.000Z"
-completedAt: null
+modified: "2026-12-11T09:30:00.000Z"
+completedAt: "2026-12-11T09:30:00.000Z"
 labels: ["backlog"]
 judge: "author"
 review: agent-a6ee32a6431c872e7
@@ -61,6 +61,7 @@ Reopened by the author. Go-ahead: `.claude/go-ahead/2026-12-11-taste-screen-gate
 - **`look: none` removed** (author: "Why would I want to visibly review a code change though? That's the incremental efforts we want to avoid", then "Do it"). A lets Claude skip the taste check with one line, so it didn't hold. "Visible" is the judge line: `judge: author` only for visible work, `judge: check` for code, rules and harness, set on the plan page the author approves. Gate and tests back to try 3 (105/105; all hook tests 580/580); claim-review step 4 says it. This card is code, so it moves to `judge: check`; the gate keeps that line the author's to change.
 - **Correction carried by a check** (author: "You always give me 3 choices but never explain to me which one would work and expect me to guess", then "Yes to both"). Carrier: hooks, no prose line. `decision-length.cjs` (Stop) blocks a reply that asks and offers 2+ lettered options (A:, **B.**, "· C:") without one "Works:" per option. `no-recommended.cjs` (AskUserQuestion) refuses 2+ options unless every description has "Works:"; its "(Recommended)" message now points there. Tests: decision-length 23/23 (one case is the real A/B/C reply that drew the correction), no-recommended 27/27, 8 new checks that fail on the old hooks; adversarial's question fixture gained "Works:" descriptions; all hook tests 595/595. `~/.claude` isn't in git; before copies in the session scratchpad.
 - **Judge line:** the author said yes to `judge: "check"`; the gate refuses Claude that edit by design, so the author changes line 12.
+- **Done:** the author, 2026-12-11: "Movw and close this session". The judge line was left as `author`; the author's word closes it.
 - **Before "Visible only", every `judge: author` card needed a taste-armed review**, not only visible work, because the project names a taste file. That's how the goal reads; say if non-visual cards should be let off.
 
 ## Known limit
