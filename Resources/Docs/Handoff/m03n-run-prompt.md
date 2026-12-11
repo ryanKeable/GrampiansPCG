@@ -1,6 +1,6 @@
 # M03N run prompt (2026-12-11)
 
-Paste everything below the line into a new session. Brief-checked 2026-12-11: trace 0 faults; one reviewer pass, whose faults were fixed.
+Paste everything below the line into a new session. Brief-checked 2026-12-11: trace 0 faults; one reviewer pass, whose faults were fixed. The overnight block was added after the author's q-57560f and re-traced.
 
 ---
 
@@ -30,3 +30,11 @@ How:
 - Tries per form follow the card's gap 5: two tries, then one change of method from the research, then stop that form and tell the author [q-1a4653: "B"].
 
 Done is the card's Done: every form passed by the reviewers, then an overall grade the author signs, on Seeds 42, 101, 202 and 303. These are Python heights, shown as pictures beside C3 and C5. Unreal is out of this milestone. Reviewer approval alone does not finish the card.
+
+Tonight's objective: work through all five steps without the author, and finish a complete relief set [q-57560f: "Kick it off in a new session with the objective to generate a completed relief set autonomously. I'll judge in the morning"].
+- The author is asleep. Make each call from the card and the method objective, and log it in one line.
+- When a form stops after its tries, log what failed and carry on with its best try, labelled with that fault. The set must still be complete.
+- By morning, have ready:
+  - the relief set: all four Seeds as pictures beside C3 and C5;
+  - each form's passing picture and its send-backs;
+  - a morning note of at most 10 lines at the top of the card: what ran, what failed, the calls made, and what the author should look at for the overall grade.
