@@ -1,0 +1,2 @@
+ok: 48 dials changed one at a time; no other form's draws moved
+commit 6624049
