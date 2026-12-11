@@ -27,4 +27,27 @@ Measures: `.scratch/overnight/measure.py` → `out/causes_measured.json`, on 04'
 
 Known gaps: rows 9, 11, 14 and 15 are `unverified` as causes; rows 6, 10, 11 and 13 are fits to C3; row 8's absolute K is fitted away by row 13.
 
-Review 1 (agent a32db5f5, 2026-12-11 22:00): send-back on rows 3, 4, 6, 7, 9, 10, 11, 12, 14, 15, 16. Fixed as above; not re-reviewed (the card allows two reviews). Row 4's exclusion is kept, with its reason; the author may rule it the other way.
+Review 1 (agent a32db5f5, 2026-12-11 21:28): send-back on rows 3, 4, 6, 7, 9, 10, 11, 12, 14, 15, 16. Fixed as above; not re-reviewed (the card allows two reviews). Row 4's exclusion is kept, with its reason; the author may rule it the other way.
+
+## As built (the final, `engine.py` value block; 2026-12-11 21:57)
+
+Where the build differs from the table above, or adds a value the table does not have:
+
+| Value | Built | Source or call |
+|---|---|---|
+| Row 7 ratio | 10-100, log scale | narrowed from 10-200: the K note gives "medium" confidence only on "a ratio of tens"; above 100 the cap never erodes in the run (call) |
+| Row 8 soft K | 3e-6 | top of the note's base-K range (5e-8 to 3e-6); with row 13 only K x time matters |
+| Row 13 run | 6 Myr, steps of 20 kyr | geology note [D] "~6 Ma" since the last uplift; longer runs (12-30 Myr) wore the cuesta away (log) |
+| Model cell | 20 m, written at 10 m by linear interpolation | call: at 10 m the dip valleys are weaker (dip valleys are on 02's "keeps" list) |
+| Creep (diffusion) | 0.002 m2/yr on soft rock, 5 % of that on bare cap | `unverified`; 0.002 is inside the LEM note's usual 0.001-0.01; the cap share is a fit (bare sandstone weathers slowly) |
+| Soft bedrock threshold | gradient 1.25 | Roering et al. 1999, `unverified` here |
+| Debris armour | debris K = hard K x ratio^0.2; threshold eases over 10 m of debris | Glade et al. 2017 (blocks armour the slope), `unverified` size; the 10 m is a fit (removes on/off bands) |
+| Row 9 fractures | random field (beta 3), std 0.8 on log K share, no zones wider than 200 m, twice as long down-dip | `unverified` (no Grampians joint measure); replaces the zones of row 9 (straight zones made E-W grooves; log) |
+| Strike-line bends | 100 m std | fit: the strip's crest bends 75-139 m std |
+| Cap start | 250 m east of and 130 m above the drawn crest | fit: the run's own scarp retreat and cap lowering (so the finished crest lands in rows 2-3) |
+| Row 12 east ground | starts 40 m above the valley; the east range's strike offset drawn 3-19 deg | 40 m `unverified`, fit (120 left hills; 20 gave no gain); offset: the valley-line card's strip measure |
+| Row 14 detail | 5.5 m std under 60 m, no roughness above 120 m | C3's value; the cap at 120 m is a call (longer waves made deep pits) |
+
+Not run from the pipeline: step 4 (a separate gully pass) and step 6 (gully texture). Tried and left out: nonlinear creep (Roering 1999; rounded the cliff away), cliff-only slumping (lost the apron), uplift of 200 m over the run (raised the west plinth), deposition (Yuan et al. 2019; no visible gain), a lower angle for fractured cap (no visible gain).
+
+Libraries: NumPy, SciPy (BSD-3), numba (BSD-2), Pillow (MIT-CMU) for the checks. No code copied; every method written from its paper.

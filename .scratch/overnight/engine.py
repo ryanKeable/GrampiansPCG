@@ -335,6 +335,48 @@ def area_and_erode(z, zf, rec, dist, order, K, dt, dx, m):
 
 
 @nb.njit(cache=True)
+def erode_deposit(z, rec, dist, order, A, K, dt, dx, m, G, iters):
+    """Stream power with deposition, implicit (Yuan et al. 2019, JGR Earth Surface: the
+    FastScape solver with a deposition term G Qs / A; Davy and Lague 2009's law). Qs is the
+    sediment arriving from upstream; a few Gauss-Seidel passes per step, as in the paper."""
+    N = z.size
+    zr = z.ravel()
+    z0 = zr.copy()
+    a = dx * dx
+    qs = np.zeros(N)
+    for _ in range(iters):
+        for j in range(N):
+            i = order[j]
+            rcv = rec[i]
+            dep = dt * G * qs[i] / A[i]
+            if rcv == i:
+                continue
+            if z0[i] <= zr[rcv]:
+                zr[i] = z0[i] + dep  # a pit: it only fills
+                continue
+            f = K[i] * A[i] ** m * dt / dist[i]
+            zr[i] = (z0[i] + f * zr[rcv] + dep) / (1.0 + f)
+        # sediment flux: net loss of each node, passed downstream (upstream nodes first)
+        qs[:] = 0.0
+        for j in range(N - 1, -1, -1):
+            i = order[j]
+            rcv = rec[i]
+            if rcv != i:
+                qs[rcv] += qs[i] + max(0.0, (z0[i] - zr[i])) * a / dt + min(0.0, (z0[i] - zr[i])) * a / dt
+
+
+@nb.njit(cache=True)
+def accumulate(rec, order, dx):
+    N = rec.size
+    A = np.full(N, dx * dx)
+    for j in range(N - 1, -1, -1):
+        i = order[j]
+        if rec[i] != i:
+            A[rec[i]] += A[i]
+    return A
+
+
+@nb.njit(cache=True)
 def slump(z, h, scrit, open_mask, dx, iters):
     """Thermal erosion (Musgrave et al. 1989) with the threshold slope set by the rock of the
     higher cell (Jako 2011). Moved material is added to the receiving cell's debris h."""
@@ -465,6 +507,16 @@ def rock_fields(z, h, rock: Rock, lifted: float = 0.0):
     weak_soft = rock.weak > 0.5 * (rock.k_soft / rock.k_hard)
     # threshold slope: the cap at its own angle (row 10); debris at the apron's (row 11);
     # soft bedrock at the soil-mantled critical gradient 1.25 (Roering et al. 1999, unverified here)
+    if CAP_FRAC_ANGLE:
+        # fractured cap rock rests lower: its threshold eases from sound sandstone's (row 10)
+        # to the debris angle (row 11) with fracturing (Jako 2011's hardness factor, `unverified`)
+        frac = np.log(np.maximum(rock.weak, 1.0)) / np.log(rock.k_soft / rock.k_hard)
+        cap_s = rock.s_hard + (rock.s_soft - rock.s_hard) * np.clip(frac, 0.0, 1.0)
+        bare = np.where(hard, cap_s, SC_BEDROCK)
+        w = np.clip(h / max(DEBRIS_BLEND, 1e-6), 0.0, 1.0)
+        s = bare + (rock.s_soft - bare) * w
+        s = np.where(hard & (w < 1.0) & (frac < 0.05), rock.s_hard, s)
+        return K, s, hard
     s = np.where(debris, rock.s_soft, np.where(hard & ~weak_soft, rock.s_hard, SC_BEDROCK))
     if DEBRIS_BLEND > 0:
         # threshold eases from bare rock's to debris's as debris thickens (no on/off step)
@@ -497,6 +549,8 @@ NOISE_BAND = 60.0
 NOISE_TOP = 120.0  # m: no pre-erosion roughness above this size (bigger made deep pits; log)
 HILLSLOPE = 0  # 0: linear creep + threshold slumping (kept); 1: nonlinear creep (tried, rounded the cliff off)
 CLIFF_ONLY = 0.0  # 1: only the cap slumps (tried, lost the apron)
+CAP_FRAC_ANGLE = 0  # 1: fractured cap rock rests at a lower angle
+G_DEP = 0.0  # deposition coefficient G (Yuan et al. 2019); 0 = detachment-limited (Braun and Willett)
 UPLIFT = 0.0  # m/yr relative to the outlets; geology note [D]: "~6 Ma ... rises about 200 m"
 T_RUN = 6e6  # yr: since the last uplift, "~6 Ma ... the land around rises about 200 m" (geology note [D])
 DT = 2e4  # yr per step
@@ -527,7 +581,11 @@ def run(seed: int, dx: float, t_total: float, dt: float, out: Path | None = None
         if UPLIFT > 0:
             z[~open_mask] += UPLIFT * dt  # the ground rises against the fixed outlets (base level)
         z_before = z.copy()
-        area_and_erode(z, zf, rec, dist, order, K.ravel(), dt, dx, 0.5)
+        if G_DEP > 0:
+            A = accumulate(rec, order, dx)
+            erode_deposit(z, rec, dist, order, A, K.ravel(), dt, dx, 0.5, G_DEP, 3)
+        else:
+            area_and_erode(z, zf, rec, dist, order, K.ravel(), dt, dx, 0.5)
         h[:] = np.maximum(0.0, h - (z_before - z))
         dbefore = z.copy()
         cliff = hard & (h <= 0.5) & (s >= rock.s_hard)
