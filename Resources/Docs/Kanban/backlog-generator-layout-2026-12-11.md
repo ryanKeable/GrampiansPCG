@@ -31,3 +31,4 @@ Go-ahead `.claude/go-ahead/2026-12-11-crest-to-pgen.md` (author: "Yes"). Built: 
 - ruff (with the Seed ban) and ruff-format pass. `mypy --strict` passes when pointed at a Python that has NumPy.
 - **Blocked:** the commit lint runs mypy in `.lint-venv`, which has no NumPy, so the commit is stopped (`import-not-found`). `mypy_python` is left to S17 on `backlog-generator-correctness-tests-2026-12-11`. The files are left uncommitted until the author chooses.
 - Flag (not blocking): `build()` has 53 statements (limit 50).
+- **Unblocked and committed** (author: "Env", then "Yes" to `.claude/go-ahead/2026-12-11-pgen-env.md`): S17 done on the correctness-tests card, then the move committed (66f7a29) through the full commit lint (ruff, mypy --strict, vulture). Heights rechecked in `.pgen-venv`: 0.0 m on all four Seeds. Left from this card: T2, T4-T6, S15 part 2, S23, and the old `Tools/` code.

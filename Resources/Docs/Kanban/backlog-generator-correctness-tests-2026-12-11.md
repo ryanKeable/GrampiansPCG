@@ -22,3 +22,6 @@ Moved here from clean-harness ticket 19 (the lint base, 2026-12-11): it needs th
 - **S17** hashed lockfile for the generator's own dependencies (NumPy, SciPy, ...); then set `mypy_python` in `.lint/lint.toml` to that environment, so `mypy --strict` can read NumPy's types.
 - **Full check script**: `.lint/run.py --all` plus the tests above, with a log.
 - **Milestone close**: read `.lint/trial-log.csv` and keep or drop each new lint (06 r2 Q4).
+
+## S17 done (2026-12-11)
+Go-ahead `.claude/go-ahead/2026-12-11-pgen-env.md` (author: "Yes"). `Tools/pgen/requirements.in` pins `numpy==2.4.1` (the version that made the crest test's heights; the old engine's `Tools/.venv` has 2.5.5, and NumPy doesn't promise the same random streams across versions). `Tools/pgen/requirements.lock` is compiled by `uv` with hashes and installed with `--require-hashes` into `.pgen-venv/` (git-ignored). `.lint/lint.toml` sets `mypy_python = "./.pgen-venv/Scripts/python.exe"` (without `./`, Windows searches PATH and mypy reports no such file). Commits a058516, bea5e55. To rebuild: `uv venv --python 3.14 .pgen-venv` then `uv pip install --python .pgen-venv/Scripts/python.exe --require-hashes -r Tools/pgen/requirements.lock`.
