@@ -69,7 +69,8 @@ def sweep(
     rel_s = slow(relief_at)
     # The apron's height is its share of the slow relief; its slope falls as the cliff above it
     # grows (fit: C3, slope = 14.3 - 0.0173 x cliff height, deg and m); its width is height over
-    # slope. On C3's own relief this gives 479 / 1152 m south / north against 440 / 1160.
+    # slope. Before the foot smoothing below, on C3's own relief this gave 479 / 1152 m south /
+    # north against 440 / 1160.
     apron_h = share * rel_s
     tap0 = np.tan(np.radians(14.3 - 0.0173 * (rel_s - apron_h) + slope_off))
     # The apron's foot, smoothed along the range (sigma 500 m): neighbouring debris fans merge, so
