@@ -4,6 +4,14 @@
 
 **Author rulings on the page's items, 2026-12-11:** "1 recheck" (card `backlog-test15-solver-recheck-2026-12-11`), "2 why? We are trying to work out if the engine should change" (answered, not ruled), "3 amend" (queued as rule #8 for `rule-apply`), "4 fix" (card `backlog-taste-file-wildcard-2026-12-11`), "5 fix" (done).
 
+**The author's decisions after reviewing the objective, 2026-12-11** (q-a9e672: "As is", to the set `16 stop, 15 close, crest yes, engine layers (decided after the crest test), taste go`):
+- Test 16: **stopped**. The fail stands; StyleDEM is done.
+- Test 15: **closed**. This replaces "1 recheck"; the recheck card is closed unbuilt.
+- Crest line: **tested on its own**, as the first layer of a layered engine (card `backlog-crest-line-layer-2026-12-11`).
+- Engine shape: **layers of feature lines**, confirmed or reversed by the crest test.
+- Taste-file fix: **go** (card `backlog-taste-file-wildcard-2026-12-11`).
+- The objective got three rulings on the way (creek not straight; drifts allowed on real ground or a researched process): `.scratch/clean-harness/assets/02-objective.md`, last section.
+
 Card: `Resources/Docs/Kanban/backlog-comparison-step-2026-12-11.md` (`judge: author`). Go-ahead: `.claude/go-ahead/2026-12-11-comparison-step.md`. Nothing was built; the author decides.
 
 **What the reviewers flagged for you first** (lines where you might rule the other way; full lists in each `review-*.md`):

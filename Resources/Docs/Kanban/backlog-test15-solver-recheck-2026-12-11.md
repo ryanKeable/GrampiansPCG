@@ -1,12 +1,12 @@
 ---
 id: "backlog-test15-solver-recheck-2026-12-11"
-status: "backlog"
+status: "closed"
 priority: "high"
 assignee: null
 epic: null
 dueDate: null
 created: "2026-12-11T00:00:00.000Z"
-modified: "2026-12-11T00:00:00.000Z"
+modified: "2026-12-11T03:10:00.000Z"
 completedAt: null
 labels: ["backlog"]
 judge: "author"
@@ -27,3 +27,7 @@ The author, 2026-12-11, on the sheet's item "Test 15: what next?": "recheck".
 - **Where seen:** `15-uplift/out/try2.log` and `out/onestep_check.txt` (the C3 start falling, up to 0.35 m moved in one 1 m step); review 2's suggested causes: pit handling, filled vs raw DEM inversion, one 1 kyr step.
 
 Tries: at most 3, counting the solver fixes; stop after 2 with no visible change. Work folder `.scratch/comparison-step/15-recheck/`. Step size is varied at least once (route A's result moved with step size).
+
+## Closed unbuilt (2026-12-11)
+
+The author, reviewing the choices against the objective, took the set with `15 close` (q-a9e672: "As is"). Why: even a pass rebuilds C3's valleys and crest at best, with no cliff (stream power makes no vertical faces) and no Seed variation, so it can't reach the objective.

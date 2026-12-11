@@ -35,3 +35,5 @@ No more form 6 tries under the current process (ruling 39).
 Ran the approved go-ahead `.claude/go-ahead/2026-12-11-comparison-step.md`. The sheet is `.scratch/comparison-step/sheet.md`. Test 15: unresolved (review 2 send-back: its solver didn't hold C3). Test 16: stopped at its licence check. Analysis and engine-shape recommendation: feature-line layers, recommended only; nothing built. Five questions for the author are on the sheet.
 
 review: claim-review on sonnet (builders on opus), without the taste screen (the tool refused `taste.md`; fault on the sheet). Test 16: 1 review, no fault found. Test 15: 2 reviews, send-back both, so the part stopped. Analysis: 2 reviews, send-back both, so it stopped with two known errors named on the sheet. Files: `.scratch/comparison-step/*/review-*.md`.
+
+**The author's decisions (2026-12-11, q-a9e672 "As is"):** test 16 stopped, test 15 closed, the crest line tested on its own as the first layer (`backlog-crest-line-layer-2026-12-11`), engine shape layers of feature lines (decided after the crest test), taste-file fix go. Detail: the sheet, top.
