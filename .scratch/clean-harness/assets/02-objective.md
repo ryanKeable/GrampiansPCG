@@ -206,3 +206,10 @@ Count: 16 rows. Keep 5, Change 8, Delete 3. Two of the deletes (H3, S5) move con
 - C5 was not checked against the "keeps" list.
 - "Deepest valleys below the highest crest" was not measured.
 - DEM checks used my own projection code. The summit lands at the reading's (1330, 3440), which checks the georeferencing to about one 10 m cell.
+
+## Author rulings after the answer (2026-12-11, comparison step)
+
+Recorded word for word; they change the "keeps" list above.
+
+- [q-d63594] "5 doesn't have to be an S shaped creek, just can't be a linear creek." Item: the valley's creek may bend any way; it must not be straight.
+- [q-d63594] "Organic drifts from the laws are acceptable as long as their organic drift is founded in acceptable geological rulea" (sic). A Seed may drift from the "keeps" list where a geological rule accounts for the drift.
