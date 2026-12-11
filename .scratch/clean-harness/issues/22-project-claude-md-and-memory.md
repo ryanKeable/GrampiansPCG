@@ -3,7 +3,7 @@
 Type: build
 Status: closed 2026-12-11 (author: "Yes" to landing it, then "Run 4 and 6" from the phone, where `!` doesn't run; rule #4 rejected, #6 applied)
 judge: author (accepts each queued entry with `! rule-apply <n>`)
-Blocked by: 20 (Tier 1 verdicts); 21 if it closes first
+Blocked by: nothing (20 closed 2026-12-11, author "Signed off"; 21 closed 2026-12-11, commit c8099a9)
 
 ## Question
 
@@ -47,4 +47,4 @@ Why its own ticket: 08's install listed "PGen project CLAUDE.md rewrite" and "me
   - Claim review 1 sent back: the MEMORY.md line didn't match the page. Fixed. Review 2: no fault found.
   - The author accepted: "Run 4 and 6". Claude ran `rule-apply` at the author's request, because `!` doesn't work on the phone. Live `CLAUDE.md` = #6 (34 lines, byte-compared).
   - Side branch: the author asked how to make sure the taste screen is used. A gate was planned (`backlog-taste-screen-gate-2026-12-11`); try 1's probe showed a PostToolUse hook can't see a background reviewer's verdict; the author stopped it ("Stop the gate here").
-  - Not done: 21's CLAUDE.md points (21 open; P13 → its own queued entry later).
+  - Step 3: 21 closed before this landed, but its only CLAUDE.md point is ledger P15 (21 called it P13), which is Proposed, not accepted. So nothing was added. P15 goes in later as its own queued entry, if the author accepts it.
