@@ -10,7 +10,8 @@ STREAMS = {
     "crest.line": 1,  # the crest's planform
     "crest.height": 2,  # the trend along the crest and the peaks on it
     "crest.section": 3,  # the cross-section swept along the crest
-    "crest.peak_shapes": 4,  # the width of each peak's shape
+    "crest.peak_shapes": 4,  # the saddle level (first draw), then each peak's width west
+    "crest.peak_east": 5,  # the peaks' width down the cliff, south and north
 }
 
 

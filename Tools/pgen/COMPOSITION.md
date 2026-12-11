@@ -39,9 +39,11 @@ The heights are: the sweep, plus the crest line's peak term, plus every placed s
 
 **Locality:** change one item's dials or stream, and the only terms that change are its own and those of the items that read it (its dependents, from the "may read" table), plus the finish. Every other term is equal to the last bit. So: a placed shape or the texture changes only itself (and the finish); the sweep changes only itself (and the finish); a line changes itself, the sweep, and the placed shapes it positions. This widens the go-ahead page's "changes only that item's term" on purpose: an item that others read can't move without moving them. It replaces "a form gets only its box" (the layout card's T2): a line or the sweep spans the Patch, so its "box" is the whole Patch, but what it may move is still named.
 
-## Where today's crest layer sits
+## Where the crest layer sits
 
-`crest.py` (try 4) makes two items at once: the crest line (planform, trend, peaks and saddles, the peak shapes) and the sweep (the whole cross-section). Within the crest line, the trend and the peaks read each other (the summit's trend height is set from its peak's drop, line 100; the other peaks are capped below the trend, line 110): that is inside one item and is allowed. Every read across the two items:
+**Split, 2026-12-11** (go-ahead `.claude/go-ahead/2026-12-11-crest-split.md`): the crest line is `crest.py` (`line()`, `peaks()`), the sweep is `sweep.py` (`sweep()`, which owns the 20 m floor and, for now, the valley tie and the two dials); `generate()` adds the sweep and the peaks' term. The peaks' east width is drawn from `crest.peak_east`, so the `Wc` tie is gone; the 20 m floor never binds on the four Seeds (smallest relief before it: 54 m), so that tie moved no heights. The valley tie is the one left. The record below is the state before the split.
+
+Before the split, `crest.py` (try 4) made two items at once: the crest line (planform, trend, peaks and saddles, the peak shapes) and the sweep (the whole cross-section). Within the crest line, the trend and the peaks read each other (the summit's trend height is set from its peak's drop, line 100; the other peaks are capped below the trend, line 110): that is inside one item and is allowed. Every read across the two items:
 
 | Read in `crest.py` (try 4) | Under the rule |
 |---|---|
@@ -64,8 +66,10 @@ The streams already match the items: `crest.line`, `crest.height` and `crest.pea
 - **Joined drainage:** C3's drainage is fully joined. Adding terms leaves hollows, and pit filling handles only shallow ones. The finish may not be enough; the sheet will show it.
 - **Which layer is second, and whether each is tested alone or stacked:** the author's questions on the rebuild card.
 
-## What carries it in code (built with the split, not before)
+## What carries it in code (built with the split)
 
 - Each item is a function that takes the Seed, its dials and only the inputs in its "may read" row, and returns its geometry or term. `generate()` is the only place items are put together.
 - Import contracts (layout card S15 part 2): item modules don't import each other; they share only `streams.py` and plain shape helpers.
 - The locality test, per item, on Seeds 42, 101, 202 and 303.
+
+All three are in `test_items.py` (run from `Tools/`: `python -m pgen.test_items`). The import contract is an `ast` check, not Import Linter (not installed).

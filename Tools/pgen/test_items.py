@@ -1,0 +1,72 @@
+"""The composition rule's checks (COMPOSITION.md): locality per item, and item modules don't import
+each other. Run from Tools/: ../.pgen-venv/Scripts/python.exe -m pgen.test_items
+"""
+
+import ast
+from pathlib import Path
+
+import numpy as np
+
+from . import crest, streams, sweep
+from .shape import F
+from .sweep import Dials
+
+SEEDS = (42, 101, 202, 303)
+ITEMS = ("crest", "sweep")
+SHARED = {"shape", "streams"}
+
+
+def terms(seed: int, dials: Dials) -> tuple[F, F]:
+    """(the sweep's term, the peaks' term), as generate() puts them together."""
+    ln = crest.line(seed)
+
+    def ridge(v: F) -> F:
+        out: F = ln.trend(v) - ln.B
+        return out
+
+    return sweep.sweep(seed, dials, ln.xc, ridge)[0], crest.peaks(ln)
+
+
+def with_stream(name: str, seed: int, dials: Dials) -> tuple[F, F]:
+    """The terms with one stream renumbered to an unused number."""
+    old = streams.STREAMS[name]
+    streams.STREAMS[name] = 1000
+    try:
+        return terms(seed, dials)
+    finally:
+        streams.STREAMS[name] = old
+
+
+def test_locality() -> None:
+    """A changed stream or dial moves its own item's term and its dependents' only. The sweep
+    reads the crest line, so a crest stream may move it; but the sweep never reads the peaks'
+    east width, so crest.peak_east moves the peaks' term alone."""
+    for seed in SEEDS:
+        d = Dials()
+        s0, p0 = terms(seed, d)
+        s1, p1 = with_stream("crest.section", seed, d)
+        assert np.array_equal(p0, p1) and not np.array_equal(s0, s1), seed
+        s1, p1 = with_stream("crest.peak_east", seed, d)
+        assert np.array_equal(s0, s1) and not np.array_equal(p0, p1), seed
+        s1, p1 = terms(seed, Dials(base_south=360.0, base_north=300.0))
+        assert np.array_equal(p0, p1) and not np.array_equal(s0, s1), seed
+
+
+def test_imports() -> None:
+    """Item modules import only the shared modules of the package, never another item."""
+    for item in ITEMS:
+        tree = ast.parse((Path(__file__).parent / f"{item}.py").read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ImportFrom) and node.level > 0:
+                names = {node.module} if node.module else {a.name for a in node.names}
+                assert names <= SHARED, (item, names)
+            absolute = [a.name for a in node.names] if isinstance(node, ast.Import) else []
+            if isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                absolute = [node.module]
+            assert not any(n.split(".")[0] == "pgen" for n in absolute), (item, absolute)
+
+
+if __name__ == "__main__":
+    test_locality()
+    test_imports()
+    print("locality and imports: pass on Seeds", *SEEDS)

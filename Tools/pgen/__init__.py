@@ -1,18 +1,37 @@
 """The Patch generator: layers of feature lines (the comparison step, 2026-12-11).
 
-One pure entry: generate(seed, dials) -> heights. Today the only layer is the crest.
+One pure entry: generate(seed, dials) -> heights. Items today: the crest line (crest.py) and the
+sweep (sweep.py). This is the only place items are put together (COMPOSITION.md).
 """
 
-from typing import Any
+from typing import Any, NamedTuple
 
-import numpy as np
-from numpy.typing import NDArray
+from . import crest, sweep
+from .shape import F, Y
+from .sweep import Dials
 
-from .crest import Dials, build
-
-__all__ = ["Dials", "build", "generate"]
+__all__ = ["Crest", "Dials", "build", "generate"]
 
 
-def generate(seed: int, dials: Dials | None = None) -> NDArray[np.floating[Any]]:
+class Crest(NamedTuple):
+    z: F  # heights, m, N x N
+    xc: F  # the crest's x per row, m
+    h: F  # the trend along the crest per row, m
+    info: dict[str, Any]  # every drawn value
+
+
+def build(seed: int, dials: Dials | None = None) -> Crest:
+    ln = crest.line(seed)
+
+    def ridge(v: F) -> F:
+        out: F = ln.trend(v) - ln.B
+        return out
+
+    zs, info = sweep.sweep(seed, dials or Dials(), ln.xc, ridge)
+    z = zs + crest.peaks(ln)
+    return Crest(z, ln.xc, ln.trend(Y), {"seed": seed, **ln.info, **info})
+
+
+def generate(seed: int, dials: Dials | None = None) -> F:
     """Heights in metres, row 0 at the north edge, 10 m a cell."""
-    return build(seed, dials or Dials()).z
+    return build(seed, dials).z
