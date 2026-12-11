@@ -38,3 +38,4 @@ Three tries, all used. Sheet: `.scratch/crest-line/sheet.md`; review: `.scratch/
 Dials fitted to C3: the crest's start x (900-1500 m), the cliff's share of the relief (all of it at a 550 m crest, half at 900 m), and the cliff width (450-600 m south, 300-400 m north).
 
 Blur check (author asked, 2026-12-11): Seed 101 blurred at 60 m and 120 m (`.scratch/crest-line/out/blur_check_seed101.png`). The summit-row seams stay; the crest knobs soften first. The detector still finds 3 peaks and 4 saddles at both. Diagnosis only; the generator was not changed.
+Seam marks (author asked, 2026-12-11): `scripts/seams.py` -> `.scratch/crest-line/out/seams_try3.png`. West seams sit 0-630 m north of each summit row (42 y 2950, 101 y 3390, 202 y 3270, 303 y 3350). East seams: 42 at its summit row and 101 just above it (weak), plus weaker marks at 101 y 590, 202 y 1890 and 303 y 2090. The reviewer's "lower west flank" seam on 202 was not found by this measure.
