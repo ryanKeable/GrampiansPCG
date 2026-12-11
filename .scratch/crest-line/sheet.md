@@ -13,7 +13,7 @@
 
 Reviews 2 and 3 sent it back (`review-2.md`, `review-3.md`), so try 4 stops. No look send-back.
 
-**Result: fail at the try limit (3 of 3), unless you rule otherwise.** The fresh review sent the claim back (`review-1.md`). There is no fix, because a 4th try needs your say.
+**Result: accepted by the author on try 4 (2026-12-11, q-647446: "Accept").** Try 3 alone was a fail at its limit. The fresh review sent the claim back (`review-1.md`). There is no fix, because a 4th try needs your say.
 
 **What the reviewer flagged for you first** (lines where you might rule the other way):
 - The seams are faint at 20 m, and you might accept them as a soft tone change.

@@ -1,14 +1,14 @@
 ---
 id: "backlog-crest-line-layer-2026-12-11"
-status: "ready-to-test"
+status: "done"
 priority: "high"
 assignee: null
 epic: null
 dueDate: null
 created: "2026-12-11T00:00:00.000Z"
-modified: "2026-12-11T00:00:00.000Z"
+modified: "2026-12-11T04:42:30.000Z"
 review: "try 3: send-back (review 1). try 4 (seams only): send-back twice (reviews 2-3), so it stops: the south N-S line is gone, the summit-row edges are weaker, not gone, and hairline pairs across the crest come from the peak shapes (peak-off check). Author decides"
-completedAt: null
+completedAt: "2026-12-11T04:42:30.000Z"
 labels: ["backlog"]
 judge: "author"
 order: "c3"
@@ -41,3 +41,5 @@ Blur check (author asked, 2026-12-11): Seed 101 blurred at 60 m and 120 m (`.scr
 Seam marks (author asked, 2026-12-11): `scripts/seams.py` -> `.scratch/crest-line/out/seams_try3.png`. West seams sit 0-630 m north of each summit row (42 y 2950, 101 y 3390, 202 y 3270, 303 y 3350). East seams: 42 at its summit row and 101 just above it (weak), plus weaker marks at 101 y 590, 202 y 1890 and 303 y 2090. The reviewer's "lower west flank" seam on 202 was not found by this measure.
 
 Try 4 (author, "Fix it at the source in a sub agent", seams only; go-ahead `.claude/go-ahead/2026-12-11-crest-line-try4.md`). A subagent builder fixed both causes in `crest.py`: (1) the trend now shapes only the crest and about 400 m around it; (2) the apron curve no longer adds a 10 m step at the crest in the south. Result (`out/try4_plain.png`, `out/seams_try3_vs_try4.md`): the circled south line is gone, and the summit-row west edges fell 34-59% but are not gone. Reviews 2 and 3 sent it back (claim wording, then unchecked pairs and east marks), so try 4 stops. Peak-off check (`out/check_pairs_peaks_off.png`): the hairline pairs across the crest come from narrow, close-spaced peak shapes, not from the sweep.
+
+**The author, 2026-12-11 (q-647446): "Accept"**, to try 4 (`.scratch/crest-line/out/try4_plain.png`), after being told of the soft summit-row edge and the hairlines across the crest where peaks sit close. The card passes on the author's eye, against reviews 1-3's send-backs. Per the comparison step's decision (`engine layers (decided after the crest test)`), the layered feature-line engine is now confirmed. Left open: the summit-row edge (weaker, not gone) and the narrow-peak hairlines (`out/check_pairs_peaks_off.png`).
