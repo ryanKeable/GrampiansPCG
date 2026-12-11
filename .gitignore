@@ -107,3 +107,6 @@ __pycache__/
 .scratch/comparison-step/16-styledem/out/*.npy
 .scratch/comparison-step/16-styledem/out/try*.png
 .scratch/comparison-step/16-styledem/result.png
+
+# crest-line: height arrays stay local (regenerate with scripts/crest.py)
+.scratch/crest-line/out/*.npz
