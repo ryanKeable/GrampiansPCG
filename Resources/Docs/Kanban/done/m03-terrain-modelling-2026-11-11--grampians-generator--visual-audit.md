@@ -1,13 +1,14 @@
 ---
 id: "m03-terrain-modelling-2026-11-11--grampians-generator--visual-audit"
-status: "ready-to-test"
+status: "done"
+result: "fail"
 priority: "medium"
 assignee: null
 epic: "m03-terrain-modelling-2026-11-11--grampians-generator"
 dueDate: null
 created: "2026-11-24T00:00:00.000Z"
-modified: "2026-11-24T00:00:00.000Z"
-completedAt: null
+modified: "2026-12-11T00:00:00.000Z"
+completedAt: "2026-12-11T00:00:00.000Z"
 labels: ["m03"]
 order: "b21"
 ---
