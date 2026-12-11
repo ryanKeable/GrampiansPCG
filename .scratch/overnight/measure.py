@@ -14,6 +14,7 @@ Per 4 km window (200 rows, step 100):
   50th and 90th percentile, degrees.
 - east rise: slope of the 60 m-blurred ground from the low line to 1 km east of it, median.
 - relief: crest height minus the low line's height.
+- detail: std of the 20 m height minus its 60 / 120 / 240 m Gaussian blur, C3 and C5.
 """
 import json
 from pathlib import Path
@@ -76,6 +77,11 @@ for name, (a, b2) in {"C3_north": (400, 500), "C3_south": (500, 600)}.items():
     out[name] = {"crest_mean_m": round(float(ch[rows].mean())), "crest_max_m": round(float(ch[rows].max())), "crest_min_m": round(float(ch[rows].min()))}
 # C3 west edge vs low line (02 says within ~20 m)
 c3 = z[400:600, 200:400]
+# Detail amplitude (row 14): std of the 20 m height minus its Gaussian blur, per reference cell
+from scipy.ndimage import gaussian_filter
+for nm, (rr, cc) in {"C3": (400, 200), "C5": (0, 200)}.items():
+    pp = z[rr : rr + 200, cc : cc + 200]
+    out[f"{nm}_detail_std_m_blur60_120_240"] = [round(float((pp - gaussian_filter(pp, s)).std()), 1) for s in (3, 6, 12)]
 out["C3_west_edge_m_min_med_max"] = [round(float(v)) for v in (c3[:, 0].min(), np.median(c3[:, 0]), c3[:, 0].max())]
 Path(ROOT / ".scratch/overnight/out/causes_measured.json").write_text(json.dumps(out, indent=1))
 print(json.dumps(out, indent=1))

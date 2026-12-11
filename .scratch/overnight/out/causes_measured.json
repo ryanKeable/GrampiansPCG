@@ -163,6 +163,16 @@
   "crest_max_m": 639,
   "crest_min_m": 462
  },
+ "C3_detail_std_m_blur60_120_240": [
+  5.5,
+  12.3,
+  25.3
+ ],
+ "C5_detail_std_m_blur60_120_240": [
+  7.2,
+  15.4,
+  30.6
+ ],
  "C3_west_edge_m_min_med_max": [
   305,
   327,
