@@ -1,5 +1,9 @@
 # Comparison step: the sheet (2026-12-11)
 
+**Author ruling, 2026-12-11, on test 16's licence stop:** "This is a private case study so the stop is too strict." Test 16 was resumed from step 2 under research use; its result replaces part B when it reports. Nothing from StyleDEM ships.
+
+**Author rulings on the page's items, 2026-12-11:** "1 recheck" (card `backlog-test15-solver-recheck-2026-12-11`), "2 why? We are trying to work out if the engine should change" (answered, not ruled), "3 amend" (queued as rule #8 for `rule-apply`), "4 fix" (card `backlog-taste-file-wildcard-2026-12-11`), "5 fix" (done).
+
 Card: `Resources/Docs/Kanban/backlog-comparison-step-2026-12-11.md` (`judge: author`). Go-ahead: `.claude/go-ahead/2026-12-11-comparison-step.md`. Nothing was built; the author decides.
 
 **What the reviewers flagged for you first** (lines where you might rule the other way; full lists in each `review-*.md`):
@@ -41,7 +45,7 @@ No decode was made. The decoder (`generator/`) is under NVIDIA's licence, "resea
 - **What made forms 1-5 pass** (my reading): mostly the shape rule, plus the process around it. The shape rule is soft, single, Seed-placed shapes, sized by the Seed's own ground (prominence), with no periodic phase shared by many features. The engine wasn't neutral, though: forms 3 and 4 passed only after engine patches, and tries followed coupling (local add-ons took 1-2 tries; forms on shared ground took 4-7).
 - **04's plan against the old engine:** 04's leader, "composition along feature lines", is close to route C's own idea (a swept cuesta plus placed shapes). They differ in what is tied to what. Route C ties the crest's peaks and the detail to one shared frame and one shared macro, and ties the valley's base line to the crest's toe. In C3 those are separate items. 04 also found no sign that detail needs to be copied from real ground.
 - **Stamping verdict** (my reading): keep placing soft single shapes; stop stacking them on one shared macro that one quilt picks from. This goes further than 03, which keeps the local quilt pick. The quilt half is the weaker half. Failure 20 and `02-handoffs` l.125 say the pick didn't drive texture. And some of the pick patches (failures 13-14) came from the freeze rule that ruling 30 lifted, not from the pick's design.
-- **Two known errors left in `analysis/analysis.md`** (review 2; not fixed under the stop rule). §1's "Route C itself" row cites failure 20 as quilt coupling; it is evidence against. §5 says form 6's "fourth method (dome, mesa)"; it was method 2, tries 1-2.
+- **Two errors review 2 found** were corrected on the author's ruling ("5 fix", 2026-12-11), with no new review: failure 20 is now cited as evidence against the quilt driving texture, and form 6's dome and mesa as method 2, tries 1-2.
 - **Dead code:** a trace of the old engine making Seed 42 shows no dead module runs. Only the forces slice's strata lookup runs (`analysis/dead_code_trace.json`). So dead code makes none of lesson 16's combs, ribs, ladders or bars. But the strata lookup does feed the 2300 m cuesta cycle and the 45 m apron steps.
 - **02's hypothesis** (form 6 failed because of the old set-up): supported on the cause, which the record names as coupling (rulings 35-36, the quilt re-picks). Untested on whether a fresh set-up succeeds: P1 wasn't run, test 16 stopped, and test 15 tests erosion, not set-up.
 
