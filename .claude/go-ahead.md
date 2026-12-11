@@ -7,5 +7,4 @@ Install as `D:\Unreal\Projects\PGenAusLandscape\.claude\go-ahead.md`. The global
 - **Seeds:** results are shown for all four shipped Seeds: 42, 101, 202, 303.
 - **Method:** read `Resources/Docs/method-objective.md` and say which form the work is for and how that form is graded against C3/C5.
 - **Page hash:** once the page file exists, run `python tools/ticket.py goahead <page>`; it hashes the page, and "yes" approves that hash (`ticket.py goahead --approve <hash>`). The run script refuses a run with no approved go-ahead.
-- **Taste file:** `Resources/Docs/taste.md`. `claim-review` passes it with `--taste` for anything seen or played (D14 amended 2026-12-11; trial to the milestone close).
 - **Page location:** the page is saved where `ticket.py goahead` expects it (until that exists: `.claude/go-ahead/`).

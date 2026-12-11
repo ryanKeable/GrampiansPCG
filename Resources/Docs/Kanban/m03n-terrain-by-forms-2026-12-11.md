@@ -76,7 +76,6 @@ Everything in `_archive/m03-abandoned-2026-12-11/` and `Resources/Docs/_archive/
   - `m03-...--toolsets-survey.md`
   - the Unreal and Mesh Terrain transcripts
 - These notes were written for earlier routes. Each claim is checked against its primary source before it is used. A conclusion drawn from an archived try counts as unverified.
-- **Taste record:** `Resources/Docs/taste.md`, the author's own words on how terrain looks, for the reviewer only (see gap 6).
 
 ## The steps (from the method objective)
 1. **Research check.**
@@ -115,10 +114,12 @@ Everything in `_archive/m03-abandoned-2026-12-11/` and `Resources/Docs/_archive/
    - The author grades only the whole Patch.
    - Listed, not decided: keep each form's passing picture and its send-backs together, so the author can open them at the overall grade.
 5. **Settled: B** (the author, 2026-12-11). A form gets two tries. If the reviewers still send back, it gets one change of method taken from the research, then stops. The author then gets its pictures and send-backs.
-6. **Taste record.** Keep `taste.md` for the reviewer? Its rows are the author's words about earlier terrain (straight crest, seismograph creek).
-   - **A, keep it for the reviewers.** Works: yes, because the rows are the author's own words on look ("crest is too straight", "creek looks like seismograph") and apply to any terrain. Its reference picture is C3, which is real ground.
-   - **B, archive it.** Works: yes, but the reviewers then judge from the reference alone, without the author's words on look.
+6. **Settled: B** (the author, 2026-12-11). `taste.md` is archived, and `.claude/go-ahead.md` no longer names a taste file. The reviewers judge each form against the reference relief alone.
 7. **One session at a time.** Another session has open changes in `.scratch/clean-harness/` and in the M03R card's log. Is it still running?
+   - Checked 2026-12-11: eleven other local sessions are idle (not running), among them "M03 closure and engine rebuild", "clean-harness-2026-12-11 build notes" and "Rebuild prompt scratchpad brief".
+   - Their uncommitted changes are in eight files in `.scratch/clean-harness/`, `.claude/go-ahead/2026-12-11-crest-to-pgen.md`, one log line in the archived M03R card, and `.claude/settings.json`.
+   - **A, archive `.scratch/clean-harness/` with its open changes, committed as they are.** `settings.json` is left alone. Works: yes, because the old objective, `04-plan.md` and the harness reviews stop sitting beside the new card, and nothing is lost.
+   - **B, leave them in place.** Works: no, because a fresh session can still find `04-plan.md` and `02-objective.md` and read them as current.
 
 ## Log
 - 2026-12-11, archive: M03 and M03R were moved to `_archive/m03-abandoned-2026-12-11/` (code, outputs, scratch work) and `Resources/Docs/_archive/m03-abandoned-2026-12-11/` (cards, retro, lessons, explainers, visuals, old-engine design notes, `geology-spec.md`, `Schemas/landforms` and `Schemas/terrain`). Kept: the DEM and EVC files, the geology and methods research (stale "frozen route" banners removed), `taste.md`, the Journal (the case-study record), the harness reviews in `Handoff/`, `.scratch/clean-harness/` (another session's open changes) and the go-ahead pages in `.claude/go-ahead/` (records). `Plan.md` and `.claude/go-ahead.md` now point to the method objective. The M03 failures memory was deleted.
