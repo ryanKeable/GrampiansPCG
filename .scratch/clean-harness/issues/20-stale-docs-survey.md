@@ -1,7 +1,7 @@
 # Stale docs survey
 
 Type: analysis
-Status: applied 2026-12-11; reviews 1-3 sent back and fixed (author: "archive and continue" after the third); review 4 sent back and fixed; review 5 no fault found; waits on the author's sign-off and commit; memory and `CLAUDE.md` are ticket 22
+Status: closed 2026-12-11, author: "Signed off" (committed 88d3545); reviews 1-3 sent back and fixed (author: "archive and continue" after the third); review 4 sent back and fixed; review 5 no fault found; memory and `CLAUDE.md` are ticket 22
 judge: author (signs off the outcome; doesn't rule row by row, ledger D4)
 Blocked by: nothing
 Feeds: the comparison step and the build effort (both read these docs as instructions)

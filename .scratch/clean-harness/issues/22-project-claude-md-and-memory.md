@@ -1,7 +1,7 @@
 # Project CLAUDE.md and memory pruning
 
 Type: build
-Status: open (backlog; not started)
+Status: closed 2026-12-11 (author: "Yes" to landing it, then "Run 4 and 6" from the phone, where `!` doesn't run; rule #4 rejected, #6 applied)
 judge: author (accepts each queued entry with `! rule-apply <n>`)
 Blocked by: 20 (Tier 1 verdicts); 21 if it closes first
 
@@ -39,3 +39,12 @@ Why its own ticket: 08's install listed "PGen project CLAUDE.md rewrite" and "me
 
 - 2026-12-11: **ticket written** (author: "yes", splitting it out of 20). Dropped after 08's install; found when the author asked why 08 hadn't replaced the project file.
 - 2026-12-11: **the outside check doesn't back the cut.** `/doctor` called the live 51-line file "already lean", with nothing to cut, and offered only two optional moves of about 250 est. tokens (21, "/doctor result"). It checks for duplication, contradiction and what a session could derive, not for stale or M03-only lines, so it neither supports nor refutes 08. The case for the 51 → 35 cut rests on 08 and 20's survey alone. Say so when the author reads the diff (Proof).
+- 2026-12-11: **landed** (go-ahead `.claude/go-ahead/2026-12-11-ticket-22.md`).
+  - Started from queue entry 004. Its paths all existed, but `04-plan.md` was untracked: the author said to commit 04's files (`cd9b552`).
+  - The judge line was amended on the author's call: it now names the taste screen ("I want the agent to be able to check against my taste before presenting to catch anything obvious") and drops the unbuilt claimed-pass sheet and milestone-close card. Queued as #6, which differs from 004 in that one line (script).
+  - Path check by script: 19 paths, all on disk and in git; `_archive/` is named only as history.
+  - Memory: 17 notes deleted (author: "Delete all 17 now"); MEMORY.md is one line. Backup in the session scratchpad (not durable).
+  - Claim review 1 sent back: the MEMORY.md line didn't match the page. Fixed. Review 2: no fault found.
+  - The author accepted: "Run 4 and 6". Claude ran `rule-apply` at the author's request, because `!` doesn't work on the phone. Live `CLAUDE.md` = #6 (34 lines, byte-compared).
+  - Side branch: the author asked how to make sure the taste screen is used. A gate was planned (`backlog-taste-screen-gate-2026-12-11`); try 1's probe showed a PostToolUse hook can't see a background reviewer's verdict; the author stopped it ("Stop the gate here").
+  - Not done: 21's CLAUDE.md points (21 open; P13 → its own queued entry later).
