@@ -1,0 +1,113 @@
+{
+ "a_noise": {
+  "c3": {
+   "anisotropy": 54.32939827880622,
+   "radial_beta": 4.604696123138478,
+   "strongest_sector_deg_from_x": 15,
+   "fbm_anisotropy_min_max": [
+    4.265281674853377,
+    33.716572843691544
+   ],
+   "isotropic_noise_ruled_out": true
+  },
+  "c5": {
+   "anisotropy": 49.52162654815695,
+   "radial_beta": 4.430744266644369,
+   "strongest_sector_deg_from_x": 15,
+   "fbm_anisotropy_min_max": [
+    3.7279878078109485,
+    27.88181258721916
+   ],
+   "isotropic_noise_ruled_out": true
+  }
+ },
+ "b_stream_power": {
+  "slope_area_theta_west_channels": 0.173610146468642,
+  "chi_best_theta": 0.1,
+  "chi_pooled_R2": 0.7947736788320403,
+  "streams_leaving_C3_west_edge": 14,
+  "streams_with_15plus_channel_cells": 9,
+  "ks_per_stream_m_per_chi_min_median_max": [
+   0.07514186820079483,
+   0.10426532391194718,
+   0.26909789849771143
+  ],
+  "fill_depth_C3_max_m": 0.6065910888671624,
+  "fill_area_C3_over_2m_share": 0.0,
+  "steady_state_stream_power_ruled_out": true
+ },
+ "c_placement": {
+  "offset_600m_west": {
+   "valleys_found": 24,
+   "spacing_m_min_median_max": [
+    220.0,
+    560.0,
+    1520.0
+   ],
+   "spacing_cv": 0.5091137723149352,
+   "C3_valley_y_m": [
+    820,
+    1400,
+    1940,
+    2200,
+    3040
+   ],
+   "verdict": "placed with a minimum gap"
+  },
+  "offset_400m_west": {
+   "valleys_found": 24,
+   "spacing_m_min_median_max": [
+    280.0,
+    640.0,
+    1140.0
+   ],
+   "spacing_cv": 0.2843133491583897,
+   "C3_valley_y_m": [
+    820,
+    1680,
+    2180,
+    2940,
+    3260,
+    3900
+   ],
+   "verdict": "placed with a minimum gap"
+  }
+ },
+ "d_cliff_apron": {
+  "rows_measured": 193,
+  "cliff_height_m_p10_median_p90": [
+   61.583761596679686,
+   143.1953582763672,
+   285.60548095703126
+  ],
+  "apron_width_m_p10_median_p90": [
+   440.0,
+   880.0,
+   1240.0
+  ],
+  "apron_slope_deg_p10_median_p90": [
+   8.98497636081353,
+   10.472130113748143,
+   15.171448550014366
+  ],
+  "spearman_cliff_height_vs_apron_width": 0.604321350355216,
+  "spearman_cliff_height_vs_apron_slope": -0.5469743202820362,
+  "angle_of_repose_talus_ruled_out": true,
+  "cliff_fed_apron_ruled_out": false
+ },
+ "e_texture": {
+  "library_patches": 17640,
+  "c3_patches": 576,
+  "best_rel_error_real_p10_median_p90": [
+   0.39663174987974104,
+   0.5559210802434873,
+   0.7403014233824295
+  ],
+  "best_rel_error_control_p10_median_p90": [
+   0.44750489856248266,
+   0.5782439646344582,
+   0.7158537114550181
+  ],
+  "texture_recurs_ruled_out": false
+ }
+}
