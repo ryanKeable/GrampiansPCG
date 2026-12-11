@@ -1,6 +1,6 @@
 # The method objective (author's words, 2026-12-11)
 
-This is how the terrain is to be made. It sits beside the product objective (`.scratch/clean-harness/assets/02-objective.md`, what is made). Where a later plan, card or rule disagrees with this page, this page wins until the author changes it.
+This is how the terrain is to be made. It sits beside the product objective (what is made): "What the generator makes" in `Kanban/m03n-terrain-by-forms-2026-12-11.md`. Where a later plan, card or rule disagrees with this page, this page wins until the author changes it.
 
 ## The author's words, verbatim
 

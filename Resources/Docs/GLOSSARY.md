@@ -56,3 +56,18 @@ The flat layers sediment was laid down in. In a cliff face it shows as stripes a
 
 **Desert varnish**
 A thin dark skin of iron and manganese on a rock surface. It hides the rock's paler colour underneath.
+
+**Form**
+One landform you can pick out in the reference relief, such as the cuesta, a cliff, the valley or the creek. The generator is built and graded form by form (`method-objective.md`).
+
+**Reference relief**
+The real ground the Patch is measured against: C3 and C5, plus the neighbouring cells where they shape C3's or C5's forms. Read from the 10 m Vicmap DEM and its pictures.
+
+**C3, C5**
+Two 4x4 km squares of the real DEM on the same ridge. C3 is the main reference; C5 is 8 km north of it.
+
+**Neighbouring cells**
+The real squares around C3 and C5. They count where a form reaches into C3 or C5 from outside, for example a range whose spur tips enter the Patch.
+
+**Form grade, overall grade**
+A form grade compares one form with the same form in the reference relief. The overall grade compares the whole Patch with C3 and C5. Both are judged on picture and DEM as a loose benchmark; numbers only diagnose.

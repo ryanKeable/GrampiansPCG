@@ -29,6 +29,18 @@ order: "a0"
   - "Be adversarial on review."
   - "If I have missed anything or there are gaps. Let's solve them before building the prompt"
 
+## What the generator makes (gap 1, settled 2026-12-11: B)
+The author: "B but update the terminology to better fit the new objective for this milestone". This keeps the goal, the Seeds and the reference from `.scratch/clean-harness/assets/02-objective.md`, in this milestone's terms. 02's keeps list, its DEM numbers and its rulings are not carried over; the forms list (step 2) replaces them.
+- **Product:** a generator of new Patches (4x4 km) whose forms match the reference relief's. Each Seed gives a new Patch, not a copy of C3. The output is a height field for Unreal Mesh Terrain. The prototype ships Seeds 42, 101, 202 and 303.
+- **Every Seed shows** every form on the forms list, in the same order and with the same connections as the reference relief. Example: cuesta, then cliff, then valley with its creek, west to east.
+- **A Seed varies** where each form sits, its size and its shape, only within the range the reference relief shows.
+- **Reference relief:**
+  - C3 and C5, plus the neighbouring cells where they shape C3's or C5's forms.
+  - A form that comes from a neighbouring cell (for example a range off the Patch) is built off the Patch, so the Patch shows only its part.
+  - Every comparison picture shows C3 and C5.
+- **Where the generator's job ends:** the forms, at the scale the 10 m DEM shows. Finer sharpness may be added in Unreal (`unverified`).
+- **Grading:** a form grade (each form against the same form in the reference relief) and an overall grade (the whole Patch against C3 and C5). Both use the reference's picture and DEM as a loose benchmark.
+
 ## Ignore
 Everything in `_archive/m03-abandoned-2026-12-11/` and `Resources/Docs/_archive/`: the old engine (route C, `Tools/relief`), every earlier route, the M03R rebuild (`Tools/pgen`), the comparison sheet, the retro and lessons, the old forms list (`Schemas/landforms`), and every earlier measure, try and ruling made on them. Don't read, cite or compare against them unless the author asks.
 
@@ -80,11 +92,8 @@ Everything in `_archive/m03-abandoned-2026-12-11/` and `Resources/Docs/_archive/
 - A visible result is done when the author has seen it and said so. Numbers only diagnose.
 
 ## Gaps to settle before the prompt (one at a time with the author)
-1. **What the generator must make (the product).** The earlier product objective (`.scratch/clean-harness/assets/02-objective.md`) covers new Patches of C3's kind of country, Seeds 42/101/202/303, a "keeps" list, and C3 plus C5 plus the neighbours as reference. Does it carry over, carry over in part, or is it archived with the rest?
-   - **A, keep all of it.** Seed 101 shows a cuesta, cliff, valley and creek like C3's, in different places. Works: yes, because it is the author's earlier ruling; but its keeps list was written while grading the old engine.
-   - **B, keep the goal, the Seeds and C3/C5; the new forms list replaces the keeps list.** Works: yes, because it keeps the product and drops the old engine's grading.
-   - **C, archive it too; the author states the goal fresh.** Works: yes, at the cost of a rewrite.
-2. **CLAUDE.md is stale.** Its Terrain and Method lines point sessions at `02-objective.md`, `04-plan.md`, `Tools/relief/` and `Resources/Schemas/landforms/elements.md`, which are now archived or in question. Every session reads it first, so it would bring the old context back. Only the author edits it (through `rule-carrier`).
+1. ~~What the generator must make~~ **Settled: B**, see "What the generator makes".
+2. **CLAUDE.md is stale.** Its Terrain and Method lines point sessions at `02-objective.md` (now replaced by this card's "What the generator makes"), `04-plan.md`, `Tools/relief/` and `Resources/Schemas/landforms/elements.md`, which are now archived or in question. Every session reads it first, so it would bring the old context back. Only the author edits it (through `rule-carrier`).
 3. **Done.** What finished looks like for this milestone: for example, every form graded and signed, then the whole Patch on all four Seeds signed. Also where it ends: heights in Python, or in Mesh Terrain in Unreal.
 4. **Who grades a form.** The author by eye for every form, or the reviewer screening first with the author signing.
 5. **Try budget and stop.** How many tries a form gets before work stops and the author is told.
