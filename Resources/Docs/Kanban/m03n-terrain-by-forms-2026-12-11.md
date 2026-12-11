@@ -14,7 +14,7 @@ order: "a0"
 ---
 # M03N - Terrain by forms (fresh start)
 
-**Status: prepared, 2026-12-11.** All seven gaps are settled (below), and `CLAUDE.md` points here (rule #9, applied). Run this card with the prompt in the Log (2026-12-11).
+**Status: prepared, 2026-12-11.** All seven gaps are settled (below), and `CLAUDE.md` points here (rule #9, applied). Run this card with `Resources/Docs/Handoff/m03n-run-prompt.md`.
 
 ## The author's words (2026-12-11)
 - On the project so far: "This has been going on for a month and it's just not working. ... the whole project has been stalled for weeks and looks no closer. That's a fail in my books".
@@ -133,3 +133,4 @@ Everything in `_archive/m03-abandoned-2026-12-11/` and `Resources/Docs/_archive/
 ## Log
 - 2026-12-11, archive: M03 and M03R were moved to `_archive/m03-abandoned-2026-12-11/` (code, outputs, scratch work) and `Resources/Docs/_archive/m03-abandoned-2026-12-11/` (cards, retro, lessons, explainers, visuals, old-engine design notes, `geology-spec.md`, `Schemas/landforms` and `Schemas/terrain`). Kept: the DEM and EVC files, the geology and methods research (stale "frozen route" banners removed), `taste.md` (archived later, gap 6), the Journal (the case-study record), the harness reviews in `Handoff/`, `.scratch/clean-harness/` (another session's open changes) and the go-ahead pages in `.claude/go-ahead/` (records). `Plan.md` and `.claude/go-ahead.md` now point to the method objective. The M03 failures memory was deleted.
 - 2026-12-11, gaps 1-7 settled with the author, one at a time; `.scratch/clean-harness/` archived (gap 7). The card is prepared.
+- 2026-12-11, run prompt written and brief-checked: `Resources/Docs/Handoff/m03n-run-prompt.md`. The trace found 0 faults; one reviewer pass found 12 faults, all fixed (the stop after the forms list was dropped, because gap 4 has the author grade only the whole; it is listed under Ideas).
