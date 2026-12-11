@@ -42,7 +42,7 @@ The author: "B but update the terminology to better fit the new objective for th
 - **Grading:** a form grade (each form against the same form in the reference relief) and an overall grade (the whole Patch against C3 and C5). Both use the reference's picture and DEM as a loose benchmark.
 
 ## Done (gap 3, settled: A)
-- Every form on the forms list has a form grade the author has signed.
+- Every form on the forms list has passed a form grade from adversarial reviewers (gap 4).
 - Then the whole Patch has an overall grade the author has signed, on Seeds 42, 101, 202 and 303.
 - Both are judged on Python heights, as pictures beside C3 and C5.
 - Unreal is out of this milestone. It stays on `backlog-unreal-import-2026-12-11`.
@@ -110,11 +110,13 @@ Everything in `_archive/m03-abandoned-2026-12-11/` and `Resources/Docs/_archive/
    - **A, apply it:** the author pastes it, or tells Claude to edit `CLAUDE.md` this once. Works: yes, because every session then starts from the new objective.
    - **B, leave `CLAUDE.md` as it is:** the run prompt tells the session to ignore those lines. Works: no, because every other session still reads the old pointers first.
 3. **Settled: A** (the author, 2026-12-11). See "Done".
-4. **Who grades a form.** The author by eye for every form, or the reviewer screening first with the author signing.
-   - **A, the reviewer screens, the author signs.** A fresh reviewer tries to disprove each form against the reference relief, and against `taste.md` if it is kept. Only what survives reaches the author, who signs every form. Works: yes, because the author sees fewer weak tries and still signs every form.
-   - **B, the author grades only the whole.** The reviewer passes or fails the forms. Works: no, because review numbers have passed work the author then rejected.
-   - **C, the author grades every form directly, with no screen.** Works: yes, but every weak try costs the author's time.
+4. **Settled: B, with screening** (the author: "B but adversarial reviewers screen each form first").
+   - Each form is graded by fresh adversarial reviewers, who did not build it, against the same form in the reference relief. They can only send back.
+   - The author grades only the whole Patch.
+   - Listed, not decided: keep each form's passing picture and its send-backs together, so the author can open them at the overall grade.
 5. **Try budget and stop.** How many tries a form gets before work stops and the author is told.
+   - **A, three tries per form.** If the reviewers still send back after the third, work on that form stops and the author gets its pictures and the send-backs. Works: yes, because each form has a fixed end.
+   - **B, two tries, then one change of method from the research, then stop.** Works: yes. It gives a form a second route before stopping, but each form takes longer.
 6. **Taste record.** Keep `taste.md` for the reviewer? Its rows are the author's words about earlier terrain (straight crest, seismograph creek).
 7. **One session at a time.** Another session has open changes in `.scratch/clean-harness/` and in the M03R card's log. Is it still running?
 
