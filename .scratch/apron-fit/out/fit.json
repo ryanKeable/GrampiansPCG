@@ -1,0 +1,89 @@
+{
+ "C3": {
+  "rows": 193,
+  "apron_w_per_cliff_m": 2.27,
+  "apron_w_at_0_m": 500,
+  "resid_std_m": 276,
+  "rho_cliff_w": 0.6,
+  "apron_share_of_relief_p10_50_90": [
+   0.41,
+   0.52,
+   0.72
+  ],
+  "cliff_h_p10_50_90": [
+   62,
+   143,
+   286
+  ],
+  "apron_w_p10_50_90": [
+   440,
+   880,
+   1240
+  ]
+ },
+ "strip": {
+  "rows": 748,
+  "apron_w_per_cliff_m": 0.57,
+  "apron_w_at_0_m": 868,
+  "resid_std_m": 527,
+  "rho_cliff_w": 0.23,
+  "apron_share_of_relief_p10_50_90": [
+   0.35,
+   0.5,
+   0.76
+  ],
+  "cliff_h_p10_50_90": [
+   54,
+   142,
+   279
+  ],
+  "apron_w_p10_50_90": [
+   420,
+   860,
+   1660
+  ]
+ },
+ "strip_not_C3": {
+  "rows": 555,
+  "apron_w_per_cliff_m": 0.19,
+  "apron_w_at_0_m": 961,
+  "resid_std_m": 579,
+  "rho_cliff_w": 0.12,
+  "apron_share_of_relief_p10_50_90": [
+   0.32,
+   0.5,
+   0.77
+  ],
+  "cliff_h_p10_50_90": [
+   45,
+   141,
+   274
+  ],
+  "apron_w_p10_50_90": [
+   420,
+   860,
+   1772
+  ]
+ },
+ "C3_third_S": {
+  "cliff_h": 96,
+  "cliff_w": 220,
+  "apron_w": 440,
+  "apron_h": 118,
+  "relief": 212
+ },
+ "C3_third_mid": {
+  "cliff_h": 146,
+  "cliff_w": 260,
+  "apron_w": 1020,
+  "apron_h": 148,
+  "relief": 275
+ },
+ "C3_third_N": {
+  "cliff_h": 215,
+  "cliff_w": 520,
+  "apron_w": 1160,
+  "apron_h": 207,
+  "relief": 430
+ }
+}

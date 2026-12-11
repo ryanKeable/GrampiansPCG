@@ -32,14 +32,16 @@ def sweep(
     k = r.uniform(0.3, 2.5)  # dip slope: 0.3 ~ plane (C5), 2.5 concave (C3)
     past = r.uniform(0, 300)  # dip slope meets base level at or past the west edge
     wc_s, wc_n = r.uniform(450, 600), r.uniform(300, 400)  # cliff width, south/north (fit: C3)
-    ap_s, ap_n = r.uniform(5, 9), r.uniform(11, 15)  # apron slope, deg (objective 7 / 13)
+    # The apron (go-ahead 2026-12-11-apron-fit; .scratch/apron-fit/out/fit2.json): it holds a share
+    # of the relief and is gentler under a taller cliff. Two draws, in the place of try 3's two
+    # apron-slope draws, so the draws after them keep their values.
+    share = r.uniform(0.45, 0.6)  # C3: 0.41 / 0.52 / 0.72 (p10 / median / p90)
+    slope_off = r.uniform(-2, 2)  # deg, inside C3's scatter about the fit (2.1 deg)
     fl_s, fl_n = r.uniform(300, 600), r.uniform(50, 150)  # valley floor width
     rise = np.tan(np.radians(r.uniform(2, 3)))  # east rise
     sw = np.tan(np.radians(r.uniform(0.5, 1.5)))  # low ground falling to the creek: "nearly level"
-    la_s, la_n = r.uniform(450, 650), r.uniform(1100, 1600)  # apron length (objective 540 / 1360)
     f = Y / SIZE
     Wc = wc_s + (wc_n - wc_s) * f
-    tap = np.tan(np.radians(ap_s + (ap_n - ap_s) * f))
     Fl = fl_s + (fl_n - fl_s) * f
 
     def relief_at(v: F) -> F:
@@ -54,13 +56,11 @@ def sweep(
     # smoothed along y (Gaussian, sigma 500 m). With each row's whole relief (try 3), the fall
     # north of the summit tilted the whole slope at once and drew E-W seams.
     rel_s = slow(relief_at)
-    # The apron's height is its length times its slope (02: about 7 deg over 540 m in the south,
-    # 13 deg over 1360 m in the north), at most 0.6 of the relief so a cliff stands above it. Try
-    # 4's apron (half the relief, none where the crest is low) was 0-300 m long against C3's
-    # 540-1360 m.
-    La = la_s + (la_n - la_s) * f
-    # A soft minimum (over ~20 m): a hard one drew E-W seams where it switched (try 2).
-    apron_h = -softplus(-tap * La + 0.6 * rel_s, 20) + 0.6 * rel_s
+    # The apron's height is its share of the slow relief; its slope falls as the cliff above it
+    # grows (fit: C3, slope = 14.3 - 0.0173 x cliff height, deg and m); its width is height over
+    # slope. On C3's own relief this gives 479 / 1152 m south / north against 440 / 1160.
+    apron_h = share * rel_s
+    tap = np.tan(np.radians(14.3 - 0.0173 * (rel_s - apron_h) + slope_off))
     cliff = relief - apron_h
 
     u = X[None, :] - xc[:, None]  # metres east of the crest
@@ -104,8 +104,12 @@ def sweep(
         "dip_k": k,
         "dip_past_west_edge": past,
         "cliff_width_s_n": [wc_s, wc_n],
-        "apron_deg_s_n": [ap_s, ap_n],
+        "apron_share": share,
+        "apron_deg_s_n": [
+            float(np.degrees(np.arctan(tap[-1]))),
+            float(np.degrees(np.arctan(tap[0]))),
+        ],
         "low_ground_deg": np.degrees(np.arctan(sw)),
-        "apron_length_s_n": [la_s, la_n],
+        "apron_width_s_n": [float(apron_h[-1] / tap[-1]), float(apron_h[0] / tap[0])],
     }
     return z, info
