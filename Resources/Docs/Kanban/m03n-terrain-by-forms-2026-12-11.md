@@ -81,6 +81,9 @@ Everything in `_archive/m03-abandoned-2026-12-11/` and `Resources/Docs/_archive/
 
 ## Gaps to settle before the prompt (one at a time with the author)
 1. **What the generator must make (the product).** The earlier product objective (`.scratch/clean-harness/assets/02-objective.md`) covers new Patches of C3's kind of country, Seeds 42/101/202/303, a "keeps" list, and C3 plus C5 plus the neighbours as reference. Does it carry over, carry over in part, or is it archived with the rest?
+   - **A, keep all of it.** Seed 101 shows a cuesta, cliff, valley and creek like C3's, in different places. Works: yes, because it is the author's earlier ruling; but its keeps list was written while grading the old engine.
+   - **B, keep the goal, the Seeds and C3/C5; the new forms list replaces the keeps list.** Works: yes, because it keeps the product and drops the old engine's grading.
+   - **C, archive it too; the author states the goal fresh.** Works: yes, at the cost of a rewrite.
 2. **CLAUDE.md is stale.** Its Terrain and Method lines point sessions at `02-objective.md`, `04-plan.md`, `Tools/relief/` and `Resources/Schemas/landforms/elements.md`, which are now archived or in question. Every session reads it first, so it would bring the old context back. Only the author edits it (through `rule-carrier`).
 3. **Done.** What finished looks like for this milestone: for example, every form graded and signed, then the whole Patch on all four Seeds signed. Also where it ends: heights in Python, or in Mesh Terrain in Unreal.
 4. **Who grades a form.** The author by eye for every form, or the reviewer screening first with the author signing.
