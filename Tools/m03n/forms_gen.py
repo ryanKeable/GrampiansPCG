@@ -46,7 +46,7 @@ def main(tag: str = "") -> None:
     z = load_dem()
     fields = {n: window(z, n) for n in ("C3", "C5")}
     for s in SEEDS:
-        fields[f"Seed {s}"] = patch(generate(s)["creek"])
+        fields[f"Seed {s}"] = patch(generate(s)["final"])
     st = stamp(fields)
     res = {n: measure_all(f) for n, f in fields.items()}
     nums = {n: numbers(r) for n, r in res.items()}

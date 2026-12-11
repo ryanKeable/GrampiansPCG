@@ -1,14 +1,26 @@
-"""M03N generator: a Patch (4x4 km, 10 m cells) built form by form from a Seed and dials.
+"""M03N generator, try 3: a Patch (4x4 km, 10 m cells) built form by form from a Seed and dials.
 
 Each form has its own dials (one dataclass), its own random stream (the Seed plus the form's
-number) and two functions: draw_<form> takes only the Seed and that form's dials and returns
-every random value the form uses; build_<form> turns the draws into heights, given the forms
-it connects to. So a change to one form's dials or method never moves another form's draws
-(checked by test_forms.py).
+number), a draw_<form> that takes only the Seed and that form's dials and returns every random
+value the form uses, and a build_<form> that turns the draws into the form's own output, given
+the outputs of the forms it connects to (CONNECTS below). test_forms.py checks both: a dial
+moves no other form's draws, and moves no form's output except its own and those it connects to.
+
+Try 3 methods (one change of method per form after two tries, card gap 5):
+- cuesta: the crest line and a bedding surface dipping west (the top of the hard Serra layer);
+- cliffs: the hard cap's thickness along strike, broken into joint blocks;
+- scarp: rock slumps to the angle its layer holds (slump.py): free face in the cap, a soft slope
+  easing to a debris apron, alluvium at the base;
+- dip valleys: a branching stream tree grown up the dip slope and carved (network.py);
+- creek: river first, a sine-generated meander (Langbein and Leopold 1966) laid at the scarp's
+  base, with a bed below the floor;
+- floor: alluvium laid around the creek, rising gently away from it (river first);
+- eastern hills: ridged noise grained NNE, then cut by stream power on the hills alone;
+- western lowland: stopped after two tries (no method in the research); try 2's method kept.
 
 Order and connections follow the reference relief, west to east: western lowland, dip slope
 with its valleys, crest, cliffs and scarp, footslope, strike-valley floor with its creek,
-eastern hills. The forms that reach in from neighbouring cells (lowland, eastern hills, the
+eastern hills. Forms that reach in from neighbouring cells (lowland, eastern hills, the
 ridge's ends) are built on a 1 km margin around the Patch, and the Patch shows only its part.
 
 Dial notes: "C3 a, C5 b" = measured by forms_ref.py; "fitted" = set so the Seeds' measure
@@ -26,7 +38,9 @@ from typing import Any
 import numpy as np
 from common import CELL_M, OUT, Arr
 from hydro import flow, incise
-from scipy.ndimage import gaussian_filter  # type: ignore[import-untyped]
+from network import channels, grow
+from scipy.ndimage import distance_transform_edt, gaussian_filter  # type: ignore[import-untyped]
+from slump import climb_width, repose, slope_map
 
 PAD = 100  # margin cells (1 km) on every side
 SIZE = 400 + 2 * PAD
@@ -40,16 +54,27 @@ FORM_IDS = {
     "west": 7,
     "scarp": 8,
 }
+# Which forms each form's output feeds (the reference's connections). A dial may move its own
+# form's output and, through these, the outputs downstream; test_forms.py checks no other.
+CONNECTS = {
+    "cuesta": ["cliffs", "west", "scarp", "hills", "dip_valleys"],
+    "cliffs": ["scarp"],
+    "west": ["scarp", "dip_valleys"],
+    "floor": ["scarp", "creek", "hills"],
+    "scarp": ["creek", "dip_valleys"],
+    "creek": ["floor", "hills", "scarp"],
+    "hills": ["scarp"],
+    "dip_valleys": [],
+}
 R = tuple[float, float]
 
 
 @dataclass
-class WestDials:
-    level_m: R = (180.0, 250.0)  # fitted: lowland share C3 0.017, C5 0.028 (heights 279-323)
+class WestDials:  # stopped after try 2: unchanged
+    level_m: R = (270.0, 330.0)  # lowland height C5 279, C3 323 (try 2 range missed it)
     south_fall_m_per_km: R = (0.0, 25.0)  # fitted: C3/C5 lowland lies in the south half
     west_fall_m_per_km: R = (20.0, 40.0)  # unsourced
     texture_m: float = 15.0  # fitted: lowland share C3 0.017, C5 0.028 (rough foot ground)
-    k_scale: float = 0.8  # unsourced: dip valleys run on into the lowland
 
 
 @dataclass
@@ -57,70 +82,87 @@ class CuestaDials:
     crest_x_km: R = (1.1, 2.5)  # C3 1.16, C5 2.43
     bearing_deg: R = (-4.0, 13.0)  # C3 -3.7, C5 12.7
     wander_m: R = (85.0, 135.0)  # sd: C3 85, C5 134
-    height_m: R = (680.0, 890.0)  # median: C3 622, C5 866; fitted +30 for notches and wear
+    wander_wavelength_km: R = (0.5, 1.3)  # fitted: the measure keeps bends under 2 km
+    height_m: R = (640.0, 860.0)  # median: C3 622, C5 866; fitted for notches and wear
     trend_m_per_km: R = (-60.0, 60.0)  # fitted: crest range C3 461-913, C5 765-989
     notches: tuple[int, int] = (3, 4)  # C3 3, C5 4
     notch_depth_m: R = (70.0, 130.0)  # fitted: to show as >= 25 m notches
     notch_sigma_km: R = (0.08, 0.15)  # unsourced
-    block_offset_m: R = (-40.0, 110.0)  # fitted: high blocks, C3 north, C5 spread
-    block_edge_km: float = 0.3  # unsourced
+    block_offset_m: R = (-60.0, 120.0)  # fitted: high blocks, C3 north, C5 spread
+    block_edge_km: float = 0.2  # unsourced
     dip_gradient: R = (0.28, 0.32)  # C3 0.31, C5 0.29
-    caprock_m: float = 120.0  # unsourced: Serra Sandstone band east of the crest line
 
 
 @dataclass
 class CliffDials:
-    rows_share: R = (0.41, 0.76)  # C3 0.41, C5 0.76
-    height_m: R = (25.0, 55.0)  # fitted: over-45 deg share C3 1.1 %, C5 1.9 %
-    crag_m: float = 14.0  # fitted by eye to C3/C5 crag texture
-    face_deg: float = 70.0  # unsourced
-    k_rock: float = 3e-6  # unsourced: hard quartz sandstone
-    rock_creep: float = 0.02  # fitted: a free face must stay steep (over-45 deg share)
+    rows_share: R = (0.35, 0.65)  # fitted: rows with cliff C3 0.41, C5 0.76 (the bends add)
+    cap_m: R = (35.0, 60.0)  # fitted: over-45 deg share C3 1.1 %, C5 1.9 %
+    face_deg: float = 65.0  # fitted: over-45 deg share
+    joint_block_m: R = (150.0, 300.0)  # unsourced: blocky cliff runs in C3/C5 pictures
+    joint_min: float = 0.25  # unsourced: thinnest cap in a joint block, as a share
 
 
 @dataclass
 class ScarpDials:
-    meets_floor_m: R = (1000.0, 1250.0)  # fitted: 90 % width C3 740, C5 790 (about 0.65 x)
-    waning_power: float = 2.2  # unsourced: shape of Wood's waning slope
-    k: float = 3e-5  # unsourced
+    s_hi: R = (0.45, 0.6)  # fitted: scarp gradient C3 0.36, C5 0.42
+    s_lo: float = 0.06  # fitted: the apron's foot, just under the 4 deg floor test
+    h_apron_m: R = (150.0, 260.0)  # fitted: scarp width C3 740, C5 790
+    p_apron: float = 1.0  # unsourced: shape of the waning slope
+    face_noise_m: float = 10.0  # unsourced: start roughness for the face gullies
+    gully_k: float = 1.5e-5  # fitted: C5 east-face gullies
+    gully_steps: int = 25  # fitted with gully_k
+    gully_m: float = 0.5  # unsourced: usual stream-power area exponent
+    gully_dt: float = 2000.0  # model time per step
 
 
 @dataclass
 class ValleyDials:
-    k: float = 0.55e-4  # fitted: spacing C3 556, C5 375; depth C3 22, C5 39
-    spread: float = 0.3  # fitted: log-sd of rock strength (jointing, VRO)
-    m: float = 0.5  # unsourced: usual stream-power area exponent
-    steps: int = 40  # fitted with k
-    dt: float = 2000.0  # model time per step
-    creep_passes: int = 16  # fitted: spacing (Perron et al. 2009)
-    intact_creep: float = 0.1  # unsourced: spurs (intact dip surface) barely creep
-    seed_relief_m: float = 14.0  # fitted: broad spurs and long valleys
-    seed_wavelength_m: float = 700.0  # fitted: as above
+    spacing_m: R = (330.0, 500.0)  # fitted: crossings spacing C5 375, C3 556 (branches add)
+    step_m: float = 50.0  # unsourced: node spacing along a branch
+    wander_deg: float = 12.0  # unsourced
+    p_split: R = (0.10, 0.22)  # unsourced (Genevaux 2013 uses grow and split probabilities)
+    split_deg: R = (45.0, 80.0)  # unsourced
+    trend_deg: R = (-5.0, 35.0)  # fitted: C3 near west, C5 WSW-SW (heading of growth, +N)
+    depth_m: R = (45.0, 95.0)  # deepest tenth C3 51, C5 93
+    depth_tip_m: float = 6.0  # unsourced
+    side_slope: R = (0.4, 0.6)  # fitted: sharp spurs between valleys (C5 pictures)
+    floor_half_m: float = 8.0  # unsourced
+    crest_gap_m: float = 70.0  # unsourced: valley heads stop short of the crest
+    smooth_passes: int = 6  # unsourced: soften the V cut
 
 
 @dataclass
 class FloorDials:
     level_m: R = (340.0, 420.0)  # C3 350, C5 419
     gradient: R = (0.004, 0.012)  # unsourced: along strike; sign drawn per Seed
-    wobble: float = 0.3  # unsourced: width varies along strike
-    cross: float = 0.015  # unsourced: floor rises away from the creek
+    alluvium_m: R = (0.0, 6.0)  # fitted: floor width C5 none, C3 860 m (with the apron's foot)
+    s_floor: float = 0.015  # unsourced: floor rises away from the creek
+    wobble: float = 0.5  # unsourced: alluvium thickness varies along strike
 
 
 @dataclass
 class CreekDials:
     depth_m: R = (1.0, 6.0)  # C3 1.1, C5 6.0
-    angle_rad: R = (0.9, 1.3)  # fitted: sinuosity C3 1.61, C5 1.31
-    wavelength_km: R = (0.5, 0.9)  # unsourced
-    place: R = (0.25, 0.65)  # where across the floor: C3 gap 460 m of 860 m
+    max_angle_rad: R = (0.8, 1.1)  # sinuosity 1/J0(w) 1.19-1.39 (C5 1.31, C3 1.61 on D8 paths)
+    wavelength_km: R = (0.3, 0.6)  # unsourced
+    angle_wobble: float = 0.3  # unsourced: meanders not all alike
+    bank_slope: float = 0.4  # unsourced: banks under 45 deg
+    bed_half_m: float = 4.0  # unsourced
 
 
 @dataclass
 class HillDials:
-    relief_m: R = (200.0, 260.0)  # fitted: in-Patch relief C3 167, C5 130
-    gap_km: R = (0.8, 2.0)  # hills start east of the crest: C3 and C5, hills_start_from_crest_m
-    margin_wobble_km: float = 0.25  # unsourced: irregular west margin
+    relief_m: R = (180.0, 240.0)  # fitted: in-Patch relief C3 167, C5 130
+    start_km: R = (3.0, 3.5)  # fitted: hills begin about 3.0-3.5 km east in C3 and C5
+    margin_tilt: R = (-0.35, 0.35)  # unsourced: C3's margin runs diagonally
+    margin_wobble_km: float = 0.2  # unsourced: irregular west margin
+    rise_km: float = 0.6  # unsourced: toe of a range rising east
+    grain_deg: float = 20.0  # unsourced: NNE grain (C5 pictures)
+    stretch: float = 2.5  # unsourced: how elongate the grain is
     below_crest_m: float = 20.0  # unsourced: hills stay below the crest (C3, C5 pictures)
-    k: float = 4e-5  # fitted: dissected like C5's north-east
+    k: float = 1.5e-5  # fitted: dissected like C5's north-east, relief C3 167, C5 130
+    steps: int = 20  # fitted with k
+    creep_passes: int = 4  # fitted: roughness C3 18 m, C5 11 m
 
 
 @dataclass
@@ -143,11 +185,21 @@ def u(rng: np.random.Generator, r: R) -> float:
     return float(rng.uniform(r[0], r[1]))
 
 
-def fbm(rng: np.random.Generator, beta: float, corner_m: float) -> Arr:
-    """Spectral fractal noise (Musgrave et al. 1989 style), unit sd, flat below the corner."""
+def fbm(
+    rng: np.random.Generator,
+    beta: float,
+    corner_m: float,
+    grain_deg: float = 0.0,
+    stretch: float = 1.0,
+) -> Arr:
+    """Spectral fractal noise (Musgrave et al. 1989 style), unit sd, flat below the corner.
+    stretch > 1 elongates features along grain_deg (degrees east of north)."""
     ky = np.fft.fftfreq(SIZE, CELL_M)[:, None]
     kx = np.fft.rfftfreq(SIZE, CELL_M)[None, :]
-    k = np.hypot(kx, ky)
+    a = np.radians(grain_deg)
+    along = -ky * np.cos(a) + kx * np.sin(a)  # rows run south, so north is -y
+    across = ky * np.sin(a) + kx * np.cos(a)
+    k = np.hypot(along * stretch, across)
     k0 = 1.0 / corner_m
     amp = np.where(k < k0, 1.0, (np.maximum(k, 1e-9) / k0) ** (-beta / 2))
     amp[0, 0] = 0
@@ -176,17 +228,20 @@ def draw_west(seed: int, d: WestDials) -> dict[str, Any]:
 def draw_cuesta(seed: int, d: CuestaDials) -> dict[str, Any]:
     rng = rng_for(seed, "cuesta")
     n = int(rng.integers(d.notches[0], d.notches[1] + 1))
+    edges = np.linspace(0.3, 3.7, n + 1)
+    lam = u(rng, d.wander_wavelength_km)
     return {
         "x0": u(rng, d.crest_x_km),
         "bearing": np.radians(u(rng, d.bearing_deg)),
-        "sines": [
-            (rng.uniform(1.5, 6.0), rng.uniform(0.5, 1.0), rng.uniform(0, 2 * np.pi))
-            for _ in range(3)
-        ],
+        "bends": rng.standard_normal(SIZE),
+        "bend_km": lam,
         "wander": u(rng, d.wander_m),
         "height": u(rng, d.height_m),
         "trend": u(rng, d.trend_m_per_km),
-        "notch_at": np.sort(rng.uniform(0.3, 3.7, n)),
+        # One notch in each equal stretch of the Patch, so they do not merge.
+        "notch_at": np.array(
+            [rng.uniform(a + 0.1, b - 0.1) for a, b in zip(edges[:-1], edges[1:], strict=True)]
+        ),
         "notch_depth": [u(rng, d.notch_depth_m) for _ in range(n)],
         "notch_sigma": [u(rng, d.notch_sigma_km) for _ in range(n)],
         "blocks": [u(rng, d.block_offset_m) for _ in range(n + 1)],
@@ -197,23 +252,34 @@ def draw_cuesta(seed: int, d: CuestaDials) -> dict[str, Any]:
 
 def draw_cliffs(seed: int, d: CliffDials) -> dict[str, Any]:
     rng = rng_for(seed, "cliffs")
+    block = u(rng, d.joint_block_m)
+    n = int((SIZE * CELL_M / block) ** 2)
     return {
         "share": u(rng, d.rows_share),
-        "height": u(rng, d.height_m),
-        "crag": 1 - np.abs(fbm(rng, 2.6, 400)),
+        "cap": u(rng, d.cap_m),
+        "joint_xy": rng.uniform(0, SIZE, (n, 2)),
+        "joint_f": rng.uniform(d.joint_min, 1.0, n),
     }
 
 
 def draw_scarp(seed: int, d: ScarpDials) -> dict[str, Any]:
     rng = rng_for(seed, "scarp")
-    return {"meets_floor": u(rng, d.meets_floor_m)}
+    return {
+        "s_hi": u(rng, d.s_hi),
+        "h_apron": u(rng, d.h_apron_m),
+        "face_noise": fbm(rng, 2.4, 300),
+    }
 
 
 def draw_valleys(seed: int, d: ValleyDials) -> dict[str, Any]:
     rng = rng_for(seed, "dip_valleys")
     return {
-        "seed_relief": fbm(rng, 2.2, d.seed_wavelength_m),
-        "strength": fbm(rng, 3.0, 800),
+        "spacing": u(rng, d.spacing_m),
+        "p_split": u(rng, d.p_split),
+        "trend": np.radians(u(rng, d.trend_deg)),
+        "depth": u(rng, d.depth_m),
+        "side_slope": u(rng, d.side_slope),
+        "tree_seed": int(rng.integers(2**32)),
     }
 
 
@@ -222,6 +288,7 @@ def draw_floor(seed: int, d: FloorDials) -> dict[str, Any]:
     return {
         "level": u(rng, d.level_m),
         "gradient": (1.0 if rng.random() < 0.5 else -1.0) * u(rng, d.gradient),
+        "alluvium": u(rng, d.alluvium_m),
         "wobble": rng.standard_normal(SIZE),
     }
 
@@ -230,10 +297,10 @@ def draw_creek(seed: int, d: CreekDials) -> dict[str, Any]:
     rng = rng_for(seed, "creek")
     return {
         "depth": u(rng, d.depth_m),
-        "angle": u(rng, d.angle_rad),
+        "omega": u(rng, d.max_angle_rad),
         "wavelength": u(rng, d.wavelength_km),
-        "place": u(rng, d.place),
-        "walk": rng.standard_normal(6000),
+        "phase": rng.uniform(0, 2 * np.pi),
+        "wobble": rng.standard_normal(4000),
     }
 
 
@@ -241,10 +308,11 @@ def draw_hills(seed: int, d: HillDials) -> dict[str, Any]:
     rng = rng_for(seed, "hills")
     return {
         "relief": u(rng, d.relief_m),
-        "gap": u(rng, d.gap_km),
+        "start": u(rng, d.start_km),
+        "tilt": u(rng, d.margin_tilt),
         "margin": rng.standard_normal(SIZE),
-        "lumps": fbm(rng, 2.4, 700),
-        "grain": fbm(rng, 2.0, 300),
+        "ridges": fbm(rng, 3.4, 900, d.grain_deg, d.stretch),
+        "lumps": fbm(rng, 3.0, 500, d.grain_deg, d.stretch),
     }
 
 
@@ -261,15 +329,21 @@ def draw_all(seed: int, d: Dials) -> dict[str, dict[str, Any]]:
     }
 
 
-# ---- builds: each turns its draws into heights, given the forms it connects to ----
+# ---- builds: each turns its draws into its form's output, given the forms it connects to ----
 
 
 def build_cuesta(dr: dict[str, Any], d: CuestaDials) -> dict[str, Any]:
-    """Crest line (feature curve) and crest height along strike."""
+    """Crest line as a feature curve (Genevaux et al. 2013 style): a straight line at the
+    crest's bearing plus its wander (km per row). The ridge is built across the straight
+    line, then laid along the bent one (along_crest), so the whole cross-section follows the
+    crest's bends. Also the crest height per row and the bedding surface: the top of the hard
+    layer, dipping west at the dip gradient through the crest (heights, m)."""
     y = axis_km()
     xc = dr["x0"] + (2.0 - y) * np.tan(dr["bearing"])
-    wander = sum(a * np.sin(2 * np.pi * y / lam + ph) for lam, a, ph in dr["sines"])
-    wander = wander * dr["wander"] / 1000 / max(float(np.std(wander)), 1e-6)
+    # Bends: smoothed random noise (not sines, so no two bends alike), scaled to the wander sd.
+    wander = gaussian_filter(dr["bends"], dr["bend_km"] * 1000 / CELL_M / 4)
+    wander = wander - wander[PAD:-PAD].mean()
+    wander = wander * dr["wander"] / 1000 / max(float(np.std(wander[PAD:-PAD])), 1e-6)
     smooth = dr["height"] + dr["trend"] * (2.0 - y)
     local = 10 * gaussian_filter(dr["crest_noise"], 4)
     for c, dep, sg in zip(dr["notch_at"], dr["notch_depth"], dr["notch_sigma"], strict=True):
@@ -279,18 +353,57 @@ def build_cuesta(dr: dict[str, Any], d: CuestaDials) -> dict[str, Any]:
     for a, b, off in zip(edges[:-1], edges[1:], dr["blocks"], strict=True):
         blocks += off * ((y >= a) & (y < b))
     blocks = gaussian_filter(blocks, d.block_edge_km * 1000 / CELL_M)
-    return {
-        "x": xc + wander,
-        "smooth": smooth,
-        "local": local,
-        "blocks": blocks,
-        "z": smooth + local + blocks,
-        "g": dr["dip_gradient"],
-    }
+    x = xc
+    zc = smooth + local + blocks
+    g = dr["dip_gradient"]
+    dist = (axis_km()[None, :] - x[:, None]) * 1000
+    # Notches and high blocks belong to the crest and fade down the dip slope.
+    top = smooth[:, None] + g * dist
+    top = top + local[:, None] * np.exp(-np.abs(dist) / 250.0)
+    top = top + blocks[:, None] * np.exp(-np.abs(dist) / 700.0)
+    return {"x": x, "wander": wander, "z": zc, "g": g, "top": np.asarray(top, dtype=np.float64)}
+
+
+def along_crest(z: Arr, cu: dict[str, Any]) -> Arr:
+    """Lay a grid built across the straight crest line along the bent one: each row moves
+    east by the crest's wander, fully within 1.5 km of the crest and fading to none by 3 km
+    east (the hills off the Patch do not follow the crest's bends)."""
+    x = axis_km()
+    out = np.empty_like(z)
+    for r in range(z.shape[0]):
+        fade = np.clip((3.0 - (x - cu["x"][r])) / 1.5, 0, 1)
+        out[r] = np.interp(x, x + cu["wander"][r] * fade, z[r])
+    return out
+
+
+def on_crest(cu: dict[str, Any]) -> dict[str, Any]:
+    """The cuesta in the bent frame: true crest line and bedding surface."""
+    return dict(cu, x=cu["x"] + cu["wander"], top=along_crest(cu["top"], cu))
+
+
+def build_cliffs(dr: dict[str, Any], d: CliffDials, cu: dict[str, Any]) -> dict[str, Any]:
+    """Hard-cap thickness (m) per cell: thick where the crest is high (cliffs stand on the
+    high blocks), thinner in some joint blocks so the cliff runs in pieces."""
+    patch_z = cu["z"][PAD:-PAD]
+    thr = np.percentile(patch_z, 100 * (1 - dr["share"]))
+    t = np.clip((cu["z"] - thr) / 15 + 0.5, 0, 1)
+    row = dr["cap"] * t * t * (3 - 2 * t)
+    # Joint blocks: each cell takes the factor of its nearest joint centre (a Voronoi map).
+    seeds = np.zeros((SIZE, SIZE), bool)
+    ij = np.clip(dr["joint_xy"].astype(int), 0, SIZE - 1)
+    seeds[ij[:, 0], ij[:, 1]] = True
+    fac = np.ones((SIZE, SIZE))
+    fac[ij[:, 0], ij[:, 1]] = dr["joint_f"]
+    _, (ir, ic) = distance_transform_edt(~seeds, return_indices=True)
+    cap = row[:, None] * fac[ir, ic]
+    # Where the cap is thin the top of the face is only steep, not a cliff (unsourced 0.8).
+    tan = np.where(cap > 5.0, np.tan(np.radians(d.face_deg)), 0.8)
+    return {"cap": np.asarray(cap, dtype=np.float64), "row": row, "tan": tan}
 
 
 def build_west(dr: dict[str, Any], cu: dict[str, Any], d: WestDials) -> dict[str, Arr]:
-    """Western lowland: a plain at the dip slope's foot, lower to the south and west."""
+    """Western lowland (stopped after try 2): a plain at the dip slope's foot, lower to the
+    south and west, with rough texture."""
     y = axis_km()[:, None]
     x = axis_km()[None, :]
     level = dr["level"] - dr["south_fall"] * (y - 2.0)
@@ -299,177 +412,285 @@ def build_west(dr: dict[str, Any], cu: dict[str, Any], d: WestDials) -> dict[str
     return {"level": level[:, 0], "plain": np.asarray(plain, dtype=np.float64)}
 
 
-def build_floor(
-    dr: dict[str, Any], cu: dict[str, Any], sc: dict[str, Any], hills_gap: float
-) -> dict[str, Arr]:
-    """Strike-valley floor: a gentle surface from the scarp foot to the eastern hills, so its
-    width is what the scarp leaves before the hills (none in C5, about 860 m in C3)."""
+def build_floor_level(dr: dict[str, Any], d: FloorDials) -> dict[str, Arr]:
+    """The floor's base level along strike and its alluvium thickness (which sets its width)."""
     y = axis_km()
     level = dr["level"] + dr["gradient"] * (y - 2.0) * 1000
-    start = cu["x"] + sc["meets_floor"] / 1000
-    wob = gaussian_filter(dr["wobble"], 30)
+    wob = gaussian_filter(dr["wobble"], 40)
     wob = wob / max(float(np.abs(wob).max()), 1e-6)
-    # Connection seen in C3 and C5: the hills begin inside the Patch, by 3.5 km.
-    hills_at = np.minimum(cu["x"] + hills_gap, 3.5)
-    width = np.clip((hills_at - start) * (1 + 0.3 * wob), 0, 1.13)
-    return {"level": level, "start": start, "width": width}
+    alluv = np.clip(dr["alluvium"] * (1 + d.wobble * wob), 0, None)
+    return {"level": level, "alluvium": alluv}
 
 
-def build_creek(dr: dict[str, Any], fl: dict[str, Arr]) -> dict[str, Any]:
-    """Creek path on the floor: a random walk in direction whose commonest form is the
-    sine-generated curve (Langbein and Leopold 1966)."""
-    s = np.linspace(0, 12.0, dr["walk"].size)
-    ds = s[1] - s[0]
-    walk = gaussian_filter(dr["walk"], dr["wavelength"] / 4 / ds)
-    theta = np.clip(dr["angle"] * walk / max(float(np.std(walk)), 1e-9) / 1.5, -1.3, 1.3)
-    yy = np.cumsum(np.cos(theta) * ds) - PAD * CELL_M / 1000
-    xx = np.cumsum(np.sin(theta) * ds)
-    keep = yy < (SIZE - PAD) * CELL_M / 1000 + 0.05
-    yy, xx = yy[keep], xx[keep]
-    xx = xx - np.polyval(np.polyfit(yy, xx, 1), yy)
-    rows = np.clip((yy * 1000 / CELL_M).astype(int) + PAD, 0, SIZE - 1)
-    lo = fl["start"][rows] + 0.02
-    hi = np.maximum(fl["start"][rows] + fl["width"][rows] - 0.02, lo)
-    xx = np.clip(lo + dr["place"] * (hi - lo) + xx, lo, hi)
-    return {"y": yy, "x": xx, "x_row": np.interp(axis_km(), yy, xx), "depth": dr["depth"]}
-
-
-def build_ridge(
+def scarp_rule(
+    dr: dict[str, Any],
+    d: ScarpDials,
     cu: dict[str, Any],
-    sc: dict[str, Any],
-    d_sc: ScarpDials,
-    cliff_h: Arr,
-    face_deg: float,
-    east_level: Arr,
-    west_level: Arr,
-) -> Arr:
-    """Cross-section on every row: straight dip slope west (soft minimum into the lowland);
-    east (Wood 1942) a free face of the cliff height, then a waning slope that meets the
-    floor at the scarp's meets-floor distance."""
-    x = axis_km()[None, :] * 1000
-    xc = cu["x"][:, None] * 1000
-    hc = cu["smooth"][:, None]
-    d = x - xc
-    g = cu["g"]
-    west_drop = np.maximum(hc - west_level[:, None], 50.0)
-    soft = 60.0
-    drop_w = west_drop - soft * np.logaddexp(0, (west_drop - g * np.clip(-d, 0, None)) / soft)
-    de = np.maximum(hc - east_level[:, None], 50.0)
-    hf = np.minimum(cliff_h[:, None], 0.6 * de)
-    wf = np.maximum(hf / np.tan(np.radians(face_deg)), 1.0)
-    dpos = np.clip(d, 0, None)
-    t = np.clip((dpos - wf) / (sc["meets_floor"] - wf), 0, 1)
-    east = hf * np.clip(dpos / wf, 0, 1) + (de - hf) * (1 - (1 - t) ** d_sc.waning_power)
-    z = np.where(d < 0, hc - np.clip(drop_w, 0, None), hc - east)
-    z = z + cu["local"][:, None] * np.exp(-np.abs(d) / 250.0)
-    z = z + cu["blocks"][:, None] * np.exp(-np.abs(d) / 700.0)
-    return np.asarray(gaussian_filter(z, 1.5), dtype=np.float64)
+    cl: dict[str, Any],
+    fl: dict[str, Arr],
+    fd: FloorDials,
+) -> dict[str, Any]:
+    """The layer rule's arguments (slump.py) for this Seed, as full grids. West of the crest
+    the ground is the bedding surface itself (Wartook Sandstone dip slope), so it counts as
+    hard near the surface (at least 15 m, unsourced) even where the cliff cap is thin."""
+    base = np.broadcast_to(fl["level"][:, None], (SIZE, SIZE))
+    west = axis_km()[None, :] < cu["x"][:, None]
+    return {
+        "cap": np.where(west, np.maximum(cl["cap"], 15.0), cl["cap"]),
+        "base": base,
+        "tan_face": np.where(west, np.maximum(cl["tan"], 0.8), cl["tan"]),
+        "s_floor": fd.s_floor,
+        "h_alluv": np.broadcast_to(fl["alluvium"][:, None], (SIZE, SIZE)),
+        "s_lo": d.s_lo,
+        "s_hi": dr["s_hi"],
+        "h_apron": np.full((SIZE, SIZE), dr["h_apron"]),
+        "p_apron": d.p_apron,
+    }
 
 
-def build_cliff_heights(dr: dict[str, Any], cu: dict[str, Any]) -> Arr:
-    """Free-face height per row (Wood 1942): cliffs stand where the crest is high."""
-    patch_z = cu["z"][PAD:-PAD]
-    thr = np.percentile(patch_z, 100 * (1 - dr["share"]))
-    t = np.clip((cu["z"] - thr + 20) / 40, 0, 1)
-    return np.asarray(dr["height"] * t * t * (3 - 2 * t), dtype=np.float64)
+def build_scarp_base(cu: dict[str, Any], cl: dict[str, Any], rule: dict[str, Any]) -> Arr:
+    """Where, per row, the slumped scarp reaches the base level (km east): the creek's line."""
+    w = climb_width(
+        cu["z"],
+        cu["g"],
+        cl["row"],
+        rule["base"][:, 0],
+        np.where(cl["row"] > 5.0, float(np.max(cl["tan"])), 0.8),
+        rule["s_floor"],
+        rule["h_alluv"][:, 0],
+        rule["s_lo"],
+        rule["s_hi"],
+        rule["h_apron"][:, 0],
+        rule["p_apron"],
+    )
+    return np.asarray(cu["x"] + gaussian_filter(w, 10) / 1000, dtype=np.float64)
+
+
+def build_creek(
+    dr: dict[str, Any], d: CreekDials, base_x: Arr, fl: dict[str, Arr]
+) -> dict[str, Any]:
+    """River first: a sine-generated meander (direction angle a sine of distance along the
+    channel, Langbein and Leopold 1966), its amplitude and wavelength wobbling a little, laid
+    east of the scarp's base line so it does not cut back into the scarp. Bed below the floor."""
+    s = np.linspace(0, 8.0, dr["wobble"].size)
+    ds = s[1] - s[0]
+    wob = gaussian_filter(dr["wobble"], 0.5 / ds)
+    wob = wob / max(float(np.abs(wob).max()), 1e-6)
+    omega = dr["omega"] * (1 + d.angle_wobble * wob)
+    phase = np.cumsum(2 * np.pi / (dr["wavelength"] * (1 + 0.3 * wob))) * ds + dr["phase"]
+    theta = omega * np.sin(phase)
+    yy = np.cumsum(np.cos(theta) * ds) - PAD * CELL_M / 1000
+    off = np.cumsum(np.sin(theta) * ds)
+    keep = yy < (SIZE - PAD) * CELL_M / 1000 + 0.05
+    yy, off = yy[keep], off[keep]
+    off = off - np.polyval(np.polyfit(yy, off, 1), yy)
+    off = off - off.min()
+    xx = np.interp(yy, axis_km(), base_x) + off
+    return creek_path(xx, yy, dr["depth"])
+
+
+def creek_path(xx: Arr, yy: Arr, depth: float) -> dict[str, Any]:
+    """The creek as points (km), as grid cells and as its x per row."""
+    rows = np.clip(np.round(yy * 1000 / CELL_M).astype(int) + PAD, 0, SIZE - 1)
+    cols = np.clip(np.round(xx * 1000 / CELL_M).astype(int) + PAD, 0, SIZE - 1)
+    mask = np.zeros((SIZE, SIZE), bool)
+    mask[rows, cols] = True
+    return {"y": yy, "x": xx, "mask": mask, "x_row": np.interp(axis_km(), yy, xx), "depth": depth}
+
+
+def build_floor(cr: dict[str, Any], fl: dict[str, Arr], d: FloorDials) -> Arr:
+    """Alluvial floor laid around the creek: the base level, rising gently with distance from
+    the channel (river first: heights from the distance to the river)."""
+    dist = distance_transform_edt(~cr["mask"]) * CELL_M
+    return np.asarray(fl["level"][:, None] + d.s_floor * dist, dtype=np.float64)
 
 
 def build_hills(
-    dr: dict[str, Any], d: HillDials, fl: dict[str, Arr], cu: dict[str, Any], east_base: Arr
-) -> tuple[Arr, Arr]:
-    """Eastern hills: fractal lumps rising east from the floor's east edge, with an
-    irregular margin, kept below the crest. Returns heights and the margin column per row."""
+    dr: dict[str, Any], d: HillDials, cu: dict[str, Any], cr: dict[str, Any], floor: Arr
+) -> dict[str, Arr]:
+    """Eastern hills: the toe of a range off the Patch. Ridged noise grained NNE rising east
+    from an irregular, partly diagonal margin, kept below the crest, then cut by stream power
+    on the hills alone (water leaves them onto the floor)."""
+    y = axis_km()
     x = axis_km()[None, :]
-    m = gaussian_filter(dr["margin"], 12)
+    m = gaussian_filter(dr["margin"], 15)
     m = m / max(float(np.abs(m).max()), 1e-6)
-    edge = (fl["start"] + fl["width"] + d.margin_wobble_km * m)[:, None]
-    ramp = 1 - np.exp(-np.clip(x - edge, 0, None) / 0.2)
-    lumps = 0.75 + 0.3 * dr["lumps"] + 0.15 * dr["grain"]
+    # The range sits where it sits (its own position); where the creek runs further east,
+    # the hills rise straight from the creek and the floor pinches out (C5).
+    edge = dr["start"] + dr["tilt"] * (y - 2.0) + d.margin_wobble_km * m
+    edge = np.maximum(edge, cr["x_row"] + 0.05)[:, None]
+    ramp = np.clip((x - edge) / d.rise_km, 0, 1)
+    # Ridged multifractal (Musgrave): sharp crests where the noise crosses zero.
+    ridged = (1 - np.clip(np.abs(dr["ridges"]) / 2.0, 0, 1)) ** 2
+    shape = np.clip(0.2 + 0.9 * ridged + 0.15 * dr["lumps"], 0.15, 1.2)
     top = float(np.median(cu["z"][PAD:-PAD])) - d.below_crest_m
-    h = fl["level"][:, None] + dr["relief"] * ramp * np.clip(lumps, 0.1, None)
-    h = np.minimum(h, top) + (east_base - fl["level"][:, None])
-    return np.asarray(np.where(x > edge, h, -1e9), dtype=np.float64), edge[:, 0]
-
-
-def stream_power(z: Arr, kmap: Arr, creep: Arr, intact: float, d: ValleyDials) -> Arr:
-    """Implicit stream-power incision (Braun and Willett 2013) with linear creep scaled per
-    cell by `creep`; ground still within 3 m of its first surface (intact rock between
-    valleys) creeps at `intact` of that."""
-    k = kmap.ravel()
-    surface = z.copy()
+    h = np.minimum(floor + dr["relief"] * ramp * shape, top)
+    on = x > edge
+    z = np.where(on, h, floor)
+    k = np.where(on, d.k, 0.0).ravel()
     for _ in range(d.steps):
         _, rec, dist, order, area = flow(z, CELL_M)
-        z = incise(z, rec, dist, order, area, k, d.m, d.dt)
-        on = creep * np.where(z > surface - 3.0, intact, 1.0)
+        z = incise(z, rec, dist, order, area, k, 0.5, 2000.0)
+        # Hillslope creep between the channels (linear diffusion, Culling 1960).
         for _ in range(d.creep_passes):
             lap = (
                 np.roll(z, 1, 0) + np.roll(z, -1, 0) + np.roll(z, 1, 1) + np.roll(z, -1, 1) - 4 * z
             )
-            z = z + 0.2 * lap * on
-    return np.asarray(z, dtype=np.float64)
+            z = np.where(on, z + 0.2 * lap, z)
+        z = np.maximum(z, floor)
+    return {"z": np.asarray(z, dtype=np.float64), "edge": edge[:, 0]}
 
 
-def generate(seed: int, d: Dials | None = None) -> dict[str, Arr]:
-    """Build a Patch (with its margin). Returns the heights after each form is added."""
+def build_scarp(
+    dr: dict[str, Any],
+    d: ScarpDials,
+    cu: dict[str, Any],
+    rule: dict[str, Any],
+    we: dict[str, Arr],
+    cr: dict[str, Any],
+    east: Arr,
+) -> Arr:
+    """The ridge from crest to base level: the bedding surface, slumped to the angle each
+    layer holds, anchored on the creek, the floor and hills east, and the lowland west.
+    Then running water cuts gullies in the soft face, and the face slumps again."""
+    x = axis_km()[None, :]
+    west_of_creek = x < cr["x_row"][:, None]
+    start = np.where(west_of_creek, np.maximum(cu["top"], we["plain"]), east)
+    start = np.where(cr["mask"], east, start)
+    # East of the creek is the hills' ground, not the scarp's: nothing there slumps.
+    rule = dict(
+        rule,
+        cap=np.where(west_of_creek, rule["cap"], 1e9),
+        tan_face=np.where(west_of_creek, rule["tan_face"], 100.0),
+    )
+    z = repose(start, cu["top"], cell=CELL_M, **rule)
+    face = (x > cu["x"][:, None] + 0.02) & west_of_creek
+    face = face & (z > rule["base"] + rule["h_alluv"]) & (cu["top"] - z > rule["cap"])
+    # Each place keeps the resting slope of the layer it sits in on this first surface.
+    fixed = slope_map(z, cu["top"], **rule)
+    z = np.maximum(z + d.face_noise_m * dr["face_noise"] * face, rule["base"])
+    k = np.where(face, d.gully_k, 0.0).ravel()
+    for _ in range(d.gully_steps):
+        _, rec, dist, order, area = flow(z, CELL_M)
+        z = incise(z, rec, dist, order, area, k, d.gully_m, d.gully_dt)
+    again = dict(rule, cap=np.full((SIZE, SIZE), 1e9), tan_face=fixed)
+    return repose(np.minimum(z, start), cu["top"], cell=CELL_M, **again)
+
+
+def build_valleys(
+    dr: dict[str, Any], d: ValleyDials, cu: dict[str, Any], we: dict[str, Arr], ridge: Arr
+) -> Arr:
+    """Dip-slope valleys: a stream tree grown from outlets along the dip slope's foot up to
+    just short of the crest, carved into the dip slope (network.py), then softened."""
+    y_m = axis_km() * 1000
+    x_m = axis_km() * 1000
+    xc_m = cu["x"] * 1000
+    foot = xc_m - np.clip(cu["z"] - we["level"], 0, None) / cu["g"]
+    rng = np.random.default_rng(dr["tree_seed"])
+    n = int((y_m[-1] - y_m[0]) / dr["spacing"])
+    ys = y_m[0] + (np.arange(n) + 0.5 + rng.uniform(-0.25, 0.25, n)) * dr["spacing"]
+    outlets = [(float(np.interp(v, y_m, foot)), float(v)) for v in ys]
+
+    def upper(yv: float) -> float:
+        return float(np.interp(yv, y_m, xc_m)) - d.crest_gap_m
+
+    tree = grow(
+        rng,
+        outlets,
+        upper,
+        dr["trend"],
+        d.step_m,
+        np.radians(d.wander_deg),
+        dr["p_split"],
+        (np.radians(d.split_deg[0]), np.radians(d.split_deg[1])),
+        0.45 * dr["spacing"],
+    )
+
+    def surface_at(px: Arr, py: Arr) -> Arr:
+        zc = np.interp(py, y_m, cu["z"])
+        xc = np.interp(py, y_m, xc_m)
+        return np.asarray(zc + cu["g"] * (px - xc), dtype=np.float64)
+
+    chan = channels(
+        ridge.shape,
+        tree,
+        surface_at,
+        lambda yv: np.interp(yv, y_m, we["level"]) + 2.0,
+        dr["depth"],
+        d.depth_tip_m,
+        float(np.percentile(tree.up[tree.parent < 0], 75)) if tree.up.size else 1.0,
+        CELL_M,
+        (x_m[0], y_m[0]),
+    )
+    # The dip side is west of the ridge's own top in each row (the scarp may have worn the
+    # crest back west of the drawn line); the cliff face east of it is never cut here.
+    cols = np.arange(SIZE)[None, :]
+    near = np.abs(x_m[None, :] - xc_m[:, None]) < 400
+    top_col = np.argmax(np.where(near, ridge, -np.inf), axis=1)
+    west_side = cols < top_col[:, None] - 1
+    side = np.where(west_side, dr["side_slope"], 100.0)
+    one = np.ones_like(ridge)
+    cut = repose(
+        np.minimum(ridge, chan),
+        ridge,
+        cap=one * 1e9,
+        base=ridge,
+        tan_face=side,
+        s_floor=0.0,
+        h_alluv=one,
+        s_lo=0.0,
+        s_hi=0.0,
+        h_apron=one,
+        p_apron=1.0,
+        cell=CELL_M,
+    )
+    west = west_side
+    z = np.where(west, cut, ridge)
+    for _ in range(d.smooth_passes):
+        lap = np.roll(z, 1, 0) + np.roll(z, -1, 0) + np.roll(z, 1, 1) + np.roll(z, -1, 1) - 4 * z
+        z = np.where(west & (z < ridge - 0.5), z + 0.2 * lap, z)
+    return np.asarray(np.minimum(z, ridge), dtype=np.float64)
+
+
+def carve_creek(z: Arr, cr: dict[str, Any], fl: dict[str, Arr], d: CreekDials) -> Arr:
+    """Cut the channel: a flat bed below the floor and banks under 45 degrees."""
+    dist = distance_transform_edt(~cr["mask"]) * CELL_M
+    bed = fl["level"][:, None] - cr["depth"]
+    chan = bed + d.bank_slope * np.clip(dist - d.bed_half_m, 0, None)
+    return np.asarray(np.minimum(z, chan), dtype=np.float64)
+
+
+def generate(seed: int, d: Dials | None = None) -> dict[str, Any]:
+    """Build a Patch (with its margin). Returns each form's own output and "final" heights."""
     d = d or Dials()
     dr = draw_all(seed, d)
-    st: dict[str, Arr] = {}
-    x = axis_km()[None, :]
     cu = build_cuesta(dr["cuesta"], d.cuesta)
-    sc = dr["scarp"]
+    cl = build_cliffs(dr["cliffs"], d.cliffs, cu)
     we = build_west(dr["west"], cu, d.west)
-    fl = build_floor(dr["floor"], cu, sc, dr["hills"]["gap"])
-    cr = build_creek(dr["creek"], fl)
-    east_base = fl["level"][:, None] + d.floor.cross * np.abs(x - cr["x_row"][:, None]) * 1000
-    xc = cu["x"][:, None]
-    west_side = x < xc
-
-    def settle(z: Arr) -> Arr:
-        return np.where(west_side, np.maximum(z, we["plain"]), np.maximum(z, east_base))
-
-    flat = np.zeros(SIZE)
-    face = d.cliffs.face_deg
-    st["cuesta"] = settle(build_ridge(cu, sc, d.scarp, flat, face, fl["level"], we["level"]))
-    cliff_h = build_cliff_heights(dr["cliffs"], cu)
-    z = build_ridge(cu, sc, d.scarp, cliff_h, face, fl["level"], we["level"])
-    near = np.exp(-np.abs((x - xc) * 1000 - 40) / 150.0) * ((x - xc) * 1000 > -40)
-    cl = cliff_h[:, None] / max(float(cliff_h.max()), 1.0)
-    z = settle(z + d.cliffs.crag_m * dr["cliffs"]["crag"] * near * cl)
-    st["cliffs"] = z
-    hills, _ = build_hills(dr["hills"], d.hills, fl, cu, east_base)
-    z = np.maximum(z, hills)
-    st["hills"] = z
-    # Stream power over every form, with strength set per form.
-    on_hills = (hills > -1e8) & (hills >= z - 1)
-    floor_mask = ~west_side & (z <= east_base + 0.5)
-    low_mask = west_side & (z <= we["plain"] + 0.5)
-    # The caprock is the crest and the top of the east face; on the west it is the dip
-    # surface itself, which wears with the rest of the dip slope (no step behind the crest).
-    caprock = ((x - xc) * 1000 > -30) & ((x - xc) * 1000 < d.cuesta.caprock_m)
-    rock = ((near * cl > 0.35) & ((x - xc) * 1000 < 150)) | caprock
-    kmap = np.where(west_side, d.valleys.k, d.scarp.k)
-    kmap = np.where(on_hills, d.hills.k, kmap)
-    kmap = np.where(rock, d.cliffs.k_rock, kmap)
-    kmap = np.where(low_mask, d.valleys.k * d.west.k_scale, kmap)
-    kmap = kmap * np.exp(d.valleys.spread * dr["dip_valleys"]["strength"])
-    kmap = np.where(floor_mask, 0.0, kmap)
-    # Seed relief for the valleys, faded out toward the floor so the floor stays clean.
-    taper = np.where(west_side, 1.0, np.clip((z - east_base) / 30.0, 0, 1))
-    z = z + d.valleys.seed_relief_m * dr["dip_valleys"]["seed_relief"] * taper * (kmap > 0)
-    z = np.where(west_side, z, np.maximum(z, east_base))
-    creep = np.where(rock, d.cliffs.rock_creep, 1.0) * (kmap > 0)
-    z = stream_power(z, kmap, creep, d.valleys.intact_creep, d.valleys)
-    st["dip_valleys"] = z
-    rows = np.clip((cr["y"] * 1000 / CELL_M).astype(int) + PAD, 0, SIZE - 1)
-    cols = np.clip((cr["x"] * 1000 / CELL_M).astype(int) + PAD, 0, SIZE - 1)
-    cmask = np.zeros((SIZE, SIZE))
-    cmask[rows, cols] = 1
-    chan = gaussian_filter(cmask, 1.2)
-    chan = chan / max(float(chan.max()), 1e-9)
-    bed = fl["level"][:, None] - cr["depth"]
-    z = np.where(chan > 0.05, np.minimum(z, bed + (1 - chan) * cr["depth"]), z)
-    st["creek"] = z
-    return st
+    fl = build_floor_level(dr["floor"], d.floor)
+    rule = scarp_rule(dr["scarp"], d.scarp, cu, cl, fl, d.floor)
+    base_x = build_scarp_base(cu, cl, rule)
+    cr = build_creek(dr["creek"], d.creek, base_x, fl)
+    floor = build_floor(cr, fl, d.floor)
+    hi = build_hills(dr["hills"], d.hills, cu, cr, floor)
+    ridge = along_crest(build_scarp(dr["scarp"], d.scarp, cu, rule, we, cr, hi["z"]), cu)
+    bent = on_crest(cu)
+    z = build_valleys(dr["dip_valleys"], d.valleys, bent, we, ridge)
+    cr = creek_path(cr["x"] + np.interp(cr["y"], axis_km(), cu["wander"]), cr["y"], cr["depth"])
+    z = carve_creek(z, cr, fl, d.creek)
+    return {
+        "forms": {
+            "cuesta": bent["top"],
+            "cliffs": cl["cap"],
+            "west": we["plain"],
+            "floor": along_crest(floor, cu),
+            "creek": np.r_[cr["x"], cr["y"]],
+            "hills": along_crest(hi["z"], cu),
+            "scarp": ridge,
+            "dip_valleys": z - ridge,
+        },
+        "final": z,
+    }
 
 
 def patch(z: Arr) -> Arr:
@@ -486,13 +707,14 @@ def main(seeds: list[int]) -> None:
     d = OUT / "gen"
     d.mkdir(parents=True, exist_ok=True)
     for s in seeds:
-        st = generate(s)
-        names = ["cuesta", "cliffs", "hills", "dip_valleys", "creek"]
+        g = generate(s)
+        names = ["scarp", "hills", "final"]
         fig, axs = plt.subplots(1, len(names), figsize=(4 * len(names), 4.4))
         for ax, nme in zip(axs, names, strict=True):
-            ax.imshow(hillshade(patch(st[nme])), cmap="gray", extent=(0, 4, 0, 4), vmin=0, vmax=1)
-            ax.set_title(f"after {nme}", fontsize=9)
-        fig.suptitle(f"Seed {s}: the Patch after each form is added")
+            z = g["final"] if nme == "final" else g["forms"][nme]
+            ax.imshow(hillshade(patch(z)), cmap="gray", extent=(0, 4, 0, 4), vmin=0, vmax=1)
+            ax.set_title(nme, fontsize=9)
+        fig.suptitle(f"Seed {s}: try 3 stages")
         fig.savefig(d / f"seed_{s}_stages.png", dpi=80, bbox_inches="tight")
         plt.close(fig)
         print(s, "done")
