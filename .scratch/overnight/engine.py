@@ -29,7 +29,7 @@ from pathlib import Path
 import numba as nb
 import numpy as np
 
-STREAMS = {"rock": 1, "joints": 2, "noise": 3, "lens": 4, "bend": 5, "route": 6}
+STREAMS = {"rock": 1, "joints": 2, "noise": 3, "lens": 4, "bend": 5, "route": 6, "east": 7}
 RATIO_MAX = 100.0  # row 7: the note's "medium [confidence] on a ratio of tens"
 
 
@@ -143,7 +143,13 @@ def build(seed: int, g: Grid) -> tuple[np.ndarray, Rock, np.ndarray, Causes, dic
     ztop = zc + tan_dip * u
     # row 12 and 16: ground east of the strike line before erosion
     zfloor = c.zsouth + 13.5 * g.y / 1000.0  # 02's low line, 318 -> 372 m over 4 km
-    zeast = zfloor + c.e0 + np.tan(np.radians(c.east_rise_deg)) * np.maximum(u - RETREAT, 0.0)
+    # the east range's foot strikes at its own bearing, EAST_OFF deg clockwise of the cuesta's
+    # (the valley-line card's strip measure: C3 +18.6 deg; neighbour windows within 3 deg), so
+    # the ground rises east from a line that leaves the scarp's foot in the south
+    re_ = stream(seed, "east")
+    off_e = float(re_.uniform(3.0, 19.0)) if EAST_OFF < 0 else EAST_OFF
+    u_e = u - RETREAT - np.maximum(v + 2000.0, 0.0) * np.tan(np.radians(off_e))
+    zeast = zfloor + c.e0 + np.tan(np.radians(c.east_rise_deg)) * np.maximum(u_e, 0.0)
     # the cap stood RETREAT m further east before erosion (fit: the run's own scarp retreat), so
     # the crest's drawn place and height (rows 3, 4) are where the scarp ends up
     z0 = np.where(u <= RETREAT, np.maximum(ztop, c.zplain), zeast)
@@ -152,6 +158,16 @@ def build(seed: int, g: Grid) -> tuple[np.ndarray, Rock, np.ndarray, Causes, dic
     rj = stream(seed, "joints")
     f = fbm(z0.shape, g.dx, 3.0, rj)
     f = gblur(f, 1.0)
+    if JOINT_TOP > 0:
+        f = f - gblur(f, JOINT_TOP / g.dx)  # fracture zones no wider than about JOINT_TOP
+    if JOINT_STRETCH > 1:
+        # joint sets run down-dip: sample the field stretched along u (the dip direction)
+        from scipy.ndimage import map_coordinates
+
+        ny, nx = z0.shape
+        rr = ny / 2 - v / g.dx
+        cc = nx / 2 + u / (JOINT_STRETCH * g.dx)
+        f = map_coordinates(f, [rr % ny, cc % nx], order=1, mode="grid-wrap")
     f = (f - f.mean()) / f.std()
     weak = c.ratio ** np.clip(JOINT_SIGMA * f, 0.0, 1.0)
     joints = {"field_sigma": JOINT_SIGMA, "share_over_5x": round(float((weak > 5).mean()), 3)}
@@ -162,7 +178,10 @@ def build(seed: int, g: Grid) -> tuple[np.ndarray, Rock, np.ndarray, Causes, dic
     du, dv = u - lu, v - lv
     along = du * np.sin(la) + dv * np.cos(la)
     across = du * np.cos(la) - dv * np.sin(la)
-    lens = (along / 400.0) ** 2 + (across / 90.0) ** 2 < 1.0  # an elongate lens, tapering at its ends
+    # hardness graded: 1 at the NE nose, fading along the 800 m tail and across its ~180 m width
+    lensw = np.exp(-0.5 * (across / 70.0) ** 2) * np.clip((along + 400.0) / 400.0, 0.0, 1.0) * (along < 400.0)
+    lensw = lensw * np.exp(-0.5 * (np.maximum(along - 300.0, 0.0) / 60.0) ** 2)
+    lens = lensw
     # row 14: detail before erosion, std 5.5 m under 60 m blur (C3)
     rn = stream(seed, "noise")
     n = fbm(z0.shape, g.dx, 4.6, rn)
@@ -182,7 +201,7 @@ def build(seed: int, g: Grid) -> tuple[np.ndarray, Rock, np.ndarray, Causes, dic
         s_hard=float(np.tan(np.radians(c.ang_hard))),
         s_soft=float(np.tan(np.radians(c.ang_soft))),
     )
-    info = {"causes": asdict(c), "joints": joints, "lens_uv": [round(lu), round(lv), round(float(np.degrees(la)))], "noise_std_all_120": info_noise}
+    info = {"causes": asdict(c), "joints": joints, "lens_uv": [round(lu), round(lv), round(float(np.degrees(la)))], "noise_std_all_120": info_noise, "east_off_deg": round(off_e, 1)}
     return z0, rock, u, c, info
 
 
@@ -436,15 +455,23 @@ def nl_diffuse(z, D, Sc, open_mask, dx, dt):
 # --------------------------------------------------------------------------- the run
 def rock_fields(z, h, rock: Rock):
     zr = z - h
-    hard = ((zr <= rock.ztop + 1.0) & (zr >= rock.ztop - rock.cap)) | rock.lens
+    hard = ((zr <= rock.ztop + 1.0) & (zr >= rock.ztop - rock.cap)) | (rock.lens > 0.5)
     debris = h > 0.5
     k_deb = rock.k_hard * (rock.k_soft / rock.k_hard) ** DEBRIS
     K = np.where(hard & ~debris, rock.k_hard * rock.weak, np.where(debris, k_deb, rock.k_soft))
     K = np.minimum(K, rock.k_soft)
+    # the lens: K eases from soft to hard with its graded hardness
+    K = np.where(rock.lens > 0.05, np.minimum(K, rock.k_soft / (1.0 + (rock.k_soft / rock.k_hard - 1.0) * rock.lens)), K)
     weak_soft = rock.weak > 0.5 * (rock.k_soft / rock.k_hard)
     # threshold slope: the cap at its own angle (row 10); debris at the apron's (row 11);
     # soft bedrock at the soil-mantled critical gradient 1.25 (Roering et al. 1999, unverified here)
     s = np.where(debris, rock.s_soft, np.where(hard & ~weak_soft, rock.s_hard, SC_BEDROCK))
+    if DEBRIS_BLEND > 0:
+        # threshold eases from bare rock's to debris's as debris thickens (no on/off step)
+        w = np.clip(h / DEBRIS_BLEND, 0.0, 1.0)
+        bare = np.where(hard & ~weak_soft, rock.s_hard, SC_BEDROCK)
+        s = bare + (rock.s_soft - bare) * w
+        s = np.where(hard & ~weak_soft & (w < 1.0), rock.s_hard, s)
     return K, s, hard
 
 
@@ -454,8 +481,13 @@ K_SOFT = 1e-6  # row 8: inside the research's 5e-8 to 3e-6
 D_HARD_SHARE = 1.0  # diffusivity on the cap as a share of D_SOFT
 BEND = 100.0  # m, fit: strip crest bends 75-139 m std
 JOINT_SIGMA = 0.5
+JOINT_TOP = 0.0
+JOINT_STRETCH = 1.0
+EAST_OFF = 0.0  # deg; -1 draws it from stream "east" (3-19)
 SC_BEDROCK = 1.25
 RETREAT = 0.0
+CLIFF_ONLY = 0.0
+DEBRIS_BLEND = 0.0  # m of debris over which the threshold eases to the apron angle  # 1: only the cap slumps; debris and soft rock move by diffusion
 ZLIFT = 0.0
 E0 = 120.0  # row 15 (fit: the knob stands ~120 m)
 HILLSLOPE = 0  # 1: nonlinear transport for soft rock + slumping for the cap; 0: linear + slumping
@@ -478,7 +510,7 @@ def run(seed: int, dx: float, t_total: float, dt: float, out: Path | None = None
     h = np.zeros_like(z)
     rroute = stream(seed, "route")
     K, s, hard = rock_fields(z, h, rock)
-    slump(z, h, s, open_mask, dx, 400)
+    slump(z, h, np.where(s == rock.s_hard, s, 10.0) if CLIFF_ONLY else s, open_mask, dx, 400)
     steps = int(round(t_total / dt))
     for k in range(steps):
         K, s, hard = rock_fields(z, h, rock)
@@ -489,7 +521,7 @@ def run(seed: int, dx: float, t_total: float, dt: float, out: Path | None = None
         area_and_erode(z, zf, rec, dist, order, K.ravel(), dt, dx, 0.5)
         h[:] = np.maximum(0.0, h - (z_before - z))
         dbefore = z.copy()
-        cliff = hard & (h <= 0.5) & (s == rock.s_hard)
+        cliff = hard & (h <= 0.5) & (s >= rock.s_hard)
         if HILLSLOPE == 1:
             # soft rock and debris: nonlinear transport up to the soft threshold; the cap creeps
             # at D_HARD_SHARE of that and fails only by slumping at its own threshold
@@ -499,6 +531,8 @@ def run(seed: int, dx: float, t_total: float, dt: float, out: Path | None = None
         dd = z - dbefore
         h[:] = np.maximum(0.0, h + dd)
         s_slump = np.where(cliff, rock.s_hard, np.maximum(s, 1.0) * 1.2) if HILLSLOPE == 1 else s
+        if CLIFF_ONLY:
+            s_slump = np.where(cliff, rock.s_hard, 10.0)
         slump(z, h, s_slump, open_mask, dx, 20)
         if snaps and out is not None and (k + 1) % max(1, steps // snaps) == 0:
             np.save(out / f"snap_{seed}_{k + 1:04d}.npy", crop(z, g))
