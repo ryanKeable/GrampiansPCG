@@ -50,7 +50,15 @@ Reopened by the author. Go-ahead: `.claude/go-ahead/2026-12-11-taste-screen-gate
 - Review 2 (sonnet, fresh, taste section in its brief): **no fault found**. It ran no tests (no shell); the runs above are the check. The demo card then went through with it, and this card moved to `ready-to-test` through the gate on the same run (the demo card sat outside `Kanban/`, so the "on no other card" check didn't see it, and it is deleted).
 - Review 2's "the author might rule the other way": a skip can quote boilerplate you typed (like "and follow it as your starting brief"); the transcript block covers every `.jsonl`/`.meta.json` under `projects/`, wider than the page's `subagents/`; the taste section can come from a brief file the reviewer read, not only its launch prompt; a quote can span a paste (the words either side are joined); `fixtures/session/` is beyond the page's named fixture folder.
 - "On no other card" looks only in the card's own board folder (and `done/`).
-- **Every `judge: author` card now needs a taste-armed review**, not only visible work, because the project names a taste file. That's how the goal reads; say if non-visual cards should be let off.
+- **Author, 2026-12-11: "Visible only"** (taste-armed review only for cards with something to look at). Open question: how the gate knows a card has nothing to look at. Each option is also a way to dodge the taste check:
+  - A: a `look: none` line Claude writes at the go-ahead. Weak: Claude could put it on a visible card; only the author's eye catches it.
+  - B: `look: none "<five+ words the author typed this session>"`, checked like a skip. Weak: the author types a line for each such card.
+  - C: no taste needed when the review brief names no pictures. Weak: Claude could leave pictures out, and the reviewer then judges words only.
+- **Author: "A", then "Y"** on `.claude/go-ahead/2026-12-11-taste-gate-look-none.md`. Built: `look: none` drops the taste need; it must be on the card before the edit that moves it (refused if added in that edit). claim-review step 4 says so.
+  - Checks: verified-gate 117/117 (+7 cases; 3 fail on the try-3 gate); all hook tests 592/592.
+  - Review (sonnet, no taste: nothing to see): **no fault found**. Might rule the other way: `look: none` added seconds before the move passes (the gate can't tell when the plan was approved; your eye is the guard); `look: None`/`"none"` count too.
+  - Listed, not built: the project's `.claude/go-ahead.md` "Judge on the card" line could also ask for `look: none` on cards with nothing to see.
+- **Before "Visible only", every `judge: author` card needed a taste-armed review**, not only visible work, because the project names a taste file. That's how the goal reads; say if non-visual cards should be let off.
 
 ## Known limit
 
