@@ -27,3 +27,5 @@ The author, 2026-12-11, on the sheet's item "Fix the taste-file fault?": "fix".
 - **Where seen:** the refusal above, from `brief.py review` on 2026-12-11 (`.scratch/comparison-step/sheet.md`, "Fault found").
 
 Proposed method (lightest first): `brief.py` expands a backticked name containing `*` or `?` with a glob and needs at least one match. That leaves `taste.md` untouched.
+
+The author, 2026-12-11: `taste go` (q-a9e672: "As is"), to the option "Start it as its own session". The five parts above stand as proposed.
