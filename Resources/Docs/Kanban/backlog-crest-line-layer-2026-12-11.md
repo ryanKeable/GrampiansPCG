@@ -36,3 +36,5 @@ The author, 2026-12-11: "Crest" (read as `crest go`, to the option "start it as 
 Three tries, all used. Sheet: `.scratch/crest-line/sheet.md`; review: `.scratch/crest-line/review-1.md` (send-back); run record: `.scratch/crest-line/note.md`. Try 3 made knobs and a northern summit on every Seed, without try 1's E-W bars. The review found seams at the summit rows, from the height trend applied to whole rows (`unverified` cause), and peaks too faint to read by eye. The sheet asks the author: `accept`, `fail` or `try 4`.
 
 Dials fitted to C3: the crest's start x (900-1500 m), the cliff's share of the relief (all of it at a 550 m crest, half at 900 m), and the cliff width (450-600 m south, 300-400 m north).
+
+Blur check (author asked, 2026-12-11): Seed 101 blurred at 60 m and 120 m (`.scratch/crest-line/out/blur_check_seed101.png`). The summit-row seams stay; the crest knobs soften first. The detector still finds 3 peaks and 4 saddles at both. Diagnosis only; the generator was not changed.
