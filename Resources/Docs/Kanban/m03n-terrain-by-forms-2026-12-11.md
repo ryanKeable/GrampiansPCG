@@ -14,7 +14,7 @@ order: "a0"
 ---
 # M03N - Terrain by forms (fresh start)
 
-**Status: prepared, 2026-12-11.** All seven gaps are settled (below). Next, the author and Claude write the prompt that runs this card; don't build from it before then. One item waits on the author: the new `CLAUDE.md` text (queued rule #9).
+**Status: prepared, 2026-12-11.** All seven gaps are settled (below). Next, the author and Claude write the prompt that runs this card; don't build from it before then. `CLAUDE.md` now points here (rule #9, applied 2026-12-11).
 
 ## The author's words (2026-12-11)
 - On the project so far: "This has been going on for a month and it's just not working. ... the whole project has been stalled for weeks and looks no closer. That's a fail in my books".
