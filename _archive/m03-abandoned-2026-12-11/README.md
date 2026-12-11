@@ -1,0 +1,3 @@
+# Archive: code and outputs of M03 and M03R, abandoned (2026-12-11)
+
+History only; see `Resources/Docs/_archive/m03-abandoned-2026-12-11/README.md`. `Tools/` holds the old engine (`relief`, route C) and every earlier route (`calibrate`, `erosion`, `forces`, `gen`, `landforms`, `ridges`, `dem_stats.py`), the rebuild (`pgen`), the comparison sheet (`compare`) and their outputs (`Tools/data/`, except the DEM and EVC source files, which stay in `Tools/data/`). `scratch/` holds every `.scratch/` experiment except `clean-harness` (another session's open changes). Untracked outputs were moved too and are not in git.

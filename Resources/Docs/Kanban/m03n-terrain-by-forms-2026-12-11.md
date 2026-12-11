@@ -1,0 +1,92 @@
+---
+id: "m03n-terrain-by-forms-2026-12-11"
+status: "backlog"
+priority: "high"
+assignee: null
+epic: null
+dueDate: null
+created: "2026-12-11T12:00:00.000Z"
+modified: "2026-12-11T12:00:00.000Z"
+completedAt: null
+labels: ["m03n"]
+judge: "author"
+order: "a0"
+---
+# M03N - Terrain by forms (fresh start)
+
+**Status: being prepared.** The gaps below are settled with the author first. Then the author and Claude write the prompt that runs this card. Don't build from it before then.
+
+## The author's words (2026-12-11)
+- On the project so far: "This has been going on for a month and it's just not working. ... the whole project has been stalled for weeks and looks no closer. That's a fail in my books".
+- On the method: `Resources/Docs/method-objective.md`, verbatim. It is this card's basis and outranks any plan, card or rule that disagrees with it.
+- On this milestone:
+  - "We can close out the current milestone and rule it abandoned."
+  - "Use this objective as the basis for the new milestone where we will start fresh."
+  - "Archive and ignore the old engine, the rebuild and all the lessons to this point. I want to stop conflating the context with stale and failed data"
+  - "Use the research we gathered on the geological structure of the Grampians and verify any missing gaps."
+  - "Use the research we gathered on terrain generation methods and engine and verify any missing gaps"
+  - "Measure and compare plans and claims, don't guess or assume to solve a problem"
+  - "Be adversarial on review."
+  - "If I have missed anything or there are gaps. Let's solve them before building the prompt"
+
+## Ignore
+Everything in `_archive/m03-abandoned-2026-12-11/` and `Resources/Docs/_archive/`: the old engine (route C, `Tools/relief`), every earlier route, the M03R rebuild (`Tools/pgen`), the comparison sheet, the retro and lessons, the old forms list (`Schemas/landforms`), and every earlier measure, try and ruling made on them. Don't read, cite or compare against them unless the author asks.
+
+## Inputs kept
+- **Reference ground:** the 10 m Vicmap DEM, `Tools/data/grampians_clip_dem10m.tif` (and `vmelev_dem10m_Geotiff_GDA94_VicGrid`), with C3 and C5. Measure them afresh; no earlier measure carries over.
+- **Geology research (verify, fill gaps):**
+  - `Research/m02-research-phase-2026-11-11--grampians-geology.md`
+  - `--grampians-topography-biomes.md`
+  - `--grampians-data-sources.md`
+  - `--grampians-youtube-ozgeology.md`
+  - `youtube-42Vnu6BAE90-grampians-formation-transcript.md`
+  - `m03-se-eastern-slopes-2026-11-30.md`
+  - `m03-...--late-uplift.md`
+  - `m03-...--deformation-research.md`
+  - `m03-...--forces-to-fields.md`
+  - `m03-...--sandstone-erodibility-k.md`
+  - `Explainers/grampians-formation.md`
+- **Terrain-method and engine research (verify, fill gaps):**
+  - `Research/m02-research-phase-2026-11-11--terrain-generation-techniques.md`
+  - `m03-...--procgen-relief-methods.md`
+  - `m03-...--procgen-relief--methods-plan-gaps.md`
+  - `m03-...--landscape-evolution-models.md`
+  - `m03-...--network-first-terrain.md`
+  - `clean-harness-2026-12-08--inverse-procedural-terrain.md`
+  - `m02-...--pcg-meshterrain-engine.md`
+  - `pcg-landscape-5.8.md`
+  - `m03-...--toolsets-survey.md`
+  - the Unreal and Mesh Terrain transcripts
+- These notes were written for earlier routes. Each claim is checked against its primary source before it is used. A conclusion drawn from an archived try counts as unverified.
+- **Taste record:** `Resources/Docs/taste.md`, the author's own words on how terrain looks, for the reviewer only (see gap 6).
+
+## The steps (from the method objective)
+1. **Research check.**
+   - Geology: for each form, what made it, from the kept notes. Each claim gets its source, or is marked `unverified`, then researched to fill the gap. Saved in `Research/`; each question names the visible form it explains.
+   - Methods: the same, for each form's known generation method and the engine route.
+2. **Forms list.**
+   - Every form in C3 and C5: the cuesta, the cliffs, the valley, the creek and every other form that can be picked out, including what the neighbouring cells do to each one.
+   - Each form gets a picture, where it is, and measures taken on the DEM.
+3. **One known method per form.**
+   - Each form gets the published or tool method that usually makes it and the geological evidence behind it.
+   - Each form also gets how it will be graded against C3/C5: picture and measures, as a loose benchmark.
+   - Plans are compared by measuring, not by argument.
+4. **Build and grade each form on its own.**
+5. **Put the forms together and grade the whole** against C3 and C5.
+
+## Working rules for this card
+- Measure and compare plans and claims; no guessing or assuming to solve a problem. A cause is shown to change the result before anything is built on it.
+- Review is adversarial. A fresh reviewer who did not build the work tries to disprove each plan and each claim, and can only send back.
+- A visible result is done when the author has seen it and said so. Numbers only diagnose.
+
+## Gaps to settle before the prompt (one at a time with the author)
+1. **What the generator must make (the product).** The earlier product objective (`.scratch/clean-harness/assets/02-objective.md`) covers new Patches of C3's kind of country, Seeds 42/101/202/303, a "keeps" list, and C3 plus C5 plus the neighbours as reference. Does it carry over, carry over in part, or is it archived with the rest?
+2. **CLAUDE.md is stale.** Its Terrain and Method lines point sessions at `02-objective.md`, `04-plan.md`, `Tools/relief/` and `Resources/Schemas/landforms/elements.md`, which are now archived or in question. Every session reads it first, so it would bring the old context back. Only the author edits it (through `rule-carrier`).
+3. **Done.** What finished looks like for this milestone: for example, every form graded and signed, then the whole Patch on all four Seeds signed. Also where it ends: heights in Python, or in Mesh Terrain in Unreal.
+4. **Who grades a form.** The author by eye for every form, or the reviewer screening first with the author signing.
+5. **Try budget and stop.** How many tries a form gets before work stops and the author is told.
+6. **Taste record.** Keep `taste.md` for the reviewer? Its rows are the author's words about earlier terrain (straight crest, seismograph creek).
+7. **One session at a time.** Another session has open changes in `.scratch/clean-harness/` and in the M03R card's log. Is it still running?
+
+## Log
+- 2026-12-11, archive: M03 and M03R were moved to `_archive/m03-abandoned-2026-12-11/` (code, outputs, scratch work) and `Resources/Docs/_archive/m03-abandoned-2026-12-11/` (cards, retro, lessons, explainers, visuals, old-engine design notes, `geology-spec.md`, `Schemas/landforms` and `Schemas/terrain`). Kept: the DEM and EVC files, the geology and methods research (stale "frozen route" banners removed), `taste.md`, the Journal (the case-study record), the harness reviews in `Handoff/`, `.scratch/clean-harness/` (another session's open changes) and the go-ahead pages in `.claude/go-ahead/` (records). `Plan.md` and `.claude/go-ahead.md` now point to the method objective. The M03 failures memory was deleted.

@@ -20,9 +20,9 @@ Cut from M03 when it closed as a fail (the author, 2026-12-11: "closed as a fail
 - `m03-terrain-modelling-2026-11-11--editor-module` and `--pcg-terrain-graph` (backlog; written for the old calibrated simulation, to be rewritten).
 
 ## Five parts (proposed, for the author to confirm or edit)
-- **Goal:** a Seed's heights from `Tools/pgen/` land in Mesh Terrain in the editor, the right way round.
+- **Goal:** a Seed's heights from the new generator (`Kanban/m03n-terrain-by-forms-2026-12-11.md`) land in Mesh Terrain in the editor, the right way round.
 - **Done:** the four Seeds open in the editor and the author sees each one matches its 20 m picture (no mirror, no step at the edge).
-- **Don't touch:** `Tools/pgen/`'s shapes; Shipping and baking (M04).
+- **Don't touch:** the generator's shapes; Shipping and baking (M04).
 - **Proof:** an editor screenshot per Seed beside its hillshade; heights read back at 5 points within a stated tolerance.
 - **Where seen:** the verified import spike; the export contract card.
 

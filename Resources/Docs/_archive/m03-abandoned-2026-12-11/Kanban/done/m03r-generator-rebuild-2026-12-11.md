@@ -1,18 +1,21 @@
 ---
 id: "m03r-generator-rebuild-2026-12-11"
-status: "in-progress"
+status: "done"
 priority: "high"
 assignee: null
 epic: null
 dueDate: null
 created: "2026-12-11T00:00:00.000Z"
 modified: "2026-12-11T00:00:00.000Z"
-completedAt: null
+completedAt: "2026-12-11T12:00:00.000Z"
+result: "abandoned"
 labels: ["m03r"]
 judge: "author"
 order: "a0"
 ---
-# M03R - Generator rebuild (a new effort after M03's fail)
+# M03R - Generator rebuild (a new effort after M03's fail): abandoned
+
+**Closed 2026-12-11, abandoned.** The author: "We can close out the current milestone and rule it abandoned." and "This has been going on for a month and it's just not working ... That's a fail in my books". The old engine, this rebuild and every lesson to here are archived (`Resources/Docs/_archive/m03-abandoned-2026-12-11/`, code and outputs in `_archive/m03-abandoned-2026-12-11/`): history, not instructions. The new milestone starts fresh from `Resources/Docs/method-objective.md`: `Resources/Docs/Kanban/m03n-terrain-by-forms-2026-12-11.md`.
 
 The author, 2026-12-11: "This is a new effort and should be tracked as much". M03 closed as a fail (`done/m03-terrain-modelling-2026-12-11.md`); Unreal import is cut to `backlog-unreal-import-2026-12-11`, so this effort ends at heights.
 

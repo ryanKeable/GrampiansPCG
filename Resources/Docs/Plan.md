@@ -35,7 +35,7 @@ Simplified: the real graphs will have more nodes. The offline step is not built 
 
 ## Terrain method
 
-- **Under review (2026-12-11).** The objective is `.scratch/clean-harness/assets/02-objective.md`: a generator of new 4×4 km Patches of C3's kind of country, prototyped in Python (M03a), then generated as Mesh Terrain in the editor (M03b). Route C (`Tools/relief/`: a Seeded large-scale shape plus real-DEM detail) built forms 1-5 and is now the old engine; no more form 6 tries under the current process (ruling 39). The next method is chosen in the comparison step, from 04's reverse-engineering plan (`.scratch/clean-harness/assets/04-plan.md`). Earlier routes (the Landlab sim, and the staged geology generator of the archived 2026-11-23 brief) failed; see `Retro/m03-lessons.md`. A landscape is a **recipe**: a Seed plus dial values. Dials are set by the author and stored with the Seed. The shipped app loads baked terrain. Generating at launch from a typed Seed is Nice tier.
+- **Fresh start (2026-12-11).** How the terrain is made: `Resources/Docs/method-objective.md` (the author's words: forms first, one known method per form, each graded against C3/C5, then the whole). The milestone: `Kanban/m03n-terrain-by-forms-2026-12-11.md`. Every earlier route (the Landlab sim, forces, route C's `Tools/relief/`, the M03R rebuild) is archived in `_archive/m03-abandoned-2026-12-11/`: history, not instructions. Still decided: prototype in Python, then generate in the editor; a landscape is a **recipe** (a Seed plus dial values set by the author and stored with the Seed); the shipped app loads baked terrain; generating at launch from a typed Seed is Nice tier.
 - Target (Nice tier, Scope.md): the same recipe re-bakes to the same terrain, so every random node in the terrain graph takes its value from the Seed only. Scatter may use a different random source so it can vary between runs.
 - **Unverified:** that PCG's seed handling is deterministic across runs and machines. Testing it is a Nice-tier follow-up, deferred to M04; it does not block Stage 1.
 - **Known gap (pcg-install, 2026-11-12):** a Mesh Terrain actor starts empty (`megaMeshComponent` is None), and no existing MCP tool creates terrain in it. A Project MeshTerrain toolset and skill is ticketed (`backlog-meshterrain-toolset-2026-11-12`). The exact node chain that turns PCG output into terrain is undecided.
@@ -87,16 +87,9 @@ Mapped to Tier. Each stage has a check.
 
 ## Geology research and simulation (M02, M03)
 
-Already specified in `Resources/ProjectBrief.md`; not restated here.
-- **M02** researches the Grampians' topology, geology, environment and biome classes.
-- **M03** turns that research into rules (tectonic shifts, geological make-up, ancient volcanic and river activity, erosion), uses the rules to generate simulation data, then builds the PCG tools from the rules and data.
-- User request (2026-11-12): M02 research should be thorough on how the geology and topography formed over time (tectonics, magma movement, rock variety, river, water and wind erosion). The resulting simulation data is checked against recorded geoscience data, Vicmap elevation and EVC vegetation.
-- **Decided (2026-11-17):** the simulation runs offline. Prototype in Python (Landlab, `Tools/.venv`) until it is calibrated against the DEM. Then port to C++ and PCG graphs that generate terrain offline in the editor, in an editor-only module. The Python version stays as the reference the C++ output is compared with. Runtime simulation is Nice.
-- **Revised (2026-11-19, reshape grill):** the Landlab sim is frozen as a reference. Base and forces stages are prototyped in Python as geometry (`Tools/forces/`), checked by the author as pictures, then built in the editor module. The erosion method is chosen after those pictures. Why: `Explainers/m03-research-to-model-drift.md`.
-- **Revised (2026-11-21, M03 autopsy):** the forces route is parked. M03a builds procedural relief fitted to C3 (`--procgen-relief`); M03b ports it to the editor. Research is a source of ideas; dials may be fitted to C3.
-- **Revised (2026-11-23, fresh start):** all earlier M03 routes are archived (`Resources/Docs/_archive/m03-before-fresh-start/`) and their `Tools/` code frozen as reference. M03a follows `Resources/Docs/_archive/handoff/m03-fresh-start-brief.md`.
-- **Revised (2026-12-09 to 12-11, clean-harness map):** the brief's calibration loop and Route B's score-and-search failed (`Retro/m03-lessons.md` failures 4 and 5). Route C passed forms 1-5 and stalled on form 6. The objective is now `.scratch/clean-harness/assets/02-objective.md`; the method comes from the comparison step (`.scratch/clean-harness/assets/04-plan.md`). The brief is archived.
-- Recorded geoscience sources (for example Victorian geology maps, Geoscience Australia) are not yet in the Real-data table. M02 must confirm their licences.
+- **M02** researched the Grampians' topology, geology, environment and biome classes (`Research/m02-*`).
+- **Terrain (fresh start, 2026-12-11):** see Terrain method above. The route history to 2026-12-11 is in this file's git history (commit before the fresh start) and in `_archive/m03-abandoned-2026-12-11/`.
+- Recorded geoscience sources (for example Victorian geology maps, Geoscience Australia) are not yet in the Real-data table. Their licences need confirming.
 
 ## Open questions
 
@@ -112,5 +105,4 @@ Already specified in `Resources/ProjectBrief.md`; not restated here.
 - How many recipes ship beyond Seeds 42, 101, 202 and 303, and how the HUD presents them.
 - Module name and layout for the editor-only terrain code.
 - How rock layers are stored in Unreal (decided at port time).
-- **Superseded (2026-12-09):** no erosion method is chosen; the next method comes from the comparison step. Earlier note: erosion method: Landlab with D8 routing on a 400×400, 10 m grid; Landlab's stream-power eroders refuse MFD (fresh-start brief, 2026-11-23). The flat floor has no proven method yet: the M03 agent tests floor_belt, a fill step and SPACE before any search (brief, stage 4b).
 - **History:** C3 has been the reference window since 2026-11-18 (see Calibration windows). Window: **A (Mount William ridge)**, chosen by the author 2026-11-17 from 10 m Vicmap measurements (4.0% of cells over 45°, median slope 41%). Vicmap DEM downloaded; Grampians clip at `Tools/data/grampians_clip_dem10m.tif`.

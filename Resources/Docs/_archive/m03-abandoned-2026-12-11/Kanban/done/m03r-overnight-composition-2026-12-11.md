@@ -1,13 +1,14 @@
 ---
 id: "m03r-overnight-composition-2026-12-11"
-status: "in-progress"
+status: "done"
 priority: "high"
 assignee: null
 epic: "m03r-generator-rebuild-2026-12-11"
 dueDate: null
 created: "2026-12-11T10:20:00.000Z"
 modified: "2026-12-11T10:20:00.000Z"
-completedAt: null
+completedAt: "2026-12-11T12:00:00.000Z"
+result: "abandoned"
 labels: ["m03r"]
 judge: "author"
 order: "a1"

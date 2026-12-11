@@ -10,7 +10,7 @@ screen: on (trial to the milestone close, from 2026-12-11)
 
 ## Reference picture
 
-- C3 plain hillshade, 20 m: `Resources/Docs/Visuals/m03-reading/c3_20m_plain.jpg`
+- C3 plain hillshade, 20 m: `Resources/Docs/_archive/m03-abandoned-2026-12-11/Visuals/m03-reading/c3_20m_plain.jpg` (archived with M03R; the picture is real ground, still valid)
 
 ## Rulings
 

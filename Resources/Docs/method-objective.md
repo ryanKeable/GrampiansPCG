@@ -20,7 +20,7 @@ This is how the terrain is to be made. It sits beside the product objective (`.s
 ## What went wrong before (why this page exists)
 
 The project stalled for weeks. Two things went wrong:
-- Methods made the whole Patch in one go, so no single form could be fixed on its own. Tonight's run is an example (`Resources/Docs/Kanban/m03r-overnight-composition-2026-12-11.md`).
+- Methods made the whole Patch in one go, so no single form could be fixed on its own. The overnight run of 2026-12-11 is an example (`Resources/Docs/_archive/m03-abandoned-2026-12-11/Kanban/done/m03r-overnight-composition-2026-12-11.md`).
 - Grading leaned on Claude's own numbers, not on the forms against the reference.
 
 The old engine (route C) spent one to two weeks on form and never solved Form 6.
