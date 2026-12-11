@@ -6,7 +6,9 @@ byte-identical. Run: Tools/.venv/Scripts/python.exe Tools/m03n/test_forms.py
 
 import dataclasses
 import pickle
+import subprocess
 
+from common import OUT, ROOT
 from gen import Dials, draw_all
 
 FIELDS = {
@@ -42,7 +44,17 @@ def main() -> None:
                 if other != form:
                     assert new[other] == base[other], f"{form}.{f.name} moved {other}'s draws"
             checked += 1
-    print(f"ok: {checked} dials changed one at a time; no other form's draws moved")
+    msg = f"ok: {checked} dials changed one at a time; no other form's draws moved"
+    git = ["git", "-C", str(ROOT)]
+    rev = subprocess.run([*git, "rev-parse", "--short", "HEAD"], capture_output=True, text=True)
+    dirty = subprocess.run(
+        [*git, "status", "--porcelain", "--", "Tools/m03n/*.py"], capture_output=True
+    )
+    mark = " +local edits" if dirty.stdout.strip() else ""
+    (OUT / "test_forms.txt").write_text(
+        f"{msg}\ncommit {rev.stdout.strip()}{mark}\n", encoding="utf-8"
+    )
+    print(msg)
 
 
 if __name__ == "__main__":

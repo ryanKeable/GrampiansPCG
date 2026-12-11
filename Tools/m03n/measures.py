@@ -141,6 +141,7 @@ def dip_valleys(z: Arr, cu: dict[str, Any]) -> dict[str, Any]:
             "valleys_per_4km": round(float(n), 1),
             "spacing_m": round(4000 / n) if n else None,
             "depth_m_med": round(float(np.median(depths)), 1) if depths else None,
+            "depth_m_p90": round(float(np.percentile(depths, 90)), 1) if depths else None,
         },
     }
 

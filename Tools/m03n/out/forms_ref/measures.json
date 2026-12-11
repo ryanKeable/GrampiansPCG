@@ -27,7 +27,8 @@
   "dip_valleys": {
    "valleys_per_4km": 7.2,
    "spacing_m": 556,
-   "depth_m_med": 21.7
+   "depth_m_med": 21.7,
+   "depth_m_p90": 50.7
   },
   "drainage": {
    "drainage_density_km_per_km2": 2.99,
@@ -85,7 +86,8 @@
   "dip_valleys": {
    "valleys_per_4km": 10.7,
    "spacing_m": 375,
-   "depth_m_med": 39.0
+   "depth_m_med": 39.0,
+   "depth_m_p90": 92.7
   },
   "drainage": {
    "drainage_density_km_per_km2": 2.37,
