@@ -144,3 +144,7 @@ A failure outside your change: stop that thread, log it, carry on elsewhere. A l
   - No third review (the card allows two).
   - The reviewer says the author might rule the other way on: the straight crest (sharpness from Unreal, 02), the fills (clean drained contours), the lens and bends as causes, the summit drift (C5 has a south summit), and the stamp.
 - 22:07, sheet re-rendered: stamp repo 9ad0035, new 6a0d107c16 (same heights as before); orientation PASS.
+- 2026-12-11, author: [q: "I think I have bucket this whole experiment as AI is not capable yet"].
+  - For: tonight's route read plainer than the old engine on all four Seeds. Review 2 found drawn shapes passed off as causes. `m03-lessons.md` already lists 33 failed methods. Each try needed the author's eye; my own checks passed a crest unlike C3's.
+  - Against: the old engine (also AI-built) is the closest to C3 on the same sheet: a broken cliff, a wandering crest, an apron that widens north, and the knob. What failed tonight is narrower: a build from causes only, in one night. I stopped at 22:02 with seven hours left.
+  - Proposed close-out (waiting on the author): record the result here and in `m03-lessons.md`; name the old engine as the best result; leave the code as it is on `overnight-composition`.
