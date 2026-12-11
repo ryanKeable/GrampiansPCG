@@ -65,11 +65,14 @@ for s in (42, 101, 202, 303):
     ln = crest.line(s)
     zd = dips.term(s, ln.xc, ln.pk)[0]
     f1, f0 = fill(z), fill(z - zd)
+    # harder case: the dips alone on a plane falling west at 80 m/km (gentler than any dip slope here)
+    fp = fill(zd + 0.08 * (np.arange(400) * 10.0)[None, :])
     ys, cv = spacing(z, xc)
     res[s] = {"heads_y": info["dip_heads_y"], "deepest_cut_m": round(float(-zd.min()), 1),
               "pit_max_m_with": round(float(f1.max()), 2), "pit_max_m_without": round(float(f0.max()), 2),
               "pit_area_over_1m_ha_with": round(float((f1 > 1).sum() * 0.01), 2),
               "pit_area_over_1m_ha_without": round(float((f0 > 1).sum() * 0.01), 2),
+              "pit_max_m_dips_on_plane": round(float(fp.max()), 2),
               "valleys_600m_west_y": ys, "spacing_cv": None if cv is None else round(cv, 2)}
     print(s, res[s])
 (OUT / "measure.json").write_text(json.dumps(res, indent=1))

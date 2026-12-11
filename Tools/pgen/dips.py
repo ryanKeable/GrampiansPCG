@@ -24,12 +24,14 @@ def term(seed: int, xc: F, pk: F) -> tuple[F, dict[str, Any]]:
     heads = heads[(heads > -400) & (heads < SIZE + 400)]
     r = stream(seed, "dip.place")
     n = len(heads)
-    depth = r.uniform(25, 50, n)  # m
+    depth = r.uniform(
+        30, 60, n
+    )  # m (try 2: read as C3 is, try 1's 25-50 came out 23-41 against 36)
     width = r.uniform(100, 160, n)  # m, the cross-section's sigma at the head
     length = r.uniform(1000, 2500, n)  # m, west of the crest
-    splay = r.uniform(-0.3, 0.5, n)  # m north per m west
-    amp = r.uniform(30, 120, n)  # m, the snake
-    wave = r.uniform(800, 1600, n)  # m
+    splay = r.uniform(-0.2, 0.8, n)  # m north per m west (C3 reads 0-0.66, p10-p90)
+    amp = r.uniform(50, 150, n)  # m, the snake
+    wave = r.uniform(900, 2000, n)  # m
     phase = r.uniform(0, 2 * np.pi, n)
     keep = np.ones(n, bool)
     for i in range(1, n):

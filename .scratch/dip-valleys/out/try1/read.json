@@ -1,0 +1,238 @@
+{
+ "42": {
+  "count": 4,
+  "valleys": [
+   {
+    "y_head_m": 1150,
+    "length_m": 1400,
+    "splay_m_per_km": -39,
+    "depth_m": 28.7,
+    "width_m": 1460
+   },
+   {
+    "y_head_m": 1970,
+    "length_m": 1400,
+    "splay_m_per_km": 318,
+    "depth_m": 31.3,
+    "width_m": 660
+   },
+   {
+    "y_head_m": 2610,
+    "length_m": 1200,
+    "splay_m_per_km": 0,
+    "depth_m": 18.5,
+    "width_m": 560
+   },
+   {
+    "y_head_m": 3570,
+    "length_m": 800,
+    "splay_m_per_km": 270,
+    "depth_m": 12.1,
+    "width_m": 1040
+   }
+  ],
+  "spacing_m": [
+   820,
+   640,
+   960
+  ],
+  "length_m_p10_50_90": [
+   920.0,
+   1300.0,
+   1400.0
+  ],
+  "depth_m_p10_50_90": [
+   14.0,
+   23.6,
+   30.5
+  ],
+  "width_m_p10_50_90": [
+   590.0,
+   850.0,
+   1334.0
+  ],
+  "splay_m_per_km_p10_50_90": [
+   -27.0,
+   135.0,
+   304.0
+  ],
+  "spacing_cv": 0.16
+ },
+ "101": {
+  "count": 4,
+  "valleys": [
+   {
+    "y_head_m": 1210,
+    "length_m": 1000,
+    "splay_m_per_km": 250,
+    "depth_m": 26.0,
+    "width_m": 1160
+   },
+   {
+    "y_head_m": 1890,
+    "length_m": 1000,
+    "splay_m_per_km": 200,
+    "depth_m": 21.6,
+    "width_m": 1000
+   },
+   {
+    "y_head_m": 2050,
+    "length_m": 800,
+    "splay_m_per_km": 60,
+    "depth_m": 21.6,
+    "width_m": 1000
+   },
+   {
+    "y_head_m": 3670,
+    "length_m": 1200,
+    "splay_m_per_km": -91,
+    "depth_m": 25.4,
+    "width_m": 1120
+   }
+  ],
+  "spacing_m": [
+   680,
+   160,
+   1620
+  ],
+  "length_m_p10_50_90": [
+   860.0,
+   1000.0,
+   1140.0
+  ],
+  "depth_m_p10_50_90": [
+   21.6,
+   23.5,
+   25.8
+  ],
+  "width_m_p10_50_90": [
+   1000.0,
+   1060.0,
+   1148.0
+  ],
+  "splay_m_per_km_p10_50_90": [
+   -46.0,
+   130.0,
+   235.0
+  ],
+  "spacing_cv": 0.74
+ },
+ "202": {
+  "count": 5,
+  "valleys": [
+   {
+    "y_head_m": 410,
+    "length_m": 600,
+    "splay_m_per_km": 50,
+    "depth_m": 29.3,
+    "width_m": 1080
+   },
+   {
+    "y_head_m": 630,
+    "length_m": 1000,
+    "splay_m_per_km": 0,
+    "depth_m": 21.9,
+    "width_m": 1080
+   },
+   {
+    "y_head_m": 1410,
+    "length_m": 1400,
+    "splay_m_per_km": 296,
+    "depth_m": 32.4,
+    "width_m": 1020
+   },
+   {
+    "y_head_m": 2350,
+    "length_m": 800,
+    "splay_m_per_km": 250,
+    "depth_m": 23.5,
+    "width_m": 1160
+   },
+   {
+    "y_head_m": 2750,
+    "length_m": 1600,
+    "splay_m_per_km": -67,
+    "depth_m": 27.0,
+    "width_m": 1160
+   }
+  ],
+  "spacing_m": [
+   220,
+   780,
+   940,
+   400
+  ],
+  "length_m_p10_50_90": [
+   680.0,
+   1000.0,
+   1520.0
+  ],
+  "depth_m_p10_50_90": [
+   22.5,
+   27.0,
+   31.2
+  ],
+  "width_m_p10_50_90": [
+   1044.0,
+   1080.0,
+   1160.0
+  ],
+  "splay_m_per_km_p10_50_90": [
+   -40.0,
+   50.0,
+   278.0
+  ],
+  "spacing_cv": 0.49
+ },
+ "303": {
+  "count": 3,
+  "valleys": [
+   {
+    "y_head_m": 630,
+    "length_m": 1200,
+    "splay_m_per_km": -17,
+    "depth_m": 41.0,
+    "width_m": 1000
+   },
+   {
+    "y_head_m": 1530,
+    "length_m": 1400,
+    "splay_m_per_km": 143,
+    "depth_m": 42.5,
+    "width_m": 1240
+   },
+   {
+    "y_head_m": 2690,
+    "length_m": 600,
+    "splay_m_per_km": 250,
+    "depth_m": 16.0,
+    "width_m": 920
+   }
+  ],
+  "spacing_m": [
+   900,
+   1160
+  ],
+  "length_m_p10_50_90": [
+   720.0,
+   1200.0,
+   1360.0
+  ],
+  "depth_m_p10_50_90": [
+   21.0,
+   41.0,
+   42.2
+  ],
+  "width_m_p10_50_90": [
+   936.0,
+   1000.0,
+   1192.0
+  ],
+  "splay_m_per_km_p10_50_90": [
+   15.0,
+   143.0,
+   229.0
+  ],
+  "spacing_cv": 0.13
+ }
+}

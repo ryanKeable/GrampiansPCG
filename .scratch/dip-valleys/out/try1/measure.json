@@ -9,19 +9,20 @@
    3250.0,
    3700.0
   ],
-  "deepest_cut_m": 44.9,
+  "deepest_cut_m": 53.9,
   "pit_max_m_with": 0.0,
   "pit_max_m_without": 0.0,
   "pit_area_over_1m_ha_with": 0.0,
   "pit_area_over_1m_ha_without": 0.0,
+  "pit_max_m_dips_on_plane": 0.0,
   "valleys_600m_west_y": [
-   3670.0,
-   2710.0,
-   2070.0,
-   1070.0,
-   450.0
+   3690.0,
+   2870.0,
+   2290.0,
+   1110.0,
+   150.0
   ],
-  "spacing_cv": 0.22
+  "spacing_cv": 0.25
  },
  "101": {
   "heads_y": [
@@ -33,18 +34,19 @@
    3028.0,
    3724.0
   ],
-  "deepest_cut_m": 34.8,
+  "deepest_cut_m": 41.8,
   "pit_max_m_with": 0.0,
   "pit_max_m_without": 0.0,
   "pit_area_over_1m_ha_with": 0.0,
   "pit_area_over_1m_ha_without": 0.0,
+  "pit_max_m_dips_on_plane": 0.0,
   "valleys_600m_west_y": [
-   3550.0,
-   2530.0,
-   2050.0,
-   1270.0
+   3590.0,
+   2590.0,
+   2250.0,
+   1410.0
   ],
-  "spacing_cv": 0.29
+  "spacing_cv": 0.39
  },
  "202": {
   "heads_y": [
@@ -56,19 +58,18 @@
    3409.0,
    3737.0
   ],
-  "deepest_cut_m": 39.5,
+  "deepest_cut_m": 45.4,
   "pit_max_m_with": 0.0,
   "pit_max_m_without": 0.0,
   "pit_area_over_1m_ha_with": 0.0,
   "pit_area_over_1m_ha_without": 0.0,
+  "pit_max_m_dips_on_plane": 0.0,
   "valleys_600m_west_y": [
-   2830.0,
-   2470.0,
-   1530.0,
-   730.0,
-   410.0
+   2850.0,
+   1590.0,
+   690.0
   ],
-  "spacing_cv": 0.45
+  "spacing_cv": null
  },
  "303": {
   "heads_y": [
@@ -78,14 +79,15 @@
    2739.0,
    4006.0
   ],
-  "deepest_cut_m": 47.3,
+  "deepest_cut_m": 56.8,
   "pit_max_m_with": 0.0,
   "pit_max_m_without": 0.0,
   "pit_area_over_1m_ha_with": 0.0,
   "pit_area_over_1m_ha_without": 0.0,
+  "pit_max_m_dips_on_plane": 0.0,
   "valleys_600m_west_y": [
-   2850.0,
-   1450.0,
+   2970.0,
+   1490.0,
    550.0
   ],
   "spacing_cv": null

@@ -1,0 +1,126 @@
+{
+ "stamp": "repo 4d6d7a6; old run1 85fb800428; new 7be8cc09db; 20 m block mean, light NW 45 deg",
+ "orientation_ok": true,
+ "panels": {
+  "C3": {
+   "summit_y_m": 3450,
+   "summit_m": 913,
+   "crest_north_third_m": 815,
+   "crest_south_third_m": 530,
+   "crest_mean_x_m": 1190,
+   "summit_in_north": true,
+   "crest_in_west_half": true,
+   "ok": true,
+   "peaks": 6,
+   "saddles": 7
+  },
+  "C5": {
+   "summit_y_m": 1330,
+   "summit_m": 989,
+   "crest_north_third_m": 822,
+   "crest_south_third_m": 898,
+   "crest_mean_x_m": 2287,
+   "summit_in_north": false,
+   "crest_in_west_half": false,
+   "ok": "report only: real ground from the same DEM array as C3",
+   "peaks": 6,
+   "saddles": 4
+  },
+  "Old 42": {
+   "summit_y_m": 3930,
+   "summit_m": 916,
+   "crest_north_third_m": 804,
+   "crest_south_third_m": 506,
+   "crest_mean_x_m": 1268,
+   "summit_in_north": true,
+   "crest_in_west_half": true,
+   "ok": true,
+   "peaks": 4,
+   "saddles": 6
+  },
+  "Old 101": {
+   "summit_y_m": 3990,
+   "summit_m": 913,
+   "crest_north_third_m": 772,
+   "crest_south_third_m": 507,
+   "crest_mean_x_m": 1440,
+   "summit_in_north": true,
+   "crest_in_west_half": true,
+   "ok": true,
+   "peaks": 6,
+   "saddles": 6
+  },
+  "Old 202": {
+   "summit_y_m": 3970,
+   "summit_m": 896,
+   "crest_north_third_m": 773,
+   "crest_south_third_m": 512,
+   "crest_mean_x_m": 1269,
+   "summit_in_north": true,
+   "crest_in_west_half": true,
+   "ok": true,
+   "peaks": 5,
+   "saddles": 6
+  },
+  "Old 303": {
+   "summit_y_m": 3950,
+   "summit_m": 881,
+   "crest_north_third_m": 793,
+   "crest_south_third_m": 510,
+   "crest_mean_x_m": 1335,
+   "summit_in_north": true,
+   "crest_in_west_half": true,
+   "ok": true,
+   "peaks": 5,
+   "saddles": 6
+  },
+  "New 42": {
+   "summit_y_m": 2910,
+   "summit_m": 984,
+   "crest_north_third_m": 848,
+   "crest_south_third_m": 532,
+   "crest_mean_x_m": 1504,
+   "summit_in_north": true,
+   "crest_in_west_half": true,
+   "ok": true,
+   "peaks": 5,
+   "saddles": 6
+  },
+  "New 101": {
+   "summit_y_m": 2750,
+   "summit_m": 936,
+   "crest_north_third_m": 747,
+   "crest_south_third_m": 627,
+   "crest_mean_x_m": 1115,
+   "summit_in_north": true,
+   "crest_in_west_half": true,
+   "ok": true,
+   "peaks": 3,
+   "saddles": 4
+  },
+  "New 202": {
+   "summit_y_m": 3230,
+   "summit_m": 889,
+   "crest_north_third_m": 804,
+   "crest_south_third_m": 562,
+   "crest_mean_x_m": 1627,
+   "summit_in_north": true,
+   "crest_in_west_half": true,
+   "ok": true,
+   "peaks": 8,
+   "saddles": 4
+  },
+  "New 303": {
+   "summit_y_m": 3310,
+   "summit_m": 908,
+   "crest_north_third_m": 820,
+   "crest_south_third_m": 605,
+   "crest_mean_x_m": 1495,
+   "summit_in_north": true,
+   "crest_in_west_half": true,
+   "ok": true,
+   "peaks": 4,
+   "saddles": 3
+  }
+ }
+}

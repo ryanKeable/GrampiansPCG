@@ -35,8 +35,8 @@ def minima(prof):
     return found
 
 
-res = {}
-for name, z in load_real().items():
+def read(z):
+    """The valleys on one 20 m panel (200 x 200, row 0 north), crest found by 04's tracker."""
     zb = blur(z, 2.0)
     cf = crest_line(z)  # crest column per row
     rows = np.arange(z.shape[0])
@@ -72,12 +72,16 @@ for name, z in load_real().items():
                         "width_m": round(float(at600[0][3] if at600 else track[0][3]))})
     valleys.sort(key=lambda v: v["y_head_m"])
     ys = np.array([v["y_head_m"] for v in valleys])
-    res[name] = {"count": len(valleys), "valleys": [{k: v for k, v in x.items() if k != "rows"} for x in valleys],
+    return {"count": len(valleys), "valleys": [{k: v for k, v in x.items() if k != "rows"} for x in valleys],
                  "spacing_m": np.diff(ys).round().tolist(),
                  "length_m_p10_50_90": np.percentile([v["length_m"] for v in valleys], [10, 50, 90]).round().tolist(),
                  "depth_m_p10_50_90": np.percentile([v["depth_m"] for v in valleys], [10, 50, 90]).round(1).tolist(),
                  "width_m_p10_50_90": np.percentile([v["width_m"] for v in valleys], [10, 50, 90]).round().tolist(),
                  "splay_m_per_km_p10_50_90": np.percentile([v["splay_m_per_km"] for v in valleys], [10, 50, 90]).round().tolist()}
-(OUT / "valleys.json").write_text(json.dumps(res, indent=1))
-for n, r in res.items():
-    print(n, {k: v for k, v in r.items() if k != "valleys"})
+
+
+if __name__ == "__main__":
+    res = {name: read(z) for name, z in load_real().items()}
+    (OUT / "valleys.json").write_text(json.dumps(res, indent=1))
+    for n, r in res.items():
+        print(n, {k: v for k, v in r.items() if k != "valleys"})
