@@ -114,10 +114,10 @@ Everything in `_archive/m03-abandoned-2026-12-11/` and `Resources/Docs/_archive/
    - Each form is graded by fresh adversarial reviewers, who did not build it, against the same form in the reference relief. They can only send back.
    - The author grades only the whole Patch.
    - Listed, not decided: keep each form's passing picture and its send-backs together, so the author can open them at the overall grade.
-5. **Try budget and stop.** How many tries a form gets before work stops and the author is told.
-   - **A, three tries per form.** If the reviewers still send back after the third, work on that form stops and the author gets its pictures and the send-backs. Works: yes, because each form has a fixed end.
-   - **B, two tries, then one change of method from the research, then stop.** Works: yes. It gives a form a second route before stopping, but each form takes longer.
+5. **Settled: B** (the author, 2026-12-11). A form gets two tries. If the reviewers still send back, it gets one change of method taken from the research, then stops. The author then gets its pictures and send-backs.
 6. **Taste record.** Keep `taste.md` for the reviewer? Its rows are the author's words about earlier terrain (straight crest, seismograph creek).
+   - **A, keep it for the reviewers.** Works: yes, because the rows are the author's own words on look ("crest is too straight", "creek looks like seismograph") and apply to any terrain. Its reference picture is C3, which is real ground.
+   - **B, archive it.** Works: yes, but the reviewers then judge from the reference alone, without the author's words on look.
 7. **One session at a time.** Another session has open changes in `.scratch/clean-harness/` and in the M03R card's log. Is it still running?
 
 ## Log
