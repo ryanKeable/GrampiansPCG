@@ -1,8 +1,8 @@
 # Skill adoption
 
 Type: grilling
-Status: open
-Blocked by: 04, 08
+Status: merged into [08](08-processes-to-hooks-and-skills.md) (merged 2026-12-09: the author asked to make the recommendation tickets more efficient)
+Blocked by: 08 (04 closed 2026-12-09)
 
 ## Question
 

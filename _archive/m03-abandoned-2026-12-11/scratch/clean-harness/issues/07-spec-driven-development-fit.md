@@ -1,7 +1,7 @@
 # Spec driven development fit
 
 Type: grilling
-Status: open
+Status: merged into [06](06-tests-linters-structure.md) (merged 2026-12-09: the author asked to make the recommendation tickets more efficient)
 Blocked by: 05 (02, 13 closed)
 
 ## Question

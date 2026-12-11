@@ -14,7 +14,7 @@ order: "a0"
 ---
 # M03N - Terrain by forms (fresh start)
 
-**Status: being prepared.** The gaps below are settled with the author first. Then the author and Claude write the prompt that runs this card. Don't build from it before then.
+**Status: prepared, 2026-12-11.** All seven gaps are settled (below). Next, the author and Claude write the prompt that runs this card; don't build from it before then. One item waits on the author: the new `CLAUDE.md` text (queued rule #9).
 
 ## The author's words (2026-12-11)
 - On the project so far: "This has been going on for a month and it's just not working. ... the whole project has been stalled for weeks and looks no closer. That's a fail in my books".
@@ -30,7 +30,7 @@ order: "a0"
   - "If I have missed anything or there are gaps. Let's solve them before building the prompt"
 
 ## What the generator makes (gap 1, settled 2026-12-11: B)
-The author: "B but update the terminology to better fit the new objective for this milestone". This keeps the goal, the Seeds and the reference from `.scratch/clean-harness/assets/02-objective.md`, in this milestone's terms. 02's keeps list, its DEM numbers and its rulings are not carried over; the forms list (step 2) replaces them.
+The author: "B but update the terminology to better fit the new objective for this milestone". This keeps the goal, the Seeds and the reference from `02-objective.md` (now `_archive/m03-abandoned-2026-12-11/scratch/clean-harness/assets/02-objective.md`), in this milestone's terms. 02's keeps list, its DEM numbers and its rulings are not carried over; the forms list (step 2) replaces them.
 - **Product:** a generator of new Patches (4x4 km) whose forms match the reference relief's. Each Seed gives a new Patch, not a copy of C3. The output is a height field for Unreal Mesh Terrain. The prototype ships Seeds 42, 101, 202 and 303.
 - **Every Seed shows** every form on the forms list, in the same order and with the same connections as the reference relief. Example: cuesta, then cliff, then valley with its creek, west to east.
 - **A Seed varies** where each form sits, its size and its shape, only within the range the reference relief shows.
@@ -115,11 +115,8 @@ Everything in `_archive/m03-abandoned-2026-12-11/` and `Resources/Docs/_archive/
    - Listed, not decided: keep each form's passing picture and its send-backs together, so the author can open them at the overall grade.
 5. **Settled: B** (the author, 2026-12-11). A form gets two tries. If the reviewers still send back, it gets one change of method taken from the research, then stops. The author then gets its pictures and send-backs.
 6. **Settled: B** (the author, 2026-12-11). `taste.md` is archived, and `.claude/go-ahead.md` no longer names a taste file. The reviewers judge each form against the reference relief alone.
-7. **One session at a time.** Another session has open changes in `.scratch/clean-harness/` and in the M03R card's log. Is it still running?
-   - Checked 2026-12-11: eleven other local sessions are idle (not running), among them "M03 closure and engine rebuild", "clean-harness-2026-12-11 build notes" and "Rebuild prompt scratchpad brief".
-   - Their uncommitted changes are in eight files in `.scratch/clean-harness/`, `.claude/go-ahead/2026-12-11-crest-to-pgen.md`, one log line in the archived M03R card, and `.claude/settings.json`.
-   - **A, archive `.scratch/clean-harness/` with its open changes, committed as they are.** `settings.json` is left alone. Works: yes, because the old objective, `04-plan.md` and the harness reviews stop sitting beside the new card, and nothing is lost.
-   - **B, leave them in place.** Works: no, because a fresh session can still find `04-plan.md` and `02-objective.md` and read them as current.
+7. **Settled: A** (the author, 2026-12-11). `.scratch/clean-harness/` was archived with its open changes, committed as they were. Still uncommitted and left alone: `.claude/settings.json`, `.claude/go-ahead/2026-12-11-crest-to-pgen.md`, and one log line in the archived M03R card. Eleven other local sessions are idle; only one session works this card at a time.
 
 ## Log
 - 2026-12-11, archive: M03 and M03R were moved to `_archive/m03-abandoned-2026-12-11/` (code, outputs, scratch work) and `Resources/Docs/_archive/m03-abandoned-2026-12-11/` (cards, retro, lessons, explainers, visuals, old-engine design notes, `geology-spec.md`, `Schemas/landforms` and `Schemas/terrain`). Kept: the DEM and EVC files, the geology and methods research (stale "frozen route" banners removed), `taste.md`, the Journal (the case-study record), the harness reviews in `Handoff/`, `.scratch/clean-harness/` (another session's open changes) and the go-ahead pages in `.claude/go-ahead/` (records). `Plan.md` and `.claude/go-ahead.md` now point to the method objective. The M03 failures memory was deleted.
+- 2026-12-11, gaps 1-7 settled with the author, one at a time; `.scratch/clean-harness/` archived (gap 7). The card is prepared.
