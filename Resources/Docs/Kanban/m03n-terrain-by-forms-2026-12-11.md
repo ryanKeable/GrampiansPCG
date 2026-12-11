@@ -14,7 +14,7 @@ order: "a0"
 ---
 # M03N - Terrain by forms (fresh start)
 
-**Status: prepared, 2026-12-11.** All seven gaps are settled (below). Next, the author and Claude write the prompt that runs this card; don't build from it before then. `CLAUDE.md` now points here (rule #9, applied 2026-12-11).
+**Status: prepared, 2026-12-11.** All seven gaps are settled (below), and `CLAUDE.md` points here (rule #9, applied). Run this card with the prompt in the Log (2026-12-11).
 
 ## The author's words (2026-12-11)
 - On the project so far: "This has been going on for a month and it's just not working. ... the whole project has been stalled for weeks and looks no closer. That's a fail in my books".
@@ -39,7 +39,7 @@ The author: "B but update the terminology to better fit the new objective for th
   - C3 and C5, plus the neighbouring cells where they shape C3's or C5's forms.
   - A form that comes from a neighbouring cell (for example a range off the Patch) is built off the Patch, so the Patch shows only its part.
   - Every comparison picture shows C3 and C5.
-- **Where the generator's job ends:** the forms, at the scale the 10 m DEM shows. Finer sharpness may be added in Unreal (`unverified`).
+- **Where the generator's job ends:** the forms, at the scale the 10 m DEM shows. Finer sharpness may be added in Unreal (`unverified`). This bullet and the "varies" bullet are carried from 02 by the author's "B"; the author may restate them.
 - **Grading:** a form grade (each form against the same form in the reference relief) and an overall grade (the whole Patch against C3 and C5). Both use the reference's picture and DEM as a loose benchmark.
 
 ## Done (gap 3, settled: A)
@@ -92,17 +92,26 @@ Everything in `_archive/m03-abandoned-2026-12-11/` and `Resources/Docs/_archive/
 4. **Build and grade each form on its own.**
 5. **Put the forms together and grade the whole** against C3 and C5.
 
+## Session rules (standing project and author rules, not new asks)
+- Git: work on a new branch, `m03n-terrain-by-forms`, from `overnight-composition`. Commit by path. The lint hook must pass; never use `--no-verify`. No push: the repo is public.
+- Log one line per call in this card's Log. Before any run over a minute, say what it is and how long it will take.
+- Reviews use the `claim-review` skill. Its reviewer only sends back or finds no fault.
+- One session works this card at a time.
+
+## Ideas (listed, not decided)
+- Show the author the forms list before step 3. Not adopted, because gap 4 has the author grade only the whole.
+
 ## Working rules for this card
 - Measure and compare plans and claims; no guessing or assuming to solve a problem. A cause is shown to change the result before anything is built on it.
-- Review is adversarial. A fresh reviewer who did not build the work tries to disprove each plan and each claim, and can only send back.
-- A visible result is done when the author has seen it and said so. Numbers only diagnose.
+- Review is adversarial. A fresh reviewer who did not build the work tries to disprove each plan and each claim. "Can only send back" is how the project's `claim-review` skill works; it is not a new ask.
+- A visible result is done when the author has seen it and said so; numbers only diagnose. This is the author's standing working rule (global `CLAUDE.md`). For this card it means the overall grade (see Done).
 - Scripts over notes (the author's words above):
   - Every measure, check and comparison picture is a script that anyone can re-run with the same result, not a note or a remembered number.
   - Where a note, memory or reference disagrees with what a script measures, the script wins, and the note is corrected.
 
 ## Gaps to settle before the prompt (one at a time with the author)
 1. ~~What the generator must make~~ **Settled: B**, see "What the generator makes".
-2. **Settled: A** (the author: "Edit this time"). The edit is queued as rule #9 by the CLAUDE.md hook; it takes effect when the author runs `! node "C:/Users/minion/.claude/bin/rule-apply.cjs" 9`. Was: **CLAUDE.md is stale.** Its Terrain and Method lines point sessions at `02-objective.md` (now replaced by this card's "What the generator makes"), `04-plan.md`, `Tools/relief/` and `Resources/Schemas/landforms/elements.md`, which are now archived or in question. Every session reads it first, so it would bring the old context back. Only the author edits it (through `rule-carrier`).
+2. **Settled: A** (the author: "Edit this time"; then "I can't make the edit on my phone so you must"). Rule #9 was applied 2026-12-11 (commit c4875bd). Was: **CLAUDE.md is stale.** Its Terrain and Method lines point sessions at `02-objective.md` (now replaced by this card's "What the generator makes"), `04-plan.md`, `Tools/relief/` and `Resources/Schemas/landforms/elements.md`, which are now archived or in question. Every session reads it first, so it would bring the old context back. Only the author edits it (through `rule-carrier`).
    - Proposed text. It replaces the first two Terrain bullets, and in Method it changes only the first bullet:
      > ## Terrain
      > - What the generator makes: "What the generator makes" in `Resources/Docs/Kanban/m03n-terrain-by-forms-2026-12-11.md`. How: `Resources/Docs/method-objective.md` (the author's words; it wins over any plan, card or rule).
@@ -122,5 +131,5 @@ Everything in `_archive/m03-abandoned-2026-12-11/` and `Resources/Docs/_archive/
 7. **Settled: A** (the author, 2026-12-11). `.scratch/clean-harness/` was archived with its open changes, committed as they were. Still uncommitted and left alone: `.claude/settings.json`, `.claude/go-ahead/2026-12-11-crest-to-pgen.md`, and one log line in the archived M03R card. Eleven other local sessions are idle; only one session works this card at a time.
 
 ## Log
-- 2026-12-11, archive: M03 and M03R were moved to `_archive/m03-abandoned-2026-12-11/` (code, outputs, scratch work) and `Resources/Docs/_archive/m03-abandoned-2026-12-11/` (cards, retro, lessons, explainers, visuals, old-engine design notes, `geology-spec.md`, `Schemas/landforms` and `Schemas/terrain`). Kept: the DEM and EVC files, the geology and methods research (stale "frozen route" banners removed), `taste.md`, the Journal (the case-study record), the harness reviews in `Handoff/`, `.scratch/clean-harness/` (another session's open changes) and the go-ahead pages in `.claude/go-ahead/` (records). `Plan.md` and `.claude/go-ahead.md` now point to the method objective. The M03 failures memory was deleted.
+- 2026-12-11, archive: M03 and M03R were moved to `_archive/m03-abandoned-2026-12-11/` (code, outputs, scratch work) and `Resources/Docs/_archive/m03-abandoned-2026-12-11/` (cards, retro, lessons, explainers, visuals, old-engine design notes, `geology-spec.md`, `Schemas/landforms` and `Schemas/terrain`). Kept: the DEM and EVC files, the geology and methods research (stale "frozen route" banners removed), `taste.md` (archived later, gap 6), the Journal (the case-study record), the harness reviews in `Handoff/`, `.scratch/clean-harness/` (another session's open changes) and the go-ahead pages in `.claude/go-ahead/` (records). `Plan.md` and `.claude/go-ahead.md` now point to the method objective. The M03 failures memory was deleted.
 - 2026-12-11, gaps 1-7 settled with the author, one at a time; `.scratch/clean-harness/` archived (gap 7). The card is prepared.
