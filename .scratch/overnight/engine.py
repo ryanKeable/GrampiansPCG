@@ -59,7 +59,7 @@ def draw_causes(seed: int) -> Causes:
     r = stream(seed, "rock")
     return Causes(
         bearing_deg=float(r.uniform(-13.0, 13.0)),
-        x0=float(r.uniform(1300.0, 2100.0)),  # crest x: C3 1197, C5 2285 (+ retreat, fit)
+        x0=float(r.uniform(1300.0, 2100.0)),  # crest x, inside C3's 1197 and C5's 2285 (04 crest tracker)
         zmid=float(r.uniform(531.0, 869.0)),
         plunge=float(r.uniform(12.0, 99.0)),
         dip_deg=float(r.uniform(9.0, 16.0)),
@@ -453,8 +453,8 @@ def nl_diffuse(z, D, Sc, open_mask, dx, dt):
 
 
 # --------------------------------------------------------------------------- the run
-def rock_fields(z, h, rock: Rock):
-    zr = z - h
+def rock_fields(z, h, rock: Rock, lifted: float = 0.0):
+    zr = z - h - lifted  # rock moves up with the uplift; the lookup is in the rock's own frame
     hard = ((zr <= rock.ztop + 1.0) & (zr >= rock.ztop - rock.cap)) | (rock.lens > 0.5)
     debris = h > 0.5
     k_deb = rock.k_hard * (rock.k_soft / rock.k_hard) ** DEBRIS
@@ -475,25 +475,32 @@ def rock_fields(z, h, rock: Rock):
     return K, s, hard
 
 
-D_SOFT = 0.002  # m2/yr, unverified: soil-creep diffusivity, literature range about 0.001-0.01
-NOISE_60 = 5.5  # row 14
-K_SOFT = 1e-6  # row 8: inside the research's 5e-8 to 3e-6
-D_HARD_SHARE = 1.0  # diffusivity on the cap as a share of D_SOFT
-BEND = 100.0  # m, fit: strip crest bends 75-139 m std
-JOINT_SIGMA = 0.5
-JOINT_TOP = 0.0
-JOINT_STRETCH = 1.0
-EAST_OFF = 0.0  # deg; -1 draws it from stream "east" (3-19)
-SC_BEDROCK = 1.25
-RETREAT = 0.0
-CLIFF_ONLY = 0.0
-DEBRIS_BLEND = 0.0  # m of debris over which the threshold eases to the apron angle  # 1: only the cap slumps; debris and soft rock move by diffusion
-ZLIFT = 0.0
-E0 = 120.0  # row 15 (fit: the knob stands ~120 m)
-HILLSLOPE = 0  # 1: nonlinear transport for soft rock + slumping for the cap; 0: linear + slumping
-NOISE_BAND = 60.0  # the scale whose std is set to NOISE_60
-NOISE_TOP = 120.0  # m, the largest scale of the pre-erosion roughness  # row 9, unverified
-DEBRIS = 0.5  # debris K = k_hard * ratio**DEBRIS: sandstone blocks armour the slope (Glade et al. 2017), unverified
+# ---- The values the final composition uses (2026-12-11 overnight). Sources: `values.md` rows,
+# research notes in Resources/Docs/Research/, or "fit" (set by looking at the run beside C3; the
+# card's log says which try). `unverified` = no source found.
+K_SOFT = 3e-6  # row 8: top of the K note's base-K range (5e-8 to 3e-6), so soft rock erodes in 6 Myr
+D_SOFT = 0.002  # m2/yr soil creep, `unverified` (literature about 0.001-0.01; the LEM note's recipe)
+D_HARD_SHARE = 0.05  # bare sandstone creeps at 5 % of that (weathering-limited), `unverified`, fit
+SC_BEDROCK = 1.25  # soft bedrock's critical gradient (Roering et al. 1999, soil-mantled), `unverified` here
+DEBRIS = 0.2  # debris K = hard K x ratio^0.2: sandstone blocks armour the slope (Glade et al. 2017), `unverified`
+DEBRIS_BLEND = 10.0  # m of debris over which the threshold eases to the apron angle (no on/off step), fit
+JOINT_SIGMA = 0.8  # row 9, `unverified`: spread of fracture density (K multiplier ratio^(0.8 f), f ~ N(0,1))
+JOINT_TOP = 200.0  # row 9, `unverified`: fracture zones no wider than about 200 m
+JOINT_STRETCH = 2.0  # joint sets run down-dip, 2x longer than wide (C3 strongly directional, 04 a), fit
+EAST_OFF = -1.0  # draw the east range's strike offset, 3-19 deg (valley-line card strip measure)
+BEND = 100.0  # m std of the outcrop line's bends (fit: the strip's crest bends 75-139 m std)
+RETREAT = 250.0  # m: the cap starts this far east of the drawn crest (fit: the run's own scarp retreat)
+ZLIFT = 130.0  # m: and this much higher (fit: the run's own lowering of the cap)
+E0 = 40.0  # m: soft ground east of the scarp stood this high above the valley before erosion, `unverified`, fit
+NOISE_60 = 5.5  # row 14: pre-erosion detail std under 60 m (C3's today, `unverified` as a pre-erosion size)
+NOISE_BAND = 60.0
+NOISE_TOP = 120.0  # m: no pre-erosion roughness above this size (bigger made deep pits; log)
+HILLSLOPE = 0  # 0: linear creep + threshold slumping (kept); 1: nonlinear creep (tried, rounded the cliff off)
+CLIFF_ONLY = 0.0  # 1: only the cap slumps (tried, lost the apron)
+UPLIFT = 0.0  # m/yr relative to the outlets; geology note [D]: "~6 Ma ... rises about 200 m"
+T_RUN = 6e6  # yr: since the last uplift, "~6 Ma ... the land around rises about 200 m" (geology note [D])
+DT = 2e4  # yr per step
+DX = 20.0  # m: the model cell; written out at 10 m by linear interpolation (at 10 m the cliff smears; log)
 
 
 def run(seed: int, dx: float, t_total: float, dt: float, out: Path | None = None, snaps: int = 0):
@@ -513,10 +520,12 @@ def run(seed: int, dx: float, t_total: float, dt: float, out: Path | None = None
     slump(z, h, np.where(s == rock.s_hard, s, 10.0) if CLIFF_ONLY else s, open_mask, dx, 400)
     steps = int(round(t_total / dt))
     for k in range(steps):
-        K, s, hard = rock_fields(z, h, rock)
+        K, s, hard = rock_fields(z, h, rock, UPLIFT * dt * k)
         zf = priority_flood(z, open_mask, 1e-4)
         rec, dist = receivers(zf, open_mask, dx, rroute.random(zf.size))
         order = np.argsort(zf.ravel(), kind="stable")
+        if UPLIFT > 0:
+            z[~open_mask] += UPLIFT * dt  # the ground rises against the fixed outlets (base level)
         z_before = z.copy()
         area_and_erode(z, zf, rec, dist, order, K.ravel(), dt, dx, 0.5)
         h[:] = np.maximum(0.0, h - (z_before - z))
