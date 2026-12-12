@@ -14,6 +14,20 @@ order: "a0"
 ---
 # M03N - Terrain by forms (fresh start)
 
+> **Morning note, 2026-12-12.** Try 3 has run, and every form stopped under gap 5 (two tries, then one change of method).
+> - Relief set: `Tools/m03n/out/forms_gen/r3/relief_set.png` (Seeds 42, 101, 202, 303 beside C3 and C5; commit 14e72bf, heights sha1 541e74b215).
+> - Fresh reviewers sent back all eight forms and the plan; nothing passed. The plan review found that my Log line "dial ranges cover their measures" was false for six dials; corrected in the Log. Each form's picture and send-backs are in `Tools/m03n/review/verdicts.md` (try 3 at the end).
+> - Faults that recur across forms:
+>   - horizontal banding on the dip slope and floor;
+>   - an even comb of gullies on the scarp face;
+>   - crest bends that are smooth S-curves;
+>   - cliffs as one unbroken ribbon;
+>   - the floor too wide, and the hills too rough or too sparse (Seed 101);
+>   - the creek a regular sine;
+>   - almost no lowland.
+> - Independence test: ok on 64 dials; one dial does nothing (`dip_valleys.floor_half_m`).
+> - Needs the author: the overall grade of the relief set, and what comes next. The tries rule has run out for every form.
+
 **Status: prepared, 2026-12-11.** All seven gaps are settled (below), and `CLAUDE.md` points here (rule #9, applied). Run this card with `Resources/Docs/Handoff/m03n-run-prompt.md`.
 
 ## The author's words (2026-12-11)
@@ -158,3 +172,4 @@ Everything in `_archive/m03-abandoned-2026-12-11/` and `Resources/Docs/_archive/
 - Try 3 built: commit 14e72bf, `Tools/m03n/out/forms_gen/r3/`, heights sha1 541e74b215. Builder's own read, not a grade: comb-like streaks on the scarp face reach the floor; Seed 101's crest has a hook at y 2-3.5 km; the creek is a thin, fairly regular wiggle; the lowland is the stopped try-2 form.
 - 2026-12-12, independence test on try 3 (`Tools/m03n/out/test_forms.txt`, commit afc0b54, same generator as 14e72bf): ok on 64 dials. One dial moves nothing: `dip_valleys.floor_half_m`, left over from the replaced carve. It is a fault, logged and not removed, so the stamped picture set stays the code it names.
 - 2026-12-12, review round 3 (try 3, r3): all eight forms sent back (`Tools/m03n/review/verdicts.md`). Every form has now had two tries and one change of method, so each stops under gap 5. The lowland had already stopped after try 2.
+- 2026-12-12, correction to the earlier line "the dial ranges now cover the measures they cite": false. Only the lowland level covers its measure. Six ranges miss a cited C3 or C5 value (the plan review lists them in `verdicts.md`). The test's "ok" line also sits beside an idle dial, and the heights check is weak, because the connections loop. Plan review round 3: sent back. Not fixed: the tries have run out, and the author decides what comes next.

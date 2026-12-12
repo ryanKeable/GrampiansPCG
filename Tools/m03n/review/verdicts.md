@@ -217,3 +217,10 @@ Picture: `Tools/m03n/out/forms_gen/r3/floor_east.png`.
 5. The crest bends as smooth, rounded S-curves of about 1 km wavelength (42, 101, 303); C3/C5 run near-straight with small angular steps and kinks.
 Author might rule the other way: crest heights sit inside the dial range; widths 15-25 % short are a lead; banding belongs to the valleys' grade; smooth bends still "bend along strike".
 Picture: `Tools/m03n/out/forms_gen/r3/cuesta.png`.
+
+## Plan (steps 1-3), try 3: send-back
+1. "Dial ranges cover their cited measures" is false for six ranges: cuesta height 640-860 (C3 622, C5 866); cliff rows 0.35-0.65 (C5 0.76); scarp s_hi 0.45-0.6 (gradient C3 0.36, C5 0.42); valley spacing 330-500 (C3 556); hills relief 180-240 (C3 167, C5 130); creek angle gives sinuosity 1.19-1.39 (C3 1.61). Only the lowland level was a covering fix.
+2. The heights check is weak: CONNECTS has cycles and reach() is transitive, so almost every form may move almost every other; only dip_valleys gets a real test.
+3. test_forms.txt reads "ok" while listing an idle dial, which its own docstring calls a fault.
+4. Sources not in the research check: Musgrave's ridged multifractal (only plain fBm is listed), Kelley et al. 1988, and the strata-hardness tools.
+Author might rule the other way: the "fitted" notes are the marking, so "cover" is loose wording; the plan states the many connections openly; the idle dial was logged on purpose; ridged noise is part of the Musgrave family.
