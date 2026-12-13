@@ -1,0 +1,5 @@
+1: C - smooth slopes cut by long straight crisp channel lines; no roads or survey seams like the others
+2: C - evenly spaced parallel ridges under one uniform fine texture; no roads, dams or seams
+3: B - long evenly curved cliff line of constant width, smooth slopes with crisp straight channels
+4: A - smooth V-valleys joined by straight sawtooth crease lines; no tracks or fences
+5: A - smooth slopes with crisp dotted channel lines; the others show roads and survey artefacts

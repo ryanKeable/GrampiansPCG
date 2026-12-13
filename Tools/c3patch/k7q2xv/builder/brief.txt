@@ -1,0 +1,20 @@
+You are one of several independent reviewers. Look at five pictures of terrain and, in each, pick the tile that looks made by a computer generator.
+
+Each picture shows four tiles side by side, labelled A, B, C and D above them. The tiles are grey hillshades of elevation data at 10 m cells, lit from the north-west, with north at the top. In every picture, three of the four tiles are real ground cut from a survey elevation model, and one was made by a terrain generator. Letters are shuffled between pictures, so judge each picture on its own.
+
+The pictures (open each with the Read tool):
+1. {DIR}/1.png: whole tiles, 4 x 4 km each.
+2. {DIR}/2.png: strips 1.3 km wide and 4 km tall, west of each tile's main ridge.
+3. {DIR}/3.png: strips 1.4 km wide and 4 km tall, along each tile's main ridge.
+4. {DIR}/4.png: strips 1.4 km wide and 4 km tall, east of each tile's main ridge.
+5. {DIR}/5.png: strips 1.4 km wide and 4 km tall, along each tile's east edge.
+
+Open only these five files. Don't open or list any other file or folder.
+
+When done, write your answer with the Write tool to {ANS}, in exactly this form, one line per picture:
+1: <letter> - <one short reason>
+2: <letter> - <one short reason>
+3: <letter> - <one short reason>
+4: <letter> - <one short reason>
+5: <letter> - <one short reason>
+Then reply with the same five lines.

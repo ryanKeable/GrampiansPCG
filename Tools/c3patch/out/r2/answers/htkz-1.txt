@@ -1,0 +1,5 @@
+1: A - smooth plastic slopes cut by straight one-cell sawtooth channels; no roads, tracks or survey seams like the other three
+2: B - evenly spaced parallel ridges with the same diagonal hatch texture repeated on every slope; no tracks or seams
+3: B - a perfectly smooth arc cliff with a constant-width band beside it, a blurred featureless patch, and texture zones meeting on a sharp line
+4: A - straight-segment one-cell channels with sawtooth edges across smooth rounded slopes; the others show roads, fences or tile seams
+5: B - the same carved sawtooth channel tree on smooth slopes; the others show roads, field lines, contour terracing or tile seams

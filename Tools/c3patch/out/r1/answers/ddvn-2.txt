@@ -1,0 +1,5 @@
+1: B - even fine noise over the west slope that stops at the crest; footslope channels too regular, with no roads, paddocks or dams
+2: C - uniform speckle everywhere, with soft noise-like forms and no clear drainage network
+3: C - scarp too clean: a continuous bench along its foot, and the speckle ends exactly at the crest
+4: B - smooth plastic-looking slopes with evenly spaced, uniform channels; no paddock edges, tracks or dams like the others
+5: C - untouched smooth slopes with uniform channels and a lumpy block with a straight edge; no farm or road marks

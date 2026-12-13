@@ -1,0 +1,5 @@
+1: C - textbook cuesta: ruler-straight ridge with parallel lines, streaked scarp, bare plain; no survey seams
+2: C - soft, blurred surface and a ruler-straight ridge of parallel lines; no grain, seams or roads
+3: D - dip slope is a flat plane with perfectly straight parallel lines; scarp smeared into north-south bands
+4: B - bare plain with channels cut like drawn lines, and a band of noisy lumps at the scarp foot
+5: A - perfectly smooth plain with a few even, crisp channels; no ripples, seams, dams or tracks

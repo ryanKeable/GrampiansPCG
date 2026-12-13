@@ -1,0 +1,5 @@
+1: A - tidy ridge with evenly spaced, cleanly cut channels on smooth slopes; no roads, dams or survey seams in its lowland
+2: B - evenly spaced, unbranched east-west ridges under one uniform speckle; no stream channels
+3: B - regular comb of parallel gullies off a smooth curving crest with evenly spaced notches
+4: D - perfectly smooth slopes with evenly spaced, same-sized channels and straight creases; no fine texture or man-made marks
+5: C - smooth planar slopes, uniform cut channels and straight creases meeting in a Y; least fine detail

@@ -1,0 +1,5 @@
+1: B - smooth rounded valleys cut by thin dotted one-cell channel lines; no tracks, fences or survey striping like the other three
+2: B - evenly spaced look-alike parallel ridges with the same diagonal noise grain everywhere
+3: B - scarp is a clean geometric arc with an offset echo ridge, plus a ruler-straight cliff and a row of tiny pits
+4: B - jagged dotted seam lines run across ridges and valleys; feathery evenly spaced gullies
+5: D - same dotted seam arcs across the slopes and feathery evenly spaced gullies; no man-made marks

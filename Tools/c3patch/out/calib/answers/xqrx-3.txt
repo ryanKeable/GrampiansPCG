@@ -1,0 +1,5 @@
+1: C - ruler-straight parallel ridge bands and a smeared scarp; no seams, canopy speckle or tracks like A, B, D
+2: C - dead-straight parallel bands on a soft, blurred slope; no canopy speckle, seam or tracks
+3: D - ruler-straight smooth dip slope and smeared, streaky scarp with pits; others show seams or canopy speckle
+4: B - too-clean plain with evenly cut crisp channels and melted blobs at the scarp foot; no roads or survey banding
+5: A - featureless smooth plain with uniform crisp channels; others show roads, a dam wall, seams or contour banding

@@ -1,0 +1,5 @@
+1: B - east plain has even wavy ripples and no creeks, west hills are smooth blobs; no roads or straight edges
+2: C - smooth untextured blob hills set in rough ground, and thin even-width channels
+3: D - scarp is a broad smooth band of fine even streaks, no cliff line or straight edges
+4: B - featureless rippled plain: no creeks, roads or field edges, roughness fades out gradually
+5: D - rippled plain with no drainage lines and no roads or field edges

@@ -1,0 +1,5 @@
+1: C - evenly carved valley network on smooth slopes east of the scarp; no roads, dams or data seams anywhere
+2: D - the same fine grain everywhere over smooth broad ridges; no tracks or seams
+3: C - clean continuous scarp with evenly spaced notches; smooth valleys below it with uniformly sharp channels
+4: D - sharp, equally deep, evenly branching channels on smooth ground; nothing man-made
+5: C - near-straight trunk creek fed by evenly spaced, equally cut side channels; nothing man-made

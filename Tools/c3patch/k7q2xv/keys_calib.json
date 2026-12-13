@@ -1,0 +1,72 @@
+{
+ "xqrx": {
+  "test": "neg:S2s",
+  "letters": {
+   "whole": {
+    "A": "test",
+    "B": "C5s",
+    "C": "Nfar",
+    "D": "N3s"
+   },
+   "west": {
+    "A": "N3s",
+    "B": "test",
+    "C": "Nfar",
+    "D": "C5s"
+   },
+   "crest": {
+    "A": "C5s",
+    "B": "N3s",
+    "C": "test",
+    "D": "Nfar"
+   },
+   "floor": {
+    "A": "test",
+    "B": "Nfar",
+    "C": "N3s",
+    "D": "C5s"
+   },
+   "east": {
+    "A": "Nfar",
+    "B": "N3s",
+    "C": "test",
+    "D": "C5s"
+   }
+  }
+ },
+ "jhsg": {
+  "test": "pos:m03n101",
+  "letters": {
+   "whole": {
+    "A": "Nfar",
+    "B": "test",
+    "C": "C5s",
+    "D": "N3s"
+   },
+   "west": {
+    "A": "test",
+    "B": "N3s",
+    "C": "C5s",
+    "D": "Nfar"
+   },
+   "crest": {
+    "A": "N3s",
+    "B": "C5s",
+    "C": "test",
+    "D": "Nfar"
+   },
+   "floor": {
+    "A": "C5s",
+    "B": "test",
+    "C": "N3s",
+    "D": "Nfar"
+   },
+   "east": {
+    "A": "test",
+    "B": "N3s",
+    "C": "C5s",
+    "D": "Nfar"
+   }
+  }
+ }
+}

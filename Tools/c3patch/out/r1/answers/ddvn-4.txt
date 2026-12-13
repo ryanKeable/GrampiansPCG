@@ -1,0 +1,5 @@
+1: B - even noise grain on the west slope and tidy, evenly spaced valleys east; no roads, dams or survey artefacts like the others
+2: C - one even noise grain over the whole strip and evenly spaced ridges; others show a road, a seam, mixed textures
+3: C - a narrow bank hugs the cliff foot its whole length; dip slope has uniform noise grain
+4: B - evenly spaced smooth valleys with identical thin channels and a crease between smooth floor and lumpy hills; no farm marks
+5: C - same tidy valleys and uniform channels ending at a crease with an X junction; others show a dam, contour ripples, a field block

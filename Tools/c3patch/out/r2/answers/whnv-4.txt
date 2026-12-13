@@ -1,0 +1,5 @@
+1: C - smooth slopes cut by thin beaded crease channels and flat benches; no roads, fences or survey seams like A, B, D
+2: C - evenly spaced parallel E-W ridges of near-equal width, one noise texture throughout, no tracks
+3: B - cliff is a thin uniform dark stroke with a bright speck; texture flips from grainy to airbrushed across it
+4: A - airbrushed slopes with no fine grain, channels as dotted crease lines between stepped benches
+5: A - same airbrushed benches and stitched dotted channel lines; no roads or fences

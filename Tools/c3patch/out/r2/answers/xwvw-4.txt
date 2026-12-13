@@ -1,0 +1,5 @@
+1: D - dotted one-pixel seams along valleys, a razor-thin cliff line with a parallel groove, smooth rounded valleys, no roads or survey patches
+2: B - evenly spaced parallel valleys under one uniform fine grain, no tracks or survey patches
+3: D - razor-thin continuous curved cliff with a parallel groove, sudden switch to smooth rounded valleys, a lone white pixel spike
+4: A - dotted staircase seams cutting across slopes between smooth rounded valleys, nothing man-made
+5: B - same dotted staircase seams and smooth rounded valleys, no roads, fences or survey patches

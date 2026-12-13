@@ -1,0 +1,5 @@
+1: B - smooth rounded valleys cut by ruler-straight, stair-stepped channels and a perfectly even arc cliff; no roads, paddocks or dams like the other three
+2: B - evenly spaced, near-identical parallel valleys under one uniform speckle texture; the others are irregular and show tracks and straight paddock edges
+3: B - a constant-width smooth arc cliff, a one-pixel bright spike on the scarp, and straight channels with beaded edges
+4: B - very smooth slopes cut by one-cell channels with stair-stepped, beaded edges in straight runs; the others show tracks, a farm dam and paddock lines
+5: D - the same stair-stepped one-cell channels, one ruler-straight across a slope, on very smooth ground with no roads, seams or fences

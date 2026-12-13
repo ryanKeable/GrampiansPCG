@@ -1,0 +1,5 @@
+1: B - smooth, evenly carved valley tree split into patches by crisp beaded seam lines; no roads, field lines or survey seams like A, C and D
+2: B - evenly spaced parallel ridges with the same uniform fine texture on every slope; no tracks or seams
+3: B - long smooth curved trench with a raised rim and a jagged cliff with a one-cell spike, cutting across regular ridges
+4: B - clean rounded valleys of one style, stitched together along beaded seam lines; no farm features
+5: D - smooth uniform valleys with beaded seams along crests and floors; the others show roads, field lines and survey seams

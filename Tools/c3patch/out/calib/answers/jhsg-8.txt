@@ -1,0 +1,5 @@
+1: B - horizontal raster streaks, jet-black wavy cliff line, smooth featureless blobs and a sine-wave creek; no fine natural texture
+2: A - horizontal banding across flat terraces with hard cut edges and a black wavy cliff line at the edge
+3: C - horizontal banding, jet-black sine-like cliff line and streaky fan-shaped gullies all at the same angle
+4: B - regular sine-wave creek with a beaded edge, smooth rounded blobs to the east and streaky shards to the west
+5: A - same regular sine-wave creek with a beaded edge and smooth blobby hills; real tiles show branching irregular drainage

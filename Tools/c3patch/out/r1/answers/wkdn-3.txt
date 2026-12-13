@@ -1,0 +1,5 @@
+1: D - tidy, evenly spaced valley tree east of the scarp and even ribbing west of it; no seams, dams or roads like the other three
+2: C - even fine grain over the whole strip and regular parallel ribs; no seam, road or dam
+3: B - smooth, evenly curving scarp with an even comb of parallel gullies beside it
+4: B - tidy branching valleys at even spacing on smooth slopes; no roads or dams
+5: A - neat, evenly cut channel network on smooth slopes; no roads, dams or survey seams

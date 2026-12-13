@@ -1,0 +1,5 @@
+1: A - smooth plastic slopes cut by thin pixel-stepped channel lines, a perfect arc scarp, uniform hatched texture, and no roads, tracks or data seams like the other three
+2: B - evenly repeated parallel ridges with the same blotchy hatching on every slope, a round dome rim and dotted specks, no tracks
+3: B - near-perfect arc scarp with a parallel rim, a crisp pixel-stepped cliff line with a white spike pixel, smooth plastic valleys
+4: A - smooth plastic valleys meeting in thin aliased crease channels, no small-scale roughness or human marks
+5: B - smooth plastic ridges with thin pixel-stepped crease channels, none of the roads, fences or seams the others show

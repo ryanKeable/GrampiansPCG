@@ -1,0 +1,5 @@
+1: C - ruler-straight parallel stripes on the slope and evenly spaced gullies; no roads, dams or survey seams like the other three
+2: C - long ruler-straight parallel lines on a smooth slope and soft, blurred gullies; A has a seam, B roads and domes, D forest speckle
+3: D - ruler-straight crest with parallel stripes and evenly spaced blurred gullies; A and B show survey seams, C has a natural wandering crest
+4: B - clean plain with uniformly crisp channels; no roads, dams, contour steps or seams like A, C and D
+5: A - near-featureless plain with channels only; the others show a dam or road cut (B), contour steps and seams (C), road lines (D)

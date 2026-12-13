@@ -1,0 +1,5 @@
+1: C - evenly carved channels on smooth slopes below a smoothly curving scarp; no seams, dams or tracks
+2: D - soft smeared ridges under one even grain; no crisp valleys, tracks or seams
+3: C - scarp is a smooth arc of evenly spaced dark blobs with a parallel line tracking it
+4: D - rounded slopes with evenly spaced, cleanly carved channels; no fine roughness or survey seams
+5: C - same clean carved channels on smooth slopes; straight lines meeting at a point like region edges

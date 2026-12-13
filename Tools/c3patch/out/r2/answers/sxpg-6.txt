@@ -1,0 +1,5 @@
+1: B - smooth sculpted slopes, crisp carved channels and beaded seam lines; no roads or fine ground texture
+2: B - near-identical parallel ridges and valleys repeating at even spacing
+3: B - smooth carved valleys cut by straight creases below a cliff with a parallel twin ridge
+4: B - smooth slopes cut by beaded, stair-stepped seam lines that cross the slopes
+5: D - smooth rounded forms with comb-like rills and beaded straight seam lines

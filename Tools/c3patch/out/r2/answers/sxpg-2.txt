@@ -1,0 +1,5 @@
+1: B - smooth crescent cliff, ruler-straight creek lines and feather-like gullies; A, C and D show roads, dams and survey seams
+2: B - evenly spaced parallel valleys of one width under a uniform speckle; the others are irregular, with tracks, smudges or a data seam
+3: B - even-width crescent cliff beside a blurred patch, with fan-shaped gullies and straight creek lines
+4: B - rounded spurs with feather-like gullies; creeks are straight segments meeting at kinks; the others have tracks and wiggly creeks
+5: D - rounded spurs and creek lines made of straight kinked segments; the other three are flat ground with tracks and wiggly creeks

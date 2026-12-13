@@ -1,0 +1,5 @@
+1: B - east lowland is soft rippled noise with no crisp creeks, roads or data seams
+2: C - smooth, featureless domes with clean cut edges and a crag-free scarp
+3: D - scarp is a broad smooth streaky slope with no crags or rock bands
+4: B - soft concentric ripples with no crisp creeks, tracks or fences
+5: D - soft rippled mounds with no crisp drainage or roads

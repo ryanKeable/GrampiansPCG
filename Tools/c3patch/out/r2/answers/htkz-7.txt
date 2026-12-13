@@ -1,0 +1,5 @@
+1: A - smooth plastic slopes with thin beaded channel lines cut across them; no survey seams, tracks or smears
+2: B - evenly spaced look-alike valleys under one uniform hatch texture, plus a perfect half-ring rim
+3: B - cliff is a perfectly smooth arc with a parallel ledge, a one-pixel white spike, plastic spurs east of it
+4: A - zigzag-edged channel lines cut across smooth rounded slopes; no roads, seams or field marks
+5: B - zigzag-edged channel lines over smooth plastic spurs; the other three are plains with roads, survey seams or streaks

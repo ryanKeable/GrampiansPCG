@@ -1,0 +1,5 @@
+1: B - horizontal row banding, a razor-sharp black cliff line and faceted triangular slopes; no natural surface roughness
+2: A - horizontal banding and flat, sharp-edged terrace bands instead of eroded slopes
+3: C - uniform-width black wiggly cliff with stepped, faceted shading and horizontal streaks
+4: B - beaded wiggly channel line beside smooth blobby hills with round and straight-edged patches
+5: A - the same beaded wiggly channel and smooth round blobs; no real drainage texture

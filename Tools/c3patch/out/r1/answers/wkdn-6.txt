@@ -1,0 +1,5 @@
+1: D - no roads, dams or survey seams; evenly spaced smooth valleys and one uniform grain on the west slope
+2: C - the same fine grain across the whole strip, with no seam or straight man-made line
+3: B - evenly spaced smooth gullies of equal depth off a beaded scarp (least sure: its horizontal line could be a survey seam)
+4: B - too-clean branching valleys: crisp grooves in smooth slopes, no roads or tree-lined creeks
+5: A - tidy branching channels cut as clean grooves in smooth slopes; no roads, dams or survey artifacts

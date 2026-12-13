@@ -1,0 +1,5 @@
+1: C - smooth plastic slopes, crisp one-cell channels and a knife-edge crest arc; no roads, fences or data seams
+2: C - evenly spaced look-alike valleys with uniform grain; no tracks or irregular outcrops
+3: B - constant-width cliff arc and smooth finger gullies with stair-stepped channel lines
+4: A - smooth rounded spurs cut by stair-stepped one-pixel channels; no paddocks or roads
+5: A - same smooth spurs and beaded stair-stepped channels; no roads, fences or meandering drains

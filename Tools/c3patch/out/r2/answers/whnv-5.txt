@@ -1,0 +1,5 @@
+1: C - smooth slopes cut by dotted, stair-stepped lines that chop spurs off; no roads, paddocks or survey striping
+2: C - evenly spaced, near-identical parallel ridges with one repeated texture and dotted marks; no tracks or data seams
+3: B - constant-width curved trench, flat facets with straight creases, dotted marks; the other scarps are jagged and gullied
+4: A - smooth rounded slopes crossed by crisp dotted lines that cut spurs off; others show roads, paddocks, contour striping
+5: A - same smooth slopes with dotted straight lines across the valleys; others have roads, paddock edges, contour striping

@@ -1,0 +1,5 @@
+1: D - cleanest tile: even cliff line, bare floor with one lone creek, no roads or survey seams
+2: D - soft blurred lumps and smooth dark wedges, no clear drainage or roads
+3: D - cliff is one uniform clean line with a smooth bright back slope, no seams or tracks
+4: C - bare floor with a lone creek and a flat patch with stair-stepped, mask-like edges
+5: D - bare floor, isolated creek and stair-stepped flat patch; no roads, dams or seams

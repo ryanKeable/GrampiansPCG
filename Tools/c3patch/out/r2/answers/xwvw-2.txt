@@ -1,0 +1,5 @@
+1: D - too-clean smooth slopes cut by crisp, evenly branched channels everywhere; no roads, fields or survey seams
+2: B - evenly spaced parallel valleys, a blurred textureless patch and a razor-sharp black notch
+3: D - smooth rounded slopes with one-cell crisp channels, a one-cell black cliff and a too-uniform trench
+4: A - comb of evenly spaced parallel gullies on very smooth slopes, with crisp beaded channels
+5: B - regularly spaced parallel valleys with herringbone gullies and crisp beaded channels; no human marks

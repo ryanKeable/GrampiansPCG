@@ -1,0 +1,5 @@
+1: D - tidy zones (knife-edge crest, bare floor, evenly grained hills) with no roads, dams or survey seams
+2: D - soft blobby slopes cut by straight wedge valleys, no drainage network or fence/road lines
+3: D - knife-edge crest with an even bright dip-slope band and regular rills, no survey seams
+4: C - unnaturally clean floor with one creek and a straight-edged patch, no roads or seams
+5: D - bare smooth floor beside evenly grained hills, no roads, dams or survey seams

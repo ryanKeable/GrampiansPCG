@@ -1,0 +1,5 @@
+1: C - ruler-straight strike valley and a blank plain with only thin carved channels; no seams, terracing, roads or dams like the others
+2: C - soft blurred ground with ruler-straight parallel lines and blobby bumps; no crisp channels or rock texture
+3: D - smoothed strike valley and smeared, streaky scarp gullies; no crisp detail or survey seams
+4: B - plain too clean (no terracing, tracks or small relief) with lumpy noise-like blobs along the scarp foot
+5: A - featureless plain with only thin drawn-looking channels; no terracing, seams or built works

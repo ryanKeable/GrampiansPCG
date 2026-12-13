@@ -1,0 +1,5 @@
+1: D - smooth valley sides cut by one-cell stair-stepped channel lines, too-regular branching valleys, no roads, fences or fields
+2: B - evenly spaced parallel ridges with one uniform texture throughout, no gullies or tracks breaking the pattern
+3: D - cliff is a clean constant-width black band with a parallel ledge and a stray bright pixel, valleys beside it smooth with dotted channels
+4: A - smooth slopes with crisp one-cell dotted channel lines and comb-like evenly spaced side gullies, no human marks
+5: B - same smooth slopes, dotted stair-stepped channel lines and regular branching, no tracks or fences unlike the other three
