@@ -11,5 +11,6 @@ public class PGenAusLandscapeEditorTarget : TargetRules
 		DefaultBuildSettings = BuildSettingsVersion.V7;
 		IncludeOrderVersion = EngineIncludeOrderVersion.Unreal5_8;
 		ExtraModuleNames.Add("PGenAusLandscape");
+		ExtraModuleNames.Add("PGenAusLandscapeEditor");
 	}
 }
