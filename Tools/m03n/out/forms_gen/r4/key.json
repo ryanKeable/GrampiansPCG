@@ -1,0 +1,30 @@
+{
+ "Seed 42": {
+  "window": "S2",
+  "dem_row_col": [
+   4400,
+   2800
+  ]
+ },
+ "Seed 101": {
+  "window": "M",
+  "dem_row_col": [
+   3200,
+   2800
+  ]
+ },
+ "Seed 202": {
+  "window": "N2",
+  "dem_row_col": [
+   2000,
+   2800
+  ]
+ },
+ "Seed 303": {
+  "window": "N3",
+  "dem_row_col": [
+   1600,
+   2800
+  ]
+ }
+}

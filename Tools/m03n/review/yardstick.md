@@ -1,6 +1,6 @@
 # Yardstick: the author's prompts, typed text only
 
-Project D:\Unreal\Projects\PGenAusLandscape; window 2026-12-11T00:00 to now; 127 prompts. Pasted text is marked and not quoted here; a quote found only in pasted text is the session's words, not the author's.
+Project D:\Unreal\Projects\PGenAusLandscape; window 2026-12-11T00:00 to now; 131 prompts. Pasted text is marked and not quoted here; a quote found only in pasted text is the session's words, not the author's.
 
 ## q-a3e22e | 2026-12-11T00:07:45Z | session 7afa2bf3 | typed
 To the previous I e
@@ -445,3 +445,15 @@ Great I am going to sleep. Kick it off in a new session with the objective to ge
 
 ## q-f6a4ab | 2026-12-11T12:25:32Z | session e7ae2a87 | typed
 Read C:\Users\minion\AppData\Local\Temp\claude\s\518840592600\scratchpad\launch.txt and follow it as your starting brief.
+
+## q-e1b737 | 2026-12-11T22:01:33Z | session 97044424 | typed
+the last session got interrupted by a shutdown
+
+## q-ba766d | 2026-12-11T22:04:27Z | session 97044424 | typed
+A
+
+## q-4b980d | 2026-12-11T22:30:19Z | session 97044424 | typed
+Show me on my mobile
+
+## q-bec9e9 | 2026-12-11T23:01:23Z | session 97044424 | typed
+Yes

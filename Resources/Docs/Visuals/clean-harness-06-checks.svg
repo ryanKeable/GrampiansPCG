@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="730" viewBox="0 0 1400 730" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1400" height="730" fill="#ffffff"/>
+  <text x="20" y="40" font-size="24" font-weight="bold" fill="#222">Lints and checks (ticket 06): where each runs, and what it stops</text>
+
+  <!-- Column A: every commit -->
+  <rect x="20" y="70" width="360" height="410" rx="8" fill="#fff5f3" stroke="#c0392b" stroke-width="2"/>
+  <text x="36" y="100" font-size="18" font-weight="bold" fill="#222">1  Every commit</text>
+  <text x="36" y="122" font-size="14" fill="#555">git pre-commit script, under ~10 s</text>
+  <text x="36" y="146" font-size="14" font-weight="bold" fill="#c0392b">BLOCKS THE COMMIT</text>
+  <rect x="32" y="160" width="336" height="162" rx="6" fill="#e8f5e9" stroke="#2e7d32"/>
+  <text x="44" y="182" font-size="14" font-weight="bold" fill="#2e7d32">LINTS</text>
+  <text x="44" y="206" font-size="15" fill="#222">Ruff: format, unused code, old comments</text>
+  <text x="44" y="230" font-size="15" fill="#222">Seed ban: no random, no clock time</text>
+  <text x="44" y="254" font-size="15" fill="#222">No sys.path hacks</text>
+  <text x="44" y="278" font-size="15" fill="#222">Doc lint: pictures in, paths resolve</text>
+  <text x="44" y="302" font-size="15" fill="#222">C++: clang-format, Epic's standard</text>
+  <text x="44" y="352" font-size="15" fill="#222">Types: mypy --strict</text>
+  <text x="44" y="378" font-size="15" fill="#222">Dead code: Vulture + import rules</text>
+  <text x="44" y="404" font-size="15" fill="#222">Board check (ticket.py check)</text>
+  <text x="44" y="430" font-size="15" fill="#222">One form per commit, read from the diff</text>
+  <text x="44" y="456" font-size="15" fill="#222">Fast unit tests</text>
+
+  <!-- Column B: full check -->
+  <rect x="400" y="70" width="360" height="410" rx="8" fill="#f6f6f6" stroke="#555" stroke-width="2"/>
+  <text x="416" y="100" font-size="18" font-weight="bold" fill="#222">2  Full check</text>
+  <text x="416" y="122" font-size="14" fill="#555">CI or on demand, a few minutes</text>
+  <text x="416" y="146" font-size="14" font-weight="bold" fill="#555">SHOWS RED; BLOCKS NOTHING ALONE</text>
+  <text x="416" y="182" font-size="15" font-style="italic" fill="#444">Everything in 1, plus:</text>
+  <text x="416" y="208" font-size="15" fill="#222">Same Seed, same bytes (4 Seeds × 2)</text>
+  <text x="416" y="234" font-size="15" fill="#222">Golden output hashes</text>
+  <text x="416" y="260" font-size="15" fill="#222">Locality on the export</text>
+  <text x="416" y="286" font-size="15" fill="#222">Compositor: strength 0 adds nothing</text>
+  <text x="416" y="312" font-size="15" fill="#222">Property tests (no NaNs, in range)</text>
+  <text x="416" y="338" font-size="15" fill="#222">Export round-trip</text>
+  <text x="416" y="364" font-size="15" fill="#222">Render script golden image</text>
+  <text x="416" y="390" font-size="15" fill="#222">One form per commit: box part</text>
+  <text x="416" y="416" font-size="15" fill="#222">Installs only from hashed lockfile</text>
+
+  <!-- Column C: claim -->
+  <rect x="780" y="70" width="290" height="410" rx="8" fill="#fff5f3" stroke="#c0392b" stroke-width="2"/>
+  <text x="796" y="100" font-size="18" font-weight="bold" fill="#222">3  A claimed pass</text>
+  <text x="796" y="122" font-size="14" fill="#555">ticket.py claim</text>
+  <text x="796" y="146" font-size="14" font-weight="bold" fill="#c0392b">BLOCKS READY-TO-TEST</text>
+  <text x="796" y="182" font-size="15" font-style="italic" fill="#444">Only these three:</text>
+  <text x="796" y="208" font-size="15" fill="#222">Whole test suite passes</text>
+  <text x="796" y="234" font-size="15" fill="#222">Same Seed, same bytes</text>
+  <text x="796" y="260" font-size="15" fill="#222">Locality on the export</text>
+  <text x="796" y="312" font-size="14" fill="#555">Lints are never a claim</text>
+  <text x="796" y="332" font-size="14" fill="#555">criterion: they already</text>
+  <text x="796" y="352" font-size="14" fill="#555">stopped the commit.</text>
+
+  <!-- Column D: flags only -->
+  <rect x="1090" y="70" width="290" height="410" rx="8" fill="#fdf3e1" stroke="#b7791f" stroke-width="2"/>
+  <text x="1106" y="100" font-size="18" font-weight="bold" fill="#222">4  Flags only</text>
+  <text x="1106" y="122" font-size="14" fill="#555">top of your claimed-pass sheet</text>
+  <text x="1106" y="146" font-size="14" font-weight="bold" fill="#b7791f">NEVER BLOCKS; YOU RULE</text>
+  <text x="1106" y="182" font-size="15" fill="#222">Seed variation: the shape</text>
+  <text x="1106" y="204" font-size="15" fill="#222">moves across 42/101/202/303</text>
+  <text x="1106" y="238" font-size="15" fill="#222">Size limits: function length,</text>
+  <text x="1106" y="260" font-size="15" fill="#222">branches, argument count</text>
+  <text x="1106" y="312" font-size="14" fill="#555">Each checks against a</text>
+  <text x="1106" y="332" font-size="14" fill="#555">chosen number, not a fact,</text>
+  <text x="1106" y="352" font-size="14" fill="#555">so it can't block.</text>
+
+  <!-- strips -->
+  <rect x="20" y="500" width="1360" height="56" rx="8" fill="#e6f0fa" stroke="#1f6fb2"/>
+  <text x="36" y="534" font-size="15" fill="#222"><tspan font-weight="bold" fill="#1f6fb2">DESIGNED OUT, no check needed:</tspan>  one pure generate(seed, dials)  ·  one random stream per form  ·  a form only gets its own box  ·  failed code deleted</text>
+  <rect x="20" y="570" width="1360" height="56" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
+  <text x="36" y="604" font-size="15" fill="#222"><tspan font-weight="bold" fill="#2e7d32">TASK LINTS:</tspan>  when you correct a code pattern, rule-carrier can propose a new lint; you choose; it starts as a trial</text>
+
+  <text x="20" y="664" font-size="14" fill="#444">Every new check is a trial to the milestone close: kept or dropped on what it caught and its false failures. Pre-commit is a git script, not a Claude Code hook.</text>
+  <text x="20" y="690" font-size="14" fill="#444">Simplified from 06-standard.md (S1-S23, T1-T6). Not shown: try counter (run script); Unreal import test and clang-tidy, deferred to the engine effort.</text>
+</svg>
