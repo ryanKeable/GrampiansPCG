@@ -3,7 +3,7 @@
 A seeded, procedurally generated Grampians landscape (the Patch, 4x4 km) in Unreal Engine 5.8, built with AI as a case study. Use the terms in `Resources/Docs/GLOSSARY.md` as written.
 
 ## Terrain
-- What the generator makes: "What the generator makes" in `Resources/Docs/Kanban/m03n-terrain-by-forms-2026-12-11.md`. How: `Resources/Docs/method-objective.md` (the author's words; it wins over any plan, card or rule).
+- What the generator makes: "What the generator makes" in `Resources/Docs/Kanban/done/m03n-terrain-by-forms-2026-12-11.md`. How: `Resources/Docs/method-objective.md` (the author's words; it wins over any plan, card or rule).
 - `_archive/` and `Resources/Docs/_archive/` are history: don't read, cite or compare against them unless the author asks.
 
 ## Method
@@ -30,5 +30,5 @@ A seeded, procedurally generated Grampians landscape (the Patch, 4x4 km) in Unre
 
 ## Files and board
 - Docs in `Resources/Docs/`, source images in `Resources/References/`, the board in `Resources/Docs/Kanban/`.
-- Each card says who judges it: `judge: author` for anything visible (a fresh reviewer screens it against `Resources/Docs/taste.md` first; the author still signs), `judge: check` for the rest. Ideas and rejected ideas go on the board.
+- Each card says who judges it: `judge: author` for anything visible (a fresh reviewer screens it first; the author still signs), `judge: check` for the rest. Ideas and rejected ideas go on the board.
 - Working-tree changes you didn't make may belong to another session; ask before touching them.
