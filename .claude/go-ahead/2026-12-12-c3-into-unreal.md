@@ -1,5 +1,7 @@
 # Go-ahead: real C3 into Unreal now, as stand-in terrain
 
+**Superseded 2026-12-14, never approved:** the milestone card `Resources/Docs/Kanban/m04-compare-in-editor-2026-12-14.md` takes over this page's method and check, and adds the Seeds.
+
 **Your words:** "I really would like a valley patch similar to C3 - we can open that real patch in unreal now and run the generator based on it?" This page covers "open that real patch in unreal now". The generator is `2026-12-12-c3-valley.md`.
 
 **Method.**

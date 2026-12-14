@@ -1,0 +1,27 @@
+# export.py check, 2026-12-14T00:12:02Z, export.py sha1 3a7b03d2fe29
+  c3: 303.9-912.7 m, step 0.93 cm
+      max error 0.464 cm (limit 0.464), hillshade r 1.0000, N-S flip r 0.18, E-W mirror r -0.12, transpose r 0.09  ok
+  42: 332.3-908.8 m, step 0.88 cm
+      max error 0.440 cm (limit 0.440), hillshade r 1.0000, N-S flip r 0.11, E-W mirror r -0.05, transpose r 0.15, vs approved 0.442 cm  ok
+ 101: 201.9-665.1 m, step 0.71 cm
+      max error 0.353 cm (limit 0.353), hillshade r 1.0000, N-S flip r 0.20, E-W mirror r -0.07, transpose r 0.01, vs approved 0.356 cm  ok
+ 202: 362.3-908.5 m, step 0.83 cm
+      max error 0.417 cm (limit 0.417), hillshade r 1.0000, N-S flip r 0.29, E-W mirror r -0.11, transpose r -0.02, vs approved 0.420 cm  ok
+ 303: 363.6-901.4 m, step 0.82 cm
+      max error 0.410 cm (limit 0.410), hillshade r 1.0000, N-S flip r 0.30, E-W mirror r -0.09, transpose r -0.06, vs approved 0.413 cm  ok
+Seed 42 exported twice: byte-identical
+export.py: refused 'clear'; run with -h for the commands
+verified list round trip: ok
+picture: D:\Unreal\Projects\PGenAusLandscape\Tools\c3patch\out\export\compare_2d.png
+exit 0
+
+# sabotage (C:/Users/minion/AppData/Local/Temp/claude/s/260718639649/scratchpad/sabotage.py)
+honest                : passes
+PNG flipped N-S       : caught: read-back off by 27469.149 cm; hillshade r 0.2023; matches its N-S flip (r 1.00); differs from the approved Seed by 27469.148 cm
+PNG mirrored E-W      : caught: read-back off by 38051.945 cm; hillshade r -0.0746; matches its E-W mirror (r 1.00); differs from the approved Seed by 38051.945 cm
+PNG transposed        : caught: read-back off by 31438.089 cm; hillshade r 0.0102; matches its transpose (r 1.00); differs from the approved Seed by 31438.090 cm
+Seed changed by 1 cm  : caught: differs from the approved Seed by 1.356 cm
+flat Patch            : caught: flat: flat Patch (500.000-500.000 m), nothing to stretch
+export.py: refused 'clear'; run with -h for the commands
+clear --yes not clearing: ['clear --yes did not empty the list']
+clear without --yes clears: ['clear without --yes did not refuse']

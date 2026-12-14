@@ -1,0 +1,12 @@
+{
+  "name": "c3",
+  "source": "DEM rows 3600-4000, columns 2800-3200",
+  "samples": 400,
+  "cell_m": 10.0,
+  "size_m": 4000.0,
+  "low_m": 303.9206848144531,
+  "high_m": 912.7086181640625,
+  "step_cm": 0.9289508405426252,
+  "rows": "row 0 north, column 0 west",
+  "code": "c3f0a49f80ba"
+}
