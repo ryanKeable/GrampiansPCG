@@ -241,10 +241,10 @@ namespace PGenTerminalLinks
 
 	void OpenLink(const FLink& Link)
 	{
+		// The list agreed at the go-ahead (2026-12-14); any other file opens in Explorer, selected.
 		static const TCHAR* TextExtensions[] = {
-		    TEXT("cpp"), TEXT("h"), TEXT("hpp"), TEXT("inl"), TEXT("cs"), TEXT("py"), TEXT("md"), TEXT("ini"),
-		    TEXT("json"), TEXT("txt"), TEXT("ps1"), TEXT("bat"), TEXT("cmd"), TEXT("sh"), TEXT("yml"), TEXT("yaml"),
-		    TEXT("uproject"), TEXT("uplugin"), TEXT("usf"), TEXT("ush"), TEXT("log"), TEXT("csv")};
+		    TEXT("cpp"), TEXT("h"), TEXT("cs"), TEXT("py"), TEXT("md"), TEXT("ini"), TEXT("json"), TEXT("txt"),
+		    TEXT("ps1"), TEXT("bat"), TEXT("yml"), TEXT("uproject"), TEXT("uplugin"), TEXT("usf"), TEXT("ush")};
 
 		const FString Extension = FPaths::GetExtension(Link.Path);
 		bool bIsText = false;
