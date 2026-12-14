@@ -42,3 +42,4 @@ Ideas (not built): underline a path on Ctrl+hover; hand cursor over a path; a pa
 - 2026-12-14: built (UBT, no warnings); editor reopened; `PGen.Terminal.Links` passed in the editor. The card's `judge: "author"` line was dropped by an outside edit that set `status: ready-to-test`; restored.
 - 2026-12-14: review 1 sent back: the VS Code extension list was longer than agreed (`.hpp .inl .cmd .sh .yaml .log .csv`). Trimmed to the agreed 15; Live Coding success; `PGen.Terminal.Links` passed again.
 - 2026-12-14: review 2: no fault found. Open points the reviewer named for the author: if `code` is missing from the editor's PATH the click does nothing (no Explorer fallback); Shift+Enter does not scroll to the bottom as typing does. Handed to the author for the hands-on check.
+- 2026-12-14: note for the author: branch `editor-terminal-dock` was made in the shared working tree, so the M04 session's uncommitted changes will commit onto it.
