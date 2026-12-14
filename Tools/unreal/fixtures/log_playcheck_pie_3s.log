@@ -1,0 +1,8 @@
+[2026.12.14-07.29.54:522][ 90]Cmd: MAP LOAD FILE="Content/PatchCompare/Measure/L_PlayCheck.umap" TEMPLATE=0 SHOWPROGRESS=1 FEATURELEVEL=4
+[2026.12.14-07.29.57:417][ 92]LogPlayLevel: PlayLevel: No blueprints needed recompiling
+[2026.12.14-07.29.57:428][ 92]LogPlayLevel: Creating play world package: /Game/PatchCompare/Measure/UEDPIE_0_L_PlayCheck
+[2026.12.14-07.29.59:992][ 92]PIE: Play in editor total start time 2.589 seconds.
+[2026.12.14-07.30.00:021][ 92]LogMegaMeshEditor: MegaMeshBuild DDC Put f11cee52a872241d231b6dce51e7a535e2a4deee
+[2026.12.14-07.30.00:045][ 92]LogMegaMeshEditor: MegaMeshBuild DDC Put 4dbdf185489069dc7c2440dc63c7c714d877fce8
+[2026.12.14-07.30.02:085][ 99]LogMegaMeshEditor: MegaMeshBuild DDC Put b20aeaeee538e3cf2a3d65912e519fa3afa981e0
+[2026.12.14-07.30.02:651][101]LogMegaMeshEditor: MegaMeshBuild DDC Put 7df85e7f783b37eeca1bd9fde4186fd7d650d024
