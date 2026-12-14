@@ -9,6 +9,7 @@ created: "2026-12-14T00:00:00.000Z"
 modified: "2026-12-13T23:57:02.032Z"
 completedAt: null
 labels: ["backlog", "tooling"]
+judge: "author"
 order: "a0"
 ---
 # Editor terminal dock: more utilities in the docked panel
@@ -37,3 +38,4 @@ Open: the full list of utilities; which milestone holds it (none of M04 to M11 f
 - 2026-12-14: try 1 written: module `Source/PGenAusLandscapeEditor` (tab Window > Tools > Terminal (PGen), `SPGenTerminal`, path picker `PGenTerminalLinks`, test `PGen.Terminal.Links`, 13 lines). Not yet built: needs the editor closed once.
 
 Ideas (not built): underline a path on Ctrl+hover; hand cursor over a path; a path wrapped over two rows; right-click menu; split panes; tab profiles.
+- 2026-12-14: built (UBT, no warnings); editor reopened; `PGen.Terminal.Links` passed in the editor. The card's `judge: "author"` line was dropped by an outside edit that set `status: ready-to-test`; restored.
