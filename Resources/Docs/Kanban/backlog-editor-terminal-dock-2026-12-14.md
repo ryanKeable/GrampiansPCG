@@ -10,6 +10,7 @@ modified: "2026-12-13T23:57:02.032Z"
 completedAt: null
 labels: ["backlog", "tooling"]
 judge: "author"
+review: "agent-a831b41e43e442ef6"
 order: "a0"
 ---
 # Editor terminal dock: more utilities in the docked panel
@@ -40,3 +41,4 @@ Open: the full list of utilities; which milestone holds it (none of M04 to M11 f
 Ideas (not built): underline a path on Ctrl+hover; hand cursor over a path; a path wrapped over two rows; right-click menu; split panes; tab profiles.
 - 2026-12-14: built (UBT, no warnings); editor reopened; `PGen.Terminal.Links` passed in the editor. The card's `judge: "author"` line was dropped by an outside edit that set `status: ready-to-test`; restored.
 - 2026-12-14: review 1 sent back: the VS Code extension list was longer than agreed (`.hpp .inl .cmd .sh .yaml .log .csv`). Trimmed to the agreed 15; Live Coding success; `PGen.Terminal.Links` passed again.
+- 2026-12-14: review 2: no fault found. Open points the reviewer named for the author: if `code` is missing from the editor's PATH the click does nothing (no Explorer fallback); Shift+Enter does not scroll to the bottom as typing does. Handed to the author for the hands-on check.
