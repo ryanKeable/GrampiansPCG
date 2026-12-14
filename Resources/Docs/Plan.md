@@ -37,7 +37,7 @@ Simplified: the real graphs will have more nodes. The offline step is not built 
 
 - **Fresh start (2026-12-11).** How the terrain is made: `Resources/Docs/method-objective.md` (the author's words: forms first, one known method per form, each graded against C3/C5, then the whole). The milestone: `Kanban/m03n-terrain-by-forms-2026-12-11.md`. Every earlier route (the Landlab sim, forces, route C's `Tools/relief/`, the M03R rebuild) is archived in `_archive/m03-abandoned-2026-12-11/`: history, not instructions. Still decided: prototype in Python, then generate in the editor; a landscape is a **recipe** (a Seed plus dial values set by the author and stored with the Seed); the shipped app loads baked terrain; generating at launch from a typed Seed is Nice tier.
 - Target (Nice tier, Scope.md): the same recipe re-bakes to the same terrain, so every random node in the terrain graph takes its value from the Seed only. Scatter may use a different random source so it can vary between runs.
-- **Unverified:** that PCG's seed handling is deterministic across runs and machines. Testing it is a Nice-tier follow-up, deferred to M05 (was M04; renumbered 2026-12-14); it does not block Stage 1.
+- **Unverified:** that PCG's seed handling is deterministic across runs and machines. Testing it is a Nice-tier follow-up, deferred to M06 (was M04, then M05; renumbered 2026-12-14); it does not block Stage 1.
 - **Known gap (pcg-install, 2026-11-12):** a Mesh Terrain actor starts empty (`megaMeshComponent` is None), and no existing MCP tool creates terrain in it. A Project MeshTerrain toolset and skill is ticketed (`backlog-meshterrain-toolset-2026-11-12`). The exact node chain that turns PCG output into terrain is undecided.
 - Scope.md (revised 2026-12-09): the same Seed gives the same export bytes on this machine, and that blocks a claim. The same terrain across machines and through PCG stays Nice.
 
@@ -68,7 +68,7 @@ Mapped to Tier. Each stage has a check.
 
 | Stage | Tier | Work | Check |
 |-------|------|------|-------|
-| 0 | Prereq | Install and verify 5.8 (done in `pcg-install`: plugins read and enabled). **Still open (M05 spike; was M04, renumbered 2026-12-14):** baked Mesh Terrain sections cook and load in a Shipping build. Determinism test is Nice tier. | Packaged build loads baked terrain. (Nice: same recipe re-baked twice gives identical heights) |
+| 0 | Prereq | Install and verify 5.8 (done in `pcg-install`: plugins read and enabled). **Still open (M06 spike; was M04, then M05; renumbered 2026-12-14):** baked Mesh Terrain sections cook and load in a Shipping build. Determinism test is Nice tier. | Packaged build loads baked terrain. (Nice: same recipe re-baked twice gives identical heights) |
 | 1 | Must | Terrain simulated, calibrated, then baked for the 4×4 km Patch with bounded diorama edge | M03a: the author signs off Seeds 42, 101, 202 and 303 beside C3 and C5. Baked terrain appears; edge visible, nothing beyond. (Nice: same recipe, same terrain) |
 | 2 | Must | Real-data rules applied to terrain; review Seeds 42, 101, 202, 303 (Scope.md) | Each rule cites a source; user compares to `Resources/References` |
 | 3 | Must | Vegetation scatter | Scatter follows elevation/slope rules; Nanite instances |
@@ -94,7 +94,7 @@ Mapped to Tier. Each stage has a check.
 ## Open questions
 
 - Do baked Mesh Terrain sections cook and load in a packaged Shipping build, with Nanite and Lumen?
-- Is PCG seed handling deterministic across runs and machines? (Nice tier; deferred to M05, was M04)
+- Is PCG seed handling deterministic across runs and machines? (Nice tier; deferred to M06, was M04, then M05)
 - **How does a simulated heightfield become Mesh Terrain in the editor?** Answered 2026-11-19 (card `--heightfield-to-meshterrain`, verified): a 16-bit PNG through a Texture Patch modifier over MCP, within 0.1 cm. Earlier note, kept for history: open (M02 engine research, 2026-11-17). The engine can create only a flat terrain; PCG Write only moves points of terrain that already exists; nothing is exposed to Blueprint, Python or MCP. The heightmap importer (`FHeightmapImporter::Import`, editor module) is the likely route and is untested. Four candidate routes are listed in the engine research doc, all `unverified`. Decided by the author to defer to M03/M04.
 - Do Nanite and Lumen work on Mesh Terrain? Epic does not state it.
 - Can OpenStreetMap data be used in a shipped app under ODbL?

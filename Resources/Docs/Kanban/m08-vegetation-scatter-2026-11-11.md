@@ -1,5 +1,5 @@
 ---
-id: "m06-vegetation-scatter-2026-11-11"
+id: "m08-vegetation-scatter-2026-11-11"
 status: "backlog"
 priority: "medium"
 assignee: null
@@ -8,12 +8,12 @@ dueDate: null
 created: "2026-11-12T00:00:00.000Z"
 modified: "2026-11-24T00:00:00.000Z"
 completedAt: null
-labels: ["m06"]
+labels: ["m08"]
 order: "b4"
 ---
-# M06 - Vegetation scatter
+# M08 - Vegetation scatter
 
-Blocked by: [M05](m05-real-data-rules-2026-11-11.md)
+Blocked by: [M07](m07-real-data-rules-2026-11-11.md)
 
 PCG scatter of Nanite vegetation and rock following elevation and slope rules. Source: Plan.md Stage 3; DoD gap: biomes/vegetation, high fidelity.
 

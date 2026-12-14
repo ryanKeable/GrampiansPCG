@@ -1,5 +1,5 @@
 ---
-id: "m11-fauna-audio-walk-2026-11-11"
+id: "m13-fauna-audio-walk-2026-11-11"
 status: "backlog"
 priority: "medium"
 assignee: null
@@ -8,12 +8,12 @@ dueDate: null
 created: "2026-11-12T00:00:00.000Z"
 modified: "2026-11-12T00:00:00.000Z"
 completedAt: null
-labels: ["m11"]
+labels: ["m13"]
 order: "b9"
 ---
-# M11 - Fauna/FX, audio, walk mode (Nice tier)
+# M13 - Fauna/FX, audio, walk mode (Nice tier)
 
-Blocked by: [M10](m10-water-2026-11-11.md)
+Blocked by: [M12](m12-water-2026-11-11.md)
 
 Optional polish; does not block done. Source: Plan.md Stage 8; Scope.md Nice tier.
 
