@@ -1,0 +1,307 @@
+{
+ "42": {
+  "base": {
+   "relief m": 163.20548750335155,
+   "rises east": 0.9669237742086709,
+   "rows rising %": 94.0,
+   "floor %": 24.63,
+   "spurs": 3.0,
+   "spur gap m": 286.8622911694511,
+   "gap spread": 0.9649323916814746,
+   "comb": 0.17193533388290158,
+   "gully depth m": 1.9516294229098707,
+   "slope p10": 4.431751857567247,
+   "slope p50": 8.919954001319516,
+   "slope p90": 21.402212010022193,
+   "ridge %": 3.7548096059440095,
+   "spur %": 15.576489319357833,
+   "valley %": 3.980363539869975,
+   "hollow %": 10.7337136791827,
+   "join bend": 2.419630672382589,
+   "join clash %": 0.0
+  },
+  "joins on real": [
+   {
+    "join bend": 1.3696431607328012,
+    "join clash %": 0.0
+   },
+   {
+    "join bend": 1.5782823389061296,
+    "join clash %": 0.0
+   },
+   {
+    "join bend": 1.140079722465344,
+    "join clash %": 0.0
+   },
+   {
+    "join bend": 1.2745564959394469,
+    "join clash %": 0.0
+   }
+  ],
+  "outside real": [
+   "floor % 24.6 (real 4.9-11.5)",
+   "spurs 3.0 (real 4.0-6.0)",
+   "spur gap m 286.9 (real 151.2-256.5)",
+   "gap spread 1.0 (real 0.1-0.8)",
+   "comb 0.2 (real 0.2-0.6)",
+   "gully depth m 2.0 (real 2.3-3.1)",
+   "slope p50 8.9 (real 10.8-15.9)",
+   "slope p90 21.4 (real 25.4-29.7)",
+   "join bend 2.4 (real 1.1-1.6)"
+  ],
+  "guide": "pick 1",
+  "strips": [
+   {
+    "dem_row": 3061,
+    "rows": 53,
+    "dem_col": 2737,
+    "patch_row": 0
+   },
+   {
+    "dem_row": 3293,
+    "rows": 43,
+    "dem_col": 2791,
+    "patch_row": 43
+   },
+   {
+    "dem_row": 2925,
+    "rows": 56,
+    "dem_col": 2709,
+    "patch_row": 76
+   },
+   {
+    "dem_row": 3171,
+    "rows": 38,
+    "dem_col": 2773,
+    "patch_row": 122
+   }
+  ]
+ },
+ "101": {
+  "base": {
+   "relief m": 190.62629090738426,
+   "rises east": 0.9926868440916586,
+   "rows rising %": 100.0,
+   "floor %": 1.6400000000000001,
+   "spurs": 6.0,
+   "spur gap m": 167.94202898550725,
+   "gap spread": 0.4270812426310299,
+   "comb": 0.12041643400611653,
+   "gully depth m": 2.353406950906356,
+   "slope p10": 4.493255629584767,
+   "slope p50": 12.086151210668703,
+   "slope p90": 24.263404435920805,
+   "ridge %": 8.987393249288328,
+   "spur %": 22.295648637657585,
+   "valley %": 5.693371289141927,
+   "hollow %": 8.743391622610817,
+   "join bend": 1.8292496352901606,
+   "join clash %": 0.0
+  },
+  "joins on real": [
+   {
+    "join bend": 1.456390158046709,
+    "join clash %": 0.0
+   },
+   {
+    "join bend": 1.6864362624740068,
+    "join clash %": 0.0
+   },
+   {
+    "join bend": 1.1750341548688876,
+    "join clash %": 0.0
+   },
+   {
+    "join bend": 1.3939865681613777,
+    "join clash %": 0.0
+   }
+  ],
+  "outside real": [
+   "rises east 1.0 (real 1.0-1.0)",
+   "floor % 1.6 (real 4.9-11.5)",
+   "comb 0.1 (real 0.2-0.6)",
+   "slope p90 24.3 (real 25.4-29.7)",
+   "ridge % 9.0 (real 0.9-7.6)",
+   "join bend 1.8 (real 1.2-1.7)"
+  ],
+  "guide": "pick 2",
+  "strips": [
+   {
+    "dem_row": 3223,
+    "rows": 59,
+    "dem_col": 2797,
+    "patch_row": 0
+   },
+   {
+    "dem_row": 2917,
+    "rows": 41,
+    "dem_col": 2728,
+    "patch_row": 49
+   },
+   {
+    "dem_row": 2795,
+    "rows": 54,
+    "dem_col": 2621,
+    "patch_row": 80
+   },
+   {
+    "dem_row": 3057,
+    "rows": 36,
+    "dem_col": 2746,
+    "patch_row": 124
+   }
+  ]
+ },
+ "202": {
+  "base": {
+   "relief m": 142.30566888182088,
+   "rises east": 0.9809939347108372,
+   "rows rising %": 73.0,
+   "floor %": 4.67,
+   "spurs": 5.0,
+   "spur gap m": 214.25017023728458,
+   "gap spread": 0.8061975896589265,
+   "comb": 0.15999687833455278,
+   "gully depth m": 2.031653296859384,
+   "slope p10": 3.149379460834605,
+   "slope p50": 9.03043756163887,
+   "slope p90": 18.23914503161964,
+   "ridge %": 5.517675443197315,
+   "spur %": 21.850414350152104,
+   "valley %": 6.472254274624987,
+   "hollow %": 13.605370817161438,
+   "join bend": 2.872272315321317,
+   "join clash %": 5.88235294117647
+  },
+  "joins on real": [
+   {
+    "join bend": 1.3227829843588812,
+    "join clash %": 0.0
+   },
+   {
+    "join bend": 1.124208917451354,
+    "join clash %": 0.0
+   },
+   {
+    "join bend": 1.5116651811168562,
+    "join clash %": 0.0
+   },
+   {
+    "join bend": 1.8409550939947195,
+    "join clash %": 0.0
+   }
+  ],
+  "outside real": [
+   "floor % 4.7 (real 4.9-11.5)",
+   "comb 0.2 (real 0.2-0.6)",
+   "gully depth m 2.0 (real 2.3-3.1)",
+   "slope p10 3.1 (real 4.0-5.2)",
+   "slope p50 9.0 (real 10.8-15.9)",
+   "slope p90 18.2 (real 25.4-29.7)",
+   "join bend 2.9 (real 1.1-1.8)",
+   "join clash % 5.9 (real 0.0-0.0)"
+  ],
+  "guide": "pick 1",
+  "strips": [
+   {
+    "dem_row": 3049,
+    "rows": 40,
+    "dem_col": 2738,
+    "patch_row": 0
+   },
+   {
+    "dem_row": 3181,
+    "rows": 43,
+    "dem_col": 2786,
+    "patch_row": 30
+   },
+   {
+    "dem_row": 2859,
+    "rows": 55,
+    "dem_col": 2719,
+    "patch_row": 63
+   },
+   {
+    "dem_row": 3271,
+    "rows": 52,
+    "dem_col": 2784,
+    "patch_row": 108
+   }
+  ]
+ },
+ "303": {
+  "base": {
+   "relief m": 172.7484812750173,
+   "rises east": 0.9568622436299831,
+   "rows rising %": 84.0,
+   "floor %": 4.16,
+   "spurs": 5.0,
+   "spur gap m": 224.44467905405406,
+   "gap spread": 0.5382797348672671,
+   "comb": 0.1880277738402803,
+   "gully depth m": 2.9623042081705733,
+   "slope p10": 4.8044670107749665,
+   "slope p50": 11.787035447804548,
+   "slope p90": 24.67547938325514,
+   "ridge %": 5.801335559265442,
+   "spur %": 16.892737896494157,
+   "valley %": 6.855175292153589,
+   "hollow %": 13.814691151919867,
+   "join bend": 3.156771925094032,
+   "join clash %": 0.38314176245210724
+  },
+  "joins on real": [
+   {
+    "join bend": 1.3336017383427052,
+    "join clash %": 0.0
+   },
+   {
+    "join bend": 1.232351544736253,
+    "join clash %": 0.0
+   },
+   {
+    "join bend": 1.1125660659723602,
+    "join clash %": 0.0
+   },
+   {
+    "join bend": 1.2381982990253388,
+    "join clash %": 0.0
+   }
+  ],
+  "outside real": [
+   "rises east 1.0 (real 1.0-1.0)",
+   "floor % 4.2 (real 4.9-11.5)",
+   "comb 0.2 (real 0.2-0.6)",
+   "slope p90 24.7 (real 25.4-29.7)",
+   "join bend 3.2 (real 1.1-1.3)",
+   "join clash % 0.4 (real 0.0-0.0)"
+  ],
+  "guide": "pick 2",
+  "strips": [
+   {
+    "dem_row": 2735,
+    "rows": 36,
+    "dem_col": 2605,
+    "patch_row": 0
+   },
+   {
+    "dem_row": 3337,
+    "rows": 42,
+    "dem_col": 2723,
+    "patch_row": 26
+   },
+   {
+    "dem_row": 2793,
+    "rows": 55,
+    "dem_col": 2618,
+    "patch_row": 58
+   },
+   {
+    "dem_row": 2935,
+    "rows": 57,
+    "dem_col": 2731,
+    "patch_row": 103
+   }
+  ]
+ }
+}

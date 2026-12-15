@@ -1,10 +1,12 @@
-# The method objective (author's words, 2026-12-11)
+# The method objective (author's words, 2026-12-11; reference changed 2026-12-15)
 
 This is how the terrain is to be made. It sits beside the product objective (what is made): "What the generator makes" in `Kanban/m03n-terrain-by-forms-2026-12-11.md`. Where a later plan, card or rule disagrees with this page, this page wins until the author changes it.
 
 ## The author's words, verbatim
 
-> Using geological evidence and proven terrain generation methodologies, generate a height field that simulates the C3/C5 heightfield with that understanding that their neighbouring cells influence their structure.
+On 2026-12-15 the author chose to replace "the C3/C5 heightfield" here and in the steps with the range's west face (Q1 option A: "A"; [M05 card 2](Kanban/m05-patch-1km-2026-12-14--condense-seeds.md)).
+
+> Using geological evidence and proven terrain generation methodologies, generate a height field that simulates the west face of the central range (face pick 1, km east 26-32, north 16-24) with that understanding that their neighbouring cells influence their structure.
 >
 > Identify the forms and structures present in our reference relief and establish known methods to generate them. Forms being the cliffs, Cuesta, valley, creek and other identifiable elements
 >
@@ -12,10 +14,10 @@ This is how the terrain is to be made. It sits beside the product objective (wha
 
 ## What that means in steps
 
-1. **Forms first.** List the forms in C3 and C5: the cuesta, the cliffs, the valley, the creek, and every other landform you can pick out. Include what the neighbouring cells do to each form.
+1. **Forms first.** List the forms in the west face: the spurs, the gullies, the creek beds, the valley floor, and every other landform you can pick out. Include what the neighbouring cells do to each form.
 2. **One known method per form.** For each form, name the published or tool method that usually makes it, and the geological evidence behind it.
-3. **Grade each form on its own.** Compare it with the C3/C5 picture and DEM. Treat them as a loose benchmark, not a target to fit numbers to.
-4. **Then grade the whole.** Put the forms together and compare the whole Patch with C3 and C5.
+3. **Grade each form on its own.** Compare it with the west face's picture and DEM. Treat them as a loose benchmark, not a target to fit numbers to.
+4. **Then grade the whole.** Put the forms together and compare the whole Patch with the west face.
 
 ## What went wrong before (why this page exists)
 
