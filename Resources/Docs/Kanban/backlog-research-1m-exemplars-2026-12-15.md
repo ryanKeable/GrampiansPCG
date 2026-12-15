@@ -15,7 +15,7 @@ order: "b1d"
 ---
 # Research: 1 m ground elsewhere, as technique and reference for detail past 10 m
 
-Blocked by: none. From the [M05 map](m05-patch-1km-2026-12-14.md) grill, Q6.
+Blocked by: none. From the [M05 map](done/m05-patch-1km-2026-12-14.md) grill, Q6.
 
 ## The author's words (2026-12-15)
 "A works but further placement of rocks/ground material and shape should be derived in engine via mesh terrain and PCG (future milestone). We can research B for techniques and references to plan and shape against"

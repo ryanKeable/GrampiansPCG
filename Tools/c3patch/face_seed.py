@@ -2,7 +2,7 @@
 
 Plan: .claude/go-ahead/2026-12-15-m05-face-quilt-2.md (round 2; round 1:
 .claude/go-ahead/2026-12-15-m05-face-quilt.md); detail and log on
-Resources/Docs/Kanban/m05-patch-1km-2026-12-14--condense-seeds.md. Method C (uplift and
+Resources/Docs/Kanban/done/m05-patch-1km-2026-12-14--condense-seeds.md. Method C (uplift and
 erosion, .claude/go-ahead/2026-12-15-m05-face-seeds.md) failed and was replaced.
 
 A Seed stacks runs of real west-east rows from the west face (image quilting, Efros and Freeman

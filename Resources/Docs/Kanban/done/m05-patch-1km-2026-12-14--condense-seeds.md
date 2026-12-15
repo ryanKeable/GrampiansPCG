@@ -1,13 +1,13 @@
 ---
 id: "m05-patch-1km-2026-12-14--condense-seeds"
-status: "backlog"
+status: "done"
 priority: "high"
 assignee: null
 epic: "m05-patch-1km-2026-12-14"
 dueDate: null
 created: "2026-12-14T00:00:00.000Z"
 modified: "2026-12-15T00:00:00.000Z"
-completedAt: null
+completedAt: "2026-12-15T00:00:00.000Z"
 labels: ["m05", "wayfinder:grilling"]
 judge: "author"
 order: "b1b"
@@ -23,7 +23,7 @@ Blocked by: none. Was [Condensed C3](m05-patch-1km-2026-12-14--condense-c3.md), 
 - "we haven't solved condensing seeds yet and that must come first prior to inventing detail"
 
 ## Input from the walk test (2026-12-15)
-The author, closing [km ridges and gullies](done/backlog-km-ridges-gullies-2026-12-15.md): "we have now found something we think is usable and know that we need to modify it. The next step is to generate seeded versions again." Usable ground: the range's west face (spurs and gullies onto a floor), example `L_WalkFace1Dial`; modified by the gully-depth dial (`Tools/c3patch/gully_dial.py`), whose twin-channel fault is to be fixed when it goes into the generator. Summary on the [M05 map](m05-patch-1km-2026-12-14.md), "Walk test results". Whether this replaces the condensed C3 as the reference is the map's fog item 10.
+The author, closing [km ridges and gullies](backlog-km-ridges-gullies-2026-12-15.md): "we have now found something we think is usable and know that we need to modify it. The next step is to generate seeded versions again." Usable ground: the range's west face (spurs and gullies onto a floor), example `L_WalkFace1Dial`; modified by the gully-depth dial (`Tools/c3patch/gully_dial.py`), whose twin-channel fault is to be fixed when it goes into the generator. Summary on the [M05 map](m05-patch-1km-2026-12-14.md), "Walk test results". Whether this replaces the condensed C3 as the reference is the map's fog item 10.
 
 ## The author's words (2026-12-15)
 "Try C with everything we have learened to day including why quiliting real pieces solve a problem. if it fails we will go back to A" (C: grow the ground by uplift and erosion from seeded noise; A: quilt real face-area pieces). Decisions behind it: the map's grill log, Q1-Q10.
@@ -130,3 +130,4 @@ Goal, Done, Don't touch, Proof and Where seen stay as the five parts above; only
 - 2026-12-15: the author's screenshot of the amplified walk: a row of sharp sawtooth peaks on the skyline and a flat-topped block. Cause checked (scratchpad `edge.py`, `amp2.py`; render checked): the creek-bed dial cut to an absolute bed level (`min(z, bed + dist x tan 30)`), which planes every slope steeper than 30 deg towards the nearest creek cell, with jumps where nearest cells change; at relief x1 slopes rarely pass 30 deg (largest 10 m step 8.8 m), amplified they do (42.5 m). Fix in `face_seed.py` `dials`: the creek cut is taken below the local ground (depth minus the side rise, never negative). The gully-depth dial also amplified the creek cuts into a jagged line along the spur; applying it before the creek beds removed that. New walk: gully-depth dial x2.5, then relief x1.5, creek beds, valley; range 273 m, largest 10 m step 29 m. `SM_FaceSeedWalkAmp2` in `L_WalkFaceSeed` (PIE: walker stood, z 21.0 m); `SM_FaceSeedWalkAmp` deleted (no referencers). The Seeds' grading was not rerun after the creek-cut change.
 - 2026-12-15: the author walked `L_WalkFaceSeed` (Seed 42; gully-depth dial x2.5, relief x1.5, creek beds and valley at defaults, creek cut fixed): "pass". Card done (the author walks a Seed and says it reads like face ground) met for Seed 42 at these dial settings. Open: the passing settings live in scratchpad `amp.py`/`amp2.py`, not in `face_seed.py`'s defaults (relief default 1.0, gully-depth dial not in the generator); the Seeds' grading not rerun after the creek-cut change; round 3 go-ahead (straight lines) not needed unless the author says; nothing committed.
 - 2026-12-15: the author: "A then commit, push merge and close the milestone". `face_seed.py` defaults set to the walked settings: the gully-depth dial (`gully_dial.dial`, x2.5) runs first in `dials`, relief 1.5; header updated; ruff and strict mypy clean. Rerun (`compare_walked.png`, `joins_walked.png`, `seeds_walked.json`, `lineup_walked_1-4.png`; render checked): `face_seed.py walk 42` now gives an OBJ byte-identical to the walked mesh's source. Grading: 42, 202, 303 pass, 101 fails (dialled: floor 0.1%, 10 spurs, spur gap 105 m, comb). Fault found, not fixed: in low sun, Seeds 101, 202 and 303 show bright dashed creek lines on the steepened slopes (the creek cut on ground the gully dial made steep); Seed 42, the one walked, does not. Scratch OBJs removed (the generator remakes them).
+- 2026-12-15: card closed with M05 (the author: "A"); merged to main in PR 3 ("M05 card 2: quilted west-face Seeds"). Open faults carried in this log: dashed creek lines on Seeds 101, 202, 303; Seed 101 fails the grading.

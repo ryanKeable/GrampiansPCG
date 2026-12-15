@@ -13,13 +13,16 @@ order: "b2"
 ---
 # M06 - Seeded runtime terrain
 
-**Renumbered 2026-12-14** from M04 to M05 (the author: "New is M04, shift rest"); M05-M11 moved up one. **Renumbered again 2026-12-14** from M05 to M06 for the new [M05 - 1 km Patch](m05-patch-1km-2026-12-14.md) (the author: "A"); M06-M12 became M07-M13.
+**Renumbered 2026-12-14** from M04 to M05 (the author: "New is M04, shift rest"); M05-M11 moved up one. **Renumbered again 2026-12-14** from M05 to M06 for the new [M05 - 1 km Patch](done/m05-patch-1km-2026-12-14.md) (the author: "A"); M06-M12 became M07-M13.
 
-Blocked by: [M05 - 1 km Patch](m05-patch-1km-2026-12-14.md) (2026-12-14; was M04 - Patch Compare, which continues). Was blocked by M03N (closed as failed, `done/`) and the Unreal import card (replaced by that milestone). M03 and M03R are archived (`_archive/m03-abandoned-2026-12-11/`).
+Blocked by: none since [M05 - 1 km Patch](done/m05-patch-1km-2026-12-14.md) closed 2026-12-15 (was blocked by it from 2026-12-14; was M04 - Patch Compare, which continues). Was blocked by M03N (closed as failed, `done/`) and the Unreal import card (replaced by that milestone). M03 and M03R are archived (`_archive/m03-abandoned-2026-12-11/`).
 
 Prove the baked terrain loads in a Shipping build and generate the 4x4 km Patch from a Seed with a visible bounded edge. Source: Plan.md Stage 0-1; DoD gap: 4x4 km bounded diorama.
 
 Proposed, not from the brief. Added during M01 planning; goal only, to be mapped when the milestone starts.
+
+## Cards
+- [Made detail](m06-seeded-terrain-2026-11-11--made-detail.md): moved from M05 at its close (2026-12-15, the author: "A"); builds on the walked Seed ground (`L_WalkFaceSeed`).
 
 ## Reading (2026-11-20, `unverified`)
 

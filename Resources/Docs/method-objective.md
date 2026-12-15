@@ -4,7 +4,7 @@ This is how the terrain is to be made. It sits beside the product objective (wha
 
 ## The author's words, verbatim
 
-On 2026-12-15 the author chose to replace "the C3/C5 heightfield" here and in the steps with the range's west face (Q1 option A: "A"; [M05 card 2](Kanban/m05-patch-1km-2026-12-14--condense-seeds.md)).
+On 2026-12-15 the author chose to replace "the C3/C5 heightfield" here and in the steps with the range's west face (Q1 option A: "A"; [M05 card 2](Kanban/done/m05-patch-1km-2026-12-14--condense-seeds.md)).
 
 > Using geological evidence and proven terrain generation methodologies, generate a height field that simulates the west face of the central range (face pick 1, km east 26-32, north 16-24) with that understanding that their neighbouring cells influence their structure.
 >
