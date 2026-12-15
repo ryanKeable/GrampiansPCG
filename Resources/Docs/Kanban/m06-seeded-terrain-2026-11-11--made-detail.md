@@ -1,9 +1,9 @@
 ---
-id: "m05-patch-1km-2026-12-14--made-detail"
+id: "m06-seeded-terrain-2026-11-11--made-detail"
 status: "backlog"
 priority: "high"
 assignee: null
-epic: "m05-patch-1km-2026-12-14"
+epic: "m06-seeded-terrain-2026-11-11"
 dueDate: null
 created: "2026-12-14T00:00:00.000Z"
 modified: "2026-12-14T00:00:00.000Z"
@@ -14,9 +14,9 @@ order: "b1c"
 ---
 # M05 step 3 - Detail below 10 m on the 1 km Patch (made, not measured)
 
-Blocked by: [Condensed Seeds](m05-patch-1km-2026-12-14--condense-seeds.md)
+Blocked by: [Condensed Seeds](done/m05-patch-1km-2026-12-14--condense-seeds.md)
 
-**Status: backlog; five parts proposed, not yet confirmed.** Step 3 of [M05 - 1 km Patch](m05-patch-1km-2026-12-14.md); starts after step 2 (condensed Seeds). The author: "we haven't solved condensing seeds yet and that must come first prior to inventing detail".
+**Status: backlog; five parts proposed, not yet confirmed. Moved to [M06](m06-seeded-terrain-2026-11-11.md) when M05 closed (2026-12-15, the author: "A").** Was step 3 of [M05 - 1 km Patch](done/m05-patch-1km-2026-12-14.md); starts after step 2 (condensed Seeds). The author: "we haven't solved condensing seeds yet and that must come first prior to inventing detail".
 
 ## The author's words (2026-12-14)
 "We will have to invent detail now. This will have to go into a new card prior to working on m05"

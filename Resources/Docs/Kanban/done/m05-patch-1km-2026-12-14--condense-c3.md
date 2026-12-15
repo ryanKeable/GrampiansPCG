@@ -1,18 +1,20 @@
 ---
 id: "m05-patch-1km-2026-12-14--condense-c3"
-status: "backlog"
+status: "done"
 priority: "high"
 assignee: null
 epic: "m05-patch-1km-2026-12-14"
 dueDate: null
 created: "2026-12-14T00:00:00.000Z"
-modified: "2026-12-14T00:00:00.000Z"
-completedAt: null
+modified: "2026-12-15T00:00:00.000Z"
+completedAt: "2026-12-15T00:00:00.000Z"
 labels: ["m05", "wayfinder:grilling"]
 judge: "author"
 order: "b1a"
 ---
 # M05 step 1 - Condensed C3: the four forms in 1 km, real look kept
+
+**Closed 2026-12-15 as replaced:** the west-face ground replaced the condensed C3 as the reference (map fog item 10); M05 closed (the author: "A").
 
 Blocked by: none
 
@@ -79,4 +81,4 @@ Blocked by: none
 - 2026-12-15: low–high of the scan's 7 windows (m): 1 218–478 (260), 2 344–714 (370), 3 254–583 (329), 4 312–594 (282), 5 207–545 (338), 6 542–734 (192), 7 280–574 (294). Condensed C3 344–721 (377); real C3 north km crest-to-floor about 540. The author notes play may not need C3's full height or slopes; option offered: walk real window 4 as it is.
 - 2026-12-15: author chose A: walk the real window 4 (DEM rows 3950-4050, cols 2900-3000, 312-594 m) as it is. Built `/Game/PatchCompare/Measure/Walk/SM_RealKm4Walk` (100 x 100 grid OBJ, heights from the window low, collision complex as simple) and `L_WalkRealKm4` (copy of L_WalkKm1, mesh swapped, PlayerStart on the west ridge at (-500, -39500, 24420), facing east). Trace at the start hit 242.5 m vs DEM 245.4 m. PIE: walker stood at z 24351 (no fall). Not checked: the author's walk.
 - 2026-12-15: author: window 4 'not quite right yet'; wants gullies, crevices and ridges to explore, cliffs optional. New card: backlog-km-ridges-gullies-2026-12-15.md.
-- 2026-12-15: the author ran a 1 km walk test beside this card ([km ridges and gullies](done/backlog-km-ridges-gullies-2026-12-15.md), closed): usable ground is the range's west face (spurs onto a floor) plus a gully-depth dial; next step per the author: generate seeded versions again. This card's condensed C3 was not taken further; status left for the author.
+- 2026-12-15: the author ran a 1 km walk test beside this card ([km ridges and gullies](backlog-km-ridges-gullies-2026-12-15.md), closed): usable ground is the range's west face (spurs onto a floor) plus a gully-depth dial; next step per the author: generate seeded versions again. This card's condensed C3 was not taken further; status left for the author.
