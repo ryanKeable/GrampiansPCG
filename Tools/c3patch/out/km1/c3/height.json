@@ -1,0 +1,18 @@
+{
+  "name": "c3_km1",
+  "source": "condense.py, DEM rows 3600-3700, columns 2800-4000",
+  "blend": 0.5,
+  "widths_m": [
+    300,
+    230,
+    120,
+    350
+  ],
+  "samples": 100,
+  "cell_m": 10.0,
+  "size_m": 1000.0,
+  "low_m": 344.3908197610997,
+  "high_m": 720.5851150114705,
+  "step_cm": 0.5740356988637687,
+  "rows": "row 0 north, column 0 west"
+}

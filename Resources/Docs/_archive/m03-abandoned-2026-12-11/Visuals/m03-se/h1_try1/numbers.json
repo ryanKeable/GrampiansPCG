@@ -1,0 +1,203 @@
+{
+ "method": {
+  "box": "2500-4000 E, 0-2500 N (cols 125-199, rows 75-199 north-up, 20 m cells)",
+  "floor": "grey opening, 1000 m square, on the whole Patch; hill cell = z - floor > 15.0 m",
+  "prominence": "union-find on the whole Patch 20 m grid (8-neighbour); peak minus highest saddle to higher ground; touching the Patch edge counts as higher ground",
+  "hills": "peaks inside the box with prominence >= 15.0 m",
+  "bearing": "structure tensor of (gauss 40 m - gauss 300 m) in the box; line bearing deg from N, 0-180 (135 = NW-SE); coherence 0-1"
+ },
+ "C3": {
+  "hill_share": 0.403,
+  "highest_peak_m": 590.0,
+  "highest_peak_prom_m": 0.0,
+  "highest_peak_xy_m": [
+   3990,
+   970
+  ],
+  "highest_peak_on_patch_edge": true,
+  "most_prominent": {
+   "z": 498.1,
+   "prom": 53.3,
+   "xy": [
+    3650,
+    2010
+   ]
+  },
+  "relief_p90_p10_m": 126.2,
+  "hills_prom15": 2,
+  "hills_list": [
+   {
+    "x": 3650,
+    "y": 2010,
+    "z": 498.1,
+    "prom": 53.3
+   },
+   {
+    "x": 3810,
+    "y": 90,
+    "z": 541.1,
+    "prom": 16.8
+   }
+  ],
+  "bearing_deg": 140.8,
+  "coherence": 0.09,
+  "box_p10_m": 347.8,
+  "box_p90_m": 474.0
+ },
+ "42": {
+  "hill_share": 0.363,
+  "highest_peak_m": 482.3,
+  "highest_peak_prom_m": 17.9,
+  "highest_peak_xy_m": [
+   3930,
+   1150
+  ],
+  "highest_peak_on_patch_edge": false,
+  "most_prominent": {
+   "z": 465.0,
+   "prom": 27.1,
+   "xy": [
+    3630,
+    350
+   ]
+  },
+  "relief_p90_p10_m": 89.0,
+  "hills_prom15": 6,
+  "hills_list": [
+   {
+    "x": 3630,
+    "y": 350,
+    "z": 465.0,
+    "prom": 27.1
+   },
+   {
+    "x": 3850,
+    "y": 230,
+    "z": 454.7,
+    "prom": 20.5
+   },
+   {
+    "x": 3710,
+    "y": 1230,
+    "z": 476.0,
+    "prom": 18.3
+   },
+   {
+    "x": 3930,
+    "y": 1150,
+    "z": 482.3,
+    "prom": 17.9
+   },
+   {
+    "x": 3570,
+    "y": 150,
+    "z": 467.7,
+    "prom": 17.6
+   },
+   {
+    "x": 3390,
+    "y": 670,
+    "z": 440.9,
+    "prom": 17.1
+   }
+  ],
+  "bearing_deg": 134.9,
+  "coherence": 0.13,
+  "box_p10_m": 335.1,
+  "box_p90_m": 424.2
+ },
+ "101": {
+  "hill_share": 0.32,
+  "highest_peak_m": 478.1,
+  "highest_peak_prom_m": 34.5,
+  "highest_peak_xy_m": [
+   3510,
+   1210
+  ],
+  "highest_peak_on_patch_edge": false,
+  "most_prominent": {
+   "z": 478.1,
+   "prom": 34.5,
+   "xy": [
+    3510,
+    1210
+   ]
+  },
+  "relief_p90_p10_m": 100.5,
+  "hills_prom15": 4,
+  "hills_list": [
+   {
+    "x": 3510,
+    "y": 1210,
+    "z": 478.1,
+    "prom": 34.5
+   },
+   {
+    "x": 3370,
+    "y": 910,
+    "z": 476.3,
+    "prom": 25.9
+   },
+   {
+    "x": 3710,
+    "y": 550,
+    "z": 464.8,
+    "prom": 20.6
+   },
+   {
+    "x": 3890,
+    "y": 310,
+    "z": 463.5,
+    "prom": 17.2
+   }
+  ],
+  "bearing_deg": 151.6,
+  "coherence": 0.22,
+  "box_p10_m": 335.8,
+  "box_p90_m": 436.3
+ },
+ "202": {
+  "hill_share": 0.286,
+  "highest_peak_m": 474.8,
+  "highest_peak_prom_m": 1.6,
+  "highest_peak_xy_m": [
+   3450,
+   50
+  ],
+  "highest_peak_on_patch_edge": false,
+  "most_prominent": {
+   "z": 445.2,
+   "prom": 24.3,
+   "xy": [
+    3290,
+    770
+   ]
+  },
+  "relief_p90_p10_m": 82.3,
+  "hills_prom15": 3,
+  "hills_list": [
+   {
+    "x": 3290,
+    "y": 770,
+    "z": 445.2,
+    "prom": 24.3
+   },
+   {
+    "x": 3030,
+    "y": 450,
+    "z": 457.9,
+    "prom": 21.0
+   },
+   {
+    "x": 3870,
+    "y": 950,
+    "z": 469.5,
+    "prom": 15.6
+   }
+  ],
+  "bearing_deg": 140.8,
+  "coherence": 0.48,
+  "box_p10_m": 339.9,
+  "box_p90_m": 422.2
+ }
+}

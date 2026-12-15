@@ -1,0 +1,19 @@
+Hints for fix9_face: the numeric fault finder's top 15 (gen.faults, version 4).
+These are HINTS ONLY. In past reviews about 4 of every 10 were false or misnamed. Judge each against the pictures.
+Place: north/middle/south and west/centre/east thirds, then the box in m N of the south edge and m E.
+
+ 1. face: not hollowed enough (hollow share (concave)): output 26.7, C3 91.1 %; south west, 0-240 m N, 1180-1480 m E
+ 2. cliff top: too plain (knobs and hollows 80-300 m): output 7.5, C3 23.7 m; north centre, 3740-4000 m N, 1860-2060 m E
+ 3. crest off C3's line, west: output -188.6, C3 0.0 m; north centre, 3080-3220 m N, 1160-1760 m E
+ 4. apron: too steep (median slope): output 12.4, C3 1.9 deg; south centre, 0-480 m N, 1460-2060 m E  (also: too much relief (relief (p90-p10)))
+ 5. dip slope: cliff missing (cliff share > 30 deg): output 9.9, C3 43.2 %; north west, 2960-3480 m N, 0-1320 m E  (also: too gentle (median slope); not hollowed enough (hollow share (concave)); too plain (knobs and hollows 80-300 m))
+ 6. lowland: too much relief (relief (p90-p10)): output 100.2, C3 55.6 m; north east, 2960-3480 m N, 2420-3420 m E  (also: too steep (median slope))
+ 7. far east: cliff missing (cliff share > 30 deg): output 0.0, C3 15.6 %; south east, 720-960 m N, 3160-3660 m E  (also: too plain (knobs and hollows 80-300 m))
+ 8. face: too smooth (fine roughness 20-80 m): output 3.3, C3 11.2 m; north centre, 3220-3480 m N, 1480-1780 m E
+ 9. cliff top: not hollowed enough (hollow share (concave)): output 11.7, C3 51.7 %; south west, 480-720 m N, 1060-1260 m E
+10. cliff top: too rough (fine roughness 20-80 m): output 8.7, C3 4.1 m; south west, 960-1440 m N, 1090-1290 m E  (also: too much cliff (cliff share > 30 deg); too steep (median slope))
+11. face: too plain (knobs and hollows 80-300 m): output 4.3, C3 11.4 m; middle centre, 2180-2960 m N, 1480-1780 m E  (also: cliff missing (cliff share > 30 deg); too gentle (median slope); too flat (relief (p90-p10)); not hollowed enough (hollow share (concave)))
+12. far east: turned anticlockwise (facing direction): output 253.2, C3 341.7 deg; south east, 0-480 m N, 3060-3560 m E  (also: too low (ground height); too gentle (median slope))
+13. far east: not hollowed enough (hollow share (concave)): output 27.3, C3 79.9 %; south east, 480-720 m N, 3160-3660 m E
+14. dip slope: not hollowed enough (hollow share (concave)): output 51.4, C3 80.8 %; south west, 0-240 m N, 0-980 m E
+15. far east: too hollow (hollow share (concave)): output 47.5, C3 9.5 %; north east, 3480-4000 m N, 3680-4000 m E

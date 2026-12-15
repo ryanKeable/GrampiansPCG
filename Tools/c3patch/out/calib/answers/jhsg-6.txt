@@ -1,0 +1,5 @@
+1: B - horizontal row banding, stair-stepped black cliff line, fanned triangular facets and a too-regular wavy channel
+2: A - horizontal row stripes and flat-shaded bands with a black, bright-rimmed cliff edge; no real drainage texture
+3: C - black ribbon cliff with stepped edge, horizontal banding and straight-sided triangular facets
+4: B - sine-like channel with a beaded edge on a bare smooth plain, and soft blobby hills
+5: A - same beaded sine-wave channel beside smooth blobs with a round disc; no fine gullies

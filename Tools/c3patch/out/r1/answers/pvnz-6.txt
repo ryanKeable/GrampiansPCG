@@ -1,0 +1,5 @@
+1: B - the plain east of the scarp is soft ripples with no creek channels or tracks, and no survey seam
+2: C - the scarp is a smooth even ramp with no cliff steps, and the small hills look stamped on
+3: D - the scarp is one broad even band of fine noise, with no cliff steps and no survey seam
+4: B - soft concentric ripples with no creek channels or tracks
+5: D - soft ripple texture with no creek channels or tracks, unlike the other three

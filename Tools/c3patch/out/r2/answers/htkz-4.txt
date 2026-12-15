@@ -1,0 +1,5 @@
+1: A - smooth melted valleys cut by straight stair-stepped crease lines; no tracks, dams or survey seams
+2: B - evenly spaced parallel valleys all the same shape, with one uniform hatched texture
+3: B - clean, smooth arc-shaped cliff and straight beaded crease lines; no tracks or survey seams
+4: A - glossy smooth valleys split by straight stair-stepped creases where landforms meet abruptly
+5: B - same smooth carved valleys with stair-stepped creases; the others show tracks, field lines or survey seams

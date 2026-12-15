@@ -1,0 +1,44 @@
+== crest per row (max for x<2200), cliff drop 400 m east of crest, west edge z (x=0..200), west min x<crest
+y  100 crest x 1020 z  550 | z@+400E  382 drop  168 | west edge  323 | west min  323 at x    0
+y  300 crest x 1020 z  572 | z@+400E  379 drop  193 | west edge  318 | west min  318 at x    0
+y  500 crest x 1020 z  477 | z@+400E  363 drop  114 | west edge  314 | west min  314 at x    0
+y  700 crest x 1120 z  498 | z@+400E  347 drop  151 | west edge  314 | west min  314 at x    0
+y  900 crest x 1100 z  510 | z@+400E  368 drop  141 | west edge  311 | west min  311 at x    0
+y 1100 crest x 1160 z  535 | z@+400E  371 drop  164 | west edge  306 | west min  306 at x    0
+y 1300 crest x 1120 z  601 | z@+400E  402 drop  199 | west edge  312 | west min  312 at x    0
+y 1500 crest x 1100 z  609 | z@+400E  422 drop  187 | west edge  311 | west min  311 at x    0
+y 1700 crest x 1140 z  621 | z@+400E  436 drop  185 | west edge  313 | west min  313 at x    0
+y 1900 crest x 1220 z  623 | z@+400E  439 drop  184 | west edge  323 | west min  323 at x    0
+y 2100 crest x 1320 z  573 | z@+400E  456 drop  117 | west edge  328 | west min  328 at x    0
+y 2300 crest x 1360 z  676 | z@+400E  468 drop  208 | west edge  337 | west min  337 at x    0
+y 2500 crest x 1340 z  691 | z@+400E  487 drop  204 | west edge  345 | west min  345 at x    0
+y 2700 crest x 1340 z  746 | z@+400E  519 drop  227 | west edge  352 | west min  352 at x    0
+y 2900 crest x 1400 z  749 | z@+400E  531 drop  218 | west edge  354 | west min  354 at x    0
+y 3100 crest x 1340 z  805 | z@+400E  600 drop  205 | west edge  361 | west min  361 at x    0
+y 3300 crest x 1360 z  891 | z@+400E  595 drop  296 | west edge  363 | west min  363 at x    0
+y 3500 crest x 1300 z  909 | z@+400E  696 drop  213 | west edge  371 | west min  371 at x    0
+y 3700 crest x 1100 z  846 | z@+400E  767 drop   79 | west edge  384 | west min  384 at x    0
+y 3900 crest x 1000 z  752 | z@+400E  732 drop   20 | west edge  391 | west min  391 at x    0
+== dip slope: z along x=600 and x=800 (local minima = valley floors)
+500 [(80, 375), (280, 381), (520, 370), (800, 348), (1080, 366), (1280, 373), (1380, 371), (1620, 392), (2000, 370)]
+800 [(100, 447), (500, 438), (740, 386), (1000, 394), (1640, 455), (1820, 465), (2140, 419), (2920, 504), (3140, 545)]
+== hill: cells above thresholds in x>3100,y 1200-3000; extent and elongation
+400 cells 2250 x 3220 3980 y 1200 2980 elong 2.59 axis bearing 10
+425 cells 1357 x 3320 3980 y 1200 2800 elong 2.05 axis bearing 180
+450 cells 568 x 3460 3980 y 1200 2140 elong 2.58 axis bearing 162
+475 cells 196 x 3540 3980 y 1200 2080 elong 4.94 axis bearing 158
+== SE: z grid x 3000..4000, y 0..1800
+1700  351  363  381  415  441  445  433  426  433  451
+1500  356  369  391  408  406  401  416  435  460  477
+1300  362  375  388  386  396  415  428  451  480  515
+1100  364  371  383  396  406  427  449  484  512  516
+900  370  374  378  384  398  433  457  475  502  542
+700  367  373  380  387  394  395  392  408  435  468
+500  375  385  395  417  426  416  426  421  412  413
+300  383  399  410  431  453  447  457  492  467  446
+100  399  425  460  488  498  506  466  499  534  493
+== apron slope deg along rows, from crest+300 to creek
+500 from 1320 to 1860 drop 63 over 540 deg 6.6
+1500 from 1400 to 1980 drop 112 over 580 deg 11.0
+2500 from 1640 to 2820 drop 173 over 1180 deg 8.3
+3200 from 1660 to 3020 drop 326 over 1360 deg 13.5

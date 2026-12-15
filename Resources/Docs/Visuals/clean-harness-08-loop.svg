@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="790" viewBox="0 0 1400 790" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="ah" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+    <marker id="ahr" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/>
+    </marker>
+  </defs>
+  <rect width="1400" height="790" fill="#ffffff"/>
+  <text x="40" y="40" font-size="24" font-weight="bold" fill="#222">One build, start to finish: which piece acts at each step</text>
+
+  <!-- Row 1: y=90..180, left to right -->
+  <rect x="40" y="90" width="240" height="90" rx="8" fill="#f4f4f4" stroke="#555"/>
+  <text x="56" y="114" font-size="14" font-weight="bold" fill="#555">1  AUTHOR</text>
+  <text x="56" y="140" font-size="17" font-weight="bold" fill="#222">Prompt</text>
+  <text x="56" y="164" font-size="14" fill="#444">asks for a build</text>
+
+  <rect x="390" y="90" width="240" height="90" rx="8" fill="#fbe9e7" stroke="#c0392b"/>
+  <text x="406" y="114" font-size="14" font-weight="bold" fill="#c0392b">2  HOOK</text>
+  <text x="406" y="140" font-size="17" font-weight="bold" fill="#222">Prompt check</text>
+  <text x="406" y="164" font-size="14" fill="#444">done? don't touch? proof?</text>
+
+  <rect x="740" y="90" width="240" height="90" rx="8" fill="#e6f0fa" stroke="#1f6fb2"/>
+  <text x="756" y="114" font-size="14" font-weight="bold" fill="#1f6fb2">3  SKILL</text>
+  <text x="756" y="140" font-size="17" font-weight="bold" fill="#222">go-ahead page</text>
+  <text x="756" y="164" font-size="14" fill="#444">method, tries, who judges</text>
+
+  <rect x="1090" y="90" width="240" height="90" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
+  <text x="1106" y="114" font-size="14" font-weight="bold" fill="#2e7d32">4  SCRIPT</text>
+  <text x="1106" y="140" font-size="17" font-weight="bold" fill="#222">Run script</text>
+  <text x="1106" y="164" font-size="14" fill="#444">builds; caps the tries</text>
+
+  <line x1="280" y1="135" x2="388" y2="135" stroke="#444" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="334" y="124" font-size="14" fill="#444" text-anchor="middle">new task</text>
+  <line x1="630" y1="135" x2="738" y2="135" stroke="#444" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="684" y="124" font-size="14" fill="#444" text-anchor="middle">gaps filled</text>
+  <line x1="980" y1="135" x2="1088" y2="135" stroke="#444" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="1034" y="124" font-size="14" fill="#444" text-anchor="middle">author: yes</text>
+
+  <!-- 4 -> 5 down -->
+  <line x1="1250" y1="180" x2="1250" y2="278" stroke="#444" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="1262" y="234" font-size="14" fill="#444">claims a pass</text>
+
+  <!-- Row 2: y=280..370, right to left -->
+  <rect x="1090" y="280" width="240" height="90" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
+  <text x="1106" y="304" font-size="14" font-weight="bold" fill="#2e7d32">5  SCRIPT</text>
+  <text x="1106" y="330" font-size="17" font-weight="bold" fill="#222">ticket.py claim</text>
+  <text x="1106" y="354" font-size="14" fill="#444">tests, same bytes, locality</text>
+
+  <rect x="740" y="280" width="240" height="90" rx="8" fill="#e6f0fa" stroke="#1f6fb2"/>
+  <text x="756" y="304" font-size="14" font-weight="bold" fill="#1f6fb2">6  SKILL</text>
+  <text x="756" y="330" font-size="17" font-weight="bold" fill="#222">claim-review</text>
+  <text x="756" y="354" font-size="14" fill="#444">fresh reviewer, read-only</text>
+
+  <rect x="390" y="280" width="240" height="90" rx="8" fill="#e6f0fa" stroke="#1f6fb2"/>
+  <text x="406" y="304" font-size="14" font-weight="bold" fill="#1f6fb2">7  SKILL</text>
+  <text x="406" y="330" font-size="17" font-weight="bold" fill="#222">claimed-pass sheet</text>
+  <text x="406" y="354" font-size="14" fill="#444">pictures + “Try this:”</text>
+
+  <rect x="40" y="280" width="240" height="90" rx="8" fill="#f4f4f4" stroke="#555"/>
+  <text x="56" y="304" font-size="14" font-weight="bold" fill="#555">8  AUTHOR</text>
+  <text x="56" y="330" font-size="17" font-weight="bold" fill="#222">Author judges</text>
+  <text x="56" y="354" font-size="14" fill="#444">looks at it, tries it</text>
+
+  <line x1="1090" y1="325" x2="982" y2="325" stroke="#444" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="1036" y="314" font-size="14" fill="#444" text-anchor="middle">3 checks pass</text>
+  <line x1="740" y1="325" x2="632" y2="325" stroke="#444" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="686" y="314" font-size="14" fill="#444" text-anchor="middle">no fault</text>
+  <line x1="390" y1="325" x2="282" y2="325" stroke="#444" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="336" y="314" font-size="14" fill="#444" text-anchor="middle">judge: author</text>
+
+  <!-- 6 -> 4 send back (red, dashed) -->
+  <path d="M 900 280 L 900 230 L 1150 230 L 1150 182" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="7,5" marker-end="url(#ahr)"/>
+  <text x="1000" y="220" font-size="14" fill="#c0392b" text-anchor="middle">send back</text>
+
+  <!-- 8 -> 9 down -->
+  <line x1="160" y1="370" x2="160" y2="488" stroke="#444" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="172" y="434" font-size="14" fill="#444">passes</text>
+
+  <!-- Row 3 -->
+  <rect x="40" y="490" width="240" height="90" rx="8" fill="#f1eaf7" stroke="#6a3d9a"/>
+  <text x="56" y="514" font-size="14" font-weight="bold" fill="#6a3d9a">9  BOARD</text>
+  <text x="56" y="540" font-size="17" font-weight="bold" fill="#222">milestone-close card</text>
+  <text x="56" y="564" font-size="14" fill="#444">every trial judged here</text>
+
+  <text x="740" y="474" font-size="15" font-style="italic" fill="#444">Whenever a session ends:</text>
+  <rect x="740" y="490" width="240" height="90" rx="8" fill="#e6f0fa" stroke="#1f6fb2"/>
+  <text x="756" y="514" font-size="14" font-weight="bold" fill="#1f6fb2">10  SKILL</text>
+  <text x="756" y="540" font-size="17" font-weight="bold" fill="#222">close-check</text>
+  <text x="756" y="564" font-size="14" fill="#444">safe to stop? what's left?</text>
+
+  <rect x="1090" y="490" width="240" height="90" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
+  <text x="1106" y="514" font-size="14" font-weight="bold" fill="#2e7d32">11  SCRIPT</text>
+  <text x="1106" y="540" font-size="17" font-weight="bold" fill="#222">ticket.py status</text>
+  <text x="1106" y="564" font-size="14" fill="#444">next session starts here</text>
+
+  <line x1="980" y1="535" x2="1088" y2="535" stroke="#444" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="1034" y="524" font-size="14" fill="#444" text-anchor="middle">no handoff</text>
+
+  <!-- always-on strip -->
+  <rect x="40" y="620" width="1290" height="96" rx="8" fill="#ffffff" stroke="#888"/>
+  <text x="56" y="654" font-size="15" fill="#222"><tspan font-weight="bold" fill="#c0392b">HOOKS, always on at any step:</tspan>  git guard  ·  push-ask  ·  rule-gate  ·  verified-gate  ·  “(Recommended)” block  ·  asset guard (PGen)</text>
+  <text x="56" y="692" font-size="15" fill="#222"><tspan font-weight="bold" fill="#2e7d32">PRE-COMMIT, every commit in step 4:</tspan>  lints  ·  types  ·  dead code  ·  board check  ·  one form per commit  ·  fast tests</text>
+
+  <text x="40" y="756" font-size="14" fill="#444">Simplified: a card judged by checks (not the author) skips step 8 and is verified by its checks; a failed step 5 also goes back to step 4.</text>
+</svg>

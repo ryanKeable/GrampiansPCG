@@ -1,0 +1,124 @@
+{
+ "4a_knickpoints": {
+  "streams": 9,
+  "dist_west_of_crest_m": [
+   320.0,
+   420.0,
+   460.0,
+   540.0,
+   640.0,
+   720.0,
+   1040.0,
+   1060.0,
+   1140.0
+  ],
+  "z_m": [
+   364.85379791259766,
+   371.0299530029297,
+   380.0626220703125,
+   393.6716766357422,
+   402.2097473144531,
+   415.74119567871094,
+   416.55699920654297,
+   421.0485076904297,
+   454.8594284057617
+  ],
+  "dist_IQR_m": 580.0,
+  "z_IQR_m": 36.49437713623047,
+  "verdict": "neither"
+ },
+ "4b_diagonal_valley": {
+  "C3_offset_change_m": 1329.3333333333335,
+  "other_4km_windows_offset_change_max_m": 2689.333333333334,
+  "verdict": "swept"
+ },
+ "4c_crest": {
+  "peaks_16km": 23,
+  "peak_spacing_m_min_median_max": [
+   120.0,
+   520.0,
+   1740.0
+  ],
+  "peak_spacing_cv": 0.7096499072601932,
+  "C3_saddles_y_z": [
+   [
+    2800,
+    724
+   ],
+   [
+    2540,
+    693
+   ],
+   [
+    2100,
+    567
+   ],
+   [
+    1640,
+    593
+   ],
+   [
+    1000,
+    487
+   ],
+   [
+    840,
+    525
+   ],
+   [
+    600,
+    462
+   ]
+  ],
+  "C3_peaks_y_z": [
+   [
+    3460,
+    913
+   ],
+   [
+    2720,
+    746
+   ],
+   [
+    2440,
+    705
+   ],
+   [
+    1800,
+    639
+   ],
+   [
+    1360,
+    606
+   ],
+   [
+    280,
+    581
+   ],
+   [
+    120,
+    550
+   ]
+  ],
+  "verdict": "irregular"
+ },
+ "4d_apron_02_way": {
+  "south": {
+   "slope_deg_median": 14.02907698402467,
+   "width_m_median": 360.0
+  },
+  "north": {
+   "slope_deg_median": 9.925981766774568,
+   "width_m_median": 1100.0
+  },
+  "verdict": "gentler north",
+  "02_says": "about 7 deg over about 540 m (south); about 13 deg over about 1,360 m (north)"
+ },
+ "4e_texture": {
+  "c3_patches": 625,
+  "library_each": 18480,
+  "median_best_error_ring": 0.4114399011230423,
+  "median_best_error_far": 0.427073464521151,
+  "verdict": "not local"
+ }
+}

@@ -1,0 +1,5 @@
+1: D - sharp 1-pixel stair-stepped channels and evenly cut valleys; no roads or data seams
+2: B - evenly spaced parallel ridges with one uniform fine speckle; no tracks or seams
+3: D - constant-width curved cliff band, a blurred smooth apron, and stair-stepped channels
+4: A - smooth, evenly cut valleys split by sharp stair-stepped channel lines
+5: B - evenly cut valleys with sharp stair-stepped channels crossing slopes; no roads

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Run settings",
+  "description": "Pinned simulation settings, not Seed-driven: how long the loop runs. Placeholders until a timing test (terrain-rules). Pinned only.",
+  "type": "object",
+  "properties": {
+    "loopCount": {
+      "description": "Number of times the loop of rain, cutting, creep and uplift repeats.",
+      "x-group": "run",
+      "x-units": "whole number",
+      "x-unmeasured": true,
+      "x-default-note": "Needs a timing test.",
+      "x-source": [
+        "terrain-rules"
+      ],
+      "x-read-by": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "x-drives": [
+        "total simulated time"
+      ],
+      "x-modes": [
+        "pinned"
+      ],
+      "x-unset": "blocked-until-range",
+      "allOf": [
+        {
+          "$ref": "common.defs.schema.json#/$defs/setting"
+        },
+        {
+          "properties": {
+            "value": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "min": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "mode": {
+              "const": "pinned"
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "timeStep": {
+      "description": "Years simulated in one pass of the loop.",
+      "x-group": "run",
+      "x-units": "years",
+      "x-unmeasured": true,
+      "x-default-note": "Needs a timing test.",
+      "x-source": [
+        "terrain-rules"
+      ],
+      "x-read-by": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "x-drives": [
+        "total simulated time"
+      ],
+      "x-modes": [
+        "pinned"
+      ],
+      "x-unset": "blocked-until-range",
+      "allOf": [
+        {
+          "$ref": "common.defs.schema.json#/$defs/setting"
+        },
+        {
+          "properties": {
+            "value": {
+              "exclusiveMinimum": 0
+            },
+            "min": {
+              "exclusiveMinimum": 0
+            },
+            "max": {
+              "exclusiveMinimum": 0
+            },
+            "mode": {
+              "const": "pinned"
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,5 @@
+1: C - ruler-straight crest and strike lines for 4 km, evenly smeared scarp, blank plain; no seams, tracks or canopy noise like the others
+2: C - soft, blurred surface with ruler-straight parallel lines along the ridge that no stream crosses
+3: D - crest is one straight line for 4 km and the scarp is uniform smeared east-west streaks
+4: B - featureless flat floor cut only by uniformly crisp branching channels; blobby pitted hills at the scarp foot
+5: A - perfectly smooth plain with a few clean channels; no terracing, seams or man-made lines like the others

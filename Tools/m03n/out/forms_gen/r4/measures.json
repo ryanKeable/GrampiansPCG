@@ -1,0 +1,357 @@
+{
+ "C3": {
+  "cuesta": {
+   "crest_height_m_min_med_max": [
+    461,
+    622,
+    913
+   ],
+   "crest_x_km_median": 1.16,
+   "crest_wander_m_sd": 85,
+   "crest_bearing_deg": -3.7,
+   "crest_notches_25m": 3,
+   "scarp_height_m_med": 243,
+   "scarp_width_m_med": 740,
+   "scarp_gradient_med": 0.36,
+   "dip_slope_height_m_med": 272,
+   "dip_slope_width_m_med": 960,
+   "dip_slope_gradient_med": 0.31,
+   "asymmetry_scarp_over_dip": 1.2
+  },
+  "cliffs": {
+   "share_over_45deg": 0.0112,
+   "share_of_steep_on_scarp": 0.88,
+   "share_of_rows_with_cliff_on_scarp": 0.41,
+   "share_over_30deg": 0.106
+  },
+  "dip_valleys": {
+   "valleys_per_4km": 7.2,
+   "spacing_m": 556,
+   "depth_m_med": 21.7,
+   "depth_m_p90": 50.7
+  },
+  "drainage": {
+   "drainage_density_km_per_km2": 2.99,
+   "creek_length_km": 6.18,
+   "creek_sinuosity": 1.61,
+   "creek_flows_to": "S",
+   "creek_outlet_area_km2": 9.2,
+   "creek_incision_m_med": 1.1,
+   "creek_x_km_med": 2.42,
+   "creek_gap_from_scarp_foot_m_med": 460
+  },
+  "floor_east": {
+   "floor_width_m_med": 860,
+   "hills_start_from_crest_m": 2000,
+   "floor_width_m_p10_p90": [
+    469,
+    1130
+   ],
+   "floor_below_crest_m": 272,
+   "east_hills_share": 0.146,
+   "east_hills_relief_m": 167,
+   "east_hills_rough_m_sd": 18
+  },
+  "west": {
+   "lowland_share": 0.017,
+   "lowland_below_crest_m": 299,
+   "dip_foot_x_km_med": 0.24
+  }
+ },
+ "C5": {
+  "cuesta": {
+   "crest_height_m_min_med_max": [
+    765,
+    866,
+    989
+   ],
+   "crest_x_km_median": 2.43,
+   "crest_wander_m_sd": 134,
+   "crest_bearing_deg": 12.7,
+   "crest_notches_25m": 4,
+   "scarp_height_m_med": 317,
+   "scarp_width_m_med": 790,
+   "scarp_gradient_med": 0.42,
+   "dip_slope_height_m_med": 466,
+   "dip_slope_width_m_med": 1630,
+   "dip_slope_gradient_med": 0.29,
+   "asymmetry_scarp_over_dip": 1.4
+  },
+  "cliffs": {
+   "share_over_45deg": 0.0193,
+   "share_of_steep_on_scarp": 0.83,
+   "share_of_rows_with_cliff_on_scarp": 0.76,
+   "share_over_30deg": 0.165
+  },
+  "dip_valleys": {
+   "valleys_per_4km": 10.7,
+   "spacing_m": 375,
+   "depth_m_med": 39.0,
+   "depth_m_p90": 92.7
+  },
+  "drainage": {
+   "drainage_density_km_per_km2": 2.37,
+   "creek_length_km": 1.79,
+   "creek_sinuosity": 1.31,
+   "creek_flows_to": "N",
+   "creek_outlet_area_km2": 1.6,
+   "creek_incision_m_med": 6.0,
+   "creek_x_km_med": 3.44,
+   "creek_gap_from_scarp_foot_m_med": 720
+  },
+  "floor_east": {
+   "floor_width_m_med": 10,
+   "hills_start_from_crest_m": 820,
+   "floor_width_m_p10_p90": [
+    0,
+    40
+   ],
+   "floor_below_crest_m": 447,
+   "east_hills_share": 0.101,
+   "east_hills_relief_m": 130,
+   "east_hills_rough_m_sd": 11
+  },
+  "west": {
+   "lowland_share": 0.028,
+   "lowland_below_crest_m": 587,
+   "dip_foot_x_km_med": 0.75
+  }
+ },
+ "Seed 42": {
+  "cuesta": {
+   "crest_height_m_min_med_max": [
+    465,
+    654,
+    733
+   ],
+   "crest_x_km_median": 2.24,
+   "crest_wander_m_sd": 118,
+   "crest_bearing_deg": -14.6,
+   "crest_notches_25m": 4,
+   "scarp_height_m_med": 226,
+   "scarp_width_m_med": 760,
+   "scarp_gradient_med": 0.31,
+   "dip_slope_height_m_med": 330,
+   "dip_slope_width_m_med": 1130,
+   "dip_slope_gradient_med": 0.29,
+   "asymmetry_scarp_over_dip": 1.0
+  },
+  "cliffs": {
+   "share_over_45deg": 0.0025,
+   "share_of_steep_on_scarp": 0.75,
+   "share_of_rows_with_cliff_on_scarp": 0.28,
+   "share_over_30deg": 0.106
+  },
+  "dip_valleys": {
+   "valleys_per_4km": 8.7,
+   "spacing_m": 462,
+   "depth_m_med": 40.4,
+   "depth_m_p90": 93.6
+  },
+  "drainage": {
+   "drainage_density_km_per_km2": 2.73,
+   "creek_length_km": 1.47,
+   "creek_sinuosity": 1.12,
+   "creek_flows_to": "E",
+   "creek_outlet_area_km2": 2.2,
+   "creek_incision_m_med": 1.0,
+   "creek_x_km_med": 3.61,
+   "creek_gap_from_scarp_foot_m_med": 600
+  },
+  "floor_east": {
+   "floor_width_m_med": 100,
+   "hills_start_from_crest_m": 820,
+   "floor_width_m_p10_p90": [
+    0,
+    310
+   ],
+   "floor_below_crest_m": 304,
+   "east_hills_share": 0.064,
+   "east_hills_relief_m": 104,
+   "east_hills_rough_m_sd": 8
+  },
+  "west": {
+   "lowland_share": 0.114,
+   "lowland_below_crest_m": 361,
+   "dip_foot_x_km_med": 0.84
+  }
+ },
+ "Seed 101": {
+  "cuesta": {
+   "crest_height_m_min_med_max": [
+    717,
+    799,
+    919
+   ],
+   "crest_x_km_median": 2.49,
+   "crest_wander_m_sd": 97,
+   "crest_bearing_deg": -8.2,
+   "crest_notches_25m": 3,
+   "scarp_height_m_med": 318,
+   "scarp_width_m_med": 730,
+   "scarp_gradient_med": 0.43,
+   "dip_slope_height_m_med": 385,
+   "dip_slope_width_m_med": 1420,
+   "dip_slope_gradient_med": 0.31,
+   "asymmetry_scarp_over_dip": 1.4
+  },
+  "cliffs": {
+   "share_over_45deg": 0.0304,
+   "share_of_steep_on_scarp": 0.59,
+   "share_of_rows_with_cliff_on_scarp": 0.89,
+   "share_over_30deg": 0.187
+  },
+  "dip_valleys": {
+   "valleys_per_4km": 10.7,
+   "spacing_m": 375,
+   "depth_m_med": 41.5,
+   "depth_m_p90": 111.8
+  },
+  "drainage": {
+   "drainage_density_km_per_km2": 2.25,
+   "creek_length_km": 2.64,
+   "creek_sinuosity": 1.37,
+   "creek_flows_to": "S",
+   "creek_outlet_area_km2": 3.5,
+   "creek_incision_m_med": 1.2,
+   "creek_x_km_med": 3.5,
+   "creek_gap_from_scarp_foot_m_med": 460
+  },
+  "floor_east": {
+   "floor_width_m_med": 125,
+   "hills_start_from_crest_m": 780,
+   "floor_width_m_p10_p90": [
+    10,
+    721
+   ],
+   "floor_below_crest_m": 396,
+   "east_hills_share": 0.07,
+   "east_hills_relief_m": 136,
+   "east_hills_rough_m_sd": 8
+  },
+  "west": {
+   "lowland_share": 0.034,
+   "lowland_below_crest_m": 498,
+   "dip_foot_x_km_med": 1.18
+  }
+ },
+ "Seed 202": {
+  "cuesta": {
+   "crest_height_m_min_med_max": [
+    552,
+    846,
+    999
+   ],
+   "crest_x_km_median": 1.21,
+   "crest_wander_m_sd": 301,
+   "crest_bearing_deg": 12.3,
+   "crest_notches_25m": 1,
+   "scarp_height_m_med": 295,
+   "scarp_width_m_med": 840,
+   "scarp_gradient_med": 0.35,
+   "dip_slope_height_m_med": 130,
+   "dip_slope_width_m_med": 845,
+   "dip_slope_gradient_med": 0.16,
+   "asymmetry_scarp_over_dip": 2.2
+  },
+  "cliffs": {
+   "share_over_45deg": 0.0224,
+   "share_of_steep_on_scarp": 0.48,
+   "share_of_rows_with_cliff_on_scarp": 0.56,
+   "share_over_30deg": 0.179
+  },
+  "dip_valleys": {
+   "valleys_per_4km": 7.7,
+   "spacing_m": 523,
+   "depth_m_med": 51.9,
+   "depth_m_p90": 115.5
+  },
+  "drainage": {
+   "drainage_density_km_per_km2": 2.31,
+   "creek_length_km": 3.72,
+   "creek_sinuosity": 1.14,
+   "creek_flows_to": "E",
+   "creek_outlet_area_km2": 6.2,
+   "creek_incision_m_med": 3.7,
+   "creek_x_km_med": 2.52,
+   "creek_gap_from_scarp_foot_m_med": 480
+  },
+  "floor_east": {
+   "floor_width_m_med": 10,
+   "hills_start_from_crest_m": 920,
+   "floor_width_m_p10_p90": [
+    0,
+    120
+   ],
+   "floor_below_crest_m": 293,
+   "east_hills_share": 0.135,
+   "east_hills_relief_m": 214,
+   "east_hills_rough_m_sd": 28
+  },
+  "west": {
+   "lowland_share": 0.026,
+   "lowland_below_crest_m": 291,
+   "dip_foot_x_km_med": 0.21
+  }
+ },
+ "Seed 303": {
+  "cuesta": {
+   "crest_height_m_min_med_max": [
+    508,
+    584,
+    854
+   ],
+   "crest_x_km_median": 0.0,
+   "crest_wander_m_sd": 115,
+   "crest_bearing_deg": -4.0,
+   "crest_notches_25m": 1,
+   "scarp_height_m_med": 121,
+   "scarp_width_m_med": 700,
+   "scarp_gradient_med": 0.19,
+   "dip_slope_height_m_med": 0,
+   "dip_slope_width_m_med": 0,
+   "dip_slope_gradient_med": 0.0,
+   "asymmetry_scarp_over_dip": 186.4
+  },
+  "cliffs": {
+   "share_over_45deg": 0.0199,
+   "share_of_steep_on_scarp": 0.31,
+   "share_of_rows_with_cliff_on_scarp": 0.26,
+   "share_over_30deg": 0.162
+  },
+  "dip_valleys": {
+   "valleys_per_4km": 0.0,
+   "spacing_m": null,
+   "depth_m_med": null,
+   "depth_m_p90": null
+  },
+  "drainage": {
+   "drainage_density_km_per_km2": 2.76,
+   "creek_length_km": 7.38,
+   "creek_sinuosity": 1.93,
+   "creek_flows_to": "N",
+   "creek_outlet_area_km2": 14.9,
+   "creek_incision_m_med": 5.4,
+   "creek_x_km_med": 1.22,
+   "creek_gap_from_scarp_foot_m_med": 380
+  },
+  "floor_east": {
+   "floor_width_m_med": 360,
+   "hills_start_from_crest_m": 1050,
+   "floor_width_m_p10_p90": [
+    180,
+    601
+   ],
+   "floor_below_crest_m": 355,
+   "east_hills_share": 0.545,
+   "east_hills_relief_m": 452,
+   "east_hills_rough_m_sd": 27
+  },
+  "west": {
+   "lowland_share": 0.002,
+   "lowland_below_crest_m": -193,
+   "dip_foot_x_km_med": 0.0
+  }
+ },
+ "stamp": "commit d5192ef, heights sha1 fda0713b09"
+}

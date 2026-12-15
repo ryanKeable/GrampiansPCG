@@ -1,0 +1,5 @@
+1: C - too tidy: smooth curved scarp, evenly carved valleys, uniform grain, no roads or survey seams
+2: D - uniform fine noise over soft broad swells, no crisp gullies or tracks
+3: C - smooth scarp with evenly spaced notches and a parallel bench at constant offset
+4: D - evenly spaced carved valleys, featureless slopes between them, straight channel segments
+5: C - valleys stop at a ruler-straight trunk made of straight segments

@@ -1,0 +1,5 @@
+1: D - smooth plastic slopes cut by crisp pixel-stepped channels and a too-clean arc scarp; no roads, dams or data seams
+2: B - evenly spaced parallel ridges with one uniform texture throughout; no data seams, tracks or fence lines like A, C, D
+3: D - smooth constant-curve double scarp and a clean black cliff stroke beside plastic valleys with thin stepped channels
+4: A - plastic-smooth slopes with thin pixel-stepped channels running straight across them; no human marks
+5: B - plastic slopes and stair-stepped carved channels in evenly spaced valleys; the others show roads and data seams

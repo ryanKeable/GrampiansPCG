@@ -1,0 +1,181 @@
+{
+ "rows_0_200": {
+  "contains": "C5",
+  "max_crest_row_jump_m": 12,
+  "bearing_deg": -12.9,
+  "crest_mean_m": 869,
+  "plunge_m_per_km_north": -25.6,
+  "dip_gradient_deg_p25_med_p75": [
+   14.0,
+   15.9,
+   17.2
+  ],
+  "cliff_slope_deg_p50_p90": [
+   30.9,
+   47.3
+  ],
+  "east_rise_deg_median": 7.2,
+  "relief_m_p10_med_p90": [
+   423,
+   497,
+   568
+  ]
+ },
+ "rows_100_300": {
+  "contains": "",
+  "max_crest_row_jump_m": 132,
+  "bearing_deg": 23.9,
+  "crest_mean_m": 774,
+  "plunge_m_per_km_north": 136.0,
+  "dip_gradient_deg_p25_med_p75": [
+   12.2,
+   16.2,
+   19.7
+  ],
+  "cliff_slope_deg_p50_p90": [
+   32.0,
+   49.1
+  ],
+  "east_rise_deg_median": 6.3,
+  "relief_m_p10_med_p90": [
+   30,
+   451,
+   568
+  ]
+ },
+ "rows_200_400": {
+  "contains": "",
+  "max_crest_row_jump_m": 132,
+  "bearing_deg": 23.4,
+  "crest_mean_m": 655,
+  "plunge_m_per_km_north": 22.8,
+  "dip_gradient_deg_p25_med_p75": [
+   9.8,
+   15.6,
+   17.1
+  ],
+  "cliff_slope_deg_p50_p90": [
+   29.5,
+   44.3
+  ],
+  "east_rise_deg_median": 4.4,
+  "relief_m_p10_med_p90": [
+   30,
+   310,
+   410
+  ]
+ },
+ "rows_300_500": {
+  "contains": "",
+  "max_crest_row_jump_m": 17,
+  "bearing_deg": -11.5,
+  "crest_mean_m": 711,
+  "plunge_m_per_km_north": -37.0,
+  "dip_gradient_deg_p25_med_p75": [
+   15.0,
+   16.0,
+   19.8
+  ],
+  "cliff_slope_deg_p50_p90": [
+   30.6,
+   43.2
+  ],
+  "east_rise_deg_median": 2.0,
+  "relief_m_p10_med_p90": [
+   227,
+   341,
+   497
+  ]
+ },
+ "rows_400_600": {
+  "contains": "C3",
+  "max_crest_row_jump_m": 17,
+  "bearing_deg": 5.0,
+  "crest_mean_m": 659,
+  "plunge_m_per_km_north": 98.9,
+  "dip_gradient_deg_p25_med_p75": [
+   11.3,
+   13.3,
+   17.4
+  ],
+  "cliff_slope_deg_p50_p90": [
+   27.4,
+   36.6
+  ],
+  "east_rise_deg_median": 2.3,
+  "relief_m_p10_med_p90": [
+   172,
+   277,
+   497
+  ]
+ },
+ "rows_500_700": {
+  "contains": "",
+  "max_crest_row_jump_m": 39,
+  "bearing_deg": 5.7,
+  "crest_mean_m": 550,
+  "plunge_m_per_km_north": 14.9,
+  "dip_gradient_deg_p25_med_p75": [
+   9.1,
+   10.1,
+   12.6
+  ],
+  "cliff_slope_deg_p50_p90": [
+   25.3,
+   34.9
+  ],
+  "east_rise_deg_median": 4.1,
+  "relief_m_p10_med_p90": [
+   162,
+   241,
+   271
+  ]
+ },
+ "rows_600_800": {
+  "contains": "",
+  "max_crest_row_jump_m": 39,
+  "bearing_deg": 13.4,
+  "crest_mean_m": 531,
+  "plunge_m_per_km_north": 11.8,
+  "dip_gradient_deg_p25_med_p75": [
+   7.3,
+   8.7,
+   10.0
+  ],
+  "cliff_slope_deg_p50_p90": [
+   25.6,
+   34.1
+  ],
+  "east_rise_deg_median": 5.3,
+  "relief_m_p10_med_p90": [
+   184,
+   225,
+   262
+  ]
+ },
+ "C3_north": {
+  "crest_mean_m": 761,
+  "crest_max_m": 913,
+  "crest_min_m": 567
+ },
+ "C3_south": {
+  "crest_mean_m": 557,
+  "crest_max_m": 639,
+  "crest_min_m": 462
+ },
+ "C3_detail_std_m_blur60_120_240": [
+  5.5,
+  12.3,
+  25.3
+ ],
+ "C5_detail_std_m_blur60_120_240": [
+  7.2,
+  15.4,
+  30.6
+ ],
+ "C3_west_edge_m_min_med_max": [
+  305,
+  327,
+  395
+ ]
+}

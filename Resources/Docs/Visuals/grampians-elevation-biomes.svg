@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" font-family="sans-serif" font-size="14">
+  <rect width="900" height="600" fill="#fff"/>
+  <!-- title band -->
+  <text x="30" y="30" font-size="18" font-weight="bold">One Grampians ridge, side view: where each plant community sits</text>
+  <text x="30" y="52" fill="#444">Simplified sketch. Heights are not to scale. Positions come from EVC descriptions, not from a map.</text>
+  <!-- direction labels in clear space above the ridge -->
+  <text x="30" y="100" font-weight="bold">WEST: gentle dip slope</text>
+  <text x="870" y="100" font-weight="bold" text-anchor="end">EAST: cliffs, then scree</text>
+  <!-- ground: sandstone ridge, one continuous shape -->
+  <path d="M30,330 L170,322 L500,160 L570,150 L600,250 L660,300 L760,322 L870,326 V380 H30 Z" fill="#e3c48a" stroke="#333"/>
+  <!-- stream channel marker in the valley (blue line on the surface) -->
+  <path d="M740,322 L790,324 L840,326" fill="none" stroke="#2a6fb0" stroke-width="4"/>
+  <!-- numbered markers -->
+  <g font-weight="bold" text-anchor="middle" fill="#000">
+    <circle cx="545" cy="185" r="13" fill="#fff" stroke="#333"/><text x="545" y="190">1</text>
+    <circle cx="350" cy="255" r="13" fill="#fff" stroke="#333"/><text x="350" y="260">2</text>
+    <circle cx="585" cy="250" r="13" fill="#fff" stroke="#333"/><text x="585" y="255">3</text>
+    <circle cx="650" cy="318" r="13" fill="#fff" stroke="#333"/><text x="650" y="323">4</text>
+    <circle cx="110" cy="352" r="13" fill="#fff" stroke="#333"/><text x="110" y="357">5</text>
+    <circle cx="800" cy="352" r="13" fill="#fff" stroke="#333"/><text x="800" y="357">6</text>
+  </g>
+  <!-- key, one row per marker -->
+  <g>
+    <text x="30" y="425" font-weight="bold">Key (EVC number in brackets)</text>
+    <text x="30" y="454"><tspan font-weight="bold">1 Summit rock</tspan>, up to 1167 m (Mount William): Rocky Outcrop Shrubland (28), Herbland (193), Montane Rocky Shrubland (192)</text>
+    <text x="30" y="480"><tspan font-weight="bold">2 Dip slope</tspan>, ranges 450 to 1000 m: Heathy Dry Forest (20), Heathy Woodland (48), Sand Heathland (6) where sand is deep</text>
+    <text x="30" y="506"><tspan font-weight="bold">3 Cliff and upper scarp</tspan>: Grassy Dry Forest (22), the EVC described as "upper scree and scarp slopes"</text>
+    <text x="30" y="532"><tspan font-weight="bold">4 Scree at the cliff foot</tspan>: Scree-slope Woodland (709)</text>
+    <text x="30" y="558"><tspan font-weight="bold">5 Sandy lower slopes and outwash</tspan>, 165 to 634 m: Heathy Woodland (48), Damp Sands Herb-rich Woodland (3)</text>
+    <text x="30" y="584"><tspan font-weight="bold">6 Valley floor</tspan>: Riparian Shrubland (19) on the stream (blue), Wet Heathland (8) in soggy flats</text>
+  </g>
+</svg>

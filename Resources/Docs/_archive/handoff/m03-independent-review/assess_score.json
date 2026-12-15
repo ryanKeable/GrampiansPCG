@@ -1,0 +1,274 @@
+{
+ "info_original_shape_cell": {
+  "ridges iter10 (12/12 numbers passed)": [
+   [
+    201,
+    201
+   ],
+   20.0
+  ],
+  "ridges best": [
+   [
+    201,
+    201
+   ],
+   20.0
+  ],
+  "calibration sim n400 (7/11 stats)": [
+   [
+    200,
+    200
+   ],
+   20.0
+  ],
+  "forces+erosion flat top": [
+   [
+    201,
+    201
+   ],
+   20.0
+  ],
+  "procgen relief eroded (part 10)": [
+   [
+    201,
+    201
+   ],
+   19.90049751243781
+  ]
+ },
+ "scores": {
+  "global": {
+   "C2": {
+    "total": 1.0339046542344947,
+    "slope_hist": 0.86,
+    "hypsometry": 1.07,
+    "cliff_heights": 1.17,
+    "cliff_share": 2.03,
+    "drainage_density": 1.36,
+    "psd": 0.63,
+    "geomorphons": 0.93,
+    "valley_spacing": 1.0,
+    "slope_area": 0.25
+   },
+   "C3": {
+    "total": 0.0,
+    "slope_hist": 0.0,
+    "hypsometry": 0.0,
+    "cliff_heights": 0.0,
+    "cliff_share": 0.0,
+    "drainage_density": 0.0,
+    "psd": 0.0,
+    "geomorphons": 0.0,
+    "valley_spacing": 0.0,
+    "slope_area": 0.0
+   },
+   "C4": {
+    "total": 0.8376639456923022,
+    "slope_hist": 0.74,
+    "hypsometry": 0.76,
+    "cliff_heights": 0.83,
+    "cliff_share": 0.57,
+    "drainage_density": 0.87,
+    "psd": 0.94,
+    "geomorphons": 1.03,
+    "valley_spacing": 1.0,
+    "slope_area": 0.81
+   },
+   "C5": {
+    "total": 0.8695323702025003,
+    "slope_hist": 1.28,
+    "hypsometry": 0.93,
+    "cliff_heights": 0.6,
+    "cliff_share": 0.86,
+    "drainage_density": 0.86,
+    "psd": 1.06,
+    "geomorphons": 0.97,
+    "valley_spacing": 0.0,
+    "slope_area": 1.26
+   },
+   "C6": {
+    "total": 1.3111856043731704,
+    "slope_hist": 1.14,
+    "hypsometry": 1.49,
+    "cliff_heights": 1.6,
+    "cliff_share": 1.14,
+    "drainage_density": 1.13,
+    "psd": 1.42,
+    "geomorphons": 1.68,
+    "valley_spacing": 1.0,
+    "slope_area": 1.19
+   },
+   "ridges iter10 (12/12 numbers passed)": {
+    "total": 1.227740508024225,
+    "slope_hist": 0.72,
+    "hypsometry": 0.17,
+    "cliff_heights": 6.01,
+    "cliff_share": 0.82,
+    "drainage_density": 0.16,
+    "psd": 1.47,
+    "geomorphons": 1.42,
+    "valley_spacing": 0.0,
+    "slope_area": 0.28
+   },
+   "ridges best": {
+    "total": 1.227740508024225,
+    "slope_hist": 0.72,
+    "hypsometry": 0.17,
+    "cliff_heights": 6.01,
+    "cliff_share": 0.82,
+    "drainage_density": 0.16,
+    "psd": 1.47,
+    "geomorphons": 1.42,
+    "valley_spacing": 0.0,
+    "slope_area": 0.28
+   },
+   "calibration sim n400 (7/11 stats)": {
+    "total": 3.505898012756514,
+    "slope_hist": 1.69,
+    "hypsometry": 1.71,
+    "cliff_heights": 5.68,
+    "cliff_share": 14.52,
+    "drainage_density": 0.49,
+    "psd": 2.46,
+    "geomorphons": 2.14,
+    "valley_spacing": 1.0,
+    "slope_area": 1.86
+   },
+   "forces+erosion flat top": {
+    "total": 4.078740384240784,
+    "slope_hist": 1.87,
+    "hypsometry": 1.54,
+    "cliff_heights": 12.36,
+    "cliff_share": 3.07,
+    "drainage_density": 5.74,
+    "psd": 7.5,
+    "geomorphons": 1.76,
+    "valley_spacing": 1.0,
+    "slope_area": 1.87
+   },
+   "procgen relief eroded (part 10)": {
+    "total": 0.9323178698233878,
+    "slope_hist": 1.11,
+    "hypsometry": 0.44,
+    "cliff_heights": 1.86,
+    "cliff_share": 0.5,
+    "drainage_density": 1.84,
+    "psd": 1.61,
+    "geomorphons": 0.33,
+    "valley_spacing": 0.0,
+    "slope_area": 0.69
+   },
+   "fBm noise (game default)": {
+    "total": 4.336631073518282,
+    "slope_hist": 3.77,
+    "hypsometry": 1.77,
+    "cliff_heights": 12.36,
+    "cliff_share": 4.32,
+    "drainage_density": 0.36,
+    "psd": 8.01,
+    "geomorphons": 4.0,
+    "valley_spacing": 0.0,
+    "slope_area": 4.46
+   },
+   "C3 tilted plane": {
+    "total": 19.654373317927806,
+    "slope_hist": 3.34,
+    "hypsometry": 1.17,
+    "cliff_heights": 74.54,
+    "cliff_share": 22.37,
+    "drainage_density": 61.65,
+    "psd": 5.97,
+    "geomorphons": 2.52,
+    "valley_spacing": 0.0,
+    "slope_area": 5.32
+   }
+  },
+  "directional": {
+   "C2": {
+    "total": 0.8910507319319183,
+    "east_vs_west_slope": 0.93,
+    "relief_by_third_ns": 0.87,
+    "cliff_north_vs_south": 0.83,
+    "slope_by_third_we": 0.93
+   },
+   "C3": {
+    "total": 0.0,
+    "east_vs_west_slope": 0.0,
+    "relief_by_third_ns": 0.0,
+    "cliff_north_vs_south": 0.0,
+    "slope_by_third_we": 0.0
+   },
+   "C4": {
+    "total": 0.8449775375096819,
+    "east_vs_west_slope": 1.07,
+    "relief_by_third_ns": 0.57,
+    "cliff_north_vs_south": 1.02,
+    "slope_by_third_we": 0.72
+   },
+   "C5": {
+    "total": 1.2957117269506209,
+    "east_vs_west_slope": 1.15,
+    "relief_by_third_ns": 1.7,
+    "cliff_north_vs_south": 1.25,
+    "slope_by_third_we": 1.08
+   },
+   "C6": {
+    "total": 0.8876707538752796,
+    "east_vs_west_slope": 0.38,
+    "relief_by_third_ns": 1.13,
+    "cliff_north_vs_south": 0.98,
+    "slope_by_third_we": 1.07
+   },
+   "ridges iter10 (12/12 numbers passed)": {
+    "total": 1.0400011176646582,
+    "east_vs_west_slope": 2.15,
+    "relief_by_third_ns": 0.83,
+    "cliff_north_vs_south": 0.51,
+    "slope_by_third_we": 0.67
+   },
+   "ridges best": {
+    "total": 1.0400011176646582,
+    "east_vs_west_slope": 2.15,
+    "relief_by_third_ns": 0.83,
+    "cliff_north_vs_south": 0.51,
+    "slope_by_third_we": 0.67
+   },
+   "calibration sim n400 (7/11 stats)": {
+    "total": 1.8643856921522506,
+    "east_vs_west_slope": 0.51,
+    "relief_by_third_ns": 4.16,
+    "cliff_north_vs_south": 0.27,
+    "slope_by_third_we": 2.52
+   },
+   "forces+erosion flat top": {
+    "total": 1.396062204878304,
+    "east_vs_west_slope": 0.72,
+    "relief_by_third_ns": 2.4,
+    "cliff_north_vs_south": 0.82,
+    "slope_by_third_we": 1.64
+   },
+   "procgen relief eroded (part 10)": {
+    "total": 1.5840219795181854,
+    "east_vs_west_slope": 2.15,
+    "relief_by_third_ns": 1.37,
+    "cliff_north_vs_south": 2.04,
+    "slope_by_third_we": 0.77
+   },
+   "fBm noise (game default)": {
+    "total": 1.3533200973308275,
+    "east_vs_west_slope": 0.38,
+    "relief_by_third_ns": 0.82,
+    "cliff_north_vs_south": 0.9,
+    "slope_by_third_we": 3.32
+   },
+   "C3 tilted plane": {
+    "total": 0.9663794453517663,
+    "east_vs_west_slope": 0.39,
+    "relief_by_third_ns": 1.81,
+    "cliff_north_vs_south": 0.9,
+    "slope_by_third_we": 0.76
+   }
+  }
+ },
+ "seconds": 43.4
+}

@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Terrain parameter group (meta-schema)",
+  "description": "Checks that a group schema (squeeze, dome, ...) gives every parameter the annotations agents rely on. Run it over each *.schema.json group file.",
+  "type": "object",
+  "required": [
+    "title",
+    "properties"
+  ],
+  "properties": {
+    "properties": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/parameterEntry"
+      }
+    }
+  },
+  "$defs": {
+    "parameterEntry": {
+      "type": "object",
+      "required": [
+        "description",
+        "x-group",
+        "x-units",
+        "x-source",
+        "x-read-by",
+        "x-drives",
+        "x-modes",
+        "x-unset"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "default"
+          ]
+        },
+        {
+          "required": [
+            "x-unmeasured"
+          ]
+        }
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 10
+        },
+        "x-group": {
+          "type": "string",
+          "minLength": 1
+        },
+        "x-units": {
+          "type": "string",
+          "minLength": 1
+        },
+        "x-unmeasured": {
+          "const": true
+        },
+        "x-default-note": {
+          "type": "string"
+        },
+        "x-source": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "x-read-by": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[SLF][0-9]$"
+          }
+        },
+        "x-drives": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "x-modes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "pinned",
+              "range",
+              "unset"
+            ]
+          }
+        },
+        "x-unset": {
+          "enum": [
+            "researched-range",
+            "blocked-until-range",
+            "default-off",
+            "seed-places"
+          ]
+        },
+        "x-layer": {
+          "enum": [
+            "grampians",
+            "creative"
+          ]
+        },
+        "x-seen-in-grampians": {
+          "type": "boolean"
+        },
+        "x-unverified": {
+          "const": true
+        }
+      },
+      "if": {
+        "required": [
+          "x-layer"
+        ],
+        "properties": {
+          "x-layer": {
+            "const": "creative"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "x-seen-in-grampians"
+        ],
+        "properties": {
+          "x-seen-in-grampians": {
+            "const": false
+          }
+        }
+      }
+    }
+  }
+}

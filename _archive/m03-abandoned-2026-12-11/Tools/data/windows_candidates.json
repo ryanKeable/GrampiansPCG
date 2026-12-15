@@ -1,0 +1,477 @@
+{
+  "rule": {
+    "added": "steepest eligible tile not already picked, named C6",
+    "dropped_below_slope_floor": [
+      "C1"
+    ],
+    "eligible_tile_count": 53,
+    "excluded": "tiles with nodata, or overlapping window A",
+    "min_median_slope_percent": 10,
+    "min_relief_p95_minus_p5_m": 240.185,
+    "pick": "5 tiles at slope-rank quantiles 0, 0.25, 0.5, 0.75, 1 of the eligible tiles",
+    "tiles": "non-overlapping 4 x 4 km (400 x 400 cell) tiles of the clip, origin at the clip's top-left corner"
+  },
+  "source": {
+    "attribution": "Vicmap Elevation 10 m DEM, State of Victoria, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Attribution wording unverified.",
+    "file": "grampians_clip_dem10m.tif"
+  },
+  "windows": {
+    "C2": {
+      "stats": {
+        "drainage_density_km_per_km2": 1.598,
+        "height_m": {
+          "max": 707.833,
+          "mean": 433.838,
+          "min": 240.831,
+          "p25": 310.669,
+          "p5": 268.093,
+          "p50": 470.483,
+          "p75": 519.956,
+          "p95": 614.269
+        },
+        "hypsometry": {
+          "area_share": [
+            0.01649,
+            0.19519,
+            0.1218,
+            0.06349,
+            0.06138,
+            0.16481,
+            0.24027,
+            0.0708,
+            0.05719,
+            0.00809,
+            0.00048
+          ],
+          "bin_lower_edges_m": [
+            200.0,
+            250.0,
+            300.0,
+            350.0,
+            400.0,
+            450.0,
+            500.0,
+            550.0,
+            600.0,
+            650.0,
+            700.0
+          ],
+          "bin_m": 50,
+          "hypsometric_integral": 0.4133
+        },
+        "relief_m": {
+          "max_minus_min": 467.002,
+          "p95_minus_p5": 346.176
+        },
+        "ridge_spacing": {
+          "across_ridge_bearing_deg": 153.4,
+          "dominant_wavelength_m": 1788.9
+        },
+        "slope": {
+          "median_degrees": 7.426,
+          "median_percent": 13.034,
+          "percentiles_deg": {
+            "p10": 2.065,
+            "p50": 7.426,
+            "p90": 21.407,
+            "p99": 36.704
+          },
+          "share_over_45_deg_percent": 0.109
+        }
+      },
+      "window": {
+        "bounds_xmin_ymin_xmax_ymax": [
+          2269160.0,
+          2478130.0,
+          2273160.0,
+          2482130.0
+        ],
+        "cell_size_m": 10.0,
+        "centre_lat_lon": [
+          -37.15116,
+          142.4233
+        ],
+        "crs": "EPSG:3111",
+        "name": "C2",
+        "shape_rows_cols": [
+          400,
+          400
+        ],
+        "slope_shape_rows_cols": [
+          398,
+          398
+        ]
+      }
+    },
+    "C3": {
+      "stats": {
+        "drainage_density_km_per_km2": 2.2031,
+        "height_m": {
+          "max": 912.709,
+          "mean": 440.224,
+          "min": 303.921,
+          "p25": 362.027,
+          "p5": 328.37,
+          "p50": 400.209,
+          "p75": 479.241,
+          "p95": 709.978
+        },
+        "hypsometry": {
+          "area_share": [
+            0.18129,
+            0.31674,
+            0.18094,
+            0.11213,
+            0.06412,
+            0.03986,
+            0.02678,
+            0.02306,
+            0.02542,
+            0.01443,
+            0.0091,
+            0.00533,
+            0.00078
+          ],
+          "bin_lower_edges_m": [
+            300.0,
+            350.0,
+            400.0,
+            450.0,
+            500.0,
+            550.0,
+            600.0,
+            650.0,
+            700.0,
+            750.0,
+            800.0,
+            850.0,
+            900.0
+          ],
+          "bin_m": 50,
+          "hypsometric_integral": 0.2239
+        },
+        "relief_m": {
+          "max_minus_min": 608.788,
+          "p95_minus_p5": 381.608
+        },
+        "ridge_spacing": {
+          "across_ridge_bearing_deg": 90.0,
+          "dominant_wavelength_m": 2000.0
+        },
+        "slope": {
+          "median_degrees": 10.342,
+          "median_percent": 18.249,
+          "percentiles_deg": {
+            "p10": 1.973,
+            "p50": 10.342,
+            "p90": 30.38,
+            "p99": 45.535
+          },
+          "share_over_45_deg_percent": 1.077
+        }
+      },
+      "window": {
+        "bounds_xmin_ymin_xmax_ymax": [
+          2277160.0,
+          2458130.0,
+          2281160.0,
+          2462130.0
+        ],
+        "cell_size_m": 10.0,
+        "centre_lat_lon": [
+          -37.33325,
+          142.50744
+        ],
+        "crs": "EPSG:3111",
+        "name": "C3",
+        "shape_rows_cols": [
+          400,
+          400
+        ],
+        "slope_shape_rows_cols": [
+          398,
+          398
+        ]
+      }
+    },
+    "C4": {
+      "stats": {
+        "drainage_density_km_per_km2": 1.7949,
+        "height_m": {
+          "max": 891.332,
+          "mean": 469.486,
+          "min": 290.197,
+          "p25": 391.195,
+          "p5": 325.298,
+          "p50": 456.376,
+          "p75": 528.581,
+          "p95": 654.622
+        },
+        "hypsometry": {
+          "area_share": [
+            0.00911,
+            0.12233,
+            0.14587,
+            0.19256,
+            0.2044,
+            0.11444,
+            0.07699,
+            0.07924,
+            0.03123,
+            0.00911,
+            0.00547,
+            0.0048,
+            0.00444
+          ],
+          "bin_lower_edges_m": [
+            250.0,
+            300.0,
+            350.0,
+            400.0,
+            450.0,
+            500.0,
+            550.0,
+            600.0,
+            650.0,
+            700.0,
+            750.0,
+            800.0,
+            850.0
+          ],
+          "bin_m": 50,
+          "hypsometric_integral": 0.2983
+        },
+        "relief_m": {
+          "max_minus_min": 601.135,
+          "p95_minus_p5": 329.324
+        },
+        "ridge_spacing": {
+          "across_ridge_bearing_deg": 63.4,
+          "dominant_wavelength_m": 1788.9
+        },
+        "slope": {
+          "median_degrees": 13.335,
+          "median_percent": 23.704,
+          "percentiles_deg": {
+            "p10": 4.708,
+            "p50": 13.335,
+            "p90": 28.181,
+            "p99": 42.454
+          },
+          "share_over_45_deg_percent": 0.595
+        }
+      },
+      "window": {
+        "bounds_xmin_ymin_xmax_ymax": [
+          2253160.0,
+          2450130.0,
+          2257160.0,
+          2454130.0
+        ],
+        "cell_size_m": 10.0,
+        "centre_lat_lon": [
+          -37.39934,
+          142.23408
+        ],
+        "crs": "EPSG:3111",
+        "name": "C4",
+        "shape_rows_cols": [
+          400,
+          400
+        ],
+        "slope_shape_rows_cols": [
+          398,
+          398
+        ]
+      }
+    },
+    "C5": {
+      "stats": {
+        "drainage_density_km_per_km2": 1.7972,
+        "height_m": {
+          "max": 991.363,
+          "mean": 551.196,
+          "min": 263.24,
+          "p25": 420.051,
+          "p5": 302.3,
+          "p50": 532.915,
+          "p75": 674.655,
+          "p95": 848.004
+        },
+        "hypsometry": {
+          "area_share": [
+            0.04637,
+            0.07024,
+            0.09224,
+            0.11134,
+            0.11315,
+            0.10182,
+            0.10384,
+            0.07626,
+            0.06834,
+            0.06068,
+            0.063,
+            0.04448,
+            0.03266,
+            0.01064,
+            0.00492
+          ],
+          "bin_lower_edges_m": [
+            250.0,
+            300.0,
+            350.0,
+            400.0,
+            450.0,
+            500.0,
+            550.0,
+            600.0,
+            650.0,
+            700.0,
+            750.0,
+            800.0,
+            850.0,
+            900.0,
+            950.0
+          ],
+          "bin_m": 50,
+          "hypsometric_integral": 0.3955
+        },
+        "relief_m": {
+          "max_minus_min": 728.123,
+          "p95_minus_p5": 545.704
+        },
+        "ridge_spacing": {
+          "across_ridge_bearing_deg": 90.0,
+          "dominant_wavelength_m": 2000.0
+        },
+        "slope": {
+          "median_degrees": 19.946,
+          "median_percent": 36.291,
+          "percentiles_deg": {
+            "p10": 7.073,
+            "p50": 19.946,
+            "p90": 33.39,
+            "p99": 49.334
+          },
+          "share_over_45_deg_percent": 1.896
+        }
+      },
+      "window": {
+        "bounds_xmin_ymin_xmax_ymax": [
+          2277160.0,
+          2466130.0,
+          2281160.0,
+          2470130.0
+        ],
+        "cell_size_m": 10.0,
+        "centre_lat_lon": [
+          -37.26118,
+          142.5098
+        ],
+        "crs": "EPSG:3111",
+        "name": "C5",
+        "shape_rows_cols": [
+          400,
+          400
+        ],
+        "slope_shape_rows_cols": [
+          398,
+          398
+        ]
+      }
+    },
+    "C6": {
+      "stats": {
+        "drainage_density_km_per_km2": 1.6838,
+        "height_m": {
+          "max": 931.951,
+          "mean": 616.47,
+          "min": 250.234,
+          "p25": 519.179,
+          "p5": 327.373,
+          "p50": 656.745,
+          "p75": 713.905,
+          "p95": 828.99
+        },
+        "hypsometry": {
+          "area_share": [
+            0.02282,
+            0.04785,
+            0.05216,
+            0.05003,
+            0.05279,
+            0.06812,
+            0.07663,
+            0.10812,
+            0.20821,
+            0.15509,
+            0.07266,
+            0.05843,
+            0.02584,
+            0.00125
+          ],
+          "bin_lower_edges_m": [
+            250.0,
+            300.0,
+            350.0,
+            400.0,
+            450.0,
+            500.0,
+            550.0,
+            600.0,
+            650.0,
+            700.0,
+            750.0,
+            800.0,
+            850.0,
+            900.0
+          ],
+          "bin_m": 50,
+          "hypsometric_integral": 0.5372
+        },
+        "relief_m": {
+          "max_minus_min": 681.717,
+          "p95_minus_p5": 501.618
+        },
+        "ridge_spacing": {
+          "across_ridge_bearing_deg": 63.4,
+          "dominant_wavelength_m": 1788.9
+        },
+        "slope": {
+          "median_degrees": 19.446,
+          "median_percent": 35.307,
+          "percentiles_deg": {
+            "p10": 6.553,
+            "p50": 19.446,
+            "p90": 34.47,
+            "p99": 49.417
+          },
+          "share_over_45_deg_percent": 2.018
+        }
+      },
+      "window": {
+        "bounds_xmin_ymin_xmax_ymax": [
+          2253160.0,
+          2454130.0,
+          2257160.0,
+          2458130.0
+        ],
+        "cell_size_m": 10.0,
+        "centre_lat_lon": [
+          -37.36331,
+          142.23539
+        ],
+        "crs": "EPSG:3111",
+        "name": "C6",
+        "shape_rows_cols": [
+          400,
+          400
+        ],
+        "slope_shape_rows_cols": [
+          398,
+          398
+        ]
+      }
+    }
+  }
+}

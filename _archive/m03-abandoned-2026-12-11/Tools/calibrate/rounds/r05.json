@@ -1,0 +1,68 @@
+[
+ {
+  "name": "a",
+  "set": {
+   "timeStep": 500000,
+   "upliftRate": 0.00002,
+   "kBase": 0.00003,
+   "kCap": 3e-7,
+   "layerThickness": 1500,
+   "intensity": 0.2
+  }
+ },
+ {
+  "name": "b",
+  "set": {
+   "timeStep": 500000,
+   "upliftRate": 0.00002,
+   "kBase": 0.00003,
+   "kCap": 3e-7,
+   "layerThickness": 900,
+   "intensity": 0
+  }
+ },
+ {
+  "name": "c",
+  "set": {
+   "timeStep": 500000,
+   "upliftRate": 0.00003,
+   "kBase": 0.00003,
+   "kCap": 3e-7,
+   "layerThickness": 900,
+   "intensity": 0.2
+  }
+ },
+ {
+  "name": "d",
+  "set": {
+   "timeStep": 500000,
+   "upliftRate": 0.00002,
+   "kBase": 0.00003,
+   "kCap": 1e-7,
+   "layerThickness": 900,
+   "intensity": 0.2
+  }
+ },
+ {
+  "name": "e",
+  "set": {
+   "timeStep": 500000,
+   "upliftRate": 0.00002,
+   "kBase": 0.0001,
+   "kCap": 0.000001,
+   "layerThickness": 900,
+   "intensity": 0.2
+  }
+ },
+ {
+  "name": "f",
+  "set": {
+   "timeStep": 250000,
+   "upliftRate": 0.00002,
+   "kBase": 0.00003,
+   "kCap": 3e-7,
+   "layerThickness": 900,
+   "intensity": 0.2
+  }
+ }
+]

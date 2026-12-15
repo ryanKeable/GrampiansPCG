@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="846" viewBox="0 0 1400 846" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1400" height="846" fill="#ffffff"/>
+  <text x="20" y="40" font-size="24" font-weight="bold" fill="#222">The new harness: what is installed, and where (ticket 08)</text>
+
+  <!-- column headers -->
+  <text x="190" y="92" font-size="18" font-weight="bold" fill="#222">Global  ~/.claude/</text>
+  <text x="190" y="114" font-size="14" fill="#555">every project</text>
+  <text x="660" y="92" font-size="18" font-weight="bold" fill="#222">PGen repo  .claude/, tools/</text>
+  <text x="660" y="114" font-size="14" fill="#555">this project only</text>
+  <text x="1030" y="92" font-size="18" font-weight="bold" fill="#222">Deleted or moved</text>
+  <text x="1030" y="114" font-size="14" fill="#555">struck through = deleted</text>
+
+  <!-- ROW: Hooks y=130 h=110 -->
+  <rect x="20" y="130" width="150" height="110" rx="8" fill="#c0392b"/>
+  <text x="34" y="160" font-size="18" font-weight="bold" fill="#fff">Hooks</text>
+  <text x="34" y="184" font-size="14" fill="#fff">block or check</text>
+  <text x="34" y="204" font-size="14" fill="#fff">a tool call</text>
+  <rect x="190" y="130" width="450" height="110" rx="8" fill="#fbe9e7" stroke="#c0392b"/>
+  <text x="206" y="160" font-size="15" fill="#222">git guard (narrowed)</text>
+  <text x="206" y="186" font-size="15" fill="#222">prompt check (new task)</text>
+  <text x="206" y="212" font-size="15" fill="#222">“(Recommended)” block</text>
+  <text x="440" y="160" font-size="15" fill="#222">rule-gate</text>
+  <text x="440" y="186" font-size="15" fill="#222">push-ask</text>
+  <text x="440" y="212" font-size="15" fill="#222">verified-gate</text>
+  <rect x="660" y="130" width="350" height="110" rx="8" fill="#fbe9e7" stroke="#c0392b"/>
+  <text x="676" y="160" font-size="15" fill="#222">asset snapshot hook</text>
+  <text x="676" y="186" font-size="15" fill="#222">asset edit deny (settings rule)</text>
+  <rect x="1030" y="130" width="350" height="110" rx="8" fill="#f0f0f0" stroke="#999"/>
+  <text x="1046" y="160" font-size="15" fill="#777" text-decoration="line-through">10 global hooks</text>
+  <text x="1046" y="186" font-size="15" fill="#777" text-decoration="line-through">GitNexus</text>
+  <text x="1046" y="212" font-size="15" fill="#777">Unity hooks → Unity projects</text>
+
+  <!-- ROW: Skills y=250 h=130 -->
+  <rect x="20" y="250" width="150" height="130" rx="8" fill="#1f6fb2"/>
+  <text x="34" y="280" font-size="18" font-weight="bold" fill="#fff">Skills</text>
+  <text x="34" y="304" font-size="14" fill="#fff">steps Claude</text>
+  <text x="34" y="324" font-size="14" fill="#fff">follows when</text>
+  <text x="34" y="344" font-size="14" fill="#fff">triggered</text>
+  <rect x="190" y="250" width="450" height="130" rx="8" fill="#e6f0fa" stroke="#1f6fb2"/>
+  <text x="206" y="280" font-size="15" fill="#222">go-ahead</text>
+  <text x="206" y="306" font-size="15" fill="#222">claim-review</text>
+  <text x="206" y="332" font-size="15" fill="#222">brief-check</text>
+  <text x="206" y="358" font-size="15" fill="#222">rule-carrier</text>
+  <text x="440" y="280" font-size="15" fill="#222">close-check</text>
+  <text x="440" y="306" font-size="15" fill="#222">new-session (rewritten)</text>
+  <text x="440" y="332" font-size="15" fill="#222">new-project-kickoff</text>
+  <text x="440" y="358" font-size="15" fill="#222">reviewer agent</text>
+  <rect x="660" y="250" width="350" height="130" rx="8" fill="#e6f0fa" stroke="#1f6fb2"/>
+  <text x="676" y="280" font-size="15" fill="#222">claimed-pass (sheet for the author)</text>
+  <text x="676" y="306" font-size="15" fill="#222">go-ahead.md (project part)</text>
+  <text x="676" y="332" font-size="15" fill="#222">terrain-measures</text>
+  <text x="676" y="358" font-size="15" fill="#222">pgen-unreal (trial)</text>
+  <rect x="1030" y="250" width="350" height="130" rx="8" fill="#f0f0f0" stroke="#999"/>
+  <text x="1046" y="280" font-size="15" fill="#777" text-decoration="line-through">journal, gitnexus-*</text>
+  <text x="1046" y="306" font-size="15" fill="#777" text-decoration="line-through">milestone-build-loop</text>
+  <text x="1046" y="332" font-size="15" fill="#777" text-decoration="line-through">prototype-fast</text>
+  <text x="1046" y="358" font-size="15" fill="#777">Unity, Blender, graphify → their projects</text>
+
+  <!-- ROW: Scripts y=390 h=130 -->
+  <rect x="20" y="390" width="150" height="130" rx="8" fill="#2e7d32"/>
+  <text x="34" y="420" font-size="18" font-weight="bold" fill="#fff">Scripts</text>
+  <text x="34" y="444" font-size="14" fill="#fff">facts checked</text>
+  <text x="34" y="464" font-size="14" fill="#fff">by code</text>
+  <rect x="190" y="390" width="450" height="130" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
+  <text x="206" y="420" font-size="15" fill="#222">prompt-check script + replay.py</text>
+  <text x="206" y="446" font-size="15" fill="#222">rule-apply (only the author runs it)</text>
+  <text x="206" y="472" font-size="15" fill="#222">STATUS.md writer (projects with no board)</text>
+  <rect x="660" y="390" width="350" height="130" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
+  <text x="676" y="420" font-size="15" fill="#222">ticket.py: status, claim, goahead</text>
+  <text x="676" y="446" font-size="15" fill="#222">run + render scripts, brief.py ¹</text>
+  <text x="676" y="472" font-size="15" font-weight="bold" fill="#2e7d32">pre-commit: lints, types, dead code ²</text>
+  <text x="676" y="498" font-size="15" fill="#222">full check: Seeds, locality, lockfile ²</text>
+  <rect x="1030" y="390" width="350" height="130" rx="8" fill="#f0f0f0" stroke="#999"/>
+  <text x="1046" y="420" font-size="15" fill="#777">none deleted here</text>
+
+  <!-- ROW: Prose y=530 h=90 -->
+  <rect x="20" y="530" width="150" height="90" rx="8" fill="#b7791f"/>
+  <text x="34" y="560" font-size="18" font-weight="bold" fill="#fff">Prose</text>
+  <text x="34" y="584" font-size="14" fill="#fff">read every</text>
+  <text x="34" y="604" font-size="14" fill="#fff">session</text>
+  <rect x="190" y="530" width="450" height="90" rx="8" fill="#fdf3e1" stroke="#b7791f"/>
+  <text x="206" y="560" font-size="15" fill="#222">CLAUDE.md: 19 lines (was 37)</text>
+  <text x="206" y="586" font-size="15" fill="#222">Ponytail off by default (on for code builds)</text>
+  <rect x="660" y="530" width="350" height="90" rx="8" fill="#fdf3e1" stroke="#b7791f"/>
+  <text x="676" y="560" font-size="15" fill="#222">CLAUDE.md: 35 lines (was 51)</text>
+  <text x="676" y="586" font-size="15" fill="#222">memory: 1 note (was 18)</text>
+  <rect x="1030" y="530" width="350" height="90" rx="8" fill="#f0f0f0" stroke="#999"/>
+  <text x="1046" y="560" font-size="15" fill="#777" text-decoration="line-through">output style</text>
+  <text x="1046" y="586" font-size="15" fill="#777" text-decoration="line-through">17 memory notes, 10 rulings</text>
+
+  <!-- ROW: Board y=630 h=100 -->
+  <rect x="20" y="630" width="150" height="100" rx="8" fill="#6a3d9a"/>
+  <text x="34" y="660" font-size="18" font-weight="bold" fill="#fff">Board</text>
+  <text x="34" y="684" font-size="14" fill="#fff">status and</text>
+  <text x="34" y="704" font-size="14" fill="#fff">decisions</text>
+  <rect x="190" y="630" width="450" height="100" rx="8" fill="#f1eaf7" stroke="#6a3d9a"/>
+  <text x="206" y="660" font-size="15" fill="#777">none: boards live in each project</text>
+  <rect x="660" y="630" width="350" height="100" rx="8" fill="#f1eaf7" stroke="#6a3d9a"/>
+  <text x="676" y="660" font-size="15" fill="#222">Kanban cards</text>
+  <text x="676" y="686" font-size="15" fill="#222">map JSON (one per map)</text>
+  <text x="676" y="712" font-size="15" fill="#222">milestone-close card</text>
+  <rect x="1030" y="630" width="350" height="100" rx="8" fill="#f0f0f0" stroke="#999"/>
+  <text x="1046" y="660" font-size="15" fill="#777" text-decoration="line-through">handoff files</text>
+  <text x="1046" y="686" font-size="15" fill="#777">wayfinder tickets → Kanban cards</text>
+
+  <!-- footnotes -->
+  <text x="20" y="770" font-size="14" fill="#444">¹ brief.py feeds the global skills claim-review and brief-check, but 08 installs it with the PGen scripts; where it lives is not settled.</text>
+  <text x="20" y="796" font-size="14" fill="#444">² Each lint and check, and what it blocks: clean-harness-06-checks.svg (ticket 06's standard).</text>
+  <text x="20" y="822" font-size="14" fill="#444">Simplified: each name is one piece from 08-harness.md and 08-carriers.md §A2-A4; trials and counts are left out.</text>
+</svg>

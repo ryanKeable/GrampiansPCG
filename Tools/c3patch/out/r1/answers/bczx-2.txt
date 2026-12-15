@@ -1,0 +1,5 @@
+1: C - east of the ridge is a tidy tree of smooth, evenly spaced valleys; the other three show roads, survey seams or contour ripples
+2: D - same rough texture on every slope and evenly spaced parallel valleys
+3: C - cliff line is a smooth curve of evenly spaced dark knobs with a matching bench at its foot
+4: D - clean branching valleys with uniform smooth sides, unlike the wandering creeks, roads and ripples in the others
+5: C - evenly spaced side valleys feeding one straight creek; surfaces too smooth and tidy

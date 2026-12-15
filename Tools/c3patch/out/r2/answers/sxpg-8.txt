@@ -1,0 +1,5 @@
+1: B - straight beaded crease lines cut the slopes into angular patches, with evenly spaced comb-like gullies
+2: B - near-identical parallel valleys at even spacing, one uniform fine grain, no tracks
+3: B - cliff is one smooth black band with a one-pixel bright spike; crisp beaded creases east of it
+4: B - straight beaded seams cut across ridges and valleys and meet at sharp angles
+5: D - straight beaded seams cut across slopes; smooth ribbon valleys of even width

@@ -1,0 +1,5 @@
+[2026.12.14-04.30.47:296][ 11]Cmd: MAP LOAD FILE="Content/PatchCompare/L_PatchCompare.umap" TEMPLATE=0 SHOWPROGRESS=1 FEATURELEVEL=4
+[2026.12.14-04.30.52:811][ 22]LogMegaMeshEditor: MegaMeshBuild DDC Put 4efcdd00a7b6b450db12ca68865ed32aaedcfcc5
+[2026.12.14-04.30.52:849][ 22]LogMegaMeshEditor: MegaMeshBuild DDC Put c3ca372d90b5f870c5c8a4fbda8ec12f4ec4e670
+[2026.12.14-04.30.54:706][ 28]LogMegaMeshEditor: MegaMeshBuild DDC Put b8f5e2ed847f87c8cd50ee7c67daeb31d774b764
+[2026.12.14-04.30.55:211][ 29]LogMegaMeshEditor: MegaMeshBuild DDC Put e26e657b1502085f455e8c76dba6d960739845cf

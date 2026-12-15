@@ -1,0 +1,5 @@
+1: B - smooth rubbery slopes with a crisp one-cell channel tree; no roads, plough marks or survey seams like A, C and D
+2: B - evenly spaced, near-identical parallel ridges under one uniform grain, as if stamped
+3: B - scarp is a smooth spline-like arc with a raised lip, and the E-W ridges carry straight across the cliff step
+4: B - straight dotted channel lines cut across slopes and box in smooth facets; the others show roads, creeks and field streaks
+5: D - smooth facets bounded by straight dotted lines; the others show roads, survey seams and plough streaks

@@ -1,0 +1,153 @@
+diff --git a/Tools/relief/ARCHITECTURE.md b/Tools/relief/ARCHITECTURE.md
+index 2a5aff0..a0881b9 100644
+--- a/Tools/relief/ARCHITECTURE.md
++++ b/Tools/relief/ARCHITECTURE.md
+@@ -38,6 +38,7 @@ Seed + GrampiansRecipe dials
+ Contract rules:
+ - `GrampiansRecipe` lives only in `macro.py`. Round-3 code was deleted (2026-11-28 audit fix 6; git history keeps it).
+ - Each layer uses its own Seed stream number. No two layers share one. Streams in use: macro 1–3, 6–10, 13, 14; quilt 11, 12 (frozen). **macro's west gullies move from `(seed, 11)` to `(seed, 15)`** (author 2026-11-24), so `quilt.py` stays untouched. This is a Phase 1 fix because it is a correctness bug. It changes the gully pattern, so the west slope is judged again by picture.
++- **The quilt picks its detail from the skeleton without the W1 shoulder** (`west_top_width_m` = 0), and `generator.hybrid_parts` adds that detail (`quilt(pick) - pick`) to the full skeleton (W1, 2026-11-28; author may overrule). Why: the quilt scales and picks detail by macro slope, so a west-top change re-picked detail across the whole Patch and moved the crest and east face (W1 tries 3–4). `quilt.py` is unchanged. Cost: one extra macro build at 10 m. No new randomness: the same Seed streams as before.
+ - The macro and quilt split at the same sigma (120 m). Changing it in one place means changing it in both.
+ 
+ ### 2.1 Named sub-250 m forms in macro (approved 2026-11-24)
+@@ -51,6 +52,7 @@ Round 4 added these deterministic forms to `macro.py` at your request. They sit
+ | Thalweg trough and creek | 80 m wide, creek 4–7 m deep | `_post` |
+ | Apron bed steps | 45 m spacing, 6 m | `_post` |
+ | West gullies, SE spurs | 550 m / 500 m spacing, cut sharp | `_post` |
++| West crest shoulder (W1, approved 2026-11-28) | `west_top_deg` 25° for `west_top_width_m` 200 m below the main crest, then the dip slope | `macro_parts` |
+ 
+ Rule (approved): **macro may hold these named deterministic forms, with zero random noise under 250 m.** A new sub-250 m form needs author sign-off and a line in this table.
+ 
+diff --git a/Tools/relief/generator.py b/Tools/relief/generator.py
+index 92acbb3..c8892b6 100644
+--- a/Tools/relief/generator.py
++++ b/Tools/relief/generator.py
+@@ -301,7 +301,10 @@ def hybrid_parts(r):
+     Returns (z, parts): parts is macro_parts' dict (dx, thal, valley_floor) zoomed linearly to z's grid, for macro.valley. Patch only, row 0 = south."""
+     from relief import macro, quilt
+     z10, p10 = macro.macro_parts(replace(r, cell_m=quilt.CELL_M))
+-    z10 = quilt.quilt(z10, r.seed, r.strike_bearing_deg)
++    # W1 (ARCHITECTURE §2): the quilt picks its detail from the skeleton without the west crest shoulder, then the detail goes on the full
++    # skeleton. Picking from the shouldered skeleton re-picked detail across the Patch and moved the crest and east face (W1 tries 3-4).
++    pick = macro.macro(replace(r, cell_m=quilt.CELL_M, west_top_width_m=0.0)) if r.west_top_width_m > 0 else z10
++    z10 = z10 + (quilt.quilt(pick, r.seed, r.strike_bearing_deg) - pick)
+     f = nodes(r) / z10.shape[0]
+     z = ndimage.zoom(z10, f, order=3, mode="nearest")   # output nodes(r); corners map to corners
+     parts = {k: ndimage.zoom(v, f, order=1, mode="nearest") for k, v in p10.items()}
+diff --git a/Tools/relief/macro.py b/Tools/relief/macro.py
+index 5af0e32..2bec568 100644
+--- a/Tools/relief/macro.py
++++ b/Tools/relief/macro.py
+@@ -87,6 +87,12 @@ class GrampiansRecipe:
+     #   trough and creek cut, so the offset sits below -10 m]
+     west_ease_m: float = 1100.0          # west lowland: width west of the main crest over which the floor reaches the west base level
+     #   [fitted to C3: base reached 1.30 / 1.10 / 0.96 km west of the crest, N / M / S]
++    # West crest shoulder (W1, author approved as a §2.1 form 2026-11-28): the main dip slope's top is this steep for this width, then
++    #   the rest of the fall eases to the west base; total fall unchanged. 0 width = the old power curve.
++    west_top_deg: float = 23.0           # [C3 0-200 m west of the crest: 23-27 deg north and middle, 19-21 south; try 6: 23 keeps the north top in band]
++    west_top_width_m: float = 260.0      # [C3: the slope breaks about 200 m west of the crest; try 6: 260 so the middle drop at 300 m reaches C3 -10 %]
++    west_top_round_m: float = 30.0       # rounded crest over the first 30 m (try 5, full pick-old pipeline, row top in a2_final's crest frame
++    #   N/M/S: 20 -> +3.3/-4.8/-5.8, 30 -> +4.4/-0.9/-3.9, 40 -> +5.7/0/-2.9, 60 -> +7.4/-0.2/-1.8 m; 30 is the one within 5 m everywhere)
+     # Outliers and east upland
+     outlier_remnant_strength: float = 0.45   # western low remnants' strength, and the height of the 1-2 east outlier cuestas
+     se_ridge_relief_m: float = 65.0          # SE upland NW-trending spur relief, crest to gully (author: 50-80 m)
+@@ -414,6 +420,21 @@ def macro_parts(r):
+     dw = np.where(west, np.maximum(S["floor"] - (S["thal"] + r.west_base_offset_m), 0), 0.0)
+     t = np.clip((w + np.maximum(k, 0) * r.ridge_spacing_m) / r.west_ease_m, 0, 1)   # metres west of the main crest / ease width
+     full = full - dw * (1 - (1 - t) ** r.dip_slope_power)
++    # W1 west crest shoulder (§2.1): on the main cuesta the dip and the lowland drop are one fall, (rel ak + dw) (1 - t)^p over the dip
++    # width; reshape it to a straight top at west_top_deg for west_top_width_m, then the rest at (1 - u)^p, as _scarp's riser then talus.
++    main = (k == 0) & (r.west_top_width_m > 0)   # width 0 = the old macro bit for bit: the quilt is chaotic in its input (try 5: 0.5 m -> 50 m)
++    fall =np.maximum(rel * ak + dw, 1.0)
++    td = np.clip(w / wd, 0, 1)
++    ts = np.clip(r.west_top_width_m * ga / wd, 0, 0.5)                       # shoulder width as a share of the dip width (strata metres)
++    a = np.minimum(np.tan(np.radians(r.west_top_deg)) * r.west_top_width_m / fall, 0.6) * (ts > 0)   # the top's share of the fall
++    uu = np.clip((td - ts) / np.maximum(1 - ts, 1e-9), 0, 1)
++    # try 4 (review): a rounded crest over west_top_round_m (slope 0 on the crest, tangent to the top), the top line steepened so the drop
++    # at west_top_width_m is unchanged; try 3's straight top from the crest lowered the south crest by 27 m.
++    s0 = np.minimum(r.west_top_round_m * ga / wd, 0.9 * ts)
++    m = a / np.maximum(ts - s0 / 2, 1e-9)
++    top = np.where(td < s0, 1 - m * td ** 2 / np.maximum(2 * s0, 1e-9), 1 - m * (td - s0 / 2))
++    shape = np.where(td < ts, top, (1 - a) * (1 - uu) ** r.dip_slope_power)
++    full = np.where(main, S["floor"] - dw + np.maximum(fall * shape, rel * scarp), full)   # both on the lowered floor (try 1 lifted the base)
+     # gullies stay capped by height above the old floor: capping by the lowered floor cut ~35 m pockets in the SW (L1 review finding 2)
+     # round 4: V-notch gorges at the lobe saddles between broad bastions, side walls GORGE_WALL_DEG. Full upper-cliff depth at the lip,
+     # 0 at cliff_bay_depth_m back into the plateau and 0 at the foot of the upper riser.
+@@ -423,6 +444,8 @@ def macro_parts(r):
+     #   closed hollow at each gorge mouth (reviewer round 4: twin walls on Seed 202)
+     gorge = np.maximum(GORGE_DEPTH_SHARE * rel * S["lobe"] * np.maximum(back, front) - db * np.tan(np.radians(GORGE_WALL_DEG)), 0)
+     full = full - gorge
++    # W1 try 6: the shoulder is out of the crisp band again. Try 3 put it in to stop the crest shaving, which was the quilt re-pick; with
++    # pick-old the crisp shoulder only added rock (audit 6a 3.79 -> 4.73, band <= 4.23)
+     cliff = (((u > 0) & (u < 1) & (scarp >= dip) & (ak1 > 0.5)) | (gorge > 1) | S["face"])   # the main scarp, gorges, outlier cuestas
+     pad = ndimage.distance_transform_edt(~cliff) * r.cell_m
+     wc = ndimage.gaussian_filter(np.clip(1 - (pad - CLIFF_PAD_M) / CLIFF_FADE_M, 0, 1), CLIFF_FADE_M / r.cell_m, mode="nearest")
+diff --git a/Tools/relief/tests/test_west_top.py b/Tools/relief/tests/test_west_top.py
+new file mode 100644
+index 0000000..b8eab05
+--- /dev/null
++++ b/Tools/relief/tests/test_west_top.py
+@@ -0,0 +1,63 @@
++"""Guard for W1, the west crest shoulder (2026-11-28): the shoulder steepens the main dip slope's top and leaves the crest, the lip and the
++east face alone (try 4 review: the crest and the lip moved in try 3 and this test did not see it)."""
++import hashlib
++import platform
++from dataclasses import replace
++
++import numpy as np
++import pytest
++
++from relief import generator, macro, measures
++
++
++R20 = macro.GrampiansRecipe(seed=42, cell_m=20.0)
++A2_FINAL_PNG = "caf793c80589695e29499561c4a64939836199b16375a355afd316c1171ded49"   # a2_final Seed 42: the export with W1 off, kept after re-pins
++
++
++def _west_drop(z, cells):
++    """Median drop (m) `cells` west of the tracked crest, middle third; z is row 0 = south, so flip to the measures frame."""
++    zn = np.flipud(z)
++    rows, cols = measures.crest(zn)
++    n = zn.shape[0]
++    k = (rows >= n // 3) & (rows < 2 * n // 3) & (cols >= cells)
++    return float(np.median(zn[rows[k], cols[k]] - zn[rows[k], cols[k] - cells]))
++
++
++def _crest_and_lip(on, off):
++    """Per third, in the frame of the old crest: median change of the row top (+-10 cells) and the largest lowering 1-5 cells east."""
++    a, b = np.flipud(on), np.flipud(off)
++    rows, cols = measures.crest(b)
++    n = b.shape[0]
++    out = []
++    for t in range(3):
++        k = (rows >= t * n // 3) & (rows < (t + 1) * n // 3) & (cols >= 10) & (cols < b.shape[1] - 10)
++        r, c = rows[k], cols[k]
++        crest = np.median([a[i, j - 10:j + 11].max() - b[i, j - 10:j + 11].max() for i, j in zip(r, c)])
++        lip = np.median([(a[i, j + 1:j + 6] - b[i, j + 1:j + 6]).min() for i, j in zip(r, c)])
++        out.append((float(crest), float(lip)))
++    return out
++
++
++@pytest.mark.fast
++def test_shoulder_steepens_the_west_top_only():
++    off, on = macro.macro(replace(R20, west_top_width_m=0.0)), macro.macro(R20)
++    assert _west_drop(on, 10) > _west_drop(off, 10) + 15        # 200 m west: the top is steeper with the shoulder
++    for crest, lip in _crest_and_lip(on, off):                    # criterion 5 on the macro: crest within 5 m, lip within 3 m
++        assert abs(crest) <= 5 and lip > -3, (crest, lip)
++    m = macro._margin(R20)
++    east = (macro._structure(R20)["er"] > 0)[m:-m, m:-m]          # east of the main scarp toe: the shoulder must not reach it
++    assert np.abs(on[east] - off[east]).max() < 0.5
++
++
++# shortcut: pinned to this machine's platform and numpy, like test_decouple; same Seed on other machines is unverified (CLAUDE.md)
++@pytest.mark.skipif(platform.system() != "Windows" or np.__version__ != "2.5.5", reason="hash pinned on the author's machine only")
++def test_pick_old_quilt_keeps_tier_1(tmp_path):
++    """Try 5 (pick-old): with the shoulder off the export is a2_final byte for byte, so the quilt's pick macro is the old macro exactly
++    (a 0.5 m difference re-picked detail by up to 50 m); with it on, ground east of the scarp toe moves only by rills and breaching."""
++    r = macro.GrampiansRecipe()
++    off = generator.hybrid(replace(r, west_top_width_m=0.0))
++    generator.export(r, off, tmp_path)
++    assert hashlib.sha256((tmp_path / "heightfield_16bit.png").read_bytes()).hexdigest() == A2_FINAL_PNG
++    m = macro._margin(r)
++    east = (macro._structure(r)["er"] > 0)[m:-m, m:-m]
++    assert np.abs(generator.hybrid(r)[east] - off[east]).max() < 2.0   # try 5: 1.25 m at 4 m (rills, breaching); 0.6 m at 20 m

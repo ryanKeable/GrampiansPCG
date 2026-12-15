@@ -1,0 +1,57 @@
+{
+ "C3": {
+  "rows": 193,
+  "apron_share_of_relief_p10_50_90": [
+   0.41,
+   0.52,
+   0.72
+  ],
+  "apron_slope_deg_p10_50_90": [
+   9.0,
+   10.5,
+   15.2
+  ],
+  "rho_cliff_slope": -0.55,
+  "slope_deg_fit": [
+   14.3,
+   -0.0173
+  ],
+  "slope_resid_std_deg": 2.1
+ },
+ "not_C3_tracker_unverified": {
+  "rows": 555,
+  "apron_share_of_relief_p10_50_90": [
+   0.32,
+   0.5,
+   0.77
+  ],
+  "apron_slope_deg_p10_50_90": [
+   4.0,
+   11.2,
+   15.5
+  ],
+  "rho_cliff_slope": -0.35,
+  "slope_deg_fit": [
+   11.6,
+   -0.0074
+  ],
+  "slope_resid_std_deg": 5.7
+ },
+ "C3_thirds_model_check": {
+  "S": {
+   "measured_apron_w": 440,
+   "share_slope_model_w": 479,
+   "cliff_only_fit_w": 718
+  },
+  "mid": {
+   "measured_apron_w": 1020,
+   "share_slope_model_w": 652,
+   "cliff_only_fit_w": 832
+  },
+  "N": {
+   "measured_apron_w": 1160,
+   "share_slope_model_w": 1152,
+   "cliff_only_fit_w": 988
+  }
+ }
+}

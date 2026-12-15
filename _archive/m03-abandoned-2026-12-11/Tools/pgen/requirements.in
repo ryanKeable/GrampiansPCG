@@ -1,0 +1,4 @@
+# The generator's own dependencies (S17). Compile:
+#   uv pip compile requirements.in --generate-hashes --python-version 3.14 -o requirements.lock
+# numpy 2.4.1 made the crest test's heights; numpy does not promise the same random streams across versions.
+numpy==2.4.1

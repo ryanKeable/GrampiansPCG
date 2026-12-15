@@ -1,0 +1,5 @@
+1: B - smooth east plain with even ripple rings; no roads, dams or survey seams
+2: C - smooth plain with clean carved channels and egg-shaped knobs; no survey seam or ground grain
+3: D - scarp is a broad soft smear with streaky texture, no crisp cliff line
+4: B - low-contrast surface of regular ripple rings; no creeks, tracks or dams
+5: D - smooth ripple rings and no fine detail: no channels, tracks or seams

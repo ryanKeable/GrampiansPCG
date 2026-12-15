@@ -1,0 +1,69 @@
+[
+ {
+  "name": "a",
+  "set": {
+   "timeStep": 500000,
+   "upliftRate": 0.00003,
+   "kBase": 0.000015,
+   "kCap": 1.5e-7,
+   "layerThickness": 900,
+   "intensity": 0.2
+  }
+ },
+ {
+  "name": "b",
+  "set": {
+   "timeStep": 500000,
+   "upliftRate": 0.00003,
+   "kBase": 0.00001,
+   "kCap": 1e-7,
+   "layerThickness": 900,
+   "intensity": 0.2
+  }
+ },
+ {
+  "name": "c",
+  "set": {
+   "timeStep": 500000,
+   "upliftRate": 0.00004,
+   "kBase": 0.00003,
+   "kCap": 3e-7,
+   "layerThickness": 900,
+   "intensity": 0.2
+  }
+ },
+ {
+  "name": "d",
+  "set": {
+   "timeStep": 500000,
+   "upliftRate": 0.00003,
+   "kBase": 0.00003,
+   "kCap": 3e-7,
+   "layerThickness": 900,
+   "intensity": 0.3
+  }
+ },
+ {
+  "name": "e",
+  "set": {
+   "timeStep": 500000,
+   "upliftRate": 0.00003,
+   "kBase": 0.000015,
+   "kCap": 5e-8,
+   "layerThickness": 900,
+   "intensity": 0.2
+  }
+ },
+ {
+  "name": "f",
+  "set": {
+   "timeStep": 500000,
+   "upliftRate": 0.00003,
+   "kBase": 0.00003,
+   "kCap": 3e-7,
+   "layerThickness": 900,
+   "intensity": 0.2,
+   "noiseAmplitude": 150
+  }
+ }
+]

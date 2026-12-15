@@ -1,0 +1,5 @@
+1: C - smooth melted slopes with beaded stair-step channel lines, evenly spaced ridges and fine hatched noise; no roads, field edges or data seams like A, B, D
+2: C - evenly spaced parallel ridges with uniform fine hatched noise and a clean-cut scarp notch
+3: B - uniform cliff band with a parallel ledge, beaded channels, a row of dark dots and a lone white pixel at the scarp
+4: A - smooth rounded spurs cut by beaded one-cell channel lines; the others have winding creeks, roads and field edges
+5: A - smooth branching valleys with beaded stair-step channel lines; the others show roads, seams and contour ripples

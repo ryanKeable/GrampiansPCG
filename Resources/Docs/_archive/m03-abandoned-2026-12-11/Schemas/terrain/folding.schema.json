@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Folding",
+  "description": "Gentle wave bent into the rock layers along strike. Default off. Facts: terrain-rules S2 (Wartook Syncline example [T], no numbers).",
+  "type": "object",
+  "properties": {
+    "foldAmplitude": {
+      "description": "Height of the wave bent into the layer surfaces. 0 means no folding.",
+      "x-group": "folding",
+      "x-units": "metres",
+      "x-unmeasured": true,
+      "x-default-note": "No researched value. Default off.",
+      "default": {
+        "mode": "pinned",
+        "value": 0
+      },
+      "x-source": [
+        "T"
+      ],
+      "x-read-by": [
+        "S2"
+      ],
+      "x-drives": [
+        "layer surface wave",
+        "dip"
+      ],
+      "x-unset": "default-off",
+      "x-modes": [
+        "pinned",
+        "range",
+        "unset"
+      ],
+      "allOf": [
+        {
+          "$ref": "common.defs.schema.json#/$defs/setting"
+        },
+        {
+          "properties": {
+            "value": {
+              "minimum": 0
+            },
+            "min": {
+              "minimum": 0
+            },
+            "max": {
+              "minimum": 0
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "foldWavelength": {
+      "description": "Distance from one crest of the layer wave to the next, measured along strike. Only meaningful when amplitude is above 0.",
+      "x-group": "folding",
+      "x-units": "metres",
+      "x-unmeasured": true,
+      "x-default-note": "No researched value.",
+      "x-source": [
+        "T"
+      ],
+      "x-read-by": [
+        "S2"
+      ],
+      "x-drives": [
+        "layer surface wave"
+      ],
+      "x-unset": "blocked-until-range",
+      "x-modes": [
+        "pinned",
+        "range",
+        "unset"
+      ],
+      "allOf": [
+        {
+          "$ref": "common.defs.schema.json#/$defs/setting"
+        },
+        {
+          "properties": {
+            "value": {
+              "exclusiveMinimum": 0
+            },
+            "min": {
+              "exclusiveMinimum": 0
+            },
+            "max": {
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  },
+  "additionalProperties": false
+}

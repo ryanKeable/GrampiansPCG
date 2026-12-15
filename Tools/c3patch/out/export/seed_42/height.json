@@ -1,0 +1,12 @@
+{
+  "name": "42",
+  "source": "c3patch.generate(42)",
+  "samples": 400,
+  "cell_m": 10.0,
+  "size_m": 4000.0,
+  "low_m": 332.32763632434984,
+  "high_m": 908.7731400289553,
+  "step_cm": 0.8795994563280772,
+  "rows": "row 0 north, column 0 west",
+  "code": "c3f0a49f80ba"
+}

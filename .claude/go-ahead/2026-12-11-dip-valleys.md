@@ -1,0 +1,15 @@
+# Layer 3, item 1: the dip-slope valleys
+
+1. **Your words:** "2" (move on to layer 3); "I want to keep moving the code forward". The objective: "Dip-slope valleys that are irregularly spaced, splayed and of varied length, heading below the crest's peaks (crest-peaks ruling)". C3 reading 9, wrong on the old Seed 42: "narrow grooves at an even spacing; C3's are broad, uneven hollows".
+2. **Method:** the usual way is a set of placed valley shapes, each cut along its own path (explainer `Resources/Docs/Explainers/m03-terrain-approaches.md`). That's what this is, and what `COMPOSITION.md` already gives layer 3. Each valley is one soft hollow, broad and with a rounded cross-section. Its head sits at a saddle of the crest line. It runs west, about square to the crest, with its own drawn turn off square (splay), one slow snake, a length and a depth, and fades out westward. Heads closer than 250 m are thinned out (04's check c: C3's gaps are 220-1520 m, uneven, never rhythmic). New file `Tools/pgen/dips.py`, stream `dip.place`. It reads the crest line for positions only and never reads a height.
+3. **Hypothesis:** soft, single, placed hollows at the saddles give C3's broad, uneven dip-slope valleys without grooves or a rhythm. Shown wrong if the sheet shows grooves, an even comb, or closed pits.
+4. **Tries:** at most 3. New checks: (1) the sheet; (2) a pit check: no closed hollow deeper than 1 m; (3) the spacing of the cut valleys 600 m west of the crest, measured with 04's check c (CV above 0.25, like C3's 0.28-0.51).
+5. **Who judges:** you, on the whole-Patch sheet. Try this: open `.scratch/dip-valleys/out/dips_plain.png` and look west of the crest. Are there broad, uneven hollows like C3's, with no grooves?
+6. **level:** Engineer (works on branch crest-line, commits by path, no push).
+7. **Out of scope:** the crest, the valley line, the sweep (the steep south-edge apron stays logged); the knob ridge and spur tips (later layer 3 items); texture and finish; Unreal. Depth is drawn per valley, not scaled from crest height: the composition rule lets a placed shape read lines for position only. "The deepest valleys sit below the highest crest" is listed, not built.
+8. **Looks open?** No. C3 reading 9 sets the look.
+9. **Reviews:** one `claim-review` with the taste screen before you see the sheet. It checks the depth and width fitted to C3 against the DEM, because that is the one new reading.
+10. **Code build:** one builder (this session). It owns `Tools/pgen/dips.py`, `streams.py`, `__init__.py`, `test_items.py`, `COMPOSITION.md` and `.scratch/dip-valleys/`. Ponytail: on. Locality test: `dip.place` moves only the dips term.
+
+**m03 lessons:** 6 and 40 (soft, single, Seed-placed shapes passed; periodic shapes failed): followed. 19 (analytic V cuts gave ribs and grooves): this differs with a broad, rounded cross-section, one per saddle, not a field. 21 (gully fade made closed basins): the pit check covers it.
+**Criteria and checks:** broad and uneven: the sheet (author). Not rhythmic: spacing CV (check 3). No pits: the pit check. Heads at saddles: no check (by construction).

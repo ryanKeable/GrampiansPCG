@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Uplift",
+  "description": "Loop rule L4: the land rises evenly and the layers rise with it. Both numbers are unverified placeholders.",
+  "type": "object",
+  "properties": {
+    "upliftRate": {
+      "description": "How fast the land rises, the same everywhere apart from the noise dial.",
+      "x-group": "uplift",
+      "x-units": "metres per year",
+      "default": {
+        "mode": "pinned",
+        "value": 0.00002
+      },
+      "x-source": [
+        "Ward2019",
+        "R1",
+        "S3"
+      ],
+      "x-read-by": [
+        "L4"
+      ],
+      "x-drives": [
+        "uplift amount"
+      ],
+      "x-unset": "researched-range",
+      "x-unverified": true,
+      "x-default-note": "Placeholder about 2e-5 from the own arithmetic in terrain-rules on [R1][S3]; Ward 2019 gives 1e-5 to 1e-4 as the range. Both unverified.",
+      "x-modes": [
+        "pinned",
+        "range",
+        "unset"
+      ],
+      "allOf": [
+        {
+          "$ref": "common.defs.schema.json#/$defs/setting"
+        },
+        {
+          "properties": {
+            "value": {
+              "exclusiveMinimum": 0
+            },
+            "min": {
+              "exclusiveMinimum": 0
+            },
+            "max": {
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "alongRidgeNoise": {
+      "description": "Strength of random uplift variation along the ridge direction, as a fraction of the uplift rate. 0 means perfectly even uplift.",
+      "x-group": "uplift",
+      "x-units": "fraction of uplift rate, 0 or more",
+      "default": {
+        "mode": "pinned",
+        "value": 0
+      },
+      "x-source": [
+        "terrain-rules"
+      ],
+      "x-read-by": [
+        "L4"
+      ],
+      "x-drives": [
+        "uplift amount"
+      ],
+      "x-unset": "default-off",
+      "x-default-note": "Default 0 (author decision 2026-11-18). Units are my reading of 'intensity'; confirm.",
+      "x-modes": [
+        "pinned",
+        "range",
+        "unset"
+      ],
+      "allOf": [
+        {
+          "$ref": "common.defs.schema.json#/$defs/setting"
+        },
+        {
+          "properties": {
+            "value": {
+              "minimum": 0
+            },
+            "min": {
+              "minimum": 0
+            },
+            "max": {
+              "minimum": 0
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  },
+  "additionalProperties": false
+}

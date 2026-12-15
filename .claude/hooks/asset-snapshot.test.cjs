@@ -1,0 +1,24 @@
+const { spawnSync } = require('child_process'), path = require('path'), fs = require('fs'), assert = require('assert');
+const proj = 'C:/Users/minion/AppData/Local/Temp/claude/1276eb9ca2902a20/6a156b0c-bcf8-4121-866a-5052b05a7c72/scratchpad/snapshot-test-proj';
+fs.rmSync(proj, { recursive: true, force: true });
+fs.mkdirSync(path.join(proj, 'Content'), { recursive: true });
+const asset = path.join(proj, 'Content', 'test.uasset');
+fs.writeFileSync(asset, 'ORIGINAL');
+const run = input => spawnSync('node', [path.join(__dirname, 'asset-snapshot.cjs')], { input: typeof input === 'string' ? input : JSON.stringify(input), encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: proj } });
+const snaps = () => { const d = path.join(proj, 'Backup', 'snapshots'); return fs.existsSync(d) ? fs.readdirSync(d) : []; };
+const call = (tool, args) => ({ tool_name: 'mcp__unreal__call_tool', tool_input: { toolset: 'PCGToolset.PCGToolset', tool_name: tool, arguments: args } });
+
+let r = run(call('GetGraphStructure', { graph: '/Game/test' }));
+assert(r.status === 0 && r.stdout === '' && snaps().length === 0, 'read-only call makes no snapshot');
+r = run(call('RemoveNode', { graph: '/Game/test' }));
+assert(r.status === 0 && r.stdout === '' && snaps().length === 1, 'write call snapshots, no output');
+assert(fs.readFileSync(path.join(proj, 'Backup/snapshots', snaps()[0], 'Content/test.uasset'), 'utf8') === 'ORIGINAL', 'snapshot content');
+fs.writeFileSync(asset, 'BROKEN');
+r = spawnSync('node', [path.join(__dirname, 'asset-snapshot-restore.cjs'), 'latest', proj], { encoding: 'utf8' });
+assert(r.status === 0 && fs.readFileSync(asset, 'utf8') === 'ORIGINAL', 'restore recovers file');
+fs.writeFileSync(asset, 'NEWER');
+run(call('Frobnicate', {}));
+assert(snaps().length === 2, 'unknown verb snapshots (changed-since fallback)');
+assert(run('garbage{').status === 0, 'bad stdin fails open');
+assert(run({ tool_name: 'Bash', tool_input: { command: 'ls' } }).status === 0 && snaps().length === 2, 'other tools ignored');
+console.log('asset-snapshot tests passed');

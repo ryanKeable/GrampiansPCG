@@ -1,0 +1,5 @@
+1: A - only tile without a straight survey seam; plain is an even ripple texture with few creeks
+2: C - even fine stipple on every slope; soft valleys with no crisp creek lines
+3: D - scarp is a broad, evenly fuzzy ramp with no cliff bands or crisp gullies
+4: B - clay-smooth slopes with no fine texture, cut by evenly spaced crisp channels
+5: A - clay-smooth slopes with no fine texture, cut by evenly spaced crisp channels

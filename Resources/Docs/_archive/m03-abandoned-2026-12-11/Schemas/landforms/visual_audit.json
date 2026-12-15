@@ -1,0 +1,727 @@
+{
+ "version": 2,
+ "note": "Every band is C3's measured value with a tolerance (author tolerance where given, else +-25 %), widened to 1.25 x the largest distance from C3 of a held-out real window (C2, C4, C5, C6) that has the feature; one-sided bands widen only by windows on their failing side (orchestrator rule; author rulings 2026-11-24: 'Be guided by c3 - don't hard code values', 'Picture for lobes'). Orchestrator 2026-11-24: check 4 judged at equal distances (0-250 m each side), the 150-900 m west ratio kept as 4b info_only; then (stall rule, two definitions failed) 4 and 4b both info_only, the west slope judged by the author's picture with the lobes; 7a lower bound >= 1 when C3 has an outlier; east hills count only as closed summits whose prominence footprint does not touch the window edge. Reviewer fixes (orchestrator 2026-11-24): 1b is re-steepening (largest rise of the slope curve after the lip, 0-400 m from the crest, check 1's span: beyond ~380 m it measures the apron re-steepening toward the east valley, info only; band set by the C5 widening since C3 is ~0), band C3 + 25 % upper side; every two-sided band widens only on the side a real window falls on; 5b is the signed sagitta of a quadratic crest fit (east bulge negative); a held window that has the scarp but where a feature is not found (C5 has no east valley closed summit: 7a/7b NaN) is recorded 'fails: not found', the same as a Seed (NaN fails), not not-applicable; 7a/7b bands rest on C3 alone (no other real window has a closed east-valley summit); Seeds get a sigma 1.25-cell (5 m) Gaussian prefilter before the 4 -> 10 m resample; unsound judged checks fail the tests. A held window has the features only if its median scarp profile reaches 30 deg (gate.CLIFF_DEG); only C5 does. Checks 2-3 (lobes) and the apron widths are info_only: reported, not judged; their failed_by lists are for information. Fields: 20 m north-up (Seeds 5x5 block mean of 4 m, C-windows 2x2 of 10 m); check 6 at 10 m (Seeds resampled 4 -> 10 m linearly, C3 native) with the same masks_fn. Checks 1-4 in gate.strike_frame (2.8 km crop) mirrored so the steeper side faces east; checks 5 and 7 on the whole 4 km compass frame.",
+ "c3_profile": [
+  0.4426,
+  15.2348,
+  25.2517,
+  28.6542,
+  28.8178,
+  29.2025,
+  30.1823,
+  31.453,
+  30.1192,
+  28.7928,
+  27.5005,
+  26.0559,
+  25.6249,
+  24.2541,
+  22.9171,
+  19.5193,
+  17.3177,
+  15.138,
+  13.8554,
+  13.4854,
+  12.9992
+ ],
+ "hill_prom_min_m": 26.6605,
+ "bench_cells": 20,
+ "held_profiles": {
+  "C2": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "C4": [
+   0.19,
+   8.924,
+   14.6615,
+   18.7648,
+   20.4345,
+   20.8255,
+   20.981,
+   21.1851,
+   21.5267,
+   20.7379,
+   17.6573,
+   14.6139,
+   14.1482,
+   14.2097,
+   14.6316,
+   15.3438,
+   13.2966,
+   9.3058,
+   7.0833,
+   6.557,
+   5.1938
+  ],
+  "C5": [
+   0.0703,
+   17.5683,
+   31.7554,
+   37.5182,
+   41.5235,
+   42.3394,
+   37.6329,
+   32.2286,
+   28.7847,
+   26.8826,
+   27.2501,
+   27.2665,
+   27.7315,
+   26.9193,
+   26.1341,
+   25.6456,
+   25.1661,
+   23.9869,
+   23.3537,
+   22.5811,
+   21.9142
+  ],
+  "C6": [
+   -0.0314,
+   13.1436,
+   19.6627,
+   19.0303,
+   14.7619,
+   10.8999,
+   10.2698,
+   10.093,
+   9.4698,
+   8.125,
+   7.0022,
+   9.1484,
+   10.7483,
+   10.2693,
+   7.1946,
+   6.0983,
+   4.997,
+   4.4409,
+   3.4572,
+   -0.066,
+   -1.5165
+  ]
+ },
+ "real_scarp": {
+  "C2": false,
+  "C3": true,
+  "C4": false,
+  "C5": true,
+  "C6": false
+ },
+ "real_flip_to_face_east": {
+  "C2": null,
+  "C3": false,
+  "C4": false,
+  "C5": false,
+  "C6": true
+ },
+ "asymmetry_unblurred_info": {
+  "C2": null,
+  "C3": 0.8704,
+  "C4": 0.9325,
+  "C5": 0.9002,
+  "C6": 0.8796
+ },
+ "c3_east_hill_prom_m": [
+  53.3211,
+  13.3008
+ ],
+ "checks": {
+  "1_scarp_profile_mae_deg": {
+   "definition": "strike frame, steep side east; median over crest lines of across-strike slope (deg) at 0..400 m east of the main crest (21 points); value = mean abs error vs C3's curve",
+   "c3": 0.0,
+   "real": {
+    "C2": "not-applicable",
+    "C4": "not-applicable",
+    "C5": 5.4843,
+    "C6": "not-applicable"
+   },
+   "held_out_mean": 5.4843,
+   "band": [
+    null,
+    6.8553
+   ],
+   "rule_source": "1.25 x largest real distance",
+   "tolerance": "author: MAE <= 4 deg",
+   "info_only": false,
+   "aimed_controls": {
+    "wire_cliff": {
+     "value": 13.2522,
+     "in_band": false
+    }
+   },
+   "failed_by": [
+    "c3_blurred",
+    "c3_symmetric",
+    "fbm",
+    "flat",
+    "rotated_40deg",
+    "tilted",
+    "wire_cliff"
+   ],
+   "unsound": false
+  },
+  "1b_resteepen_deg": {
+   "definition": "median across-strike slope curve from the crest to bench_cells (0-400 m, check 1's span; past ~380 m it measures the apron re-steepening, info only in 7c/7d); largest rise from a minimum after the lip (steepest point within 200 m) to any later point (deg)",
+   "c3": 0.0,
+   "real": {
+    "C2": "not-applicable",
+    "C4": "not-applicable",
+    "C5": 0.849,
+    "C6": "not-applicable"
+   },
+   "held_out_mean": 0.849,
+   "band": [
+    null,
+    1.0612
+   ],
+   "rule_source": "1.25 x largest real distance",
+   "tolerance": "reviewer fix (orchestrator 2026-11-24): C3 + 25 % on the failing (upper) side, widened one-sided by C5; on 0-400 m C3 is ~0 so the relative tolerance collapses and the C5 widening alone sets the band (author ruling: 'Be guided by c3 - don't hard code values')",
+   "info_only": false,
+   "aimed_controls": {
+    "run2_42": {
+     "value": 5.8658,
+     "in_band": false
+    },
+    "run2_101": {
+     "value": 9.2159,
+     "in_band": false
+    },
+    "run2_202": {
+     "value": 7.9029,
+     "in_band": false
+    },
+    "run2_303": {
+     "value": 5.1605,
+     "in_band": false
+    },
+    "c3_terrace": {
+     "value": 4.5778,
+     "in_band": false
+    }
+   },
+   "failed_by": [
+    "c3_blurred",
+    "c3_symmetric",
+    "c3_terrace",
+    "fbm",
+    "flat",
+    "run2_101",
+    "run2_202",
+    "run2_303",
+    "run2_42",
+    "tilted"
+   ],
+   "unsound": false
+  },
+  "2_tortuosity": {
+   "definition": "sigma-60 m field; normalised height toe 0 / lip 1 (toe = first point < 10 deg after the face, lip and toe heights smoothed along strike); contours 0.3/0.5/0.7 inside crest..toe+60 m; mean of longest-contour length / chord",
+   "c3": 1.0284,
+   "real": {
+    "C2": "not-applicable",
+    "C4": "not-applicable",
+    "C5": 1.0758,
+    "C6": "not-applicable"
+   },
+   "held_out_mean": 1.0758,
+   "band": [
+    0.8741,
+    1.1826
+   ],
+   "rule_source": "tolerance",
+   "tolerance": "author +-15 %; info only: 'Picture for lobes'",
+   "info_only": true,
+   "aimed_controls": {
+    "c3_blurred": {
+     "value": 1.003,
+     "in_band": true
+    }
+   },
+   "failed_by": [
+    "bowed_800",
+    "c3_symmetric",
+    "fbm",
+    "flat",
+    "run2_202",
+    "tilted",
+    "wire_cliff"
+   ],
+   "unsound": false
+  },
+  "3_rib_ratio": {
+   "definition": "sigma-60 m field; 5 straight along-strike lines at 0.1..0.9 of the median face width; detrend, Hann, power / power law fitted over >= 200 m wavelengths; mean over lines of max / median over 300-1500 m wavelengths (8 bins on 2.8 km)",
+   "c3": 2.8684,
+   "real": {
+    "C2": "not-applicable",
+    "C4": "not-applicable",
+    "C5": 2.2623,
+    "C6": "not-applicable"
+   },
+   "held_out_mean": 2.2623,
+   "band": [
+    null,
+    3.5855
+   ],
+   "rule_source": "tolerance",
+   "tolerance": "author <= 1.25 x C3; info only: 'Picture for lobes'",
+   "info_only": true,
+   "aimed_controls": {
+    "c3_ribs": {
+     "value": 3.1827,
+     "in_band": true
+    }
+   },
+   "failed_by": [
+    "bowed_400",
+    "bowed_800",
+    "c3_blurred",
+    "c3_terrace",
+    "flat",
+    "rotated_40deg",
+    "run2_101",
+    "run2_303",
+    "straight",
+    "tilted",
+    "wire_cliff"
+   ],
+   "unsound": false
+  },
+  "4_asymmetry": {
+   "definition": "DoG (sigma 60 - sigma 250 m) of height; RMS 0-250 m west of crest / RMS 0-250 m east",
+   "c3": 1.0017,
+   "real": {
+    "C2": "not-applicable",
+    "C4": "not-applicable",
+    "C5": 1.213,
+    "C6": "not-applicable"
+   },
+   "held_out_mean": 1.213,
+   "band": [
+    0.7513,
+    1.2658
+   ],
+   "rule_source": "1.25 x largest real distance",
+   "tolerance": "author +-25 %; equal distances 0-250 m each side; info only (orchestrator 2026-11-24, stall rule: two definitions failed, 'west slope judged by the author's picture with the lobes')",
+   "info_only": true,
+   "aimed_controls": {
+    "c3_symmetric": {
+     "value": 1.2077,
+     "in_band": true
+    },
+    "fbm": {
+     "value": 1.0345,
+     "in_band": true
+    }
+   },
+   "failed_by": [
+    "flat",
+    "rotated_40deg",
+    "tilted",
+    "wire_cliff"
+   ],
+   "unsound": false
+  },
+  "4b_asymmetry_far": {
+   "definition": "DoG (sigma 60 - sigma 250 m) of height; RMS 150-900 m west of crest / RMS 0-250 m east",
+   "c3": 0.4425,
+   "real": {
+    "C2": "not-applicable",
+    "C4": "not-applicable",
+    "C5": 0.5945,
+    "C6": "not-applicable"
+   },
+   "held_out_mean": 0.5945,
+   "band": [
+    0.3319,
+    0.6325
+   ],
+   "rule_source": "1.25 x largest real distance",
+   "tolerance": "author +-25 %; info only: the brief's 150-900 m west zone, passed by mirrored C3",
+   "info_only": true,
+   "aimed_controls": {
+    "c3_symmetric": {
+     "value": 0.3894,
+     "in_band": true
+    }
+   },
+   "failed_by": [
+    "bowed_400",
+    "bowed_800",
+    "bowed_west_250",
+    "fbm",
+    "flat",
+    "tilted"
+   ],
+   "unsound": false
+  },
+  "5a_bearing_deg": {
+   "definition": "compass frame, whole 4 km; crest tracked line to line; bearing of the least-squares line of the 11-line median-filtered crest, deg east of north",
+   "c3": 4.0305,
+   "real": {
+    "C2": "not-applicable",
+    "C4": "not-applicable",
+    "C5": -13.3311,
+    "C6": "not-applicable"
+   },
+   "held_out_mean": -13.3311,
+   "band": [
+    -17.6715,
+    7.5305
+   ],
+   "rule_source": "1.25 x largest real distance",
+   "tolerance": "author band 4-11 deg read as +-3.5 deg (its half-width) around C3, not hard-coded",
+   "info_only": false,
+   "aimed_controls": {
+    "rotated_40deg": {
+     "value": 40.0036,
+     "in_band": false
+    }
+   },
+   "failed_by": [
+    "bowed_400",
+    "bowed_800",
+    "bowed_west_250",
+    "c3_symmetric",
+    "fbm",
+    "flat",
+    "rotated_40deg",
+    "run2_202",
+    "run2_303",
+    "straight",
+    "tilted",
+    "wire_cliff"
+   ],
+   "unsound": false
+  },
+  "5b_bow_m": {
+   "definition": "same crest line; signed sagitta of a quadratic fit over its length, perpendicular to strike (m); east bulge negative (rows as lines; south bulge negative when columns are the lines)",
+   "c3": -223.6623,
+   "real": {
+    "C2": "not-applicable",
+    "C4": "not-applicable",
+    "C5": -319.7571,
+    "C6": "not-applicable"
+   },
+   "held_out_mean": -319.7571,
+   "band": [
+    -343.7809,
+    -167.7467
+   ],
+   "rule_source": "1.25 x largest real distance",
+   "tolerance": "author ruling: 'Be guided by c3'; default +-25 %; signed (reviewer fix, orchestrator 2026-11-24): a west bow fails",
+   "info_only": false,
+   "aimed_controls": {
+    "straight": {
+     "value": -0.1732,
+     "in_band": false
+    },
+    "bowed_800": {
+     "value": -766.7782,
+     "in_band": false
+    },
+    "bowed_west_250": {
+     "value": 245.5286,
+     "in_band": false
+    },
+    "c3_mirrored": {
+     "value": 223.6623,
+     "in_band": false
+    }
+   },
+   "failed_by": [
+    "bowed_400",
+    "bowed_800",
+    "bowed_west_250",
+    "c3_blurred",
+    "c3_mirrored",
+    "c3_symmetric",
+    "fbm",
+    "flat",
+    "rotated_40deg",
+    "run2_101",
+    "run2_303",
+    "run2_42",
+    "straight",
+    "tilted",
+    "wire_cliff"
+   ],
+   "unsound": false
+  },
+  "6a_cliff_cover_pct": {
+   "definition": "masks_fn at 10 m (Seeds resampled 4 -> 10 m linearly); share of splat R > 0.5 (%)",
+   "c3": 2.3213,
+   "real": {
+    "C2": "not-applicable",
+    "C4": "not-applicable",
+    "C5": 3.8494,
+    "C6": "not-applicable"
+   },
+   "held_out_mean": 3.8494,
+   "band": [
+    1.7409,
+    4.2314
+   ],
+   "rule_source": "1.25 x largest real distance",
+   "tolerance": "C3 at 10 m, same masks_fn; default +-25 %",
+   "info_only": false,
+   "aimed_controls": {
+    "flat": {
+     "value": 0.0,
+     "in_band": false
+    },
+    "tilted": {
+     "value": 0.0,
+     "in_band": false
+    },
+    "wire_cliff": {
+     "value": 0.4656,
+     "in_band": false
+    }
+   },
+   "failed_by": [
+    "bowed_400",
+    "bowed_800",
+    "bowed_west_250",
+    "c3_blurred",
+    "c3_symmetric",
+    "fbm",
+    "flat",
+    "rotated_40deg",
+    "straight",
+    "tilted",
+    "wire_cliff"
+   ],
+   "unsound": false
+  },
+  "6b_rim_continuity": {
+   "definition": "masks_fn at 10 m; share of compass-frame main-crest lines with flow G > 0.3 within 40 m of the crest",
+   "c3": 0.54,
+   "real": {
+    "C2": "not-applicable",
+    "C4": "not-applicable",
+    "C5": 0.81,
+    "C6": "not-applicable"
+   },
+   "held_out_mean": 0.81,
+   "band": [
+    0.405,
+    0.8775
+   ],
+   "rule_source": "1.25 x largest real distance",
+   "tolerance": "C3 at 10 m, same masks_fn; default +-25 %",
+   "info_only": false,
+   "aimed_controls": {
+    "fbm": {
+     "value": 0.0,
+     "in_band": false
+    },
+    "c3_blurred": {
+     "value": 0.0,
+     "in_band": false
+    }
+   },
+   "failed_by": [
+    "bowed_400",
+    "bowed_800",
+    "bowed_west_250",
+    "c3_blurred",
+    "c3_mirrored",
+    "c3_ribs",
+    "c3_symmetric",
+    "fbm",
+    "flat",
+    "rotated_40deg",
+    "straight",
+    "tilted",
+    "wire_cliff"
+   ],
+   "unsound": false
+  },
+  "7a_outlier_hills": {
+   "definition": "compass frame 20 m; thalweg = per-row lowest sigma-60 point east of the toe; count of closed summits east of it (prominence footprint not touching the window edge) with prominence >= hill_prom_min_m",
+   "c3": 1.0,
+   "real": {
+    "C2": "not-applicable",
+    "C4": "not-applicable",
+    "C5": "fails: not found",
+    "C6": "not-applicable"
+   },
+   "held_out_mean": null,
+   "band": [
+    1.0,
+    2.0
+   ],
+   "rule_source": "tolerance",
+   "tolerance": "C3's count of east hills with prominence >= half C3's highest; default +-25 %, rounded outward; lower bound >= 1 when C3 has an outlier (orchestrator 2026-11-24)",
+   "info_only": false,
+   "aimed_controls": {
+    "flat": {
+     "value": null,
+     "in_band": false
+    },
+    "fbm": {
+     "value": null,
+     "in_band": false
+    },
+    "straight": {
+     "value": 0.0,
+     "in_band": false
+    }
+   },
+   "failed_by": [
+    "bowed_400",
+    "bowed_800",
+    "bowed_west_250",
+    "c3_blurred",
+    "c3_mirrored",
+    "c3_symmetric",
+    "fbm",
+    "flat",
+    "rotated_40deg",
+    "run2_101",
+    "run2_202",
+    "run2_303",
+    "run2_42",
+    "straight",
+    "tilted",
+    "wire_cliff"
+   ],
+   "unsound": false
+  },
+  "7b_outlier_prominence_m": {
+   "definition": "prominence of the most prominent such peak (m)",
+   "c3": 53.3211,
+   "real": {
+    "C2": "not-applicable",
+    "C4": "not-applicable",
+    "C5": "fails: not found",
+    "C6": "not-applicable"
+   },
+   "held_out_mean": null,
+   "band": [
+    39.9908,
+    66.6513
+   ],
+   "rule_source": "tolerance",
+   "tolerance": "C3's most prominent east hill; default +-25 %",
+   "info_only": false,
+   "aimed_controls": {
+    "fbm": {
+     "value": null,
+     "in_band": false
+    },
+    "straight": {
+     "value": null,
+     "in_band": false
+    }
+   },
+   "failed_by": [
+    "bowed_400",
+    "bowed_800",
+    "bowed_west_250",
+    "c3_blurred",
+    "c3_mirrored",
+    "c3_symmetric",
+    "fbm",
+    "flat",
+    "rotated_40deg",
+    "run2_101",
+    "run2_202",
+    "run2_303",
+    "run2_42",
+    "straight",
+    "tilted",
+    "wire_cliff"
+   ],
+   "unsound": false
+  },
+  "7c_apron_north_m": {
+   "definition": "median toe-to-thalweg width over the north third of rows (m)",
+   "c3": 920.0,
+   "real": {
+    "C2": "not-applicable",
+    "C4": "not-applicable",
+    "C5": 1500.0,
+    "C6": "not-applicable"
+   },
+   "held_out_mean": 1500.0,
+   "band": [
+    644.0,
+    1645.0
+   ],
+   "rule_source": "1.25 x largest real distance",
+   "tolerance": "C3's width, author +-30 %; info only: moving the toe threshold +-2 deg moves Seed widths by up to ~5x in the south (run2 Seed 202: 90-440 m with the half-face-slope toe; 10 +-2 deg: C3 north 740-1040 m)",
+   "info_only": true,
+   "aimed_controls": {
+    "wire_cliff": {
+     "value": 1560.0,
+     "in_band": true
+    }
+   },
+   "failed_by": [
+    "c3_symmetric",
+    "fbm",
+    "flat",
+    "rotated_40deg",
+    "tilted"
+   ],
+   "unsound": false
+  },
+  "7d_apron_south_m": {
+   "definition": "median toe-to-thalweg width over the south third of rows (m)",
+   "c3": 220.0,
+   "real": {
+    "C2": "not-applicable",
+    "C4": "not-applicable",
+    "C5": 590.0,
+    "C6": "not-applicable"
+   },
+   "held_out_mean": 590.0,
+   "band": [
+    154.0,
+    682.5
+   ],
+   "rule_source": "1.25 x largest real distance",
+   "tolerance": "C3's width, author +-30 %; info only: moving the toe threshold +-2 deg moves Seed widths by up to ~5x in the south (run2 Seed 202: 90-440 m with the half-face-slope toe; 10 +-2 deg: C3 north 740-1040 m)",
+   "info_only": true,
+   "aimed_controls": {
+    "wire_cliff": {
+     "value": 1660.0,
+     "in_band": false
+    }
+   },
+   "failed_by": [
+    "bowed_400",
+    "bowed_800",
+    "bowed_west_250",
+    "c3_symmetric",
+    "fbm",
+    "flat",
+    "rotated_40deg",
+    "straight",
+    "tilted",
+    "wire_cliff"
+   ],
+   "unsound": false
+  }
+ }
+}

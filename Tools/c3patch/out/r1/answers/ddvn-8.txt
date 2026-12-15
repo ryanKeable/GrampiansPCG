@@ -1,0 +1,5 @@
+1: B - even noisy grain over the dip slope; east slopes combed by evenly spaced valleys of the same size
+2: C - one uniform fine grain over the whole strip, with no flats, creeks or tracks
+3: C - scarp is one clean line with a thin parallel lip at its foot; spurs east of it smooth and evenly streaked
+4: B - smooth rubbery slopes cut by evenly spaced channels of equal depth; straight channel segments meet at a node
+5: C - evenly spaced, near identical channels on smooth slopes; straight segments joining at a node

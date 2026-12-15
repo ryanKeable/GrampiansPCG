@@ -1,0 +1,5 @@
+1: C - plateau cut off on a ruler-straight east-west line, scarp jumps sideways there; dead-straight ridge runs into a fan of smooth, even ridges
+2: B - plateau ends on a ruler-straight east-west edge and the ground below does not continue it
+3: B - box-shaped plateau with straight edges; scarp breaks and shifts at a straight east-west line
+4: D - smooth, evenly spaced parallel ridges with crisp grooves, unlike the rough ground around them
+5: A - dead-straight narrow ridge ending in a fan of smooth, regular ridges

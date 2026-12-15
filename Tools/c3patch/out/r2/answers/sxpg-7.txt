@@ -1,0 +1,5 @@
+1: B - smooth hills cut by crisp beaded channel lines; no roads, fences or survey seams
+2: B - evenly spaced ribs with the same fine grain everywhere; no tracks or survey seams
+3: B - double-walled curved scarp beside a smooth blurred lobe and flat facets
+4: B - smooth rubbery ridges split by crisp beaded channel lines; no farm marks
+5: D - crisp beaded crease lines through smooth slopes; no tracks, dams or seams

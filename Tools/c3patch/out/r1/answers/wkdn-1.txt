@@ -1,0 +1,5 @@
+1: D - valleys east of the ridge are smooth, clean-cut and evenly spaced, the west side has uniform noise, and there are no roads, dams or survey seams
+2: C - the same fine noise covers every slope, with soft east-west bands, no stream lines and no roads or seams
+3: B - the scarp is one thin line of even darkness, and the valleys east of it are smooth, clean-cut and evenly spaced
+4: B - the valleys are smooth and clean-cut, alike in size and spacing, with no fine texture, dams or roads
+5: A - tidy side valleys meet a straight main valley at a star-shaped junction, on smooth ground with no farm features

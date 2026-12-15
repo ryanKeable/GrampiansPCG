@@ -30,19 +30,19 @@ OVERALL GOALS:
 
 AI USAGE TENANTS:
 - this project will leverage AI to assist in the planning and researching of the project as well as in orchestrating the development of the project's code and assets.
-- At all times, the AI will confer with me over ambiguoity and assumptions for tasks and processess
+- The AI asks only about forks I would see in the picture; it decides and logs the rest (revised 2026-11-23, independent review: 152 questions asked before, 66 % answered with the AI's own pick)
 - All AI developed work will be generated in a way as to be easily readable/parsable and editable by myself or explained in simple terms if knowledge gaps exist
 - AI will independently fact check and review work it's created on the assumption that it may be incorrect or have drifted from the intended purpose
-- All planning done via an AI agent will adhere to the Matt-Pocock skills templates for wayfinding and grilling
-- All AI planning will be done with higher tier models such as Opus or Fable with high reasoning while development, research and execution tasks will be executed by lesser models as required
+- All planning done via an AI agent will adhere to the Matt-Pocock skills templates for wayfinding; grill at milestone start or when the route changes (revised 2026-11-23)
+- All AI planning will be done with higher tier models such as Opus or Fable with high reasoning while development, research and execution tasks will be executed by lesser models as required. The planning model judges shape (2026-11-23: a smaller agent once dropped the face-width row)
 - CI planning will be important to reduce bottlenecks created by simultaneous agents requesting to work in the editor or with assets/scripts at the same time
-- GITNexus will be used to maintain a memory map of the project that orchestrators and planning sessions can refer to for exsiting functionality and utilities that can be used or will be impacted by development
-- All tasks that produce work will be segemneted and broken down so that they are single purpose in design and intent 
-- Critical thinking should be applied to all problems or hurdles as there are often more than one solution to a given task. However no solutions should break the rules  
+- ~~GITNexus will be used to maintain a memory map of the project that orchestrators and planning sessions can refer to for exsiting functionality and utilities that can be used or will be impacted by development~~ (dropped 2026-12-10, clean-harness ticket 08: it was never called in this project)
+- One session per sub-goal (revised 2026-11-23: single-purpose tasks led to 16 handoffs and 15-16 compactions)
+- Critical thinking should be applied to all problems or hurdles as there are often more than one solution to a given task. However no solutions should break the rules. Common route first: start from what is usually done for the problem (added 2026-11-23)
 
 
 DEFINITION OF DONE:
-A 10 square kilometer AAA real time rendered diorama explorable as a fly over running at 60fps built as a windows app   
+A 4x4 km (16 square kilometer) AAA real time rendered diorama explorable as a fly over running at 60fps built as a windows app. "AAA ... 60 fps" is made checkable in `Resources/Docs/Scope.md`: Nanite and Lumen, 60 fps average and 45 fps 1 % lows at 1440p, and author sign-off on the Review shots. Terrain is done when the author signs off Seeds 42, 101, 202 and 303 by eye as new Patches of C3's kind of country, shown beside C3 and C5 (revised 2026-12-09, clean-harness ticket 02: `.scratch/clean-harness/assets/02-objective.md`; replaces the 12 C3 forms in `c3-features.md`, whose reading the DEM partly contradicts)
 
 DEPENDENCIES:
 
@@ -82,6 +82,32 @@ MILESTONES:
 - install any other relevant dependencies
 
 03 - Terrain modelling
-- classify terrain modelling as a set of rules based on research (tectonic shifts, geological make up, ancient volcanic/river activity, erosion)
-- use those rules to generate simulation data
-- use rules and simulation data to build PCG tools and generate terrain
+- 03a: a generator prototyped in Python that makes new Patches of C3's kind of country; the author signs off Seeds 42, 101, 202 and 303 beside C3 and C5 (revised 2026-12-09, ticket 02); the research is a source of ideas, not a test
+- 03b: C++ and PCG tools that generate that relief as Mesh Terrain in the editor from a recipe (a Seed plus author-set dials)
+
+
+(Added during M01 planning, proposed, not original brief; see Resources/Docs/Plan.md. M03, M04 and M08 above were revised on 2026-11-17 to match the offline-simulation decision; M03 revised again on 2026-11-19 (reshape grill: three-stage model, landform schema); split into 03a and 03b on 2026-11-21 (M03 autopsy).)
+
+04 - Seeded runtime terrain
+- Prove baked terrain cooks and loads in a Shipping build and bake the 4x4 km Patch from a recipe (Seed plus dials) with a visible bounded edge.
+
+05 - Real-data rules and review Seeds
+- Apply cited Grampians data rules (DEM, EVC) to the terrain. The review Seeds are 42, 101, 202 and 303 (decided 2026-12-09, ticket 02).
+
+06 - Vegetation scatter
+- PCG scatter of Nanite vegetation and rock following elevation and slope rules.
+
+07 - Sky and lighting
+- Sky and Lumen lighting with Nanite and Lumen enabled (metrics gate).
+
+08 - Free-flight camera and HUD
+- Free-flight camera and minimal HUD (pick a baked recipe, quit) that loads the Patch.
+
+09 - Performance and Windows packaging
+- Benchmark flight, tune to 60 fps average / 45 fps 1% lows at 1440p, ship the Windows build with data attribution.
+
+10 - Water (Should tier)
+- Add water to the Patch; does not block done.
+
+11 - Fauna/FX, audio, walk mode (Nice tier)
+- Optional polish; does not block done.

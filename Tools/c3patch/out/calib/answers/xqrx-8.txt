@@ -1,0 +1,5 @@
+1: C - ruler-straight parallel bands and evenly spaced smudged gullies; no roads, dams or survey seams like A, B, D
+2: C - soft blurry surface with long dead-straight parallel bands; lacks the fine grain, tracks and seams of A, B, D
+3: D - smooth plane scored by straight lines beside a scarp of soft, evenly spaced streaks; no fine grain or seams
+4: B - plain is too clean: even crisp channels and soft blob spurs, no roads, dams, contour ripples or seams
+5: A - bare smooth plain with a few crisp channels and nothing else; no roads, dams, ripples or seams

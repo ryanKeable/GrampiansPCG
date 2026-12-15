@@ -1,0 +1,10 @@
+{
+  "squeeze": {
+    "bearing": { "mode": "pinned", "value": 450 },
+    "intensity": { "mode": "range", "value": 0.5, "min": 0.2 }
+  },
+  "dome": {
+    "count": { "mode": "pinned", "value": 0 },
+    "radius": { "mode": "pinned", "value": 600 }
+  }
+}

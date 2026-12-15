@@ -1,0 +1,4 @@
+ok: 64 dials changed one at a time (Seed 42); draws of other forms and heights of unconnected forms checked
+dial moved nothing: dip_valleys.floor_half_m
+connections: cuesta -> cliffs, west, scarp, hills, dip_valleys; cliffs -> scarp; west -> scarp, dip_valleys; floor -> scarp, creek, hills; scarp -> creek, dip_valleys; creek -> floor, hills, scarp; hills -> scarp; dip_valleys -> none
+commit afc0b54

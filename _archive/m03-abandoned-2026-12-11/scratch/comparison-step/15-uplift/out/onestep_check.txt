@@ -1,0 +1,4 @@
+eps 0.001 same receivers as inversion: 1.0 dz (m) over one 1 kyr step, U*dt = 1 m; pct 1,50,99: [-2.10408566e-07  0.00000000e+00  2.73894767e-02] min -0.0002409976045782969 max 0.2714924631814597 max abs 0.2714924631814597
+  cells where real z != filled z (pits): 1625  cells with dz < -1 m: 0
+eps 1e-06 same receivers as inversion: 0.9999546875 dz (m) over one 1 kyr step, U*dt = 1 m; pct 1,50,99: [-2.13900072e-07  0.00000000e+00  2.74470096e-02] min -0.0007102429133851729 max 0.3479805170750865 max abs 0.3479805170750865
+  cells where real z != filled z (pits): 1591  cells with dz < -1 m: 0

@@ -1,0 +1,8 @@
+C3        max pixel difference 0, mean 0.000
+C5        max pixel difference 0, mean 0.000
+Seed 42   max pixel difference 0, mean 0.000
+Seed 101  max pixel difference 0, mean 0.000
+Seed 202  max pixel difference 0, mean 0.000
+Seed 303  max pixel difference 0, mean 0.000
+PASS
+Compared at 560 px, the crest sheet's panel size; the delivered sheet draws the same panel() at 520 px, so this stands in for the 520 px panels, which have no 520 px reference.

@@ -1,0 +1,5 @@
+1: C - smooth slopes cut by thin stair-stepped creek lines; no roads, drains or survey seams
+2: C - evenly spaced parallel ridges with one repeated streak texture in every shadow band
+3: B - smooth even-width curved trench, stair-stepped channel lines, a lone bright pixel on the cliff
+4: A - smooth rounded slopes cut by thin saw-tooth channels in a tidy tree; no tracks or paddocks
+5: A - smooth slopes and thin saw-tooth channels; no tracks, drains or survey seams

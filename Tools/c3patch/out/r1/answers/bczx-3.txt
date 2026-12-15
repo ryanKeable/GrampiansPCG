@@ -1,0 +1,5 @@
+1: A - south-east hill is cut off by a straight east-west edge and a straight north-south edge, a right-angled box
+2: B - a dead-straight east-west line crosses the flat plain with different shading either side, and the cliff stops short mid-strip
+3: B - a right-angled straight seam cuts the slope east of the cliff, and the cliff breaks and restarts further east halfway down
+4: D - straight crease-like ridges meet at one point between flat faces, like a low-polygon model
+5: D - a hill sits in a box: straight east-west top and bottom edges and a straight north-south side, with unrelated ground across each

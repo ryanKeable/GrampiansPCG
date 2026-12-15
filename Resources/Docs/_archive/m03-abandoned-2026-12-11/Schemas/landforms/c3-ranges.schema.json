@@ -1,0 +1,208 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "C3 landform ranges, first slice (E1, E2, E3, E8, E9)",
+  "type": "object",
+  "required": [
+    "attributes"
+  ],
+  "properties": {
+    "attributes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "E1": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "strike_deg": {
+              "type": "number",
+              "minimum": -1.1776,
+              "maximum": 12.8129,
+              "description": "deg from north, -90 to 90; min to max of 5 sub-windows of C3"
+            },
+            "against_dip_median_slope_deg": {
+              "type": "number",
+              "minimum": 11.9689,
+              "maximum": 13.6592,
+              "description": "deg, median Horn slope of cells facing against the dip (east in C3); min to max of 5 sub-windows of C3"
+            },
+            "against_dip_area_percent": {
+              "type": "number",
+              "minimum": 30.1087,
+              "maximum": 41.061,
+              "description": "% of window cells facing against the dip; min to max of 5 sub-windows of C3"
+            },
+            "with_dip_median_slope_deg": {
+              "type": "number",
+              "minimum": 3.7278,
+              "maximum": 15.6591,
+              "description": "deg, median Horn slope of cells facing with the dip (west in C3); min to max of 5 sub-windows of C3"
+            },
+            "with_dip_area_percent": {
+              "type": "number",
+              "minimum": 36.5732,
+              "maximum": 49.2695,
+              "description": "% of window cells facing with the dip; min to max of 5 sub-windows of C3"
+            },
+            "asymmetry": {
+              "type": "number",
+              "minimum": 0.7941,
+              "maximum": 3.2107,
+              "description": "against-dip median slope / with-dip median slope; min to max of 5 sub-windows of C3"
+            },
+            "crest_height_min_m": {
+              "type": "number",
+              "minimum": 431.4009,
+              "maximum": 535.0508,
+              "description": "m; min to max of 5 sub-windows of C3"
+            },
+            "crest_height_median_m": {
+              "type": "number",
+              "minimum": 598.5612,
+              "maximum": 691.1464,
+              "description": "m; min to max of 5 sub-windows of C3"
+            },
+            "crest_height_max_m": {
+              "type": "number",
+              "minimum": 747.3337,
+              "maximum": 912.5254,
+              "description": "m; min to max of 5 sub-windows of C3"
+            }
+          },
+          "required": [
+            "strike_deg",
+            "against_dip_median_slope_deg",
+            "against_dip_area_percent",
+            "with_dip_median_slope_deg",
+            "with_dip_area_percent",
+            "asymmetry",
+            "crest_height_min_m",
+            "crest_height_median_m",
+            "crest_height_max_m"
+          ]
+        },
+        "E2": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "band_spacing_m": {
+              "type": "number",
+              "minimum": 1897.3666,
+              "maximum": 2000.0,
+              "description": "m; min to max of 5 sub-windows of C3"
+            },
+            "local_relief_m": {
+              "type": "number",
+              "minimum": 263.452,
+              "maximum": 417.87,
+              "description": "m; min to max of 5 sub-windows of C3"
+            },
+            "valley_floor_slope_deg": {
+              "type": "number",
+              "minimum": 2.8072,
+              "maximum": 8.0118,
+              "description": "deg; min to max of 5 sub-windows of C3"
+            },
+            "hypsometric_integral": {
+              "type": "number",
+              "minimum": 0.1987,
+              "maximum": 0.2832,
+              "description": "0 to 1; min to max of 5 sub-windows of C3"
+            }
+          },
+          "required": [
+            "band_spacing_m",
+            "local_relief_m",
+            "valley_floor_slope_deg",
+            "hypsometric_integral"
+          ]
+        },
+        "E3": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hogback_share_percent": {
+              "type": "number",
+              "minimum": 0.205,
+              "maximum": 1.488,
+              "description": "% of cells; min to max of 5 sub-windows of C3"
+            },
+            "block_tilt_contrast_deg": {
+              "type": "number",
+              "minimum": 4.5182,
+              "maximum": 12.4121,
+              "description": "deg, p90 minus p10; min to max of 5 sub-windows of C3"
+            },
+            "crest_sharpness_m": {
+              "type": "number",
+              "minimum": 98.0,
+              "maximum": 134.0,
+              "description": "m; p10 to p90 of 13 crests in C3"
+            }
+          },
+          "required": [
+            "hogback_share_percent",
+            "block_tilt_contrast_deg",
+            "crest_sharpness_m"
+          ]
+        },
+        "E8": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "drainage_density_km_per_km2": {
+              "type": "number",
+              "minimum": 1.8506,
+              "maximum": 2.3544,
+              "description": "km/km2; min to max of 5 sub-windows of C3"
+            },
+            "stream_bearing_vs_strike_deg": {
+              "type": "number",
+              "minimum": 47.7968,
+              "maximum": 88.8056,
+              "description": "deg, 0 to 90; min to max of 5 sub-windows of C3"
+            },
+            "headwater_above_median_share": {
+              "type": "number",
+              "minimum": 0.2222,
+              "maximum": 0.3571,
+              "description": "0 to 1; min to max of 5 sub-windows of C3"
+            }
+          },
+          "required": [
+            "drainage_density_km_per_km2",
+            "stream_bearing_vs_strike_deg",
+            "headwater_above_median_share"
+          ]
+        },
+        "E9": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "top_slope_deg": {
+              "type": "null",
+              "description": "deg; C3 has no value: not defined in any sub-window"
+            },
+            "high_ground_share_percent": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "description": "% of cells; min to max of 5 sub-windows of C3"
+            }
+          },
+          "required": [
+            "top_slope_deg",
+            "high_ground_share_percent"
+          ]
+        }
+      },
+      "required": [
+        "E1",
+        "E2",
+        "E3",
+        "E8",
+        "E9"
+      ]
+    }
+  }
+}

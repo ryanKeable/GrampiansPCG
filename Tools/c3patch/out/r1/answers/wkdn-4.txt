@@ -1,0 +1,5 @@
+1: D - no roads, dams or survey seams; evenly spaced, uniformly smooth valleys east of the scarp
+2: C - even pixel-scale grain over soft, smeared east-west ridges; no seam, road or meandering creek
+3: B - soft, evenly spaced valleys east of the scarp and even pixel grain on the dip slope
+4: B - rubbery smooth slopes with evenly cut channels meeting at a cross junction; no roads, dams or seams
+5: A - clean, evenly cut channel network with a cross junction; no fine roughness, roads or dams

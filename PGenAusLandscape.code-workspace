@@ -22,6 +22,26 @@
 		"dotnet.defaultSolution": "disable",
 		"js/ts.tsc.autoDetect": "off",
 		"npm.autoDetect": "off",
+		"python.analysis.diagnosticMode": "openFilesOnly",
+		"python.analysis.exclude": ["**"],
+		"files.watcherExclude": {
+			"**/.vs/**": true,
+			"**/Intermediate/**": true,
+			"**/Saved/**": true,
+			"**/Binaries/**": true,
+			"**/DerivedDataCache/**": true,
+			"**/.gitnexus/**": true,
+			"**/Backup/**": true
+		},
+		"search.exclude": {
+			"**/.vs": true,
+			"**/Intermediate": true,
+			"**/Saved": true,
+			"**/Binaries": true,
+			"**/DerivedDataCache": true,
+			"**/.gitnexus": true,
+			"**/Backup": true
+		},
 		"terminal.integrated.env.windows": {
 			"PATH": "C:\\Program Files\\UE_5.8\\Engine\\Binaries\\ThirdParty\\DotNet\\10.0\\win-x64;${env:PATH}",
 			"DOTNET_ROOT": "C:\\Program Files\\UE_5.8\\Engine\\Binaries\\ThirdParty\\DotNet\\10.0\\win-x64",

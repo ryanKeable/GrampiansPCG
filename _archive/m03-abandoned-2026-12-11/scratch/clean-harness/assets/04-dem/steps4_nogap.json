@@ -1,0 +1,36 @@
+{
+ "4b": {
+  "C3_offset_change_m": 1329.3333333333335,
+  "other_windows": 6,
+  "other_max_change_m": 444.0000000000009,
+  "verdict": "placed in C3",
+  "offset_m_by_part": {
+   "south cell (0-4 km)": [
+    706.6666666666669,
+    1368.0
+   ],
+   "C3 (4-8 km)": [
+    666.6666666666669,
+    1996.0000000000002
+   ],
+   "between, ridge intact (8-9.4 km)": [
+    1812.0000000000005,
+    2974.6666666666665
+   ],
+   "C5 (12-16 km)": [
+    2064.0,
+    2412.0000000000005
+   ]
+  }
+ },
+ "4c": {
+  "peaks": 23,
+  "spacing_m_min_median_max": [
+   120.0,
+   400.0,
+   1340.0
+  ],
+  "spacing_cv": 0.6815634002866506,
+  "verdict": "irregular"
+ }
+}

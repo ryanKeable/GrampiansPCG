@@ -1,0 +1,5 @@
+1: C - too tidy: evenly spaced parallel ridges, thin stair-stepped channels on smooth slopes, no roads or survey seams
+2: C - evenly spaced parallel ridges sharing one uniform streak texture; no roads or seams
+3: B - unbroken knife-edge curved cliff and tidy branching valleys on smooth slopes; no roads or seams
+4: A - smooth rounded valleys cut by thin, straight stair-stepped channel lines; no roads, fences or wandering creeks
+5: A - smooth branching valleys with thin stair-stepped channels; no roads, dams or survey seams

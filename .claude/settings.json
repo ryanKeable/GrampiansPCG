@@ -1,0 +1,80 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__unreal__call_tool",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/asset-snapshot.cjs\""
+          },
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/research-first.cjs\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/level-save-first.cjs\"",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/editor-lock.cjs\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|NotebookEdit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"C:/Users/minion/.claude/hooks/rule-gate.cjs\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"C:/Users/minion/.claude/hooks/verified-gate.cjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"C:/Users/minion/.claude/hooks/rule-decline.cjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "extraKnownMarketplaces": {
+    "pgen-local": {
+      "source": {
+        "source": "directory",
+        "path": "D:\\Unreal\\Projects\\PGenAusLandscape\\.claude\\local-marketplace"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "unreal-engine-skills-for-claude-code@pgen-local": true
+  },
+  "permissions": {
+    "deny": [
+      "Edit(**/*.uasset)",
+      "Edit(**/*.umap)",
+      "Edit(**/*.ubulk)",
+      "Edit(**/*.uexp)"
+    ]
+  }
+}

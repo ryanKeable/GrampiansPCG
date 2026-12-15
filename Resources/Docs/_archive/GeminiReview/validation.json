@@ -1,0 +1,258 @@
+{
+ "42": {
+  "check_field": {
+   "strike_deg": {
+    "value": 8.8013,
+    "pass": true
+   },
+   "asymmetry": {
+    "value": 2.2369,
+    "pass": true
+   },
+   "against_dip_median_slope_deg": {
+    "value": 13.1342,
+    "pass": true
+   },
+   "with_dip_median_slope_deg": {
+    "value": 4.118,
+    "pass": true
+   },
+   "crest_height_min_m": {
+    "value": 603.7368,
+    "pass": false
+   },
+   "crest_height_median_m": {
+    "value": 688.5008,
+    "pass": true
+   },
+   "crest_height_max_m": {
+    "value": 792.3771,
+    "pass": true
+   }
+  },
+  "check_pass": "10/21",
+  "distributions_vs_C3_over_real_spread": {
+   "tex.hypsometry": 1.775,
+   "tex.slope_hist": 0.872,
+   "tex.psd": 1.297
+  },
+  "score": {
+   "total": 2.664,
+   "texture": 1.299,
+   "layout": 0.629,
+   "form": 1.472
+  },
+  "terms": {
+   "tex.slope_hist": 0.872,
+   "tex.hypsometry": 1.775,
+   "tex.cliff_heights": 0.456,
+   "tex.drainage_density": 0.277,
+   "tex.psd": 1.297,
+   "tex.geomorphons": 1.146,
+   "tex.valley_spacing": 1.991,
+   "tex.fine_relief": 3.0,
+   "tex.slope_area": 0.873,
+   "lay.east_steeper_than_west": 0.605,
+   "lay.crest_falls_south": 0.095,
+   "lay.cliff_stronger_north": 0.902,
+   "lay.floor_share": 0.913,
+   "form.face_wider_north": 1.758,
+   "form.apron_wider_north": 1.139,
+   "form.crest_swing": 2.164,
+   "form.crest_wobble": 1.308,
+   "form.east_third_relief": 0.993
+  }
+ },
+ "101": {
+  "check_field": {
+   "strike_deg": {
+    "value": 6.8248,
+    "pass": true
+   },
+   "asymmetry": {
+    "value": 1.8713,
+    "pass": true
+   },
+   "against_dip_median_slope_deg": {
+    "value": 26.4875,
+    "pass": false
+   },
+   "with_dip_median_slope_deg": {
+    "value": 13.213,
+    "pass": true
+   },
+   "crest_height_min_m": {
+    "value": 430.517,
+    "pass": false
+   },
+   "crest_height_median_m": {
+    "value": 584.1097,
+    "pass": false
+   },
+   "crest_height_max_m": {
+    "value": 806.4211,
+    "pass": true
+   }
+  },
+  "check_pass": "9/21",
+  "distributions_vs_C3_over_real_spread": {
+   "tex.hypsometry": 1.779,
+   "tex.slope_hist": 1.018,
+   "tex.psd": 2.622
+  },
+  "score": {
+   "total": 2.509,
+   "texture": 1.265,
+   "layout": 0.669,
+   "form": 1.151
+  },
+  "terms": {
+   "tex.slope_hist": 1.018,
+   "tex.hypsometry": 1.779,
+   "tex.cliff_heights": 0.371,
+   "tex.drainage_density": 0.624,
+   "tex.psd": 2.622,
+   "tex.geomorphons": 1.17,
+   "tex.valley_spacing": 0.208,
+   "tex.fine_relief": 3.0,
+   "tex.slope_area": 0.59,
+   "lay.east_steeper_than_west": 0.916,
+   "lay.crest_falls_south": 0.153,
+   "lay.cliff_stronger_north": 0.796,
+   "lay.floor_share": 0.812,
+   "form.face_wider_north": 1.039,
+   "form.apron_wider_north": 1.393,
+   "form.crest_swing": 1.017,
+   "form.crest_wobble": 1.808,
+   "form.east_third_relief": 0.497
+  }
+ },
+ "202": {
+  "check_field": {
+   "strike_deg": {
+    "value": 18.7123,
+    "pass": false
+   },
+   "asymmetry": {
+    "value": 1.4301,
+    "pass": true
+   },
+   "against_dip_median_slope_deg": {
+    "value": 11.7643,
+    "pass": false
+   },
+   "with_dip_median_slope_deg": {
+    "value": 8.2336,
+    "pass": true
+   },
+   "crest_height_min_m": {
+    "value": 534.0334,
+    "pass": true
+   },
+   "crest_height_median_m": {
+    "value": 712.0652,
+    "pass": false
+   },
+   "crest_height_max_m": {
+    "value": 844.8208,
+    "pass": true
+   }
+  },
+  "check_pass": "10/21",
+  "distributions_vs_C3_over_real_spread": {
+   "tex.hypsometry": 1.774,
+   "tex.slope_hist": 0.934,
+   "tex.psd": 1.789
+  },
+  "score": {
+   "total": 2.798,
+   "texture": 1.394,
+   "layout": 0.833,
+   "form": 1.14
+  },
+  "terms": {
+   "tex.slope_hist": 0.934,
+   "tex.hypsometry": 1.774,
+   "tex.cliff_heights": 0.543,
+   "tex.drainage_density": 0.431,
+   "tex.psd": 1.789,
+   "tex.geomorphons": 1.311,
+   "tex.valley_spacing": 1.933,
+   "tex.fine_relief": 3.0,
+   "tex.slope_area": 0.833,
+   "lay.east_steeper_than_west": 0.895,
+   "lay.crest_falls_south": 0.164,
+   "lay.cliff_stronger_north": 1.209,
+   "lay.floor_share": 1.066,
+   "form.face_wider_north": 0.829,
+   "form.apron_wider_north": 1.474,
+   "form.crest_swing": 1.027,
+   "form.crest_wobble": 1.715,
+   "form.east_third_relief": 0.653
+  }
+ },
+ "303": {
+  "check_field": {
+   "strike_deg": {
+    "value": 23.3994,
+    "pass": false
+   },
+   "asymmetry": {
+    "value": 0.924,
+    "pass": true
+   },
+   "against_dip_median_slope_deg": {
+    "value": 5.0253,
+    "pass": false
+   },
+   "with_dip_median_slope_deg": {
+    "value": 8.902,
+    "pass": true
+   },
+   "crest_height_min_m": {
+    "value": 397.0446,
+    "pass": false
+   },
+   "crest_height_median_m": {
+    "value": 592.967,
+    "pass": false
+   },
+   "crest_height_max_m": {
+    "value": 799.7189,
+    "pass": true
+   }
+  },
+  "check_pass": "8/21",
+  "distributions_vs_C3_over_real_spread": {
+   "tex.hypsometry": 1.774,
+   "tex.slope_hist": 0.931,
+   "tex.psd": 1.797
+  },
+  "score": {
+   "total": 2.089,
+   "texture": 1.218,
+   "layout": 0.599,
+   "form": 0.546
+  },
+  "terms": {
+   "tex.slope_hist": 0.931,
+   "tex.hypsometry": 1.774,
+   "tex.cliff_heights": 0.478,
+   "tex.drainage_density": 0.228,
+   "tex.psd": 1.797,
+   "tex.geomorphons": 1.424,
+   "tex.valley_spacing": 0.708,
+   "tex.fine_relief": 3.0,
+   "tex.slope_area": 0.619,
+   "lay.east_steeper_than_west": 1.12,
+   "lay.crest_falls_south": 0.075,
+   "lay.cliff_stronger_north": 0.565,
+   "lay.floor_share": 0.636,
+   "form.face_wider_north": 0.344,
+   "form.apron_wider_north": 0.527,
+   "form.crest_swing": 0.506,
+   "form.crest_wobble": 1.225,
+   "form.east_third_relief": 0.127
+  }
+ }
+}

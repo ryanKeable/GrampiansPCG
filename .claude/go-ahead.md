@@ -1,0 +1,10 @@
+# PGenAusLandscape go-ahead lines
+Install as `D:\Unreal\Projects\PGenAusLandscape\.claude\go-ahead.md`. The global `go-ahead` skill adds these to its page.
+
+- **Reading checked:** if the work reads the DEM (C3 or C5), the reviewer checks the reading and the "keeps" list on the DEM itself before the page is shown.
+- **Judge on the card:** write `judge: author` (anything visible) or `judge: check` into the card's frontmatter when the page is approved.
+- **Criteria linked:** each criterion on the page links to a check in the map JSON; a criterion with no check is listed as "no check".
+- **Seeds:** results are shown for all four shipped Seeds: 42, 101, 202, 303.
+- **Method:** read `Resources/Docs/method-objective.md` and say which form the work is for and how that form is graded against C3/C5.
+- **Page hash:** once the page file exists, run `python tools/ticket.py goahead <page>`; it hashes the page, and "yes" approves that hash (`ticket.py goahead --approve <hash>`). The run script refuses a run with no approved go-ahead.
+- **Page location:** the page is saved where `ticket.py goahead` expects it (until that exists: `.claude/go-ahead/`).

@@ -1,0 +1,5 @@
+1: D - evenly spaced valleys cover the whole tile, smooth rounded slopes, valley floors drawn as thin stair-stepped dotted lines, no roads or paddocks
+2: B - four near-identical evenly spaced parallel ridges with the same streaky texture; no tracks or data seams like the other three
+3: D - thin smoothly curving cliff with a lone bright speck; glassy-smooth rounded valleys east of it, abrupt texture change across the ridge
+4: A - straight stair-stepped dotted channel lines cut across smooth rounded slopes; no roads, drains or fields
+5: B - same stair-stepped dotted channels and uniformly rounded valleys; the others show roads, drains and paddocks

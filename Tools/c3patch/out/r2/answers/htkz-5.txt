@@ -1,0 +1,5 @@
+1: A - east half is smooth rounded valleys with even rills and thin straight channels; no roads or data seams, unlike B, C, D
+2: B - evenly spaced look-alike ridges with the same fine grain throughout; no tracks or patchy data, unlike the others
+3: B - scarp is a clean constant-width arc, and the lumpy slope switches abruptly to smooth valleys with thin straight channels
+4: A - smooth rounded valleys with comb-like rills and thin straight channels; the others are plains with roads and data seams
+5: B - smooth rounded ridges cut by thin straight channel lines; the others show roads, a lake edge and data seams

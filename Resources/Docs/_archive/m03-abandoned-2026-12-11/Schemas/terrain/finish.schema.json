@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Finish",
+  "description": "Finish step F1: cap slopes, add scree and a sandy apron, then crop the ring.",
+  "type": "object",
+  "properties": {
+    "criticalSlope": {
+      "description": "Slope (rise over run) at which hillslope creep speeds up without limit (TaylorNonLinearDiffuser slope_crit). Placeholder, no source.",
+      "x-group": "finish",
+      "x-units": "rise over run (tan of angle)",
+      "x-unmeasured": true,
+      "x-default-note": "Compilations give 0.6 to 1.4 (summary, unverified); no single default.",
+      "x-source": [
+        "terrain-rules"
+      ],
+      "x-read-by": [
+        "F1"
+      ],
+      "x-drives": [
+        "slope cap"
+      ],
+      "x-unset": "blocked-until-range",
+      "x-modes": [
+        "pinned",
+        "range",
+        "unset"
+      ],
+      "allOf": [
+        {
+          "$ref": "common.defs.schema.json#/$defs/setting"
+        },
+        {
+          "properties": {
+            "value": {
+              "exclusiveMinimum": 0
+            },
+            "min": {
+              "exclusiveMinimum": 0
+            },
+            "max": {
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "outwashGradientCap": {
+      "description": "Steepest slope allowed on the sandy apron at the foot of the ranges.",
+      "x-group": "finish",
+      "x-units": "rise over run",
+      "default": {
+        "mode": "pinned",
+        "value": 0.05
+      },
+      "x-source": [
+        "A",
+        "B"
+      ],
+      "x-read-by": [
+        "F1"
+      ],
+      "x-drives": [
+        "outwash apron slope"
+      ],
+      "x-unset": "researched-range",
+      "x-unverified": true,
+      "x-default-note": "About 5% from [A]; fan 20 to 50 m [B]. Reading 'up to about 5%' as a cap is mine; unverified.",
+      "x-modes": [
+        "pinned",
+        "range",
+        "unset"
+      ],
+      "allOf": [
+        {
+          "$ref": "common.defs.schema.json#/$defs/setting"
+        },
+        {
+          "properties": {
+            "value": {
+              "exclusiveMinimum": 0
+            },
+            "min": {
+              "exclusiveMinimum": 0
+            },
+            "max": {
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "screeAmount": {
+      "description": "How much loose rock debris collects at the foot of cliffs.",
+      "x-group": "finish",
+      "x-units": "relative (unit not chosen)",
+      "x-unmeasured": true,
+      "x-default-note": "No researched value, no unit chosen (terrain-rules).",
+      "x-source": [
+        "terrain-rules"
+      ],
+      "x-read-by": [
+        "F1"
+      ],
+      "x-drives": [
+        "scree zone height"
+      ],
+      "x-unset": "blocked-until-range",
+      "x-modes": [
+        "pinned",
+        "range",
+        "unset"
+      ],
+      "allOf": [
+        {
+          "$ref": "common.defs.schema.json#/$defs/setting"
+        },
+        {
+          "properties": {
+            "value": {
+              "minimum": 0
+            },
+            "min": {
+              "minimum": 0
+            },
+            "max": {
+              "minimum": 0
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  },
+  "additionalProperties": false
+}

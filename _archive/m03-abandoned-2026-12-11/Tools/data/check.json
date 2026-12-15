@@ -1,0 +1,170 @@
+{
+  "method": {
+    "cell_m": 20,
+    "channel_area_m2": 100000,
+    "flow": "Landlab D8 + DepressionFinderAndRouter",
+    "resample": "each window averaged over 2 x 2 blocks of 10 m cells",
+    "ridge_method": "plane-removed, Hann-windowed 2D FFT peak",
+    "ridge_wavelength_range_m": [
+      100,
+      2000
+    ],
+    "slope": "Horn 3x3, edge ring dropped"
+  },
+  "source": {
+    "attribution": "Vicmap Elevation 10 m DEM, State of Victoria, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Attribution wording unverified.",
+    "file": "grampians_clip_dem10m.tif"
+  },
+  "windows": {
+    "A": {
+      "stats": {
+        "drainage_density_km_per_km2": 1.9052,
+        "ridge_spacing_m": 1788.9,
+        "share_over_45_deg_percent": 3.165
+      },
+      "window": {
+        "bounds_xmin_ymin_xmax_ymax": [
+          2283490.0,
+          2461990.0,
+          2287490.0,
+          2465990.0
+        ],
+        "cell_size_m": 10.0,
+        "centre_lat_lon": [
+          -37.3,
+          142.58
+        ],
+        "crs": "EPSG:3111",
+        "name": "A (Mount William ridge)",
+        "shape_rows_cols": [
+          400,
+          400
+        ],
+        "slope_shape_rows_cols": [
+          398,
+          398
+        ]
+      }
+    },
+    "C2": {
+      "stats": {
+        "drainage_density_km_per_km2": 1.5434,
+        "ridge_spacing_m": 1788.9,
+        "share_over_45_deg_percent": 0.077
+      },
+      "window": {
+        "bounds_xmin_ymin_xmax_ymax": [
+          2269160.0,
+          2478130.0,
+          2273160.0,
+          2482130.0
+        ],
+        "cell_size_m": 10.0,
+        "centre_lat_lon": [
+          -37.15116,
+          142.4233
+        ],
+        "crs": "EPSG:3111",
+        "name": "C2",
+        "shape_rows_cols": [
+          400,
+          400
+        ],
+        "slope_shape_rows_cols": [
+          398,
+          398
+        ]
+      }
+    },
+    "C4": {
+      "stats": {
+        "drainage_density_km_per_km2": 1.7453,
+        "ridge_spacing_m": 1788.9,
+        "share_over_45_deg_percent": 0.454
+      },
+      "window": {
+        "bounds_xmin_ymin_xmax_ymax": [
+          2253160.0,
+          2450130.0,
+          2257160.0,
+          2454130.0
+        ],
+        "cell_size_m": 10.0,
+        "centre_lat_lon": [
+          -37.39934,
+          142.23408
+        ],
+        "crs": "EPSG:3111",
+        "name": "C4",
+        "shape_rows_cols": [
+          400,
+          400
+        ],
+        "slope_shape_rows_cols": [
+          398,
+          398
+        ]
+      }
+    },
+    "C5": {
+      "stats": {
+        "drainage_density_km_per_km2": 1.7669,
+        "ridge_spacing_m": 2000.0,
+        "share_over_45_deg_percent": 1.53
+      },
+      "window": {
+        "bounds_xmin_ymin_xmax_ymax": [
+          2277160.0,
+          2466130.0,
+          2281160.0,
+          2470130.0
+        ],
+        "cell_size_m": 10.0,
+        "centre_lat_lon": [
+          -37.26118,
+          142.5098
+        ],
+        "crs": "EPSG:3111",
+        "name": "C5",
+        "shape_rows_cols": [
+          400,
+          400
+        ],
+        "slope_shape_rows_cols": [
+          398,
+          398
+        ]
+      }
+    },
+    "C6": {
+      "stats": {
+        "drainage_density_km_per_km2": 1.6398,
+        "ridge_spacing_m": 1788.9,
+        "share_over_45_deg_percent": 1.599
+      },
+      "window": {
+        "bounds_xmin_ymin_xmax_ymax": [
+          2253160.0,
+          2454130.0,
+          2257160.0,
+          2458130.0
+        ],
+        "cell_size_m": 10.0,
+        "centre_lat_lon": [
+          -37.36331,
+          142.23539
+        ],
+        "crs": "EPSG:3111",
+        "name": "C6",
+        "shape_rows_cols": [
+          400,
+          400
+        ],
+        "slope_shape_rows_cols": [
+          398,
+          398
+        ]
+      }
+    }
+  }
+}

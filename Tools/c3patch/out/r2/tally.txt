@@ -1,0 +1,8 @@
+seed:42        xwvw  whole 0/8  west 0/8  crest 0/8  floor 0/8  east 0/8  -> passes
+               picks over all 5 kinds by tile: {'N2s': 40}
+seed:101       whnv  whole 0/8  west 0/8  crest 0/8  floor 0/8  east 0/8  -> passes
+               picks over all 5 kinds by tile: {'N2s': 40}
+seed:202       htkz  whole 0/8  west 0/8  crest 0/8  floor 0/8  east 0/8  -> passes
+               picks over all 5 kinds by tile: {'N2s': 40}
+seed:303       sxpg  whole 0/8  west 0/8  crest 0/8  floor 0/8  east 0/8  -> passes
+               picks over all 5 kinds by tile: {'N2s': 40}

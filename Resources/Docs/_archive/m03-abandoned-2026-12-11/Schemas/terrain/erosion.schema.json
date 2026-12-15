@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rain, river cutting and creep",
+  "description": "Loop rules L1 to L3. Stream power E = K A^m S^n, with m = 0.5 and n = 1 pinned in the simulation (not dials). Every number except rainfall is an unverified placeholder.",
+  "type": "object",
+  "properties": {
+    "rainfall": {
+      "description": "Rain falling equally on every cell.",
+      "x-group": "erosion",
+      "x-units": "mm per year",
+      "default": {
+        "mode": "pinned",
+        "value": 860
+      },
+      "x-source": [
+        "A"
+      ],
+      "x-read-by": [
+        "L1"
+      ],
+      "x-drives": [
+        "drainage area",
+        "river cutting rate"
+      ],
+      "x-unset": "researched-range",
+      "x-default-note": "860 mm/yr from [A] (Grampians Ranges unit). Whether Landlab's runoff input handles it as designed is unverified.",
+      "x-modes": [
+        "pinned",
+        "range",
+        "unset"
+      ],
+      "allOf": [
+        {
+          "$ref": "common.defs.schema.json#/$defs/setting"
+        },
+        {
+          "properties": {
+            "value": {
+              "exclusiveMinimum": 0
+            },
+            "min": {
+              "exclusiveMinimum": 0
+            },
+            "max": {
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "kCap": {
+      "description": "River-cutting rate constant K of the hardest rock (the cap rock). Hard rock wears slowly.",
+      "x-group": "erosion",
+      "x-units": "per year (K in E = K A^m S^n, m = 0.5)",
+      "default": {
+        "mode": "pinned",
+        "value": 1e-8
+      },
+      "x-source": [
+        "sandstone-erodibility-k"
+      ],
+      "x-read-by": [
+        "L2"
+      ],
+      "x-drives": [
+        "erosion rate",
+        "rock hardness"
+      ],
+      "x-unset": "researched-range",
+      "x-unverified": true,
+      "x-default-note": "Placeholder 1e-8 from sandstone-erodibility-k via terrain-rules. No measured Grampians K. Interacts with rainfall: heights alone may not separate them.",
+      "x-modes": [
+        "pinned",
+        "range",
+        "unset"
+      ],
+      "allOf": [
+        {
+          "$ref": "common.defs.schema.json#/$defs/setting"
+        },
+        {
+          "properties": {
+            "value": {
+              "exclusiveMinimum": 0
+            },
+            "min": {
+              "exclusiveMinimum": 0
+            },
+            "max": {
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "kBase": {
+      "description": "River-cutting rate constant K of the softest rock (the base rock). Soft rock wears fast.",
+      "x-group": "erosion",
+      "x-units": "per year (K in E = K A^m S^n, m = 0.5)",
+      "default": {
+        "mode": "pinned",
+        "value": 3e-7
+      },
+      "x-source": [
+        "sandstone-erodibility-k"
+      ],
+      "x-read-by": [
+        "L2"
+      ],
+      "x-drives": [
+        "erosion rate",
+        "rock hardness"
+      ],
+      "x-unset": "researched-range",
+      "x-unverified": true,
+      "x-default-note": "Placeholder 3e-7 (hard-to-soft ratio 30 with kCap) from sandstone-erodibility-k via terrain-rules. No measured Grampians K. Granite K is open.",
+      "x-modes": [
+        "pinned",
+        "range",
+        "unset"
+      ],
+      "allOf": [
+        {
+          "$ref": "common.defs.schema.json#/$defs/setting"
+        },
+        {
+          "properties": {
+            "value": {
+              "exclusiveMinimum": 0
+            },
+            "min": {
+              "exclusiveMinimum": 0
+            },
+            "max": {
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "diffusivity": {
+      "description": "Hillslope creep rate D: how fast slopes smooth out each step.",
+      "x-group": "erosion",
+      "x-units": "m2 per year",
+      "x-unmeasured": true,
+      "x-default-note": "Compilations range 1e-7 to 1e-1 m2/yr (Roering 1999 summary, unverified); no single default.",
+      "x-source": [
+        "Roering1999"
+      ],
+      "x-read-by": [
+        "L3"
+      ],
+      "x-drives": [
+        "hillslope smoothing"
+      ],
+      "x-unset": "blocked-until-range",
+      "x-modes": [
+        "pinned",
+        "range",
+        "unset"
+      ],
+      "allOf": [
+        {
+          "$ref": "common.defs.schema.json#/$defs/setting"
+        },
+        {
+          "properties": {
+            "value": {
+              "exclusiveMinimum": 0
+            },
+            "min": {
+              "exclusiveMinimum": 0
+            },
+            "max": {
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  },
+  "additionalProperties": false
+}

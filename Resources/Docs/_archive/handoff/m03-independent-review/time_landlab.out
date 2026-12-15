@@ -1,0 +1,5 @@
+D8 + Fastscape: 79 ms/step -> 1000 steps 1.3 min
+MFD + Fastscape: refused at setup: A route-to-multiple flow director has been run on this grid. The landlab development team has not verified that FastscapeEroder is compatible with route-to-mult
+MFD + StreamPowerEroder: refused at setup: A route-to-multiple flow director has been run on this grid. The landlab development team has not verified that StreamPowerEroder is compatible with route-to-mu
+PriorityFlood D8 + Fastscape: 2911 ms/step -> 1000 steps 48.5 min
+MFD + SpaceLargeScale: refused at setup: A route-to-multiple flow director has been run on this grid. The landlab development team has not verified that SpaceLargeScaleEroder is compatible with route-t

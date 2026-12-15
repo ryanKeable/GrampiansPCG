@@ -1,0 +1,38 @@
+# Seed ban (06 S12): randomness comes only from the Seed, through streams.py.
+# Applies to this folder only; run scripts, tests and notebooks live outside it.
+extend = "../../ruff.toml"
+
+[lint]
+extend-select = ["NPY002", "TID251"]
+
+[lint.flake8-tidy-imports.banned-api]
+"sys.path".msg = "No sys.path edits: install the code as a package (06 S16)"
+"random".msg = "Seed ban: take the form's stream from streams.py"
+"time.time".msg = "Seed ban: no clock in the generator"
+"time.time_ns".msg = "Seed ban: no clock in the generator"
+"datetime.datetime.now".msg = "Seed ban: no clock in the generator"
+"datetime.datetime.today".msg = "Seed ban: no clock in the generator"
+"numpy.random.default_rng".msg = "Seed ban: only streams.py makes generators"
+"numpy.random.SeedSequence".msg = "Seed ban: only streams.py makes generators"
+"numpy.random.RandomState".msg = "Seed ban: legacy generator; use the form's stream from streams.py"
+"numpy.random.BitGenerator".msg = "Seed ban: only streams.py makes generators"
+"numpy.random.PCG64".msg = "Seed ban: only streams.py makes generators"
+"numpy.random.PCG64DXSM".msg = "Seed ban: only streams.py makes generators"
+"numpy.random.Philox".msg = "Seed ban: only streams.py makes generators"
+"numpy.random.MT19937".msg = "Seed ban: only streams.py makes generators"
+"numpy.random.SFC64".msg = "Seed ban: only streams.py makes generators"
+"time.perf_counter".msg = "Seed ban: no clock in the generator"
+"time.perf_counter_ns".msg = "Seed ban: no clock in the generator"
+"time.monotonic".msg = "Seed ban: no clock in the generator"
+"time.monotonic_ns".msg = "Seed ban: no clock in the generator"
+"time.process_time".msg = "Seed ban: no clock in the generator"
+"datetime.date.today".msg = "Seed ban: no clock in the generator"
+"os.urandom".msg = "Seed ban: no OS randomness in the generator"
+"uuid.uuid1".msg = "Seed ban: no OS randomness in the generator"
+"uuid.uuid4".msg = "Seed ban: no OS randomness in the generator"
+"secrets".msg = "Seed ban: no OS randomness in the generator"
+
+[lint.per-file-ignores]
+# "./" pins this to the one streams.py beside this file, not any file of that name.
+# The Generator type stays usable (forms take rng: np.random.Generator); everything that makes one is banned.
+"./streams.py" = ["TID251"]

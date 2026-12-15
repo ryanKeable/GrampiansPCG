@@ -1,0 +1,57 @@
+{
+ "dials": {
+  "dip_deg": 10.0,
+  "strike_deg": 0.0,
+  "hard_m": 150.0,
+  "period_m": 600.0,
+  "ratio": 30.0,
+  "k_soft": 1e-05,
+  "uplift": 0.0003,
+  "dt": 2000.0,
+  "diffusion": 0.01,
+  "max_steps": 3000,
+  "settle": 0.002
+ },
+ "seed": 42,
+ "steps": 3000,
+ "seconds": 290.4,
+ "uplift_total_m": 1799.9999999999097,
+ "checks": {
+  "relief_m": 1207.1473646183413,
+  "slope_east_facing_deg": 35.21703301811765,
+  "slope_west_facing_deg": 21.978804706621005,
+  "ridge_east_over_west_fall": 0.58219264331793,
+  "hard_share_patch": 0.3076851851851852,
+  "hard_share_crest": 0.055858310626702996,
+  "hard_share_cliff": 0.16000802431986175,
+  "cliff_share": 0.40501875,
+  "cuesta_pass": false,
+  "cause_pass": false
+ },
+ "score": {
+  "total": 3.3437911127020077,
+  "texture": 1.4732887094479534,
+  "layout": 1.1222565418650805,
+  "form": 1.4964917227779473
+ },
+ "terms": {
+  "tex.slope_hist": 1.919,
+  "tex.hypsometry": 0.906,
+  "tex.cliff_heights": 1.649,
+  "tex.drainage_density": 1.381,
+  "tex.psd": 1.157,
+  "tex.geomorphons": 1.063,
+  "tex.valley_spacing": 0.712,
+  "tex.fine_relief": 3.0,
+  "tex.slope_area": 1.473,
+  "lay.east_steeper_than_west": 1.027,
+  "lay.crest_falls_south": 0.874,
+  "lay.cliff_stronger_north": 1.588,
+  "lay.floor_share": 1.0,
+  "form.face_wider_north": 1.441,
+  "form.apron_wider_north": 1.178,
+  "form.crest_swing": 2.061,
+  "form.crest_wobble": 0.215,
+  "form.east_third_relief": 2.587
+ }
+}

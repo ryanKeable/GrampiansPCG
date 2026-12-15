@@ -28,6 +28,10 @@ at it. Serialize anything that mutates the same asset or level. Long PCG or land
 outlast the Claude Code tool timeout; if a call times out, check the editor state before retrying
 rather than re-issuing the mutation.
 
+A tool call returning doesn't mean the engine is done: Mesh Terrain keeps building after
+`load_level`. Before PIE or a height read-back, run `Tools/.venv/Scripts/python Tools/unreal/wait_idle.py`
+from the shell; it returns when the build lines stop and the editor's CPU drops.
+
 ## PCG: one actor at a time per graph
 
 When pulling a node's output data or executing a graph instance for a given graph, do it for a

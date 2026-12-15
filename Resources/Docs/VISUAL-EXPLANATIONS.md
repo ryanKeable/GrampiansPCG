@@ -37,6 +37,15 @@ The author reads pictures in VS Code with the Markdown Preview Enhanced extensio
 
 Saved explanations go in `Resources/Docs/Explainers/`, one doc per concept, with its SVGs in `Resources/Docs/Visuals/`.
 
+## Mermaid layout
+
+The preview shrinks a wide diagram to fit the pane and cuts off a tall one, so keep diagrams small and close to square.
+
+- Node labels are a short title, about 5 words. Edge labels are about 4 words. Put the detail (methods, citations, numbers) in a numbered table under the diagram, numbered to match the nodes.
+- A chain of more than 4 steps wraps into rows: `flowchart TB` with one `subgraph` per row set to `direction LR`. Link the subgraphs to each other, not the nodes inside them; Mermaid drops a subgraph's `direction` when its nodes link outside it.
+- Avoid a loop arrow back to an earlier row; it reorders the rows. End on a node that says where to go back to (for example "rerun from step 2").
+- Example: the pipeline diagram in `Research/m03-terrain-modelling-2026-11-11--procgen-relief-methods.md`.
+
 ## Spatial pictures
 
 Claude is weak at spatial layout (Epic says LLMs struggle with spatial operations, TALK 3:11 in the skills-hooks research). So spatial pictures follow two rules.
@@ -45,7 +54,7 @@ Claude is weak at spatial layout (Epic says LLMs struggle with spatial operation
 
 **2. Generated SVG goes through a render-and-check loop.**
 1. Write the SVG using the style guide below.
-2. Render it: `powershell -File .claude/scripts/render-svg.ps1 <svg> <png-out> [width] [height]` (headless Edge, nothing to install). Write the output to the scratchpad, not the repo. The script prints the path of a 480px-wide JPEG (a hook blocks larger images); read that. Check one panel at a time if labels are too small to read.
+2. Render it: `powershell -File .claude/scripts/render-svg.ps1 <svg> <png-out> [width] [height]` (headless Edge, nothing to install). Write the output to the scratchpad, not the repo. The script prints the path of a 480px-wide JPEG; read that. Check one panel at a time if labels are too small to read.
 3. Look at the PNG and check: no text over other text, arrows or lines; no label cut off; every body that is one thing is one continuous shape; each material is clearly a different colour; the labels say what the picture means.
 4. Fix and re-render until it passes. After 3 rounds that still fail, stop and tell the author what is wrong.
 5. Delete the PNG and JPEG. Say in the reply that you checked a render, not that it looks good: whether it looks good is the author's call.

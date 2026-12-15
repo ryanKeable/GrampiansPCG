@@ -1,0 +1,66 @@
+{
+ "42": {
+  "low_bearing_deg": 14.7,
+  "crest_bearing_deg": 6.6,
+  "low_bends_std_m": 150.0,
+  "low_x_south_mid_north_m": [
+   2325,
+   3125,
+   3135
+  ],
+  "fall_m_per_km": 13.8,
+  "gap_crest_to_low_south_north_m": [
+   1073,
+   1496
+  ],
+  "max_row_jump_m": 10.0
+ },
+ "101": {
+  "low_bearing_deg": 18.2,
+  "crest_bearing_deg": 5.5,
+  "low_bends_std_m": 96.0,
+  "low_x_south_mid_north_m": [
+   2150,
+   2775,
+   3680
+  ],
+  "fall_m_per_km": 13.9,
+  "gap_crest_to_low_south_north_m": [
+   1287,
+   2258
+  ],
+  "max_row_jump_m": 10.0
+ },
+ "202": {
+  "low_bearing_deg": 11.1,
+  "crest_bearing_deg": 6.6,
+  "low_bends_std_m": 130.0,
+  "low_x_south_mid_north_m": [
+   2815,
+   3205,
+   3245
+  ],
+  "fall_m_per_km": 13.6,
+  "gap_crest_to_low_south_north_m": [
+   1296,
+   1404
+  ],
+  "max_row_jump_m": 10.0
+ },
+ "303": {
+  "low_bearing_deg": 12.9,
+  "crest_bearing_deg": 6.8,
+  "low_bends_std_m": 138.0,
+  "low_x_south_mid_north_m": [
+   2395,
+   2995,
+   3140
+  ],
+  "fall_m_per_km": 13.8,
+  "gap_crest_to_low_south_north_m": [
+   1170,
+   1340
+  ],
+  "max_row_jump_m": 10.0
+ }
+}

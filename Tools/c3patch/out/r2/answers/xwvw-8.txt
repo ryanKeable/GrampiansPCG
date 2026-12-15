@@ -1,0 +1,5 @@
+1: D - straight saw-toothed channels, a smooth moat along the scarp, evenly combed slopes
+2: B - too-regular parallel ridges with even combing and a row of evenly spaced dots; no tracks or survey seams
+3: D - smooth curved moat with a matching rim, a smeared blend patch, a one-pixel bright spike at the cliff
+4: A - straight saw-toothed channels bounding smooth slabs with evenly spaced fan ribs
+5: B - straight saw-toothed channels bounding smooth slabs with evenly spaced fan ribs

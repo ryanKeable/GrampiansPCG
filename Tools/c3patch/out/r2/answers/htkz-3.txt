@@ -1,0 +1,5 @@
+1: A - smooth moulded hills cut by dotted stair-step channels, a thin even scarp line, no roads or survey seams
+2: B - evenly spaced, near-identical parallel valleys with one uniform hatched texture
+3: B - scarp is a thin even-width line in a clean arc; moulded slopes with dotted channels
+4: A - smooth rounded slopes with dotted stair-step channels, no fine roughness or human marks
+5: B - straight dotted channels cut across smooth hills; no roads, fences or survey seams

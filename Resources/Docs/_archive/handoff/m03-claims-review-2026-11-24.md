@@ -1,0 +1,71 @@
+# Independent review: 20 claims about C3 and the Seeds (2026-11-24)
+
+**Summary.**
+- I measured C3 and the live Seeds myself (own crest tracker, own profiles) and looked at my own pictures. Of 20 claims: **8 hold, 9 partly hold, 2 are wrong, 1 is unchecked.**
+- **Wrong, and it matters most:** the "corrected" picture of C3's west side. It is not "a straight, even 17° slope with no face". The top 150–200 m west of the crest is steep, up to about 30°. A third of the ground there is over 30°. Below that, it is a fairly even 15–16° slope. The 17° is an average over 800 m, not a shape.
+- **Wrong:** "east of the face, C3 flattens onto a flat floor; lines stop about 400 m past the face". That is true only in the south third. In the north half, C3's east side runs on as a smooth ramp for 1–1.5 km, just like the Seeds. The project's own audit already records this (apron 920 m in the north, 220 m in the south).
+- **Wrong:** "the cuesta premise is wrong for C3". Seen 4 km each side, C3 is lopsided like a cuesta. The west side falls about 350 m over 2–3 km. The east side falls about 270 m in about 1.2 km onto a flat floor, and the east carries about 4× more ground over 40°. What the model gets wrong is the *top* of the back slope (too flat near the crest), not the cuesta idea.
+- **The biggest Seed-vs-C3 gap is on the west, near the crest** (picture 2). East of the crest, the Seeds' median profile stays within 20–50 m of C3's. West of the crest, they are 30–90 m too high by 300 m.
+- The numbers in claims 1–3 and 9–10 reproduce within about 10 %. The widths depend on how "half the relief" is defined (C3: 550–685 m).
+- "Form 1 passed every check" is wrong. On the frozen audit it failed check 1b on Seed 42 and the guard on Seeds 101 and 303.
+- One thing I could not check from data: whether dials alone can fix the west flank (`unverified`).
+
+## Pictures
+
+![C3 and the four live Seeds: hillshade with 25 m contours, crest in cyan](../Visuals/m03-claims-review-c3-vs-seeds-map.png)
+
+Picture 1. C3 (left) and the live Seeds (Form 2 try 2, from `Tools/data/relief_out/form2_try2/`, which matches the live `macro.py`: same `ridge_pinch_strength` 0.40). North is up, light from the north-west, 25 m contours. Look at the west side: C3 has no closed rings there, while every Seed is speckled. In C3's north half, the parallel east contours run on about 1 km past the face.
+
+![Median profile across the crest and its slope, C3 vs Seeds](../Visuals/m03-claims-review-profiles-c3-vs-seeds.png)
+
+Picture 2. Left: the median height below the crest. Right: the slope of that median line. The black line is C3. On the east (right of 0), the Seeds sit close to C3. On the west (left of 0), C3 drops much faster: its slope peaks near 30° about 80 m from the crest, then holds at 15–16°. The Seeds' west slopes are 5–15° near the crest.
+
+![C3 rows carried 4 km beyond the window each side](../Visuals/m03-claims-review-c3-wide.png)
+
+Picture 3. C3's rows carried 4 km past the window on each side (Vicmap 10 m). The west side is long and falls about 350 m to a broad low 2–3 km out. The east side reaches a flat floor at about 1.2 km. A much higher range rises from about 3 km east.
+
+![C3: hillshade, contours, crest; and heights](../Visuals/m03-claims-review-c3-map.png)
+
+![C3 per-row profiles: spread around the median](../Visuals/m03-claims-review-c3-profiles.png)
+
+Picture 4 (two panels). C3 alone, with full west-to-east rows at five latitudes and every 6th row's profile drawn in grey. The median hides a large spread: the quartiles are ±30–40 m at 300 m from the crest.
+
+**Method (one line).** C3 = `windows_candidates.json` bounds on `grampians_clip_dem10m.tif`, 400 × 400 at 10 m, north-up. Seeds = `heightfield_16bit.png` scaled to `height_min_m`/`height_max_m`, flipped to north-up, 4 m resampled to 10 m. Crest per row = the highest point of a 100 m-blurred field between x 200 and 2,500 m, median-filtered over 310 m along strike, then snapped to the raw maximum within ±50 m. Profiles run along rows (strike is within about 5° of north, a cos error under 1 %). All statistics are medians over rows with at least 600 m of ground on both sides. Scripts are in the session scratchpad (`measure.py`, `shape.py`, `rings.py`, `wide.py`, `compare.py`), not in the repo.
+
+## Verdicts
+
+| # | Claim (short) | Verdict | My evidence | Corrected statement |
+|---|---|---|---|---|
+| 1 | C3 high ground ≈ 660 m wide, 340 W / 280 E | HOLDS | Per-row half relief: 685 m (370 W / 290 E). Window-wide half: 550–565 m. | Holds; the number depends on the threshold by ±20 % |
+| 2 | East: steep face, 155 m in 300 m, knee at 300–320 m. West: straight even 17°, no face, no knee. Drops by 600 m: W 205, E 220 | PARTLY | East 154 m by 300 m; knee (slope < 15° for 50 m) at 340 m [IQR 280–420]. W/E by 600 m: 208/224. **West slope by 200 m band: 24°, 17°, 16°, 12°**; median slope peaks ~30° at 80 m. 36 % of the ground within 300 m west of the crest is over 30° (east 47 %). Over 40°: W 4 %, E 15 %. | East part holds. The west has a short steep top (to about 200 m), then an even ~15–16° slope to about 650 m, easing beyond. "17°" is the 0–800 m average. The real E–W difference is that the east face is taller and rockier (4× the ground over 40°) and ends in a sharper knee. |
+| 3 | Steepest slope within 200 m east ≈ 38° | HOLDS | Per-row max, median: 38° on a 20 m grid, 41° at 10 m | — |
+| 4 | East of the face: flat floor; contours stop ~400 m past the face | WRONG | Floor (within 15 m of the row's low point) is at 1,070 m from the crest overall: 590 m in the south, 1,490 m in the north. After the knee, C3 still drops 116 m (north 158 m), i.e. 4–6 more 25 m contours. North band slope: 20–22° at 300–500 m, then 7–11° out to 1.5 km. The audit's own 7c/7d: 920 / 220 m. | Only the south third drops onto a floor within about 500 m. The middle reaches the floor at about 900 m. The north half runs on as a smooth 1–1.5 km ramp with parallel contours. |
+| 5 | C3 west: a few long smooth spurs, very few small closed rings | HOLDS | Closed 25 m rings west of the crest band: C3 0; Seeds 20–35 (all under 250 m). Picture 1 shows a few broad spurs and a big NW spur fan. | — |
+| 6 | Second ridge in the east third, with closed hills | PARTLY | 8 closed rings in the east third (7 under 250 m). The highest points are 500–590 m in the south half (up to 270 m above the floor) but only ~450 m in the north half. Picture 3: a much higher range rises from about 3 km east. | Closed hills, yes, in the south half. They are the west foot of a larger range whose crest is outside the window, not a separate ridge inside it. |
+| 7 | C3 interpolated from 10–20 m contours, hydrologically enforced, so it understates cliffs | PARTLY | Product spec (in `Tools/data/vmelev_dem10m_.../`): "hydrologically enforced"; ANUDEM; base product = the 10–20 m Contours & Relief; also LiDAR and project DEMs in places (riparian and floodplain LiDAR lists the Wimmera and Glenelg Hopkins CMAs). C3 heights cluster on 10 m multiples (about 20 % excess in the bins next to each multiple), a contour signature. C3 still reaches 67° and has 2.3 % of ground over 40°. | Hydro-enforced: holds. Contour-based in C3: supported by the data. Whether LiDAR touches C3's valley floor: `unverified`. How much it understates cliffs: `unverified` (the direction is plausible). |
+| 8 | `elements.md` came top-down from geology and assumes a cuesta | HOLDS | Its summary: "taken from the M02 geology 'So what for the Patch' rows". E1 = "steep east scarp, gentle west dip slope". All ranges "unmeasured" at drafting. | — |
+| 9 | Seeds' high ground 800–1,400 m, excess mostly west | HOLDS | Per-row half: 1,460 / 920 / 1,425 / 1,240 m (42/101/202/303). West 960/560/895/740 vs C3 370; east 410/330/440/395 vs C3 290. | Roughly 900–1,450 m. 101 is the closest. |
+| 10 | Seeds' west too shallow near the crest: ~105 m by 600 m (S42) vs C3 205 | HOLDS | W drop by 600 m: 103 / 176 / 97 / 146 vs C3 208. By 300 m: 58 / 95 / 36 / 82 vs C3 123. | Holds strongly for 42 and 202; at 300 m it holds for all four |
+| 11 | Seeds' east face eases ~200 m out, then a 1–1.5 km ramp, no flat floor | PARTLY (mostly wrong as a contrast with C3) | Seeds' knee: 270 / 335 / 270 / 280 m (C3 340). Floor: 1,430 / 1,025 / 1,405 / 1,275 m (C3 1,070). Median east profiles are within 20–50 m of C3's out to 1 km (Picture 2). The ramp after the knee drops 149–203 m (C3 116 m). | The Seeds' upper face is 20–50 m short between 200 and 500 m. The ramp after it is only somewhat longer than C3's (most on 42 and 202). C3's north half has the same kind of ramp. |
+| 12 | Form 2 widened the high ground on 3 of 4 Seeds and softened the face | PARTLY | Width (try 3 → try 2): +190 / +110 / +85 / 0 m. East drop by 300 m: −19 / −12 / +3 / +4 m. Steepest point: −1 to −3° on all. Baseline c41975e width was already 1,370 / 840 / 1,390 / 1,290 m. | True as stated, but small. The width was already there before Form 1; Form 1 narrowed it a little and Form 2 put it back. The face softened on 42 and 101 only. |
+| 13 | Form 1 passed every check and still looked wrong, because no measure covered ridge width | PARTLY (first half wrong) | Card, "Form 1 (scarp) on the frozen audit": it failed 1b on Seed 42, the cliff-band guard on Seed 101 (135 m) and crest sharpness on Seed 303. Stopped at the cap. There is no width row in `gate.json` or `visual_audit.json` (only indirect ones: dip areas, hypsometric integral; check 1 sees the east side only). | Form 1 did not pass. It is true that no check measures ridge width or the west flank. |
+| 14 | Phase 1: real windows passed only 6–10 of 21 `check_field` rows | HOLDS (from the card, not re-run) | Phase-1 card: C2 6, C4 8, C5 10, C6 7 of 21. The same card says why: the bands are C3's own, and C2/C4/C6 strike −60 to −70° (they are different landscapes). | Holds. Read it as "the bands were C3-only", not "the checks are broken for C3-like ground". |
+| 15 | Tuning stalled repeatedly (steep share, talus, ravine loop, Form 2 try 3) | PARTLY | The card records stalls for steep share (lines ~331, 397), talus (~682) and the ravine loop (~330). Form 2 try 3 smeared the scarp and was reverted: a regression at the cap, not a stall. | 3 of the 4 are stalls |
+| 16 | The forms in `macro.py` are coupled | HOLDS | My numbers: the Form 2 crest change moved Seed 42's east face (−19 m by 300 m) and its width (+190 m). The card's "core conflict" line and the earlier review's strike change (−4° → −18° on Seed 42) agree. | — |
+| 17 | The cuesta premise (gentle west back slope) is wrong for C3; dials can't fix it | WRONG (premise) / `unverified` (dials) | Picture 3: west falls about 350 m over 2–3 km; east about 270 m in about 1.2 km, then a floor. The east has 4× the ground over 40°. Near the crest both sides are steep. | C3 *is* lopsided like a cuesta. What is wrong is the top of the back slope: C3 is steep (up to 30°) for its first 200 m, while the model's back slope is a flat shoulder of 5–15°. Whether dials can fix this is untested; one earlier test (`dip_slope_power` 4.0, still 1.7× too wide) hints at no, but does not prove it. |
+| 18 | Features turn up one at a time because the list came from geology, not from a walk of C3 | PARTLY (opinion) | The list did come from geology (#8). But the later C3-derived audit also missed the west flank: its check 1 profiles only the east 0–400 m. And this very claim set, a "walk of C3", got #2, #4 and #17 wrong. | One cause, not the whole cause. Measures chosen for one side, and medians read off pictures, missed features too. A walk needs measured profiles on both sides, by latitude. |
+| 19 | Hand-written neural weights offer no gain; the gap is not knowing the right algorithm | PARTLY (opinion) | Sound for *hand-written* weights: they are another way of writing a hand-made algorithm. The paper itself: `unverified` (not read). | It does not cover *trained* models (learned from DEMs), which are a different option. That option is not argued either way here. |
+| 20 | Fitting the generator to C3 directly (diagnostic) would reveal features the model can't express | UNCHECKED | Not run. It is plausible for large shapes: a residual map would have shown the steep west top. Limits: a misfit can mean "the model can't" or "the search didn't find it"; with positions free, a fit can also absorb features. | `unverified`. It is worth one bounded try, judged on a residual map. |
+
+## Features of C3 that none of the claims mentions
+1. **Steep top on the west side.** C3 is sharp-crested on *both* sides for the first 150–200 m: west up to about 30°, east up to about 35°. Below that, the west is an even 15–16°. This is the biggest profile difference from the Seeds (Picture 2).
+2. **The east run-out lengthens northward.** The floor is about 500 m from the crest in the south and about 900 m in the middle. In the north, the slope is still 5–8° at 1.5 km.
+3. **A two-step face in the north.** Rows y 2700–3500: about 35° to 200 m, then a second steeper step of 20–22° at 300–500 m, then the ramp.
+4. **C3's cliffs sit in one rugged band** just east of the crest in the north half (y 2,500–3,800 m). It is visible as rough texture in the hillshade. Within 300 m of the crest: 15 % of the east is over 40°, against 4 % of the west.
+5. **Regional setting.** West of the window, the slope keeps falling for another 1–2 km, with a smaller ridge about 4 km west. East of the window, a range about 400 m higher than C3's crest rises from about 3 km east of the crest. The east-third hills are its foot.
+6. **Heights cluster on 10 m multiples.** This is a contour-interpolation signature, so 10 m-scale terracing in C3's contours comes from the data, not from the landform.
+
+## Checks run
+- My own measurements and pictures, listed above. The seed outputs are existing exports in `form2_try2/`, `form1_try3/` (scarp try 3) and `baseline_c41975e/`; I did not re-run the generator. I checked that `form2_try2` matches the live `macro.py` by its recipe (`ridge_pinch_strength` 0.40; `form2_try3` has 0.37).
+- Process claims: read the generator card, the phase-1 card, `elements.md`, `gate.json`, `visual_audit.json` and the Vicmap product spec.
+- Not checked: claim 14 numbers (not re-run), claim 19's paper, claim 20 (not run), and whether dials can fix the west flank.

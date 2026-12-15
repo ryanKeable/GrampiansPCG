@@ -1,0 +1,5 @@
+1: D - thin stair-stepped channel lines cut straight across smooth, noise-free slopes; no tracks or data seams
+2: B - evenly spaced parallel E-W ridges of near-equal width and a hard black cliff notch (texture alone looks real)
+3: D - uniform narrow trench along the ridge top and a hard black cliff stroke beside smooth ribbed slopes
+4: A - smooth rounded valleys crossed by straight stair-stepped channel lines; no tracks or fields
+5: B - straight stippled channel lines joining in a tree on smooth, featureless slopes
